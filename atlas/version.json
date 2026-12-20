@@ -2,8 +2,8 @@
  "format": "siaplc/atlas/3",
  "license": "MIT License · Copyright (c) 2026 Elena Me · SiaPLC-AiStudio (SiaGlobe, SiaPLC) · Source: https://siaplc.ru",
  "version": "3.1.0",
- "built_at": "2026-12-21T00:23:04+10:00",
- "updated": "2026-12-21T00:23:04+10:00",
+ "built_at": "2026-12-21T01:09:01+10:00",
+ "updated": "2026-12-21T01:09:01+10:00",
  "freshness": "snapshot",
  "counts": {
   "blocks": 187,
@@ -18,7 +18,7 @@
  },
  "sources": {
   "SiaPLC-FBD-Mini": {
-   "version": "0.5.366",
+   "version": "0.5.367",
    "version_source": "SiaPLC-FBD-Mini.csproj",
    "root": "RELEASE/SiaPLC-FBD-Mini",
    "passports": 197,
@@ -49,62 +49,62 @@
   {
    "path": "data/blocks.json",
    "bytes": 2766810,
-   "sha256": "e4e4111ca09e49f103028168880f7de4d4511d6667081d19b8d06399ecaa3853"
+   "sha256": "9d7c5b9c19c775f4173896d568213a707a5957a01e0c1883edcf43142245204c"
   },
   {
    "path": "data/diagnostics.json",
    "bytes": 1208,
-   "sha256": "4ea6da5d0a8278c899cdf6d50ee8cec0f7538f2eefb6f434d643c77fd6b2e72c"
+   "sha256": "5b63ce929b1ece2ff51f24683170ee24613dbddca95ad7453f7751a99eafbef0"
   },
   {
    "path": "data/examples.json",
    "bytes": 1032753,
-   "sha256": "f14245bfc84e144171bf7d036738ce5a1557c7556ec11aef6b1e91fd43d2e862"
+   "sha256": "17c2f36fa02501937c577ebb778aa260ec40d97e1bef3af79dcb063f83fff767"
   },
   {
    "path": "data/help.json",
    "bytes": 222697,
-   "sha256": "e20d6ab4561b0cd2fab8cfe662a055f2e772d36ffc6d0dd39f6761cf6b2b1dc6"
+   "sha256": "ef01ad42dabfac689e863072a56f55c06ff111b8c899ec28b8c29a2a28545570"
   },
   {
    "path": "data/home.json",
    "bytes": 16984,
-   "sha256": "21c74587ef35be7349b0e22bf808495cc1992fc877fe14c1c03ab612a4d42a87"
+   "sha256": "1c0d030c0f24141f1901be3d21a906347ae5c2ddb5cb9f8fd18bfe7de6965b36"
   },
   {
    "path": "data/libraries.json",
    "bytes": 66555,
-   "sha256": "62dd5ed6d35966abc94d7126e17e64061221cdbe2b4ccda47cb8578ef1e19233"
+   "sha256": "31c01b2ffcf73dfe8d983ad2e83f4bbc02ee29f18ca127a0cbab0881d879056e"
   },
   {
    "path": "data/sections.json",
    "bytes": 4262,
-   "sha256": "6ccb289d44982ce578f8102a7b00e69912c5e21b35f068fd7c763151fe4ae5f7"
+   "sha256": "ed7a566588e54d7d4f47de17fcd58a0d6d5c1fca518c8ab8d440b4819013cdef"
   },
   {
    "path": "data/standards.json",
    "bytes": 2845,
-   "sha256": "e20d3d07636abcf21db038fc8f73de588008df093a8e36d1c8385bf6d7ad121f"
+   "sha256": "e2b6d218c69fb12723240158248aa25dceab10a3ed220e89127ca2979ca29c8e"
   },
   {
    "path": "data/user-examples.json",
    "bytes": 59425,
-   "sha256": "4cbfea42e1318e05ecb334ad87961d7df6bd4cc9e00d886c79a4837c2363639b"
+   "sha256": "fc39f5e9a2a63b18fe5203efc8d5592a1b3ebfdb27a8660ca137439ec24f1102"
   },
   {
    "path": "data/visual.json",
    "bytes": 47848,
-   "sha256": "7f77c3a7fb2c6ef5ed0dda8f6d5441695bab2072638b37458db773327f7851ad"
+   "sha256": "d342db9ebac3acd3e9695e2e1678a62a69933e3115e8f7aa94601eb919eeeb12"
   },
   {
    "path": "data/widgets.json",
    "bytes": 282887,
-   "sha256": "6f107355c09dbb47d27111dd503a042d47878e8210243df4d4a770934c568b72"
+   "sha256": "e684e50b9c87977f0c39cdda7799c57cadd45f8b338152e4337817869f68825d"
   },
   {
    "path": "exports/examples-text.json",
    "bytes": 683828,
-   "sha256": "4beff2e8f1a265a615aa56e40af4dbf9f89e30fadcfa7716a663780ce676ee2f"
+   "sha256": "3ca1f7f6fb749c3bf8d2304650ece8278092470ab2af6832fe6af39cb2f21f4f"
   },
   {
    "path": "images/blocks/actuators/actuator.relay.png",
@@ -1973,38 +1973,38 @@
   },
   {
    "path": "images/user-examples/user-elena-can-example/media/scheme.png",
-   "bytes": 735587,
-   "sha256": "a9fe4e83925e91db23d7042b1309c416642bc4b0cd2b7600a7d1f7b41da88f1e"
+   "bytes": 745575,
+   "sha256": "424e4e6d33ad30dcf5f395a86390217958b2b33945eba3601fdd513dec60d442"
   },
   {
    "path": "images/user-examples/user-elena-intercom/media/scheme.png",
-   "bytes": 1310625,
-   "sha256": "b0fa87e4cbcd62b0d89226658c01e16ae14258f16bb8c59f19a3982e2850909b"
+   "bytes": 1340312,
+   "sha256": "7834b2992558af31ca58c0a92460f8e5c2858463c4802af4e39d491b0414b59f"
   },
   {
    "path": "images/user-examples/user-elena-max7219-clock/media/scheme.png",
-   "bytes": 883076,
-   "sha256": "e1d0e10c39629647f76a34e45c09b6f88edfa43b0dac6edeeb26a00d9fe104aa"
+   "bytes": 899593,
+   "sha256": "155302b1049330e0da4ae936cbc766825e558591770897733120433b145501aa"
   },
   {
    "path": "images/user-examples/user-leon-bakery-panel/media/scheme.png",
-   "bytes": 673164,
-   "sha256": "12a481c79352f4bc346c2d26845348c2ea0896902c8c429b373dc06bd1f280b8"
+   "bytes": 656600,
+   "sha256": "1f4e818409fb706087f4680a2c6d5dd097dce8d16b7299f90ff9211607ed8b3d"
   },
   {
    "path": "images/user-examples/user-sergey-korobeinikov-fbd-clock/media/scheme.png",
-   "bytes": 996926,
-   "sha256": "c7df9dfd88faac3f84ddd4f7af8d66e44ceb45af3a702f75c137152b243350ff"
+   "bytes": 1178725,
+   "sha256": "07f4e3081a89099df2130f3baedf32e8ac423714e4ab057aff2c0c3be6502abe"
   },
   {
    "path": "images/user-examples/user-sergey-korobeinikov-ws2812-clock/media/scheme.png",
-   "bytes": 1062786,
-   "sha256": "f2191d1bee52fb981ff0e3c70e774869f1f3b72ff6508539081048346121de2f"
+   "bytes": 816436,
+   "sha256": "870d19fba25bebaed6cd578abf4c5ff357c850c07acb7344f81eaa5d8607352b"
   },
   {
    "path": "images/user-examples/user-sergey-plc-anatomy/media/scheme.png",
-   "bytes": 939809,
-   "sha256": "dbe758bb6b70f0557b55d9fcaaadbad34976e1a8f4b4e2a74e53a7f5d1e36d93"
+   "bytes": 942588,
+   "sha256": "8f626545a5c2a13d96a263a9c55f00205ca457337375bf6f801e509aba11cba5"
   },
   {
    "path": "images/widgets/action_button.png",
@@ -2572,5 +2572,5 @@
    "sha256": "4e5892482ce3f8d85346dd1386ef810c3190ba0c770dc13ffb13635481b3c75e"
   }
  ],
- "bytes_total": 108998198
+ "bytes_total": 108976054
 }

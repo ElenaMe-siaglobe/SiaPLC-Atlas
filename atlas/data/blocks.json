@@ -11,11 +11,11 @@
    "en": "Functional blocks from the live SiaPLC-FBD-Mini passports: purpose, ports, parameters and code generation. Poster-only visual elements are in a separate section.",
    "zh": "来自实时 SiaPLC-FBD-Mini 护照的工作模块：用途、端口、参数和代码生成。仅用于海报的视觉元素单独列出。"
   },
-  "built_at": "2026-12-21T00:23:04+10:00",
+  "built_at": "2026-12-21T01:09:01+10:00",
   "updated_at": "2026-12-20T19:28:25+10:00",
   "source_path": "SiaPLC-FBD-Mini/Standards/Passports",
   "source_program": "SiaPLC-FBD-Mini",
-  "source_version": "0.5.366",
+  "source_version": "0.5.367",
   "source_exists": true,
   "freshness": "snapshot",
   "source_files": 197,
@@ -220,7 +220,7 @@
      "source_sha256": "d07d5659e58b385a82890fcde5d19764ad95d0edad8fb1afb86791dd319e321b",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -1714,7 +1714,7 @@
      "source_sha256": "6a718df09804113e170d76979a0801a8be5b383beb8458c2b48e510e29842528",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -2141,7 +2141,7 @@
      "source_sha256": "fe959d1dc04d11f049d458a60ccd80907436e2f45592f1ee544f6d235ea67dff",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -2363,7 +2363,7 @@
      "source_sha256": "1b98e9d921b4ef743e7092019faead96737056e16451921a97cff83238261baa",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -2527,7 +2527,7 @@
      "source_sha256": "d149ec9befdf360ecd22b4388e097e714ea87ac60be10efaca68120db8c7c983",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -3189,7 +3189,7 @@
      "source_sha256": "9affc72584906b07d53d6dfb59415f7227bb68a0771504630f6196765a247d8b",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -3746,7 +3746,7 @@
      "source_sha256": "d65620d6f86726093f73d9ceb301f276ce5dde63c2bdf6f65b9d39bafc1c56f3",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -3904,7 +3904,7 @@
      "source_sha256": "23aa939b8f678957c828b7107306aa29e7636776b52ede17371ae08c7cf4071b",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -4027,7 +4027,7 @@
      "source_sha256": "b332a5fd669fb97d736d9ad0f3e75eba758dde48f2a9e279c0200513a8f27515",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -4165,7 +4165,7 @@
      "source_sha256": "8ecfc0bd45ebb2fef660f324f64f4b33a013c380a278109976d8ac77f835e95e",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -4306,7 +4306,7 @@
      "source_sha256": "3530dfae17728b92b855cb4262e8396bafe7d7a230ac88d069e6f19427d9f5cd",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -4690,7 +4690,7 @@
      "source_sha256": "e9ed2a323eb616de105954789d0521e1aa74c52830a8081cf9887e13624a0300",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -5069,7 +5069,7 @@
      "source_sha256": "faab3fed5e1496a6c77392095ed3e5394caa818ae75ba8436a94edc25ef194da",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -5453,7 +5453,7 @@
      "source_sha256": "19cf4dd6464525041a513b0ffa3d8cc639001f9ba4fc8237f5fd8d7be8afe5c2",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -5834,7 +5834,7 @@
      "source_sha256": "f06a90dd645479481ed090db4e60213aff3c13025e0b7a1e2db1e597080def4d",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -6285,7 +6285,7 @@
      "source_sha256": "f7199d407689f2de1cdc900ea817a2a2cd036b5c3004ab83071e1c2d8f7fd181",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -6538,7 +6538,7 @@
      "source_sha256": "494471672d240122509b1bfcc095c5bfe6b89333a168890e049f93beb918bef7",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -6726,7 +6726,7 @@
      "source_sha256": "ec22054a9ccad513af146105b85b449972731c68cfaf222fe889af90b3ea95ba",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -6947,7 +6947,7 @@
      "source_sha256": "0ce7fedabe8cd733bee8b6d0f7cc1fbf4f7b88551570964abe4c0206cd913855",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -7173,7 +7173,7 @@
      "source_sha256": "cee3a0a2146466b2e2d048c208d5c1af5bbf5b5f39ce39d39e1948bd96d5075b",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -7351,7 +7351,7 @@
      "source_sha256": "436e3775eb65e14d8455daec6b2ecf3a828dd7dd590051890572e4d623dfad08",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -7549,7 +7549,7 @@
      "source_sha256": "ecc17751dffff3715f4830697c1228507cf9c1a8fa4686df0a25d090de38d64a",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -7776,7 +7776,7 @@
      "source_sha256": "5bd81a9de26d13928ddce9c8d174f873c31a0b77f245f774325d05a87f7f8546",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -8227,7 +8227,7 @@
      "source_sha256": "30bacd937848481f8cb176ba3b87e2ada4e03ed67d022ccb638f7671939a785d",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -8537,7 +8537,7 @@
      "source_sha256": "77eaefcec1cc9ba0baa1e62c001965a262c7daa10aa9688cad10858033d7e606",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -8723,7 +8723,7 @@
      "source_sha256": "e7186b54bd549384e8d483e9948aba5efb668da0a215de8038228e4fe3745075",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -9001,7 +9001,7 @@
      "source_sha256": "86288691b8f75a3e2e71f732739f144d59e10e804c57eb190cee9e561c1621d9",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -9327,7 +9327,7 @@
      "source_sha256": "44ba2473bfdf4c29372d6f7d2f8a68a128c65f2a19304e52addda7a65ae5df38",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -9545,7 +9545,7 @@
      "source_sha256": "7b2f94ac6f433ae7d286d4abb8df2d476acdbe45df3194c900ae5362c7f886a1",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -9679,7 +9679,7 @@
      "source_sha256": "d54a64041963915d0f59113a9aee940bcddf1c5735f106903d66b27bcaf4db05",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -11492,7 +11492,7 @@
      "source_sha256": "2f356bdadbaa7805701347a5888351115d7a1a13e9985897c37c4c15621c9d5f",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -11675,7 +11675,7 @@
      "source_sha256": "a02b75536f5f32a43d59485b8488d9d191c16ce3e5fa722c482b7148caa07a30",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -12212,7 +12212,7 @@
      "source_sha256": "82dfc788b8670c613f5de64a39a264f1eb95268ef0480ccb8f11a51ae399e819",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -12512,7 +12512,7 @@
      "source_sha256": "e975e73b58a08619d879cece43b27ed815076e010eae7fa3d98bb106f16a4666",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -12676,7 +12676,7 @@
      "source_sha256": "b3b2d08faf1fe332fe7c448a3c5b58e747c1ef4ca821608e959a7415176c59f2",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -12875,7 +12875,7 @@
      "source_sha256": "24a221d77dce83430bce7d0c21e8985a7acadadb8b810b2ece0e4071a72c46fe",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -13069,7 +13069,7 @@
      "source_sha256": "5c3a2bc44a59961295209d7605510ff55ed6a2e40b26f1fcdba2c8d05daf77d1",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -13305,7 +13305,7 @@
      "source_sha256": "3932dead46bd89a6d867cca74ac3a7c94cc79f1d797f99cfa111827a2a0fcdcf",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -13599,7 +13599,7 @@
      "source_sha256": "e967c05de0875f54338601b5cbe016c073bfe6a52bf99bc665570ff309aef530",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -13745,7 +13745,7 @@
      "source_sha256": "69bf0d2384b229b285118e112ff1d0c4a8ce2af6f9b74c9e0b7810273725abd3",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -14490,7 +14490,7 @@
      "source_sha256": "18187c1d3e81b5f5b7fdc7debf40bcc078bb52e983479e836bee3d401e8dfb69",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -14764,7 +14764,7 @@
      "source_sha256": "465f2fc6aca41bea2d2f59837ccc799f7f4fdbeba4e32174c7dc9f86507735a2",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -14907,7 +14907,7 @@
      "source_sha256": "157ab260108be2a246bdcdc557a1a3154028394672a2f282576bfefb043c370e",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -15531,7 +15531,7 @@
      "source_sha256": "057f01227c9b071cbe76e9554549f1d49a25b814f942ae14bed61efe999b7211",
      "source_mtime": "2026-12-20T19:28:25+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -15628,7 +15628,7 @@
      "source_sha256": "6934f6d90d0b87d1b259c9e8a07e24acba5b2c02a57a22a42213b6856e760861",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -16104,7 +16104,7 @@
      "source_sha256": "c82dfe74ac801c22dd5bb00f13d20a645371a054c56ebbfe9ab08f1e6527e9c0",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -16531,7 +16531,7 @@
      "source_sha256": "769aaf028a672bfce9eee489d0e208131a366bd49c83daa6c316e5411540d051",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -16711,7 +16711,7 @@
      "source_sha256": "374b4bddaf4af59ef19dc6e0cd4d3aa82aef07167ddf5314bcf71cf0dd301105",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -16839,7 +16839,7 @@
      "source_sha256": "704200f6fbee6df3a8e5d7b07b650e766a5cb5074dee9450c266260fa3c2a1aa",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -17042,7 +17042,7 @@
      "source_sha256": "8b8abefa757f5933536b1fdf8b1db0d04569a6d59f46be975fd966664e7f9389",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -17230,7 +17230,7 @@
      "source_sha256": "210b65a05849c45e1bfb4ad7e2087b2c2c3af62436f39604c1fe0c3a5f58c3e5",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -17448,7 +17448,7 @@
      "source_sha256": "4469431d7435c96c82210c60e3c94d919e89187044e16beaef43a25decad9b8f",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -17652,7 +17652,7 @@
      "source_sha256": "2971c98ce0bc28e37ab453928812ca74d1dccb761318c93b9540fd52f710c15d",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -17887,7 +17887,7 @@
      "source_sha256": "314c7afcafb9e5948ce0b4d0b13b4ef8f282ff1437d4d6ca7a0f919f926ac384",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -18021,7 +18021,7 @@
      "source_sha256": "61fc9dea8fa58e947b477ad1967ff44d8df1930f94d449821cae957636880f5b",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": true,
       "fallback_to_ru": [],
@@ -18154,7 +18154,7 @@
      "source_sha256": "c63292aa945a0d469886dc861435b181414e48411301951222b9e3707e2c6f84",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": true,
       "fallback_to_ru": [],
@@ -18302,7 +18302,7 @@
      "source_sha256": "c6a95cb9fb6726dc7b2c77f9c308df4ac1a904a92e51381723e078579f2eee8e",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": true,
       "fallback_to_ru": [],
@@ -18504,7 +18504,7 @@
      "source_sha256": "15372ddcbbf03c75e6eca5c86c3636705d1344146cf31c4b5cf6b9882231b42d",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": true,
       "fallback_to_ru": [],
@@ -18652,7 +18652,7 @@
      "source_sha256": "20f2bb67f3eb86bf3ef2b9fdd7d94caa46648cdaa3af018d4ea349d48c2993dd",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": true,
       "fallback_to_ru": [],
@@ -18931,7 +18931,7 @@
      "source_sha256": "641fb814842d78ebffdc54ad9e151a63fd0e19e4b29577ec69eaba62313a97bb",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -19206,7 +19206,7 @@
      "source_sha256": "ab989869e3af884b12bd54f9b6b1cffbee6219d9d53aff24cd42558f1ff5ff5f",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -19467,7 +19467,7 @@
      "source_sha256": "ea0ddc211b45c00fa6c8d5e6d2288d8aaa55c9f359ec03e9cba988f170a79e30",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": true,
       "fallback_to_ru": [],
@@ -19634,7 +19634,7 @@
      "source_sha256": "08a13f21a38f90b4888b284c607184175692d103baf21bd1ec28f2216539b54a",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": true,
       "fallback_to_ru": [],
@@ -19772,7 +19772,7 @@
      "source_sha256": "4b7750b6762b388cf448e555ee92e6621767f822b6dfd91f82a873c693c3f5fb",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": true,
       "fallback_to_ru": [],
@@ -20047,7 +20047,7 @@
      "source_sha256": "b57e71578e64d6cff0080e83be20b1d30e4d8bb440cb3dfed952277863ccd84f",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -20313,7 +20313,7 @@
      "source_sha256": "1669ea2e3926353ac2fdacb50b1013961ca746824187fb1e32ea129fd8f99611",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -20659,7 +20659,7 @@
      "source_sha256": "f05c20baff44a4df1e40a8d0f9956747c18930f238d81a11cc3eaea729d35f34",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -20904,7 +20904,7 @@
      "source_sha256": "5a51431747345419048a65c83641660e2e6ebc73ba1f7a939abac31f69a7bfc5",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -21089,7 +21089,7 @@
      "source_sha256": "8791850987246921e32ab61ae79b30d30513e57b9541fbe65fd1f12c3acb5776",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -21262,7 +21262,7 @@
      "source_sha256": "50aab67b1acfdabc6de9f7d0ccfa3d9ad4e0825aa005f211fd41816a3552dbd3",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -21371,7 +21371,7 @@
      "source_sha256": "700d6dd0d66bd376731941dc2b00ae448b472917d1e01751850d5d1db7cc2580",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -21505,7 +21505,7 @@
      "source_sha256": "39556c605722b058f79fda8254635d8a03f3573103baa2c29ebebbfa805df1cb",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -21765,7 +21765,7 @@
      "source_sha256": "9454b2f133985dddf15180fe2ea8a213f158b7ac71e0443a321bc96896cdb77d",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -21980,7 +21980,7 @@
      "source_sha256": "e4452ad3d4ef64bd262b7486dfe111e67e0b096fb002a2b92eb3214986866eb8",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -22651,7 +22651,7 @@
      "source_sha256": "338847e67c254e19a2dcac394aa26f3e94870d99aa080a045b5fe42c2f9d958d",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -22843,7 +22843,7 @@
      "source_sha256": "76da012a0985d67c420dae524f7fb1d4cd97c3479631db628363d8de9ff79b95",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -23035,7 +23035,7 @@
      "source_sha256": "677e8c325302223498d51461e3304dfbe52de5b8c95f19100770152ee68b59ca",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -23281,7 +23281,7 @@
      "source_sha256": "3257de46eacd9eb230171ab76c43b30a26b3e0202cb2990b8f12e7e94e7d8f63",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -23450,7 +23450,7 @@
      "source_sha256": "77897104e76ecc7dd7cf75517e6272660d65186ccf7e428554d88e469aea4495",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -23851,7 +23851,7 @@
      "source_sha256": "a132891b0021488225418dc972c30a4d3487ed6a27cb30911d7dc7754369ccde",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -24153,7 +24153,7 @@
      "source_sha256": "5d89affa35876e52df0c17d4cc87095494e09518f2db059f440e9f8a672fee8e",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -24366,7 +24366,7 @@
      "source_sha256": "193fa29f578322ffb3f7cb8961817d9dfaf4e58d2d4460cb7444826b4f5e6766",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": true,
       "fallback_to_ru": [],
@@ -24665,7 +24665,7 @@
      "source_sha256": "c8929dd6fed341028411dfb48ac0fcbf56907eaf099dbef42a2f0048e6c7928c",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -24935,7 +24935,7 @@
      "source_sha256": "f1c97071a43eaef00adc7d3db83f81858070eb0ab83a71b5cb93a7929ee3e6ea",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -25237,7 +25237,7 @@
      "source_sha256": "5767306bbe5850642a53490ffe39c364837c8f182a19ee83d57f73b3e3874375",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": true,
       "fallback_to_ru": [],
@@ -25511,7 +25511,7 @@
      "source_sha256": "1f61a450b65de85e0e8997110151fdd9ef9256f48904314b0bd2358288401b38",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -25655,7 +25655,7 @@
      "source_sha256": "4d77b9783e64e6be4125469c4a965b071851cee69d402108bd079122ff9eab23",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -25862,7 +25862,7 @@
      "source_sha256": "335ea914d6378a47016e82dd38f2b49bab085b2193603eaa3dbacd9e86913d1f",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -26001,7 +26001,7 @@
      "source_sha256": "a88a4ed0e9aa01d358d0601f55154fd4460e2b4fb6a86d189ff6288203dd1fb2",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -26225,7 +26225,7 @@
      "source_sha256": "5f3121af655c8d054ea09522ad6c3a453dd3a840ba665355f9b82ede0db8e057",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -26475,7 +26475,7 @@
      "source_sha256": "c3b1003956c43afa5abaf539b6fbbd789c64f5cab17fffb0e27bad8103bec19b",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -26678,7 +26678,7 @@
      "source_sha256": "c886ecbda870cc888ee3f08a94be2230d5a29d731e53669eba93cc97e796b15b",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -27543,7 +27543,7 @@
      "source_sha256": "cf0a957395092cc28a0595a0f2f661a0e5fda9d2ca6224ed25f949815c4ce084",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -27666,7 +27666,7 @@
      "source_sha256": "99ed557dc960c1ec5def91a896656033d37b39ad09a934b37a7db57958ceb175",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -27849,7 +27849,7 @@
      "source_sha256": "89abda60c1725389e643988834592d10a267a3dc269051a02d630d7f66681a5a",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -28038,7 +28038,7 @@
      "source_sha256": "d63943d4da610442064c7a3db6914d68f8c81c4c3e42c3fa6ae0707cd9c82171",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -28211,7 +28211,7 @@
      "source_sha256": "867dbcee29a4dfc123ac5f76f91fd3ca1e5a04e281aa2cffd92d6557f03be449",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -28355,7 +28355,7 @@
      "source_sha256": "8953be783edbd3b0707b7ec668360a17ebb90c25ce1ee1ef3b53ee49a39b0026",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -28829,7 +28829,7 @@
      "source_sha256": "3540dae45c0c73f26d1ed5c34227ab5638da0e401f378097a7ec7aed043b4d1b",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -29258,7 +29258,7 @@
      "source_sha256": "fc606621bcd7e27c1047307c3713592b3e822e75851c9e3e32ca706eda66c162",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -29423,7 +29423,7 @@
      "source_sha256": "a7dd362ebc74f63eb039e4b6c87be0e439872268ea53122ac6e8d460ac431157",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -29551,7 +29551,7 @@
      "source_sha256": "87b1c4ec077c28cca62b6ba567adc3ebe4d94fc054515fec0e24059d3616e9b1",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -29685,7 +29685,7 @@
      "source_sha256": "12e9652abcf84f7b0e6ddbb2539d186f29effe32865065947da04ad7522a9175",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -29859,7 +29859,7 @@
      "source_sha256": "235724409108a034079c2fec53b2b148084f757e29fd0b11f0d69b9a75369661",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -30065,7 +30065,7 @@
      "source_sha256": "00447ba0366c357c019d46608a7f8533f13cfff039721fc045db41a525c7e35e",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": true,
       "fallback_to_ru": [],
@@ -30353,7 +30353,7 @@
      "source_sha256": "a2c139491eaf7d89c7ee86d57fdf4fc30f54671306bff39b9dba2fff1b437aa3",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -30491,7 +30491,7 @@
      "source_sha256": "5d06ab0a357f5ddaa27a84f5091f6f15a59d698c621d61611b182bb23e666e12",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": true,
       "fallback_to_ru": [],
@@ -31205,7 +31205,7 @@
      "source_sha256": "25beee12ca1651fbc61035f3d41a928c4f95c0a2ab7de4f22436690c2a51c49e",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": true,
       "fallback_to_ru": [],
@@ -32064,7 +32064,7 @@
      "source_sha256": "7696c4820bb109ee72e7d526dcfda6ee2b381c521eb829bad1a35a0c8e25aa45",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -33842,7 +33842,7 @@
      "source_sha256": "ee8d70a841e891ae12b5fdac0cad791e56376c8af2246ff5bd9591f182296d45",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": true,
       "fallback_to_ru": [],
@@ -34839,7 +34839,7 @@
      "source_sha256": "42006db3228bef7092c7b406fac71deac77d2746f096750e3ce447ead4a85634",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": true,
       "fallback_to_ru": [],
@@ -35079,7 +35079,7 @@
      "source_sha256": "b6a3ba85e10ef65e4e1951a64501efb4b31ef1bd8305cedb9429bcd8eadd59a5",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": true,
       "fallback_to_ru": [],
@@ -35235,7 +35235,7 @@
      "source_sha256": "cc809d89e1aeb6c25f5c933f5eff25a84bdb7c23bfa08bbf317a3f8dfaf73fc4",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": true,
       "fallback_to_ru": [],
@@ -35623,7 +35623,7 @@
      "source_sha256": "fb23525760e01667a45ee5e4816dbe7efe48dd9654a3c90f724be388cd2979cd",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": true,
       "fallback_to_ru": [],
@@ -36262,7 +36262,7 @@
      "source_sha256": "b77831191e52f977b9b2fe99ba83b721890e1f3b638e0aafa30b2a00517064a4",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -36400,7 +36400,7 @@
      "source_sha256": "468356b224473f750c9115a678c4032e69e0640a743245860c8477fc482c6cfa",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": true,
       "fallback_to_ru": [],
@@ -38205,7 +38205,7 @@
      "source_sha256": "c12da2c0413acd3c9b44934f2abae4a9dabf85cd27140d74a240087fee15ebe7",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -38339,7 +38339,7 @@
      "source_sha256": "5eb3b3c08d97a1060165c888c924973b5673e6def08c36d96e33ce0c05cbb75c",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -38815,7 +38815,7 @@
      "source_sha256": "bc569ce694abf86627156c07e6ca2b8bd90f67367beb276748d9e4764b8c9b29",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -38975,7 +38975,7 @@
      "source_sha256": "61f41dbbca628a8b33586fc0c1d858f2cd531e3d208bca2164a1cf64767c3337",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -39085,7 +39085,7 @@
      "source_sha256": "8210695aa68bb75820ef5c31b9b1f36966935ca240b22d041d87241e63cdf2c5",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -39182,7 +39182,7 @@
      "source_sha256": "3ef3107e1eff376b7ab6bcfed76919918c2f03dc621c17fa0b48c0d7205ea157",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -39288,7 +39288,7 @@
      "source_sha256": "fe3239cc9bcc9e40f860f5a337ef482c84b105c590b60700da3837cc794118de",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -39406,7 +39406,7 @@
      "source_sha256": "52963d6918f9721c38f7421fce09cd1e81fe5f8eef89ffa511cd46b71873fc9b",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -39574,7 +39574,7 @@
      "source_sha256": "406bcf7cf36aadfc4d4000a9076fa2fb0f657236312863c9477d0f30832c94c8",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -39771,7 +39771,7 @@
      "source_sha256": "eece761cc56cd6ee0778a35cac1a3ea48cde172ff9f4eb1e1d4296e05af641cb",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -40467,7 +40467,7 @@
      "source_sha256": "3adf4fe1a976b2ee7dcf7717aef8b3c7236630d897dcd0481b9ec5cbab58ccbf",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -40614,7 +40614,7 @@
      "source_sha256": "62861944ed51da4631bc81823e173fe3e923d8cfc18f19e63243bfe7e8c0ff30",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -40862,7 +40862,7 @@
      "source_sha256": "b3523e3fbd2eb7011dfe8490de99afb4a359a42ea12157c751dc74b3ddc55f4b",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -40965,7 +40965,7 @@
      "source_sha256": "e12e5ef6e2423182f1e0bf018892009e2c57509a1fe629350dc710eb8ca9e09a",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -41110,7 +41110,7 @@
      "source_sha256": "dd7fbbe2456a0e526b8f2b446ff324ab9bf3eaf5cd2d97367806e3cc94a26fc1",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -41252,7 +41252,7 @@
      "source_sha256": "aff3e88eefa8385c5ff9499e66c9cf2c654226d3b82e381e35ba5e1891f439c4",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -43862,7 +43862,7 @@
      "source_sha256": "1e1c740f931c5b4f9462ba669a98b7eb3e74f01a57272c32792a9b7d2958addc",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -43988,7 +43988,7 @@
      "source_sha256": "b585efc67188c7574aae79f77fb8439b9589913f2c587413d717a17c0d6cb780",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -44145,7 +44145,7 @@
      "source_sha256": "f5885787ad8f24e74cc177a7bcfb617aa3319148408b7fb900286db91481a935",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -44723,7 +44723,7 @@
      "source_sha256": "9a3f6b8ad156747a1a2b81065739d94d6f588a24cc91d7933e6f68f5f0a991fd",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -44933,7 +44933,7 @@
      "source_sha256": "45dff48a69293e5785a7db9d5f235ee0c72b5db6265bb25148697ed536f93aec",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -45087,7 +45087,7 @@
      "source_sha256": "393105ca35ff88fa6befe391ac54fb3884cc78327c849cd3e9928d01d6992dde",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -45226,7 +45226,7 @@
      "source_sha256": "24b8c40376dd04da14e2e7b21fe5ea6aff2795c67c2ec097515fe115ef68e153",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -45365,7 +45365,7 @@
      "source_sha256": "26c5b602e4a265904b9921692f0b66f6553b6790e6ecb5ac6b84eec8798b7783",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -45586,7 +45586,7 @@
      "source_sha256": "4950500c3014005c62cf415c038c357e7618145a0b1ff611defd5a2afffae5cc",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -45733,7 +45733,7 @@
      "source_sha256": "745951b3a8edb5d573dfa2e2f12f2dd6731aef304f379457d3f09dcd00e943cb",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -46191,7 +46191,7 @@
      "source_sha256": "66fd5c583a8aa25d9aa3f442cc9263f35860b5fb731ee4033090c96df273c2de",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -46359,7 +46359,7 @@
      "source_sha256": "b55b40b9634b9ba9302ca46f5fd0ba3769485fd6f661e250d1d30e1146e5cfe6",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -47332,7 +47332,7 @@
      "source_sha256": "b0885e31f6ceab8e0f807db242213407e101f12b0112ac43ef5f584ee6cb7264",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -47679,7 +47679,7 @@
      "source_sha256": "e363baf864ca2915ce7807207fff5297e3f722f08d52f3fc926c181764db8ca2",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -47882,7 +47882,7 @@
      "source_sha256": "cbd18cfc091297c0ac6891c9b3a5204b35f09a0d9c2bf9007597bd6c7c8f3024",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -47990,7 +47990,7 @@
      "source_sha256": "950f720a10aa51462b8f6e858f928b0cb148e5d2bdef1278d5deecab6b085323",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -48145,7 +48145,7 @@
      "source_sha256": "825542c7d28b4400a559369bacb7a84aaae16b93cfcc7efffcade5810e1d9d60",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -48507,7 +48507,7 @@
      "source_sha256": "b1a27100fdceab02d0101b38e25c3979e5d8ab1c18d32669b352b3a670ccb754",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -48615,7 +48615,7 @@
      "source_sha256": "565124c808df815fc0c3728c81925cedbe9b5b5fe0106d8781b77fcd35824e09",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -49189,7 +49189,7 @@
      "source_sha256": "60ff3d5c3c101918a8d8a344a96309a656a332d6e9918508cb600de478836016",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -49422,7 +49422,7 @@
      "source_sha256": "ec42b40417f1dd68d80559a53671988353ec0dd2c10df71d3f41fcd10ed9b1da",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -49590,7 +49590,7 @@
      "source_sha256": "e7ce26339f246b2b90b776752c3e8f9a374b9ee68c5b71ac5407b95166334446",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -49758,7 +49758,7 @@
      "source_sha256": "bdbd8866bccb469f34c4ea2bce46b53dd7c483c8a2555684b552686fec313518",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -49955,7 +49955,7 @@
      "source_sha256": "5e941df279ea6e3a54165199cd3c0e4c20bf99ce54002c091b7c57550407bec6",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -50128,7 +50128,7 @@
      "source_sha256": "b69cbb5239413dc99f611844f0aa6691314e201ae4ef31164da9ee9c0050337e",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -50359,7 +50359,7 @@
      "source_sha256": "63a1bf4bddff391e0ba101c75aea1abd4e44e08bbaaa423579fd5f55abcbd7ab",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -50503,7 +50503,7 @@
      "source_sha256": "2a50d303dc21fda5be79bd42fecf9d6b77ced6c79b664d7dc24fef6d4ce446d1",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -50729,7 +50729,7 @@
      "source_sha256": "ee9397c92e1cf4e334d00fdd3ee8219b8d58bb90625877a7106da434af12c5b1",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -50892,7 +50892,7 @@
      "source_sha256": "0cfbeed7e1cc367b339063c11f9e22414466cf9082f743aac4930215e0af57b2",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -51263,7 +51263,7 @@
      "source_sha256": "57acf76d5fa77e5d5f8db8b8a74172c6e5cf76baf7fef01011d253245b7ff8d1",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -51574,7 +51574,7 @@
      "source_sha256": "2077532dfd4fa191e9ab128d85eb7cf1b6e98b6f7454d34263b1e6f5ec03fc0b",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -51895,7 +51895,7 @@
      "source_sha256": "68edf657c9bd192287d13233c7605c884780cc94658e75f1a9d5bb4fad345c7b",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -52070,7 +52070,7 @@
      "source_sha256": "0587491259cc26ad492fdf9389fc4f40485daa765790b3736b9043011920caf9",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -52204,7 +52204,7 @@
      "source_sha256": "73dedace508f595ed8724d7e7ca73ee4ab93b30991538ef2674284f268630192",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -52659,7 +52659,7 @@
      "source_sha256": "165bf0ee67d1491ad6fa18d05f7f26e6a3f40db17c5f604103d05171c49b7461",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -52827,7 +52827,7 @@
      "source_sha256": "102eaf4e8fef1c1df4aa58703cd24727db62de98ebd04f37a0fc6f180a9557d8",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -53234,7 +53234,7 @@
      "source_sha256": "16a8d8cb249b085090ca4c7f81fb2941d1a02e5a4391908da03b6f525b01531d",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -53697,7 +53697,7 @@
      "source_sha256": "a93725bc0a927e5115a27330ebd6b4440162f99241b7c22c48b5fdf3772d0cc0",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -53952,7 +53952,7 @@
      "source_sha256": "87baaca3119d549aff06d166f63cf7cc717c34cdb6c6fe97853fe0447a1ab862",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -54140,7 +54140,7 @@
      "source_sha256": "0ab3f65ef07ed7fc100da63f1e78d9b71758375986ee1ba441bbb15c319bff11",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -54372,7 +54372,7 @@
      "source_sha256": "296d2be53d226e306ee3bf0fcb23df64268f5f6e800ed01132ba8adaab09000c",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -54504,7 +54504,7 @@
      "source_sha256": "0e03c6556b1e968f9f750ca4aa47e1ec798924d420736a39976dbee1846d0907",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -54843,7 +54843,7 @@
      "source_sha256": "9fc9d48e0169aaf2e4a2abf6c93430193aa66263d24bbea28993e730bc18d50d",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -55011,7 +55011,7 @@
      "source_sha256": "70a91eff48e6dc63a4c0c66034ebc47f1390ee1f45fb0b6ba8464e8a26ded9e8",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -55185,7 +55185,7 @@
      "source_sha256": "eb2671e77d7ffe164229219f270faa4e7605b635edac9fc6c746d6ce8f0aec3c",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -55358,7 +55358,7 @@
      "source_sha256": "db8dc6caa07d0b4149ebd9358a36d4aec8b8fb59c582bb7f6a20aa99b278d004",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -55497,7 +55497,7 @@
      "source_sha256": "efe59ebb4a8c6ebba89a1c4d678f9ba6d9efeb30dc6591db671509f08cf0fe55",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -55665,7 +55665,7 @@
      "source_sha256": "b782a05be397d402493ae91b8cbf3f5dcd798fe9f40dd5c426bceeae0432ee63",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -55809,7 +55809,7 @@
      "source_sha256": "00afbafa348c18c96d8627f66ea73c529ab20dc1bbe20cbca3c1be27a671c72d",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -56001,7 +56001,7 @@
      "source_sha256": "f58eb057436a5c0cb1701dea5cb7f9f7e3155aaf0d8d74780e0a69fdbc21fd2b",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -56174,7 +56174,7 @@
      "source_sha256": "44e5870891488445bf26844094ae5dad4a5ea3910791799985b4c5e8722beee5",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -56337,7 +56337,7 @@
      "source_sha256": "b1724413db2165eab979a8d9cd2309a973b2e31073ae920e0659b27ae27ec1a6",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -56592,7 +56592,7 @@
      "source_sha256": "c3a315471ecfed6a063a319818a2ad39117794968decd7b2ae40310231bd95af",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -56833,7 +56833,7 @@
      "source_sha256": "6f040584322f7a0f0a5fe02e9f0953d228c14fab44c3ebbcd081b4ee11dd0b42",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -57030,7 +57030,7 @@
      "source_sha256": "ffc188d5ca55c3fff307deb59f8ea99bd3756e0b62df354c970bce0a792f1d02",
      "source_mtime": "2026-12-20T09:15:37+10:00",
      "source_program": "SiaPLC-FBD-Mini",
-     "source_version": "0.5.366",
+     "source_version": "0.5.367",
      "translation": {
       "complete": false,
       "fallback_to_ru": [
@@ -57213,7 +57213,7 @@
    "source_sha256": "c23de209162806519e24cbd25bcec943865c014529da76641733243654f43aac",
    "source_mtime": "2026-12-02T12:54:20+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.366",
+   "source_version": "0.5.367",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -57335,7 +57335,7 @@
    "source_sha256": "d6f3cd17b6755523f020579cc1906c0aebf3d6babc44aca0461af8bc36ad7aad",
    "source_mtime": "2026-12-02T12:54:20+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.366",
+   "source_version": "0.5.367",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -57487,7 +57487,7 @@
    "source_sha256": "fe5945bd0501529eeb68e9e34a0243f9e5ab992208e8ed732f0a0e119aa164c4",
    "source_mtime": "2026-12-02T12:54:20+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.366",
+   "source_version": "0.5.367",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -57622,7 +57622,7 @@
    "source_sha256": "c7817ee8ce6a30ad68567c96d65e5a48ef43bb9e9985c63c47c155b0ef2ce0e0",
    "source_mtime": "2026-12-02T12:54:20+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.366",
+   "source_version": "0.5.367",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -57744,7 +57744,7 @@
    "source_sha256": "b750ca437e467fe3e23b435bb61d1559301c738269af6bd23293d49a28c3585f",
    "source_mtime": "2026-12-02T12:54:20+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.366",
+   "source_version": "0.5.367",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -57879,7 +57879,7 @@
    "source_sha256": "888c02ac8d2c116b29bb893926e0a1da279e482418c0100b1e5072774f0ff144",
    "source_mtime": "2026-12-02T12:54:20+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.366",
+   "source_version": "0.5.367",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -58001,7 +58001,7 @@
    "source_sha256": "b30804eb7ad3a2c5de8ede038b1720a33bc7f9adb2cd74440c62bccc19352a85",
    "source_mtime": "2026-12-02T12:54:20+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.366",
+   "source_version": "0.5.367",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -58142,7 +58142,7 @@
    "source_sha256": "9da609c5dc56f3746af45915b6cdb144bae5c790148abd3714fd94de5d7e0bd9",
    "source_mtime": "2026-12-10T16:40:51+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.366",
+   "source_version": "0.5.367",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -58277,7 +58277,7 @@
    "source_sha256": "89ec28e8806c019ab7d3a95eca9bd6603dd897647b88fd09c3e0f63e2695e327",
    "source_mtime": "2026-12-02T12:54:20+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.366",
+   "source_version": "0.5.367",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -58412,7 +58412,7 @@
    "source_sha256": "37f9a22141ec276e63364463a61c8b0629962d2b27cdb5aea247244373c3407f",
    "source_mtime": "2026-12-02T12:54:20+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.366",
+   "source_version": "0.5.367",
    "translation": {
     "complete": false,
     "fallback_to_ru": [

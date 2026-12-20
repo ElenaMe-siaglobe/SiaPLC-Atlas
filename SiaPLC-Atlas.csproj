@@ -20,9 +20,9 @@
     <SelfContained>false</SelfContained>
     <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
     <AvaloniaNameGeneratorIsEnabled>true</AvaloniaNameGeneratorIsEnabled>
-    <Version>0.1.55</Version>
-    <FileVersion>0.1.55</FileVersion>
-    <AssemblyVersion>0.1.55</AssemblyVersion>
+    <Version>0.1.56</Version>
+    <FileVersion>0.1.56</FileVersion>
+    <AssemblyVersion>0.1.56</AssemblyVersion>
   </PropertyGroup>
 
   <ItemGroup>

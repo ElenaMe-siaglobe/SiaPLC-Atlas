@@ -37,7 +37,7 @@
         ]
       },
       "difficulty": "project",
-      "screenshot": "Скриншоты/Проект-Домофон-20261220-192407.png",
+      "screenshot": "Скриншоты/Проект-Домофон-20261221-010740.png",
       "verification": {
         "kind": "compile_only",
         "result": "success",
@@ -82,7 +82,7 @@
         ]
       },
       "difficulty": "project",
-      "screenshot": "Скриншоты/Демо-MAX7219-20261220-192417.png",
+      "screenshot": "Скриншоты/Демо-MAX7219-20261221-010741.png",
       "verification": {
         "kind": "compile_only",
         "result": "success",
@@ -127,7 +127,7 @@
         ]
       },
       "difficulty": "practice",
-      "screenshot": "Скриншоты/CAN-Пример-—-передатчик-и-приёмник-20261220-192427.png",
+      "screenshot": "Скриншоты/CAN-Пример-—-передатчик-и-приёмник-20261221-010743.png",
       "verification": {
         "kind": "compile_only",
         "result": "success",
@@ -172,7 +172,7 @@
         ]
       },
       "difficulty": "project",
-      "screenshot": "Скриншоты/А---Сергей-Коробейников-—-Часы-с-прокруткой-цифр-WS2812-20261220-192437.png",
+      "screenshot": "Скриншоты/А---Сергей-Коробейников-—-Часы-с-прокруткой-цифр-WS2812-20261221-010745.png",
       "verification": {
         "kind": "compile_only",
         "result": "success",
@@ -217,7 +217,7 @@
         ]
       },
       "difficulty": "practice",
-      "screenshot": "Скриншоты/Б---Сергей-Коробейников-—-Часы-из-обычных-FBD-блоков-20261220-192447.png",
+      "screenshot": "Скриншоты/Б---Сергей-Коробейников-—-Часы-из-обычных-FBD-блоков-20261221-010747.png",
       "verification": {
         "kind": "compile_only",
         "result": "success",
@@ -262,7 +262,7 @@
         ]
       },
       "difficulty": "basic",
-      "screenshot": "Скриншоты/PLC-Hardware-Anatomy-Demo-20261220-192456.png",
+      "screenshot": "Скриншоты/PLC-Hardware-Anatomy-Demo-20261221-010748.png",
       "verification": {
         "kind": "compile_only",
         "result": "success",
@@ -307,7 +307,7 @@
         ]
       },
       "difficulty": "practice",
-      "screenshot": "Скриншоты/Хлебозавод-·-линия-2-·-температура-и-давление-20261220-192506.png",
+      "screenshot": "Скриншоты/Хлебозавод-·-линия-2-·-температура-и-давление-20261221-010750.png",
       "verification": {
         "kind": "compile_only",
         "result": "success",

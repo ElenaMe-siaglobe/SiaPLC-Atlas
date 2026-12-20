@@ -11,11 +11,11 @@
    "en": "SiaPLC-Atlas: FBD passports, HMI widgets, examples and manual.",
    "zh": "SiaPLC-Atlas：FBD 护照、HMI 组件、示例和手册。"
   },
-  "built_at": "2026-12-21T00:23:04+10:00",
+  "built_at": "2026-12-21T01:09:01+10:00",
   "updated_at": "",
   "source_path": "showcase/program.ru.json",
   "source_program": "SiaPLC-Atlas",
-  "source_version": "0.1.54",
+  "source_version": "0.1.55",
   "source_exists": true,
   "freshness": "snapshot",
   "blocks_total": 197,
@@ -234,7 +234,7 @@
  "showcase": {
   "schema": "sia.showcase/1",
   "source_program": "SiaPLC-Atlas",
-  "source_version": "0.1.54",
+  "source_version": "0.1.55",
   "source_path": "showcase",
   "source_exists": true,
   "source_files": 3,
