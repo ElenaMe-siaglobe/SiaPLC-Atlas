@@ -2,7 +2,7 @@
   "port": 48812,
   "lan": true,
   "atlas_dir": "atlas",
-  "print_dir": "Печать",
+  "print_dir": "\u041F\u0435\u0447\u0430\u0442\u044C",
   "theme": "qubit-11",
   "language": "ru"
 }

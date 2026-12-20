@@ -1412,10 +1412,13 @@
   var nativeLang = window.__ATLAS_LANG || "";
   // На сайте язык выбирается флагом: ?lang=... и cookie sia_lang. Передаём
   // этот выбор Атласу, иначе после перехода с китайской главной он откроется
-  // на своём прежнем языке. В настольной программе по-прежнему главнее native.
+  // на своём прежнем языке. На сайте сохранённый выбор важнее __ATLAS_LANG:
+  // прокси всегда вкладывает серверный ru, хотя человек уже выбрал zh и
+  // перешёл на /atlas/user-examples обычной ссылкой без ?lang=. В настольной
+  // программе BASE пуст, поэтому там по-прежнему главнее native.
   var siteLang = "";
   try { siteLang = String(new URLSearchParams(location.search).get("lang") || "").toLowerCase(); } catch (e) {}
-  if (!siteLang) {
+  if (!siteLang && BASE) {
     try {
       var langCookie = document.cookie.match(/(?:^|;\s*)sia_lang=([^;]+)/);
       if (langCookie) siteLang = decodeURIComponent(langCookie[1]).toLowerCase();
@@ -1427,10 +1430,12 @@
   if (knownLang(siteLang)) {
     lang = siteLang;
     try { localStorage.setItem("atlas-lang", lang); } catch (e) {}
-  } else if (knownLang(nativeLang)) {
+  } else if (!BASE && knownLang(nativeLang)) {
     lang = nativeLang;
   } else if (knownLang(saved)) {
     lang = saved;
+  } else if (knownLang(nativeLang)) {
+    lang = nativeLang;
   }
 
   render();
