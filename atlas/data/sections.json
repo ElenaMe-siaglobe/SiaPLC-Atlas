@@ -11,7 +11,7 @@
    "en": "Single navigation across the atlas.",
    "zh": "图集统一导航。"
   },
-  "built_at": "2026-12-20T12:46:37+10:00",
+  "built_at": "2026-12-20T19:29:17+10:00",
   "freshness": "snapshot"
  },
  "kind": "sections",
@@ -34,7 +34,7 @@
   {
    "id": "standards",
    "path": "/standards",
-   "count": 1020,
+   "count": 1022,
    "title": {
     "ru": "Стандарты",
     "en": "Standards",
@@ -49,7 +49,7 @@
   {
    "id": "libraries",
    "path": "/libraries",
-   "count": 175,
+   "count": 176,
    "title": {
     "ru": "Библиотеки",
     "en": "Libraries",
@@ -64,7 +64,7 @@
   {
    "id": "blocks",
    "path": "/blocks",
-   "count": 186,
+   "count": 187,
    "title": {
     "ru": "Блоки",
     "en": "Blocks",
@@ -119,6 +119,21 @@
     "ru": "Проверенные схемы и связи с блоками.",
     "en": "Validated schemes and block links.",
     "zh": "已验证电路图及模块关联。"
+   }
+  },
+  {
+   "id": "user-examples",
+   "path": "/user-examples",
+   "count": 7,
+   "title": {
+    "ru": "Примеры Пользователей",
+    "en": "User Examples",
+    "zh": "用户示例"
+   },
+   "desc": {
+    "ru": "Отобранные проекты пользователей FBD: от учебного разреза часов до домофона и панели HMI.",
+    "en": "Curated FBD user projects: from an ordinary-block clock study to an intercom and an HMI panel.",
+    "zh": "精选 FBD 用户项目：从普通模块时钟教学到门禁对讲和 HMI 面板。"
    }
   },
   {

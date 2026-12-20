@@ -11,15 +11,15 @@
    "en": "SiaPLC-Atlas: FBD passports, HMI widgets, examples and manual.",
    "zh": "SiaPLC-Atlas：FBD 护照、HMI 组件、示例和手册。"
   },
-  "built_at": "2026-12-20T12:46:37+10:00",
+  "built_at": "2026-12-20T19:29:17+10:00",
   "updated_at": "",
   "source_path": "showcase/program.ru.json",
   "source_program": "SiaPLC-Atlas",
-  "source_version": "0.1.48",
+  "source_version": "0.1.49",
   "source_exists": true,
   "freshness": "snapshot",
-  "blocks_total": 196,
-  "blocks_functional": 186,
+  "blocks_total": 197,
+  "blocks_functional": 187,
   "blocks_visual": 10
  },
  "kind": "home",
@@ -79,7 +79,7 @@
     "en": "Cards from live FBD passports: ports, parameters, template and usage examples.",
     "zh": "来自实时 FBD 护照的卡片：端口、参数、模板与应用示例。"
    },
-   "count": 186
+   "count": 187
   },
   {
    "section": "visual",
@@ -124,6 +124,20 @@
    "count": 176
   },
   {
+   "section": "user-examples",
+   "title": {
+    "ru": "Примеры Пользователей",
+    "en": "User Examples",
+    "zh": "用户示例"
+   },
+   "text": {
+    "ru": "Проекты пользователей FBD из их рабочих папок: домофон, часы, MAX7219, CAN, панель HMI и учебный стенд.",
+    "en": "FBD user projects from their working folders: intercom, clocks, MAX7219, CAN, an HMI panel and a study stand.",
+    "zh": "来自用户工作文件夹的 FBD 项目：门禁对讲、时钟、MAX7219、CAN、HMI 面板和教学展示。"
+   },
+   "count": 7
+  },
+  {
    "section": "libraries",
    "title": {
     "ru": "Библиотеки",
@@ -135,7 +149,7 @@
     "en": "Code templates from Codegen/Templates and external PlatformIO libraries.",
     "zh": "来自 Codegen/Templates 的代码模板与外部 PlatformIO 库。"
    },
-   "count": 175
+   "count": 176
   },
   {
    "section": "standards",
@@ -149,7 +163,7 @@
     "en": "Contents of the live FBD and HMI standard catalogues.",
     "zh": "实时 FBD 与 HMI 标准目录的组成。"
    },
-   "count": 1020
+   "count": 1022
   }
  ],
  "route": {
@@ -220,7 +234,7 @@
  "showcase": {
   "schema": "sia.showcase/1",
   "source_program": "SiaPLC-Atlas",
-  "source_version": "0.1.48",
+  "source_version": "0.1.49",
   "source_path": "showcase",
   "source_exists": true,
   "source_files": 3,

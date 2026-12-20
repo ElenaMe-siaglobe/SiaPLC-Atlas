@@ -11,17 +11,17 @@
    "en": "These are not functional FBD blocks. They are decorative elements for a hardware poster or illustrative scheme: they perform no logic, control no hardware and generate no code. On the canvas they only pass a signal through for visual clarity.",
    "zh": "这些不是可工作的 FBD 模块，而是用于设备海报或示意图的装饰元素：不执行逻辑、不控制硬件、不生成代码；在画布上仅用于直观展示信号通过。"
   },
-  "built_at": "2026-12-20T12:46:37+10:00",
-  "updated_at": "2026-12-20T09:15:37+10:00",
+  "built_at": "2026-12-20T19:29:17+10:00",
+  "updated_at": "2026-12-20T19:28:25+10:00",
   "source_path": "SiaPLC-FBD-Mini/Standards/Passports",
   "source_program": "SiaPLC-FBD-Mini",
-  "source_version": "0.5.355",
+  "source_version": "0.5.364",
   "source_exists": true,
   "freshness": "snapshot",
   "count": 10,
   "visual_only": true,
-  "blocks_total": 196,
-  "blocks_functional": 186,
+  "blocks_total": 197,
+  "blocks_functional": 187,
   "blocks_visual": 10
  },
  "kind": "visual",
@@ -120,7 +120,7 @@
    "image_sha256": "77e329c9ed2f1b4fe870d8d7cf38a4c89966c59991ce8e8751236ef8720f29c8",
    "image_bytes": 33186,
    "image_mtime": "2026-12-08T01:49:32+10:00",
-   "image_captured_at": "2026-12-19T22:31:37.252Z",
+   "image_captured_at": "2026-12-20T09:29:08.536Z",
    "image_width": 600,
    "image_height": 336,
    "image_format": "png",
@@ -130,7 +130,7 @@
    "source_sha256": "c23de209162806519e24cbd25bcec943865c014529da76641733243654f43aac",
    "source_mtime": "2026-12-02T12:54:20+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.355",
+   "source_version": "0.5.364",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -242,7 +242,7 @@
    "image_sha256": "62e7038c7d4de102e4a791b4cc74c2f6c824de72cfb58a888a94cfebfd14a280",
    "image_bytes": 37876,
    "image_mtime": "2026-12-08T01:49:30+10:00",
-   "image_captured_at": "2026-12-19T22:31:37.252Z",
+   "image_captured_at": "2026-12-20T09:29:08.536Z",
    "image_width": 600,
    "image_height": 344,
    "image_format": "png",
@@ -252,7 +252,7 @@
    "source_sha256": "d6f3cd17b6755523f020579cc1906c0aebf3d6babc44aca0461af8bc36ad7aad",
    "source_mtime": "2026-12-02T12:54:20+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.355",
+   "source_version": "0.5.364",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -394,7 +394,7 @@
    "image_sha256": "3959847b9162a5256cf8e0110f2051472a8d72574a6d959d443d3c1964344837",
    "image_bytes": 37978,
    "image_mtime": "2026-12-08T01:49:24+10:00",
-   "image_captured_at": "2026-12-19T22:31:37.252Z",
+   "image_captured_at": "2026-12-20T09:29:08.536Z",
    "image_width": 600,
    "image_height": 369,
    "image_format": "png",
@@ -404,7 +404,7 @@
    "source_sha256": "fe5945bd0501529eeb68e9e34a0243f9e5ab992208e8ed732f0a0e119aa164c4",
    "source_mtime": "2026-12-02T12:54:20+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.355",
+   "source_version": "0.5.364",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -529,7 +529,7 @@
    "image_sha256": "d7de0fe7d73b2afd81c6c0f0e886e6995294cf9ebe013b1992dcc60cff929d9d",
    "image_bytes": 32186,
    "image_mtime": "2026-12-08T01:49:34+10:00",
-   "image_captured_at": "2026-12-19T22:31:37.252Z",
+   "image_captured_at": "2026-12-20T09:29:08.536Z",
    "image_width": 600,
    "image_height": 336,
    "image_format": "png",
@@ -539,7 +539,7 @@
    "source_sha256": "c7817ee8ce6a30ad68567c96d65e5a48ef43bb9e9985c63c47c155b0ef2ce0e0",
    "source_mtime": "2026-12-02T12:54:20+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.355",
+   "source_version": "0.5.364",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -651,7 +651,7 @@
    "image_sha256": "03383bf8a45302f50d956f6e08ec32b0670aebc88b08d16685d1c645faa04172",
    "image_bytes": 38280,
    "image_mtime": "2026-12-08T01:49:36+10:00",
-   "image_captured_at": "2026-12-19T22:31:37.252Z",
+   "image_captured_at": "2026-12-20T09:29:08.536Z",
    "image_width": 600,
    "image_height": 363,
    "image_format": "png",
@@ -661,7 +661,7 @@
    "source_sha256": "b750ca437e467fe3e23b435bb61d1559301c738269af6bd23293d49a28c3585f",
    "source_mtime": "2026-12-02T12:54:20+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.355",
+   "source_version": "0.5.364",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -786,7 +786,7 @@
    "image_sha256": "ba98e903e7b1827a3674511cb8d071708b80617d2cae1dd4be5b6ce75c2d917e",
    "image_bytes": 35745,
    "image_mtime": "2026-12-08T01:49:40+10:00",
-   "image_captured_at": "2026-12-19T22:31:37.252Z",
+   "image_captured_at": "2026-12-20T09:29:08.536Z",
    "image_width": 600,
    "image_height": 336,
    "image_format": "png",
@@ -796,7 +796,7 @@
    "source_sha256": "888c02ac8d2c116b29bb893926e0a1da279e482418c0100b1e5072774f0ff144",
    "source_mtime": "2026-12-02T12:54:20+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.355",
+   "source_version": "0.5.364",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -908,7 +908,7 @@
    "image_sha256": "c3f0a0cfe86f2b827252b20892652b931dfea2deecde466165c4fe7cd1f60e6f",
    "image_bytes": 35283,
    "image_mtime": "2026-12-08T01:49:26+10:00",
-   "image_captured_at": "2026-12-19T22:31:37.252Z",
+   "image_captured_at": "2026-12-20T09:29:08.536Z",
    "image_width": 600,
    "image_height": 360,
    "image_format": "png",
@@ -918,7 +918,7 @@
    "source_sha256": "b30804eb7ad3a2c5de8ede038b1720a33bc7f9adb2cd74440c62bccc19352a85",
    "source_mtime": "2026-12-02T12:54:20+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.355",
+   "source_version": "0.5.364",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -1049,7 +1049,7 @@
    "image_sha256": "0f0778abef3926823d49a10fbe3ea55092de7be41626f0fcf8cb112420d2088a",
    "image_bytes": 34344,
    "image_mtime": "2026-12-20T08:31:37+10:00",
-   "image_captured_at": "2026-12-19T22:31:37.252Z",
+   "image_captured_at": "2026-12-20T09:29:08.536Z",
    "image_width": 600,
    "image_height": 295,
    "image_format": "png",
@@ -1059,7 +1059,7 @@
    "source_sha256": "9da609c5dc56f3746af45915b6cdb144bae5c790148abd3714fd94de5d7e0bd9",
    "source_mtime": "2026-12-10T16:40:51+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.355",
+   "source_version": "0.5.364",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -1184,7 +1184,7 @@
    "image_sha256": "51ca3eda30a67dfa70d3a8725b92db564417ce737c6506916ea6b3a1555bbc29",
    "image_bytes": 31744,
    "image_mtime": "2026-12-08T01:49:28+10:00",
-   "image_captured_at": "2026-12-19T22:31:37.252Z",
+   "image_captured_at": "2026-12-20T09:29:08.536Z",
    "image_width": 600,
    "image_height": 340,
    "image_format": "png",
@@ -1194,7 +1194,7 @@
    "source_sha256": "89ec28e8806c019ab7d3a95eca9bd6603dd897647b88fd09c3e0f63e2695e327",
    "source_mtime": "2026-12-02T12:54:20+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.355",
+   "source_version": "0.5.364",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -1319,7 +1319,7 @@
    "image_sha256": "b5d7e65325afd1a1377975a8c4d003af7a20fa845ab2f2b9a95c776a6b4c6622",
    "image_bytes": 34517,
    "image_mtime": "2026-12-08T01:49:46+10:00",
-   "image_captured_at": "2026-12-19T22:31:37.252Z",
+   "image_captured_at": "2026-12-20T09:29:08.536Z",
    "image_width": 600,
    "image_height": 336,
    "image_format": "png",
@@ -1329,7 +1329,7 @@
    "source_sha256": "37f9a22141ec276e63364463a61c8b0629962d2b27cdb5aea247244373c3407f",
    "source_mtime": "2026-12-02T12:54:20+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.355",
+   "source_version": "0.5.364",
    "translation": {
     "complete": false,
     "fallback_to_ru": [

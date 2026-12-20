@@ -1,0 +1,1601 @@
+{
+ "meta": {
+  "id": "user-examples",
+  "title": {
+   "ru": "Примеры пользователей",
+   "en": "User examples",
+   "zh": "用户示例"
+  },
+  "desc": {
+   "ru": "Отобранные работы пользователей SiaPLC-FBD-Mini. Схема и скриншот взяты из папки пользователя; указано, что именно проверено.",
+   "en": "Curated works by SiaPLC-FBD-Mini users. Scheme and screenshot come from the user's folder; the verification scope is stated explicitly.",
+   "zh": "精选的 SiaPLC-FBD-Mini 用户作品。电路图和截图取自用户文件夹，并明确说明验证范围。"
+  },
+  "built_at": "2026-12-20T19:29:17+10:00",
+  "updated_at": "2026-12-20T19:25:06+10:00",
+  "source_path": "SiaPLC-FBD-Mini/Projects",
+  "source_program": "SiaPLC-FBD-Mini",
+  "source_version": "0.5.364",
+  "source_exists": true,
+  "source_files": 26,
+  "source_fingerprint": "65084a4d17e233b6da73c1266f3ed85792a0954523f0608fe7e4939cd7070c09",
+  "freshness": "snapshot",
+  "count": 7,
+  "authors": [
+   "ElenaMe",
+   "Leon",
+   "Sergey",
+   "Сергей Коробейников"
+  ],
+  "unresolved_block_links": 0,
+  "excluded": [
+   "User_DEMO: служебный каталог не включается в публичную витрину"
+  ]
+ },
+ "kind": "user-examples",
+ "items": [
+  {
+   "schema": "siaplc/atlas/user-example/1",
+   "id": "user-elena-intercom",
+   "slug": "user-elena-intercom",
+   "contentVersion": "1.0.0",
+   "title": {
+    "ru": "Домофон с RFID и веб-панелью",
+    "en": "Access intercom with RFID and web panel",
+    "zh": "带 RFID 和网页面板的门禁对讲"
+   },
+   "summary": {
+    "ru": "Большой проект ElenaMe: считыватель RC522, клавиатура, журнал событий, вызов, линии, реле замка и собственная панель HMI. 39 блоков и 21 виджет панели.",
+    "en": "A large ElenaMe project: RC522 reader, keypad, event log, call handling, lines, lock relay and its own HMI panel. 39 blocks and 21 panel widgets.",
+    "zh": "ElenaMe 的大型项目：RC522 读卡器、键盘、事件日志、呼叫、线路、门锁继电器和专用 HMI 面板。共 39 个模块、21 个面板控件。"
+   },
+   "learn": {
+    "ru": [
+     "Совместить RFID-считыватель RC522, клавиатуру и события вызова в одном проекте.",
+     "Хранить ключи и вести журнал событий, управлять задержкой отпирания.",
+     "Свести несколько источников сигнала через логику и MUX к реле замка.",
+     "Показать состояние домофона и управление на панели HMI."
+    ],
+    "en": [
+     "Combine an RC522 RFID reader, keypad and call events in one project.",
+     "Store keys, keep an event log and control the unlock delay.",
+     "Route several signal sources through logic and multiplexers to the lock relay.",
+     "Show intercom state and controls on the HMI panel."
+    ],
+    "zh": [
+     "在同一项目中组合 RC522 读卡器、键盘和呼叫事件。",
+     "保存密钥、记录事件日志并控制开锁延时。",
+     "通过逻辑与多路选择器把多个信号源接到门锁继电器。",
+     "在 HMI 面板上显示门禁状态和控制项。"
+    ]
+   },
+   "difficulty": "project",
+   "relatedBlocks": [
+    "sensor.rfid_rc522",
+    "hmi.web_switch",
+    "hmi.web_number",
+    "hmi.web_button",
+    "logic.mux_float",
+    "logic.mux_bool",
+    "logic.keybase",
+    "logic.event_log",
+    "logic.tp",
+    "logic.or",
+    "logic.relay",
+    "net.wifi",
+    "web.server",
+    "hmi.web_header",
+    "hmi.web_indicator",
+    "hmi.web_display",
+    "net.ntp",
+    "logic.call",
+    "logic.sim_line",
+    "logic.line",
+    "logic.decode",
+    "io.adc",
+    "logic.delay_bool"
+   ],
+   "publication": "user",
+   "author": "ElenaMe",
+   "project": "Проект Домофон",
+   "blocks_count": 23,
+   "screenshot": {
+    "exists": true,
+    "url": "images/user-examples/user-elena-intercom/media/scheme.png?v=b0fa87e4cbcd",
+    "source_path": "Projects/ElenaMe/Проект Домофон/Скриншоты/Проект-Домофон-20261220-192407.png",
+    "sha256": "b0fa87e4cbcd62b0d89226658c01e16ae14258f16bb8c59f19a3982e2850909b",
+    "bytes": 1310625,
+    "width": 1920,
+    "height": 1140,
+    "mtime": "2026-12-20T19:24:07+10:00"
+   },
+   "blocks": [
+    {
+     "id": "sensor.rfid_rc522",
+     "name": {
+      "ru": "RFID RC522",
+      "en": "RFID RC522",
+      "zh": "RFID RC522"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "hmi.web_switch",
+     "name": {
+      "ru": "Веб-переключатель",
+      "en": "Web switch",
+      "zh": "网页开关"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "hmi.web_number",
+     "name": {
+      "ru": "Веб-ввод числа",
+      "en": "Web number input",
+      "zh": "网页数字输入"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "hmi.web_button",
+     "name": {
+      "ru": "Веб-кнопка",
+      "en": "Web button",
+      "zh": "网页按钮"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "logic.mux_float",
+     "name": {
+      "ru": "Мультиплексор float",
+      "en": "Мультиплексор float",
+      "zh": "Мультиплексор float"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "logic.mux_bool",
+     "name": {
+      "ru": "Мультиплексор bool",
+      "en": "Мультиплексор bool",
+      "zh": "Мультиплексор bool"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "logic.keybase",
+     "name": {
+      "ru": "Сравнение с базой ключей",
+      "en": "Сравнение с базой ключей",
+      "zh": "Сравнение с базой ключей"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "logic.event_log",
+     "name": {
+      "ru": "Журнал событий",
+      "en": "Журнал событий",
+      "zh": "Журнал событий"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "logic.tp",
+     "name": {
+      "ru": "Формирователь импульса TP",
+      "en": "Формирователь импульса TP",
+      "zh": "Формирователь импульса TP"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "logic.or",
+     "name": {
+      "ru": "ИЛИ",
+      "en": "ИЛИ",
+      "zh": "ИЛИ"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "logic.relay",
+     "name": {
+      "ru": "Управление реле",
+      "en": "Управление реле",
+      "zh": "Управление реле"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "net.wifi",
+     "name": {
+      "ru": "WiFi STA/AP",
+      "en": "WiFi STA/AP",
+      "zh": "WiFi STA/AP"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "web.server",
+     "name": {
+      "ru": "Веб-сервер",
+      "en": "Web server",
+      "zh": "网页服务器"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "hmi.web_header",
+     "name": {
+      "ru": "Веб-шапка",
+      "en": "Веб-шапка",
+      "zh": "Веб-шапка"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "hmi.web_indicator",
+     "name": {
+      "ru": "Веб-индикатор",
+      "en": "Web indicator",
+      "zh": "网页指示灯"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "hmi.web_display",
+     "name": {
+      "ru": "Веб-табло",
+      "en": "Web display",
+      "zh": "网页显示屏"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "net.ntp",
+     "name": {
+      "ru": "Часы NTP",
+      "en": "NTP clock",
+      "zh": "NTP 时钟"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "logic.call",
+     "name": {
+      "ru": "Вызов квартиры",
+      "en": "Вызов квартиры",
+      "zh": "Вызов квартиры"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "logic.sim_line",
+     "name": {
+      "ru": "Стендовая линия",
+      "en": "Стендовая линия",
+      "zh": "Стендовая линия"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "logic.line",
+     "name": {
+      "ru": "Линия квартиры",
+      "en": "Линия квартиры",
+      "zh": "Линия квартиры"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "logic.decode",
+     "name": {
+      "ru": "Коммутация линий",
+      "en": "Коммутация линий",
+      "zh": "Коммутация линий"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "io.adc",
+     "name": {
+      "ru": "Аналоговый вход ADC",
+      "en": "Аналоговый вход ADC",
+      "zh": "Аналоговый вход ADC"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "logic.delay_bool",
+     "name": {
+      "ru": "Задержка на такт",
+      "en": "Задержка на такт",
+      "zh": "Задержка на такт"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    }
+   ],
+   "unresolved_blocks": [],
+   "blocks_source": "project/scheme.json blocks[].passport",
+   "source_path": "Projects/ElenaMe/Проект Домофон/scheme.json",
+   "source_exists": true,
+   "source_files": [
+    "Projects/ElenaMe/Проект Домофон/scheme.json",
+    "Projects/ElenaMe/Проект Домофон/settings.json",
+    "Projects/ElenaMe/Проект Домофон/panel.json",
+    "Projects/ElenaMe/Проект Домофон/Скриншоты/Проект-Домофон-20261220-192407.png"
+   ],
+   "source_sha256": {
+    "Projects/ElenaMe/Проект Домофон/scheme.json": "f97fc778626368445352d98cd564b4bcc72b17f0680c3b773d1bab6082837441",
+    "Projects/ElenaMe/Проект Домофон/settings.json": "625210691ba7c35a4f88835269892be115af1f30a6b3aa2a0dedc4243ad88c6b",
+    "Projects/ElenaMe/Проект Домофон/panel.json": "85e7f3bee1fbee4b202b0c3a5ed283bf86dd0e3f9b9304861013cedf50030384",
+    "Projects/ElenaMe/Проект Домофон/Скриншоты/Проект-Домофон-20261220-192407.png": "b0fa87e4cbcd62b0d89226658c01e16ae14258f16bb8c59f19a3982e2850909b"
+   },
+   "source_mtime": "2026-12-20T19:24:07+10:00",
+   "source_program": "SiaPLC-FBD-Mini",
+   "source_version": "0.5.364",
+   "has_settings": true,
+   "has_panel": true,
+   "verification": {
+    "kind": "compile_only",
+    "result": "success",
+    "app": "SiaPLC-FBD-Mini",
+    "version": "0.5.364",
+    "checked_at": "2026-12-20",
+    "note": "Собрано без прошивки. Работа на реальной плате и оборудовании не проверялась."
+   },
+   "learn_kind": "dict"
+  },
+  {
+   "schema": "siaplc/atlas/user-example/1",
+   "id": "user-elena-max7219-clock",
+   "slug": "user-elena-max7219-clock",
+   "contentVersion": "1.0.0",
+   "title": {
+    "ru": "MAX7219: часы на матрице 64×8",
+    "en": "MAX7219: clock on a 64×8 matrix",
+    "zh": "MAX7219：64×8 点阵时钟"
+   },
+   "summary": {
+    "ru": "Рабочий пример часов ElenaMe: точное время по NTP, разбор часов и минут, цифры для матрицы MAX7219 64×8 и веб-панель с яркостью и состоянием сети.",
+    "en": "A working ElenaMe clock example: NTP time, hour and minute extraction, digits for a MAX7219 64×8 matrix and a web panel with brightness and network status.",
+    "zh": "ElenaMe 的可运行时钟示例：NTP 时间、时和分的拆分、MAX7219 64×8 点阵数字，以及带亮度和网络状态的网页面板。"
+   },
+   "learn": {
+    "ru": [
+     "Получить точное время по NTP и разобрать epoch на часы, минуты и секунды.",
+     "Сформировать строку для матрицы MAX7219 64×8 через logic.clock_face.",
+     "Управлять яркостью и заголовком из панели HMI.",
+     "Наблюдать Wi-Fi, NTP и встроенный RGB-светодиод в одном проекте."
+    ],
+    "en": [
+     "Read exact NTP time and split epoch into hours, minutes and seconds.",
+     "Build a string for the MAX7219 64×8 matrix with logic.clock_face.",
+     "Control brightness and the title from the HMI panel.",
+     "Observe Wi-Fi, NTP and the built-in RGB LED in one project."
+    ],
+    "zh": [
+     "通过 NTP 获取准确时间并把 epoch 拆分为时、分、秒。",
+     "用 logic.clock_face 生成 MAX7219 64×8 点阵字符串。",
+     "在 HMI 面板中控制亮度和标题。",
+     "在同一项目中观察 Wi-Fi、NTP 和板载 RGB LED。"
+    ]
+   },
+   "difficulty": "project",
+   "relatedBlocks": [
+    "net.wifi",
+    "status.rgb_led",
+    "net.ntp",
+    "logic.clock_face",
+    "web.server",
+    "display.max7219_matrix_probe",
+    "hmi.web_header",
+    "hmi.web_display",
+    "hmi.web_indicator",
+    "time.split"
+   ],
+   "publication": "user",
+   "author": "ElenaMe",
+   "project": "Демо MAX7219",
+   "blocks_count": 10,
+   "screenshot": {
+    "exists": true,
+    "url": "images/user-examples/user-elena-max7219-clock/media/scheme.png?v=e1d0e10c3962",
+    "source_path": "Projects/ElenaMe/Демо MAX7219/Скриншоты/Демо-MAX7219-20261220-192417.png",
+    "sha256": "e1d0e10c39629647f76a34e45c09b6f88edfa43b0dac6edeeb26a00d9fe104aa",
+    "bytes": 883076,
+    "width": 1920,
+    "height": 1140,
+    "mtime": "2026-12-20T19:24:17+10:00"
+   },
+   "blocks": [
+    {
+     "id": "net.wifi",
+     "name": {
+      "ru": "WiFi STA/AP",
+      "en": "WiFi STA/AP",
+      "zh": "WiFi STA/AP"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "status.rgb_led",
+     "name": {
+      "ru": "Встроенный RGB-светодиод",
+      "en": "Встроенный RGB-светодиод",
+      "zh": "Встроенный RGB-светодиод"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "net.ntp",
+     "name": {
+      "ru": "Часы NTP",
+      "en": "NTP clock",
+      "zh": "NTP 时钟"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "logic.clock_face",
+     "name": {
+      "ru": "Цифры часов",
+      "en": "Цифры часов",
+      "zh": "Цифры часов"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "web.server",
+     "name": {
+      "ru": "Веб-сервер",
+      "en": "Web server",
+      "zh": "网页服务器"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "display.max7219_matrix_probe",
+     "name": {
+      "ru": "MAX7219 · Диагностика матрицы 64×8",
+      "en": "MAX7219 · Диагностика матрицы 64×8",
+      "zh": "MAX7219 · Диагностика матрицы 64×8"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "hmi.web_header",
+     "name": {
+      "ru": "Веб-шапка",
+      "en": "Веб-шапка",
+      "zh": "Веб-шапка"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "hmi.web_display",
+     "name": {
+      "ru": "Веб-табло",
+      "en": "Web display",
+      "zh": "网页显示屏"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "hmi.web_indicator",
+     "name": {
+      "ru": "Веб-индикатор",
+      "en": "Web indicator",
+      "zh": "网页指示灯"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "time.split",
+     "name": {
+      "ru": "Разбор времени",
+      "en": "Time split",
+      "zh": "时间解析"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    }
+   ],
+   "unresolved_blocks": [],
+   "blocks_source": "project/scheme.json blocks[].passport",
+   "source_path": "Projects/ElenaMe/Демо MAX7219/scheme.json",
+   "source_exists": true,
+   "source_files": [
+    "Projects/ElenaMe/Демо MAX7219/scheme.json",
+    "Projects/ElenaMe/Демо MAX7219/settings.json",
+    "Projects/ElenaMe/Демо MAX7219/panel.json",
+    "Projects/ElenaMe/Демо MAX7219/Скриншоты/Демо-MAX7219-20261220-192417.png"
+   ],
+   "source_sha256": {
+    "Projects/ElenaMe/Демо MAX7219/scheme.json": "588272df68cf76aa639faff2c2aa2b107d674c746018cfd0b28b1c3b01c4c5be",
+    "Projects/ElenaMe/Демо MAX7219/settings.json": "1be2be1cc625143546ee9ce428c8a176e31e771fe4b6e9702f3d6e81df74b212",
+    "Projects/ElenaMe/Демо MAX7219/panel.json": "fd72df4cd261723a225e67f5bb2fe3ccaed06d0aabcc21da12fe9e8bb38b9d99",
+    "Projects/ElenaMe/Демо MAX7219/Скриншоты/Демо-MAX7219-20261220-192417.png": "e1d0e10c39629647f76a34e45c09b6f88edfa43b0dac6edeeb26a00d9fe104aa"
+   },
+   "source_mtime": "2026-12-20T19:24:17+10:00",
+   "source_program": "SiaPLC-FBD-Mini",
+   "source_version": "0.5.364",
+   "has_settings": true,
+   "has_panel": true,
+   "verification": {
+    "kind": "compile_only",
+    "result": "success",
+    "app": "SiaPLC-FBD-Mini",
+    "version": "0.5.364",
+    "checked_at": "2026-12-20",
+    "note": "Собрано без прошивки. Работа на реальной плате и оборудовании не проверялась."
+   },
+   "learn_kind": "dict"
+  },
+  {
+   "schema": "siaplc/atlas/user-example/1",
+   "id": "user-elena-can-example",
+   "slug": "user-elena-can-example",
+   "contentVersion": "1.0.0",
+   "title": {
+    "ru": "CAN: передатчик и приёмник ID 256",
+    "en": "CAN: transmitter and receiver, ID 256",
+    "zh": "CAN：ID 256 发送器与接收器"
+   },
+   "summary": {
+    "ru": "Учебная схема обмена по CAN: мигалка раз в секунду, уставки float и bool, отправка кадра ID 256 и приём на втором узле. Обе стороны обмена показаны рядом.",
+    "en": "A teaching scheme for CAN exchange: a one-second blink, float and bool setpoints, transmission of frame ID 256 and reception on a second node. Both sides are shown side by side.",
+    "zh": "CAN 通信教学电路图：每秒闪烁、float 和 bool 设定值、发送 ID 256 帧并在第二个节点接收；两侧并排展示。"
+   },
+   "learn": {
+    "ru": [
+     "Упаковать float, bool и текст в CAN-кадр со стандартным ID 256.",
+     "Настроить скорость 500 кбит/с и фильтр приёма по ID.",
+     "Преобразовать принятое число в строку для экрана.",
+     "Помнить о двух платах, CAN-трансиверах, общем проводе и терминаторах 120 Ом."
+    ],
+    "en": [
+     "Pack float, bool and text into a CAN frame with standard ID 256.",
+     "Configure 500 kbit/s and receive filtering by ID.",
+     "Convert a received number to a string for display.",
+     "Remember the two boards, CAN transceivers, common wire and 120 ohm terminators."
+    ],
+    "zh": [
+     "将 float、bool 和文本打包进标准 ID 256 的 CAN 帧。",
+     "配置 500 kbit/s 通信速率并按 ID 过滤接收。",
+     "把接收到的数值转换为屏幕字符串。",
+     "注意需要两块板、CAN 收发器、共线和 120 欧终端电阻。"
+    ]
+   },
+   "difficulty": "practice",
+   "relatedBlocks": [
+    "ui.note",
+    "logic.blink",
+    "logic.constant",
+    "io.can_tx_data",
+    "io.can_rx_data",
+    "logic.number_to_string"
+   ],
+   "publication": "user",
+   "author": "ElenaMe",
+   "project": "CAN Пример — передатчик и приёмник",
+   "blocks_count": 6,
+   "screenshot": {
+    "exists": true,
+    "url": "images/user-examples/user-elena-can-example/media/scheme.png?v=a9fe4e83925e",
+    "source_path": "Projects/ElenaMe/CAN Пример — передатчик и приёмник/Скриншоты/CAN-Пример-—-передатчик-и-приёмник-20261220-192427.png",
+    "sha256": "a9fe4e83925e91db23d7042b1309c416642bc4b0cd2b7600a7d1f7b41da88f1e",
+    "bytes": 735587,
+    "width": 1920,
+    "height": 1140,
+    "mtime": "2026-12-20T19:24:27+10:00"
+   },
+   "blocks": [
+    {
+     "id": "ui.note",
+     "name": {
+      "ru": "Заметка на схеме",
+      "en": "Scheme note",
+      "zh": "电路图注释"
+     },
+     "known": false,
+     "passport_exists": false,
+     "visual_only": true
+    },
+    {
+     "id": "logic.blink",
+     "name": {
+      "ru": "Блинк (мигалка)",
+      "en": "Блинк (мигалка)",
+      "zh": "Блинк (мигалка)"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "logic.constant",
+     "name": {
+      "ru": "Уставка (число)",
+      "en": "Уставка (число)",
+      "zh": "Уставка (число)"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "io.can_tx_data",
+     "name": {
+      "ru": "CAN передача данных (float+bool / текст)",
+      "en": "CAN send data (float+bool / text)",
+      "zh": "CAN 发送数据（float+bool / 文本）"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "io.can_rx_data",
+     "name": {
+      "ru": "CAN приём данных (float+bool / текст)",
+      "en": "CAN receive data (float+bool / text)",
+      "zh": "CAN 接收数据（float+bool / 文本）"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "logic.number_to_string",
+     "name": {
+      "ru": "Число → строка",
+      "en": "Число → строка",
+      "zh": "Число → строка"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    }
+   ],
+   "unresolved_blocks": [],
+   "blocks_source": "project/scheme.json blocks[].passport",
+   "source_path": "Projects/ElenaMe/CAN Пример — передатчик и приёмник/scheme.json",
+   "source_exists": true,
+   "source_files": [
+    "Projects/ElenaMe/CAN Пример — передатчик и приёмник/scheme.json",
+    "Projects/ElenaMe/CAN Пример — передатчик и приёмник/settings.json",
+    "Projects/ElenaMe/CAN Пример — передатчик и приёмник/Скриншоты/CAN-Пример-—-передатчик-и-приёмник-20261220-192427.png"
+   ],
+   "source_sha256": {
+    "Projects/ElenaMe/CAN Пример — передатчик и приёмник/scheme.json": "79e5fac22bf819dccdcb82a360a548eb07754b6445e9da87c9f2c3f758762f75",
+    "Projects/ElenaMe/CAN Пример — передатчик и приёмник/settings.json": "6d23b44a17243c7747ec563f92a91a3f05477b93dbc236347eb17c8929b0577b",
+    "Projects/ElenaMe/CAN Пример — передатчик и приёмник/Скриншоты/CAN-Пример-—-передатчик-и-приёмник-20261220-192427.png": "a9fe4e83925e91db23d7042b1309c416642bc4b0cd2b7600a7d1f7b41da88f1e"
+   },
+   "source_mtime": "2026-12-20T19:24:27+10:00",
+   "source_program": "SiaPLC-FBD-Mini",
+   "source_version": "0.5.364",
+   "has_settings": true,
+   "has_panel": false,
+   "verification": {
+    "kind": "compile_only",
+    "result": "success",
+    "app": "SiaPLC-FBD-Mini",
+    "version": "0.5.364",
+    "checked_at": "2026-12-20",
+    "note": "Собрано без прошивки. Работа CAN-шины на реальном оборудовании не проверялась."
+   },
+   "learn_kind": "dict"
+  },
+  {
+   "schema": "siaplc/atlas/user-example/1",
+   "id": "user-sergey-korobeinikov-ws2812-clock",
+   "slug": "user-sergey-korobeinikov-ws2812-clock",
+   "contentVersion": "1.0.0",
+   "title": {
+    "ru": "Часы с прокруткой цифр на WS2812B 48×8",
+    "en": "Scrolling-digit clock on WS2812B 48×8",
+    "zh": "WS2812B 48×8 滚动数字时钟"
+   },
+   "summary": {
+    "ru": "Проект Сергея: оригинальная идея FLProg-часов собрана в SiaPLC из 16 блоков. NTP и DS3231 дают точное время, матрица 48×8 показывает часы и дату, меняющаяся цифра плавно выезжает снизу вверх. Есть панель HMI и девять виджетов.",
+    "en": "Sergey's project: the original FLProg clock idea is assembled in SiaPLC from 16 blocks. NTP and DS3231 provide exact time, the 48×8 matrix shows time and date, and a changed digit smoothly scrolls upward. It includes an HMI panel with nine widgets.",
+    "zh": "Sergey 的项目：用 16 个模块在 SiaPLC 中重建 FLProg 时钟创意。NTP 和 DS3231 提供准确时间，48×8 点阵显示时间和日期，变化的数字会平滑向上滚动。包含带九个控件的 HMI 面板。"
+   },
+   "learn": {
+    "ru": [
+     "Соединить Wi-Fi, NTP и DS3231 в канал точного времени.",
+     "Получить из времени часы, минуты, секунды и дату для матрицы.",
+     "Настроить яркость и вывод бегущих цифр на матрицу WS2812B 48×8.",
+     "Наблюдать на HMI состояние NTP/RTC, Wi-Fi и текущую строку матрицы."
+    ],
+    "en": [
+     "Combine Wi-Fi, NTP and DS3231 into an accurate time source.",
+     "Derive clock hours, minutes, seconds and date for the matrix.",
+     "Set brightness and output scrolling digits to the WS2812B 48×8 matrix.",
+     "Observe NTP/RTC state, Wi-Fi and the current matrix string on the HMI."
+    ],
+    "zh": [
+     "把 Wi-Fi、NTP 和 DS3231 组合成精确时间源。",
+     "从时间取得供点阵使用的时、分、秒和日期。",
+     "设置亮度并在 WS2812B 48×8 矩阵上输出滚动数字。",
+     "在 HMI 上观察 NTP/RTC 状态、Wi-Fi 和当前点阵字符串。"
+    ]
+   },
+   "difficulty": "project",
+   "relatedBlocks": [
+    "ui.note",
+    "hmi.web_slider",
+    "net.wifi",
+    "net.ntp",
+    "web.server",
+    "hmi.web_header",
+    "display.ws2812b-clock-matrix",
+    "hmi.web_display",
+    "hmi.web_indicator"
+   ],
+   "publication": "user",
+   "author": "Сергей Коробейников",
+   "project": "А - Сергей Коробейников — Часы с прокруткой цифр WS2812",
+   "blocks_count": 9,
+   "screenshot": {
+    "exists": true,
+    "url": "images/user-examples/user-sergey-korobeinikov-ws2812-clock/media/scheme.png?v=f2191d1bee52",
+    "source_path": "Projects/Сергей Коробейников/А - Сергей Коробейников — Часы с прокруткой цифр WS2812/Скриншоты/А---Сергей-Коробейников-—-Часы-с-прокруткой-цифр-WS2812-20261220-192437.png",
+    "sha256": "f2191d1bee52fb981ff0e3c70e774869f1f3b72ff6508539081048346121de2f",
+    "bytes": 1062786,
+    "width": 1920,
+    "height": 1140,
+    "mtime": "2026-12-20T19:24:37+10:00"
+   },
+   "blocks": [
+    {
+     "id": "ui.note",
+     "name": {
+      "ru": "Заметка на схеме",
+      "en": "Scheme note",
+      "zh": "电路图注释"
+     },
+     "known": false,
+     "passport_exists": false,
+     "visual_only": true
+    },
+    {
+     "id": "hmi.web_slider",
+     "name": {
+      "ru": "Веб-слайдер",
+      "en": "Web slider",
+      "zh": "网页滑块"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "net.wifi",
+     "name": {
+      "ru": "WiFi STA/AP",
+      "en": "WiFi STA/AP",
+      "zh": "WiFi STA/AP"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "net.ntp",
+     "name": {
+      "ru": "Часы NTP",
+      "en": "NTP clock",
+      "zh": "NTP 时钟"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "web.server",
+     "name": {
+      "ru": "Веб-сервер",
+      "en": "Web server",
+      "zh": "网页服务器"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "hmi.web_header",
+     "name": {
+      "ru": "Веб-шапка",
+      "en": "Веб-шапка",
+      "zh": "Веб-шапка"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "display.ws2812b-clock-matrix",
+     "name": {
+      "ru": "Часы с прокруткой цифр · WS2812B 48×8",
+      "en": "Часы с прокруткой цифр · WS2812B 48×8",
+      "zh": "Часы с прокруткой цифр · WS2812B 48×8"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "hmi.web_display",
+     "name": {
+      "ru": "Веб-табло",
+      "en": "Web display",
+      "zh": "网页显示屏"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "hmi.web_indicator",
+     "name": {
+      "ru": "Веб-индикатор",
+      "en": "Web indicator",
+      "zh": "网页指示灯"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    }
+   ],
+   "unresolved_blocks": [],
+   "blocks_source": "project/scheme.json blocks[].passport",
+   "source_path": "Projects/Сергей Коробейников/А - Сергей Коробейников — Часы с прокруткой цифр WS2812/scheme.json",
+   "source_exists": true,
+   "source_files": [
+    "Projects/Сергей Коробейников/А - Сергей Коробейников — Часы с прокруткой цифр WS2812/scheme.json",
+    "Projects/Сергей Коробейников/А - Сергей Коробейников — Часы с прокруткой цифр WS2812/settings.json",
+    "Projects/Сергей Коробейников/А - Сергей Коробейников — Часы с прокруткой цифр WS2812/panel.json",
+    "Projects/Сергей Коробейников/А - Сергей Коробейников — Часы с прокруткой цифр WS2812/Скриншоты/А---Сергей-Коробейников-—-Часы-с-прокруткой-цифр-WS2812-20261220-192437.png"
+   ],
+   "source_sha256": {
+    "Projects/Сергей Коробейников/А - Сергей Коробейников — Часы с прокруткой цифр WS2812/scheme.json": "628042128d99f630a6b02bc254987c821013c2b0e43a40d97cea847235202603",
+    "Projects/Сергей Коробейников/А - Сергей Коробейников — Часы с прокруткой цифр WS2812/settings.json": "4687fe4ac4521082df2c00dd70b144de4f952af16cc65257f4ca181fb385307a",
+    "Projects/Сергей Коробейников/А - Сергей Коробейников — Часы с прокруткой цифр WS2812/panel.json": "4f17e835f4fe17c1ddfef05eb5eae7642744c344add31abd95573724e25e1b84",
+    "Projects/Сергей Коробейников/А - Сергей Коробейников — Часы с прокруткой цифр WS2812/Скриншоты/А---Сергей-Коробейников-—-Часы-с-прокруткой-цифр-WS2812-20261220-192437.png": "f2191d1bee52fb981ff0e3c70e774869f1f3b72ff6508539081048346121de2f"
+   },
+   "source_mtime": "2026-12-20T19:24:37+10:00",
+   "source_program": "SiaPLC-FBD-Mini",
+   "source_version": "0.5.364",
+   "has_settings": true,
+   "has_panel": true,
+   "verification": {
+    "kind": "compile_only",
+    "result": "success",
+    "app": "SiaPLC-FBD-Mini",
+    "version": "0.5.364",
+    "checked_at": "2026-12-20",
+    "note": "Собрано без прошивки. Работа на реальной плате, матрице и RTC не проверялась."
+   },
+   "learn_kind": "dict"
+  },
+  {
+   "schema": "siaplc/atlas/user-example/1",
+   "id": "user-sergey-korobeinikov-fbd-clock",
+   "slug": "user-sergey-korobeinikov-fbd-clock",
+   "contentVersion": "1.0.0",
+   "title": {
+    "ru": "Часы из обычных FBD-блоков — учебный разрез",
+    "en": "A clock built from ordinary FBD blocks — inside view",
+    "zh": "由普通 FBD 模块搭成的时钟——内部解析"
+   },
+   "summary": {
+    "ru": "Тот же блок часов, показанный изнутри на 30 обычных логических кубиках. Слева — ход, время и получение цифры, справа — прокрутка цифры. Только логика: без матрицы, DS3231, Wi-Fi, NTP и HMI.",
+    "en": "The same clock block shown from inside with 30 ordinary logic blocks. On the left are timing, time and digit extraction; on the right is digit scrolling. Logic only: no matrix, DS3231, Wi-Fi, NTP or HMI.",
+    "zh": "用 30 个普通逻辑模块展示同一时钟模块的内部：左侧是节拍、时间和数字提取，右侧是数字滚动。只有逻辑，不含点阵、DS3231、Wi-Fi、NTP 和 HMI。"
+   },
+   "learn": {
+    "ru": [
+     "Получить часы, минуты и секунды из секундного счётчика через DIV и MOD.",
+     "Выделить десятки и единицы цифры и обнаружить её изменение.",
+     "Запустить фазу 0…8 по SR-триггеру и кадровому импульсу 50 мс.",
+     "Вычислить смещения старой и новой цифры: 9 − фаза и 8 − фаза."
+    ],
+    "en": [
+     "Derive hours, minutes and seconds from a seconds counter with DIV and MOD.",
+     "Extract the tens and ones of a digit and detect that it changed.",
+     "Run phase 0…8 from an SR latch and a 50 ms frame pulse.",
+     "Compute old and new digit offsets: 9 minus phase and 8 minus phase."
+    ],
+    "zh": [
+     "用 DIV 和 MOD 从秒计数器取得时、分、秒。",
+     "提取数字的十位和个位并检测其变化。",
+     "通过 SR 锁存器和 50 毫秒帧脉冲运行 0…8 相位。",
+     "计算旧数字和新数字的位移：9 减相位、8 减相位。"
+    ]
+   },
+   "difficulty": "practice",
+   "relatedBlocks": [
+    "ui.note",
+    "logic.blink",
+    "logic.ctu",
+    "logic.mod",
+    "logic.div",
+    "logic.constant",
+    "logic.change_number",
+    "logic.add",
+    "logic.change_bool",
+    "logic.sr",
+    "logic.delay_bool",
+    "logic.and",
+    "logic.sub"
+   ],
+   "publication": "user",
+   "author": "Сергей Коробейников",
+   "project": "Б - Сергей Коробейников — Часы из обычных FBD-блоков",
+   "blocks_count": 13,
+   "screenshot": {
+    "exists": true,
+    "url": "images/user-examples/user-sergey-korobeinikov-fbd-clock/media/scheme.png?v=c7df9dfd88fa",
+    "source_path": "Projects/Сергей Коробейников/Б - Сергей Коробейников — Часы из обычных FBD-блоков/Скриншоты/Б---Сергей-Коробейников-—-Часы-из-обычных-FBD-блоков-20261220-192447.png",
+    "sha256": "c7df9dfd88faac3f84ddd4f7af8d66e44ceb45af3a702f75c137152b243350ff",
+    "bytes": 996926,
+    "width": 1920,
+    "height": 1140,
+    "mtime": "2026-12-20T19:24:47+10:00"
+   },
+   "blocks": [
+    {
+     "id": "ui.note",
+     "name": {
+      "ru": "Заметка на схеме",
+      "en": "Scheme note",
+      "zh": "电路图注释"
+     },
+     "known": false,
+     "passport_exists": false,
+     "visual_only": true
+    },
+    {
+     "id": "logic.blink",
+     "name": {
+      "ru": "Блинк (мигалка)",
+      "en": "Блинк (мигалка)",
+      "zh": "Блинк (мигалка)"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "logic.ctu",
+     "name": {
+      "ru": "Счётчик вверх CTU",
+      "en": "Счётчик вверх CTU",
+      "zh": "Счётчик вверх CTU"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "logic.mod",
+     "name": {
+      "ru": "Остаток от деления modulo",
+      "en": "Остаток от деления modulo",
+      "zh": "Остаток от деления modulo"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "logic.div",
+     "name": {
+      "ru": "Деление DIV",
+      "en": "Деление DIV",
+      "zh": "Деление DIV"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "logic.constant",
+     "name": {
+      "ru": "Уставка (число)",
+      "en": "Уставка (число)",
+      "zh": "Уставка (число)"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "logic.change_number",
+     "name": {
+      "ru": "Детектор изменения числа",
+      "en": "Детектор изменения числа",
+      "zh": "Детектор изменения числа"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "logic.add",
+     "name": {
+      "ru": "Сложение ADD",
+      "en": "Сложение ADD",
+      "zh": "Сложение ADD"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "logic.change_bool",
+     "name": {
+      "ru": "Детектор изменения бита",
+      "en": "Детектор изменения бита",
+      "zh": "Детектор изменения бита"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "logic.sr",
+     "name": {
+      "ru": "SR-триггер (установка приоритет)",
+      "en": "SR-триггер (установка приоритет)",
+      "zh": "SR-триггер (установка приоритет)"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "logic.delay_bool",
+     "name": {
+      "ru": "Задержка на такт",
+      "en": "Задержка на такт",
+      "zh": "Задержка на такт"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "logic.and",
+     "name": {
+      "ru": "И",
+      "en": "И",
+      "zh": "И"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "logic.sub",
+     "name": {
+      "ru": "Вычитание SUB",
+      "en": "Вычитание SUB",
+      "zh": "Вычитание SUB"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    }
+   ],
+   "unresolved_blocks": [],
+   "blocks_source": "project/scheme.json blocks[].passport",
+   "source_path": "Projects/Сергей Коробейников/Б - Сергей Коробейников — Часы из обычных FBD-блоков/scheme.json",
+   "source_exists": true,
+   "source_files": [
+    "Projects/Сергей Коробейников/Б - Сергей Коробейников — Часы из обычных FBD-блоков/scheme.json",
+    "Projects/Сергей Коробейников/Б - Сергей Коробейников — Часы из обычных FBD-блоков/settings.json",
+    "Projects/Сергей Коробейников/Б - Сергей Коробейников — Часы из обычных FBD-блоков/Скриншоты/Б---Сергей-Коробейников-—-Часы-из-обычных-FBD-блоков-20261220-192447.png"
+   ],
+   "source_sha256": {
+    "Projects/Сергей Коробейников/Б - Сергей Коробейников — Часы из обычных FBD-блоков/scheme.json": "02b4a2130c27656dd9cb0c723c182338dc650a7f3dc5f46d6b266c75f77f1e07",
+    "Projects/Сергей Коробейников/Б - Сергей Коробейников — Часы из обычных FBD-блоков/settings.json": "5e3da5c7bc1da82206f701284e9037c97723b73de6fa9424320d8523bdb98106",
+    "Projects/Сергей Коробейников/Б - Сергей Коробейников — Часы из обычных FBD-блоков/Скриншоты/Б---Сергей-Коробейников-—-Часы-из-обычных-FBD-блоков-20261220-192447.png": "c7df9dfd88faac3f84ddd4f7af8d66e44ceb45af3a702f75c137152b243350ff"
+   },
+   "source_mtime": "2026-12-20T19:24:47+10:00",
+   "source_program": "SiaPLC-FBD-Mini",
+   "source_version": "0.5.364",
+   "has_settings": true,
+   "has_panel": false,
+   "verification": {
+    "kind": "compile_only",
+    "result": "success",
+    "app": "SiaPLC-FBD-Mini",
+    "version": "0.5.364",
+    "checked_at": "2026-12-20",
+    "note": "Собрано без прошивки. Учебная логическая модель, не вывод на физическую матрицу."
+   },
+   "learn_kind": "dict"
+  },
+  {
+   "schema": "siaplc/atlas/user-example/1",
+   "id": "user-sergey-plc-anatomy",
+   "slug": "user-sergey-plc-anatomy",
+   "contentVersion": "1.0.0",
+   "title": {
+    "ru": "Анатомия ПЛК: клеммы, опторазвязка и каскады",
+    "en": "PLC anatomy: terminals, isolation and cascades",
+    "zh": "PLC 结构剖析：端子、光电隔离与信号链路"
+   },
+   "summary": {
+    "ru": "Учебный визуальный стенд Sergey: NTC и дискретные входы, клеммные колодки, оптоизоляция, нормирующий аналоговый каскад, транзисторный и релейный выходы, SSR, вентилятор, нагреватель и RS-485.",
+    "en": "Sergey's educational visual stand: NTC and discrete inputs, terminal blocks, opto-isolation, an analog conditioning cascade, transistor and relay outputs, SSR, fan, heater and RS-485.",
+    "zh": "Sergey 的教学视觉展示：NTC 和离散输入、接线端子、光电隔离、模拟量调理链路、晶体管和继电器输出、SSR、风扇、加热器及 RS-485。"
+   },
+   "learn": {
+    "ru": [
+     "Проследить путь аналогового сигнала от NTC через клеммы и AI-каскад.",
+     "Отличить дискретный вход с опторазвязкой от аналогового измерительного канала.",
+     "Сравнить транзисторный выход для SSR, электромеханическое реле и интерфейс RS-485.",
+     "Понять, что это визуальная схема оборудования, а не готовая программа управления процессом."
+    ],
+    "en": [
+     "Trace an analog signal from the NTC through terminals and the AI cascade.",
+     "Distinguish an opto-isolated discrete input from an analog measurement channel.",
+     "Compare a transistor output for an SSR, an electromechanical relay and the RS-485 interface.",
+     "Understand that this is a visual hardware scheme, not a finished process-control program."
+    ],
+    "zh": [
+     "沿着 NTC 信号经过端子和 AI 调理链路的方向观察。",
+     "区分带光电隔离的离散输入与模拟量测量通道。",
+     "比较用于 SSR 的晶体管输出、电磁继电器和 RS-485 接口。",
+     "理解这是设备视觉示意图，不是完整的工艺控制程序。"
+    ]
+   },
+   "difficulty": "basic",
+   "relatedBlocks": [
+    "sensor.ntc",
+    "input.button",
+    "io.digital_input",
+    "ui.terminal",
+    "ui.analog_front",
+    "ui.optocoupler",
+    "ui.transistor_out",
+    "actuator.ssr",
+    "load.heater",
+    "ui.relay_out",
+    "load.fan",
+    "ui.rs485",
+    "ui.note"
+   ],
+   "publication": "user",
+   "author": "Sergey",
+   "project": "PLC-Hardware-Anatomy-Demo",
+   "blocks_count": 13,
+   "screenshot": {
+    "exists": true,
+    "url": "images/user-examples/user-sergey-plc-anatomy/media/scheme.png?v=dbe758bb6b70",
+    "source_path": "Projects/Sergey/PLC-Hardware-Anatomy-Demo/Скриншоты/PLC-Hardware-Anatomy-Demo-20261220-192456.png",
+    "sha256": "dbe758bb6b70f0557b55d9fcaaadbad34976e1a8f4b4e2a74e53a7f5d1e36d93",
+    "bytes": 939809,
+    "width": 1920,
+    "height": 1140,
+    "mtime": "2026-12-20T19:24:57+10:00"
+   },
+   "blocks": [
+    {
+     "id": "sensor.ntc",
+     "name": {
+      "ru": "NTC-термистор",
+      "en": "NTC-термистор",
+      "zh": "NTC-термистор"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "input.button",
+     "name": {
+      "ru": "Кнопка",
+      "en": "Кнопка",
+      "zh": "Кнопка"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "io.digital_input",
+     "name": {
+      "ru": "Дискретный вход",
+      "en": "Дискретный вход",
+      "zh": "Дискретный вход"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "ui.terminal",
+     "name": {
+      "ru": "Клеммная колодка",
+      "en": "Клеммная колодка",
+      "zh": "Клеммная колодка"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": true
+    },
+    {
+     "id": "ui.analog_front",
+     "name": {
+      "ru": "Нормирующий каскад AI",
+      "en": "Нормирующий каскад AI",
+      "zh": "Нормирующий каскад AI"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": true
+    },
+    {
+     "id": "ui.optocoupler",
+     "name": {
+      "ru": "Опторазвязка DI",
+      "en": "Опторазвязка DI",
+      "zh": "Опторазвязка DI"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": true
+    },
+    {
+     "id": "ui.transistor_out",
+     "name": {
+      "ru": "Транзисторный выход (ШИМ)",
+      "en": "Транзисторный выход (ШИМ)",
+      "zh": "Транзисторный выход (ШИМ)"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": true
+    },
+    {
+     "id": "actuator.ssr",
+     "name": {
+      "ru": "Твердотельное реле SSR 25 А",
+      "en": "Твердотельное реле SSR 25 А",
+      "zh": "Твердотельное реле SSR 25 А"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "load.heater",
+     "name": {
+      "ru": "Нагреватель",
+      "en": "Нагреватель",
+      "zh": "Нагреватель"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "ui.relay_out",
+     "name": {
+      "ru": "Релейный выход (сухой контакт)",
+      "en": "Релейный выход (сухой контакт)",
+      "zh": "Релейный выход (сухой контакт)"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": true
+    },
+    {
+     "id": "load.fan",
+     "name": {
+      "ru": "Вентилятор охлаждения",
+      "en": "Вентилятор охлаждения",
+      "zh": "Вентилятор охлаждения"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "ui.rs485",
+     "name": {
+      "ru": "Интерфейс RS-485 (Modbus RTU)",
+      "en": "Интерфейс RS-485 (Modbus RTU)",
+      "zh": "Интерфейс RS-485 (Modbus RTU)"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": true
+    },
+    {
+     "id": "ui.note",
+     "name": {
+      "ru": "Заметка на схеме",
+      "en": "Scheme note",
+      "zh": "电路图注释"
+     },
+     "known": false,
+     "passport_exists": false,
+     "visual_only": true
+    }
+   ],
+   "unresolved_blocks": [],
+   "blocks_source": "project/scheme.json blocks[].passport",
+   "source_path": "Projects/Sergey/PLC-Hardware-Anatomy-Demo/scheme.json",
+   "source_exists": true,
+   "source_files": [
+    "Projects/Sergey/PLC-Hardware-Anatomy-Demo/scheme.json",
+    "Projects/Sergey/PLC-Hardware-Anatomy-Demo/settings.json",
+    "Projects/Sergey/PLC-Hardware-Anatomy-Demo/panel.json",
+    "Projects/Sergey/PLC-Hardware-Anatomy-Demo/Скриншоты/PLC-Hardware-Anatomy-Demo-20261220-192456.png"
+   ],
+   "source_sha256": {
+    "Projects/Sergey/PLC-Hardware-Anatomy-Demo/scheme.json": "9385f536bcb9ce98934b8f6a5f748cf012f182e5aedd0df3a630747dc534d92b",
+    "Projects/Sergey/PLC-Hardware-Anatomy-Demo/settings.json": "8d1298017cd50e254ba2dd68b7c9de050f34ae33c711222acb39e193f265cb95",
+    "Projects/Sergey/PLC-Hardware-Anatomy-Demo/panel.json": "203d811d75501e70edba572262941c8766f4f3daae016d934ceab132ab358d3b",
+    "Projects/Sergey/PLC-Hardware-Anatomy-Demo/Скриншоты/PLC-Hardware-Anatomy-Demo-20261220-192456.png": "dbe758bb6b70f0557b55d9fcaaadbad34976e1a8f4b4e2a74e53a7f5d1e36d93"
+   },
+   "source_mtime": "2026-12-20T19:24:57+10:00",
+   "source_program": "SiaPLC-FBD-Mini",
+   "source_version": "0.5.364",
+   "has_settings": true,
+   "has_panel": true,
+   "verification": {
+    "kind": "compile_only",
+    "result": "success",
+    "app": "SiaPLC-FBD-Mini",
+    "version": "0.5.364",
+    "checked_at": "2026-12-20",
+    "note": "Собрано без прошивки. Учебный визуальный стенд; реальное оборудование не проверялось."
+   },
+   "learn_kind": "dict"
+  },
+  {
+   "schema": "siaplc/atlas/user-example/1",
+   "id": "user-leon-bakery-panel",
+   "slug": "user-leon-bakery-panel",
+   "contentVersion": "1.0.0",
+   "title": {
+    "ru": "Хлебозавод · линия 2: панель-витрина HMI",
+    "en": "Bakery line 2: HMI showcase panel",
+    "zh": "面包厂二号线：HMI 展示面板"
+   },
+   "summary": {
+    "ru": "Панель-витрина оператора Leon с 16 HMI-виджетами: температура печи, давление пара, влажность, этапы замеса, кнопки ПУСК/СТОП, индикаторы и журнал смены. В FBD-схеме — кнопка, счётчик замесов, лампа, шапка и веб-сервер.",
+    "en": "Leon's operator showcase panel with 16 HMI widgets: oven temperature, steam pressure, humidity, mixing stages, START/STOP buttons, indicators and a shift journal. The FBD scheme contains a button, batch counter, lamp, header and web server.",
+    "zh": "Leon 的 HMI 展示面板，含 16 个控件：炉温、蒸汽压力、湿度、搅拌阶段、启动/停止按钮、指示灯和班次日志。FBD 电路包含按钮、批次计数器、指示灯、页眉和 Web 服务器。"
+   },
+   "learn": {
+    "ru": [
+     "Собрать убедительную композицию HMI для промышленной линии: показания, шкалы, этапы, кнопки и журнал.",
+     "Связать кнопку «Пуск линии» со счётчиком замесов и лампой состояния.",
+     "Настроить общую веб-шапку и обновление панели через Веб-сервер.",
+     "Понимать границу примера: это демонстрационная панель, а не замкнутый контур управления печью."
+    ],
+    "en": [
+     "Build a convincing HMI composition for an industrial line: readings, gauges, stages, buttons and a journal.",
+     "Wire the line-start button to the batch counter and status lamp.",
+     "Set up the shared web header and panel refresh through the web server.",
+     "Understand the scope: this is a demonstration panel, not a closed-loop oven controller."
+    ],
+    "zh": [
+     "为工业产线搭建完整的 HMI 构图：读数、仪表、阶段、按钮和日志。",
+     "把启动按钮接到批次计数器和状态指示灯。",
+     "通过 Web 服务器配置公共页眉和面板刷新。",
+     "理解示例范围：这是演示面板，并非闭环炉温控制器。"
+    ]
+   },
+   "difficulty": "practice",
+   "relatedBlocks": [
+    "net.wifi",
+    "web.server",
+    "hmi.web_button",
+    "logic.ctu",
+    "hmi.web_display",
+    "hmi.web_indicator",
+    "hmi.web_header"
+   ],
+   "publication": "user",
+   "author": "Leon",
+   "project": "Хлебозавод · линия 2 · температура и давление",
+   "blocks_count": 7,
+   "screenshot": {
+    "exists": true,
+    "url": "images/user-examples/user-leon-bakery-panel/media/scheme.png?v=12a481c79352",
+    "source_path": "Projects/Leon/Хлебозавод · линия 2 · температура и давление/Скриншоты/Хлебозавод-·-линия-2-·-температура-и-давление-20261220-192506.png",
+    "sha256": "12a481c79352f4bc346c2d26845348c2ea0896902c8c429b373dc06bd1f280b8",
+    "bytes": 673164,
+    "width": 1920,
+    "height": 1140,
+    "mtime": "2026-12-20T19:25:06+10:00"
+   },
+   "blocks": [
+    {
+     "id": "net.wifi",
+     "name": {
+      "ru": "WiFi STA/AP",
+      "en": "WiFi STA/AP",
+      "zh": "WiFi STA/AP"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "web.server",
+     "name": {
+      "ru": "Веб-сервер",
+      "en": "Web server",
+      "zh": "网页服务器"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "hmi.web_button",
+     "name": {
+      "ru": "Веб-кнопка",
+      "en": "Web button",
+      "zh": "网页按钮"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "logic.ctu",
+     "name": {
+      "ru": "Счётчик вверх CTU",
+      "en": "Счётчик вверх CTU",
+      "zh": "Счётчик вверх CTU"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "hmi.web_display",
+     "name": {
+      "ru": "Веб-табло",
+      "en": "Web display",
+      "zh": "网页显示屏"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "hmi.web_indicator",
+     "name": {
+      "ru": "Веб-индикатор",
+      "en": "Web indicator",
+      "zh": "网页指示灯"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "hmi.web_header",
+     "name": {
+      "ru": "Веб-шапка",
+      "en": "Веб-шапка",
+      "zh": "Веб-шапка"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    }
+   ],
+   "unresolved_blocks": [],
+   "blocks_source": "project/scheme.json blocks[].passport",
+   "source_path": "Projects/Leon/Хлебозавод · линия 2 · температура и давление/scheme.json",
+   "source_exists": true,
+   "source_files": [
+    "Projects/Leon/Хлебозавод · линия 2 · температура и давление/scheme.json",
+    "Projects/Leon/Хлебозавод · линия 2 · температура и давление/settings.json",
+    "Projects/Leon/Хлебозавод · линия 2 · температура и давление/panel.json",
+    "Projects/Leon/Хлебозавод · линия 2 · температура и давление/Скриншоты/Хлебозавод-·-линия-2-·-температура-и-давление-20261220-192506.png"
+   ],
+   "source_sha256": {
+    "Projects/Leon/Хлебозавод · линия 2 · температура и давление/scheme.json": "8e3884a5881bf73c2ddff6b69a0207dec3e130613f3d34af645804c2c1b76381",
+    "Projects/Leon/Хлебозавод · линия 2 · температура и давление/settings.json": "3e03cf3a560b8769ab3797c99f8ebfde0b1e60facb9c24b652e0d75f950a0810",
+    "Projects/Leon/Хлебозавод · линия 2 · температура и давление/panel.json": "ac452390e09d0d169327c84f172bd8329b1c8423a105e13af43a4c3cc193eb44",
+    "Projects/Leon/Хлебозавод · линия 2 · температура и давление/Скриншоты/Хлебозавод-·-линия-2-·-температура-и-давление-20261220-192506.png": "12a481c79352f4bc346c2d26845348c2ea0896902c8c429b373dc06bd1f280b8"
+   },
+   "source_mtime": "2026-12-20T19:25:06+10:00",
+   "source_program": "SiaPLC-FBD-Mini",
+   "source_version": "0.5.364",
+   "has_settings": true,
+   "has_panel": true,
+   "verification": {
+    "kind": "compile_only",
+    "result": "success",
+    "app": "SiaPLC-FBD-Mini",
+    "version": "0.5.364",
+    "checked_at": "2026-12-20",
+    "note": "Собрано без прошивки. Панель показывает демонстрационные данные; реальный процесс не проверялся."
+   },
+   "learn_kind": "dict"
+  }
+ ]
+}

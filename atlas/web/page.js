@@ -107,7 +107,13 @@
           blockExamplesHint: "Сколько опубликованных проверенных примеров используют этот блок.",
           widgetExamplesHint: "Сколько опубликованных примеров используют FBD-блок, привязанный к этому виджету (поле widget в паспорте блока).",
           noExamples: "Опубликованных проверенных примеров для этого блока пока нет.",
-          back: "← Все примеры", blocksTitle: "Блоки в схеме", difficulty: "Сложность",
+          back: "← Все примеры", backUserExamples: "← Примеры Пользователей", userAuthor: "Пользователь",
+          userExamplesLead: "Отобранные проекты пользователей FBD. Это живые папки авторов, а не учебные заготовки.",
+          userExamplesShortNote: "Кураторская подборка реальных проектов пользователей. Проверка — компиляция без прошивки.",
+          userUniqueBlocks: "Типов блоков",
+          userVerification: "Проверка", userVerifiedCompile: "компиляция без прошивки",
+          userNotHardwareTested: "Работа на реальной плате и оборудовании не проверялась.",
+          blocksTitle: "Блоки в схеме", difficulty: "Сложность",
           learn: "Чему учит", description: "Описание", examplesEmpty: "Опубликованных примеров пока нет: импортёр не выдумывает схемы.",
           examplesSearch: "Поиск примеров: тема, блок, id…", examplesSearchHelp: "Ищем одновременно по названию, описанию, чему учит пример, сложности, id и названиям FBD-блоков. Несколько слов — все должны встретиться.", examplesReset: "Очистить поиск",
           sourceNote: "Источник примера — канонический каталог FBD; связи взяты из blocks[].passport.",
@@ -145,7 +151,13 @@
           blockExamplesHint: "How many published, verified examples use this block.",
           widgetExamplesHint: "How many published examples use an FBD block linked to this widget through the widget field of the block passport.",
           noExamples: "No published verified examples for this block yet.",
-          back: "← All examples", blocksTitle: "Blocks in the scheme", difficulty: "Difficulty",
+          back: "← All examples", backUserExamples: "← User Examples", userAuthor: "User",
+          userExamplesLead: "Curated FBD user projects from the authors' real folders, not teaching templates.",
+          userExamplesShortNote: "A curated selection of real user projects. Verification: compile only, no flashing.",
+          userUniqueBlocks: "Block types",
+          userVerification: "Verification", userVerifiedCompile: "compile only, no flashing",
+          userNotHardwareTested: "Operation on real hardware was not tested.",
+          blocksTitle: "Blocks in the scheme", difficulty: "Difficulty",
           learn: "What it teaches", description: "Description", examplesEmpty: "No published examples yet; the importer does not invent schemes.",
           examplesSearch: "Search examples: topic, block, id…", examplesSearchHelp: "Searches title, summary, what the example teaches, difficulty, id and FBD block names at once. With several words, all must match.", examplesReset: "Clear search",
           sourceNote: "Example source is the canonical FBD catalogue; links come from blocks[].passport.",
@@ -183,7 +195,13 @@
           blockExamplesHint: "有多少个已发布的已验证示例使用了该模块。",
           widgetExamplesHint: "有多少个已发布示例使用了通过模块护照 widget 字段关联到该控件的 FBD 模块。",
           noExamples: "该模块暂无已发布的已验证示例。",
-          back: "← 全部示例", blocksTitle: "电路图中的模块", difficulty: "难度",
+          back: "← 全部示例", backUserExamples: "← 用户示例", userAuthor: "用户",
+          userExamplesLead: "精选的 FBD 用户项目，来自作者的真实文件夹，而不是教学模板。",
+          userExamplesShortNote: "精选的真实用户项目；验证范围为仅编译、未烧录。",
+          userUniqueBlocks: "模块种类",
+          userVerification: "验证", userVerifiedCompile: "仅编译，未烧录",
+          userNotHardwareTested: "未在真实硬件上测试。",
+          blocksTitle: "电路图中的模块", difficulty: "难度",
           learn: "学习要点", description: "描述", examplesEmpty: "暂无已发布示例；导入器不会虚构电路图。",
           examplesSearch: "搜索示例：主题、模块、id…", examplesSearchHelp: "同时按标题、说明、学习要点、难度、id 和 FBD 模块名称搜索；多个词需全部匹配。", examplesReset: "清除搜索",
           sourceNote: "示例来自 FBD 标准目录；关联来自 blocks[].passport。",
@@ -1182,7 +1200,10 @@
     sideBox.hidden = true;
     setSearch("");
     var items = data.items || [];
-    var match = location.pathname.match(/\/examples\/([^/]+)\/?$/);
+    var users = data.kind === "user-examples";
+    var rootPath = users ? "/user-examples" : "/examples";
+    var pathRe = users ? /\/user-examples\/([^/]+)\/?$/ : /\/examples\/([^/]+)\/?$/;
+    var match = location.pathname.match(pathRe);
     var slug = "";
     try { slug = match ? decodeURIComponent(match[1]) : ""; } catch (e) {}
     var current = null;
@@ -1202,15 +1223,29 @@
         }
         return '<span class="chip muted">' + esc(name) + " <code>" + esc(block.id) + "</code></span>";
       }).join("");
-      content.innerHTML = '<p><a class="back-link" href="' + BASE + '/examples">' + esc(lt("back")) + "</a></p>" +
-        '<article class="example-detail"><p class="eyebrow">' + esc(lt("difficulty")) + ": " + esc(current.difficulty || "—") +
-        " · v" + esc(current.contentVersion || "") + "</p><h1>" + esc(t(current.title)) + "</h1>" +
+      var verification = "";
+      var v = current.verification || {};
+      if (users && v.kind === "compile_only") {
+        var checked = [v.app, v.version, v.checked_at].filter(Boolean).join(" · ");
+        verification = '<p class="source-note"><b>' + esc(lt("userVerification")) + ':</b> ' +
+          esc(lt("userVerifiedCompile")) + (checked ? " · " + esc(checked) : "") +
+          ". " + esc(lt("userNotHardwareTested")) + "</p>";
+      }
+      var origin = users
+        ? '<p class="source-note">' + esc(lt("userExamplesLead")) + " <code>" + esc(current.source_path || "") + "</code></p>"
+        : '<p class="source-note">' + esc(lt("sourceNote")) + " <code>" + esc(current.source_path || "") +
+          "</code> · sha256 " + esc(((current.source_sha256 || {})["example.json"] || "").slice(0, 16)) + "…</p>";
+      content.innerHTML = '<p><a class="back-link" href="' + BASE + rootPath + '">' +
+        esc(lt(users ? "backUserExamples" : "back")) + "</a></p>" +
+        '<article class="example-detail"><p class="eyebrow">' +
+        (users ? esc(lt("userAuthor")) + ": " + esc(current.author || "—") : esc(lt("difficulty")) + ": " + esc(current.difficulty || "—") +
+        " · v" + esc(current.contentVersion || "")) + "</p><h1>" + esc(t(current.title)) + "</h1>" +
         '<p class="lead">' + esc(t(current.summary)) + "</p>" +
         exampleShot +
+        verification +
         '<h2>' + esc(lt("blocksTitle")) + '</h2><div class="chips">' + blockHtml + "</div>" +
         (lines ? '<h2>' + esc(lt("learn")) + "</h2><ul class=\"learn-list\">" + lines + "</ul>" : "") +
-        '<p class="source-note">' + esc(lt("sourceNote")) + " <code>" + esc(current.source_path || "") +
-        "</code> · sha256 " + esc(((current.source_sha256 || {})["example.json"] || "").slice(0, 16)) + "…</p></article>";
+        origin + "</article>";
       return;
     }
 
@@ -1242,10 +1277,13 @@
         var thumb = ex.screenshot && ex.screenshot.exists && ex.screenshot.url
           ? '<div class="example-thumb"><img loading="lazy" src="' + BASE + "/" + esc(ex.screenshot.url) + '" alt="' + esc(t(ex.title)) + '"></div>'
           : "";
-        return '<a class="example-card" href="' + BASE + "/examples/" + encodeURIComponent(ex.slug) + '">' +
-          thumb + '<p class="eyebrow">' + esc(lt("difficulty")) + ": " + esc(ex.difficulty || "—") + "</p><h3>" +
+        var eyebrow = users
+          ? esc(lt("userAuthor")) + ": " + esc(ex.author || "—")
+          : esc(lt("difficulty")) + ": " + esc(ex.difficulty || "—");
+        return '<a class="example-card" href="' + BASE + rootPath + "/" + encodeURIComponent(ex.slug) + '">' +
+          thumb + '<p class="eyebrow">' + eyebrow + "</p><h3>" +
           esc(t(ex.title)) + "</h3><p>" + esc(t(ex.summary)) + "</p>" +
-          '<p class="badges"><span class="tag">' + count + " " + esc(lt("blocksTitle")) + "</span>" +
+          '<p class="badges"><span class="tag">' + (users ? esc(lt("userUniqueBlocks")) + ": " + count : count + " " + esc(lt("blocksTitle"))) + "</span>" +
           "</p></a>";
       }).join("");
       var sideList = document.getElementById("sideList");
@@ -1266,7 +1304,7 @@
       content.innerHTML = "<h1>" + esc(t(data.meta.title)) + "</h1>" +
         '<p class="lead">' + esc(t(data.meta.desc)) + "</p>" +
         '<p class="empty">' + (query ? esc(lt("found")) + ": " + shown.length + " · " + items.length :
-          items.length + " · " + esc(lt("sourceNote"))) + "</p>" +
+          items.length + " · " + esc(lt(users ? "userExamplesShortNote" : "sourceNote"))) + "</p>" +
         (shown.length ? '<div class="examples-grid">' + cards + "</div>" :
           '<p class="empty examples-empty-state">' + esc(lt("helpSearchEmpty")) + "</p>");
     }
@@ -1319,6 +1357,7 @@
     else if (kind === "standards") renderStandards(page);
     else if (kind === "libraries") renderLibraries(page);
     else if (kind === "examples") renderExamples(page);
+    else if (kind === "user-examples") renderExamples(page);
     else content.innerHTML = "<h1>Атлас</h1><p class=\"lead\">Раздел не найден.</p>";
   }
 
@@ -1363,6 +1402,7 @@
     else if (page.kind === "blocks") renderBlocks(page);
     else if (page.kind === "widgets") renderWidgets(page);
     else if (page.kind === "examples") renderExamples(page);
+    else if (page.kind === "user-examples") renderExamples(page);
   });
 
   var saved = "";

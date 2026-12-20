@@ -569,6 +569,10 @@ public static class WebServer
         };
         if (pageId.Length == 0 && (path == "/examples" || path.StartsWith("/examples/", StringComparison.Ordinal)))
             pageId = "examples";
+        // Отдельная витрина реальных работ пользователей. Она не смешивается с
+        // каноническими обучающими примерами и не получает ссылки на User_DEMO.
+        if (pageId.Length == 0 && (path == "/user-examples" || path.StartsWith("/user-examples/", StringComparison.Ordinal)))
+            pageId = "user-examples";
         // Страница сущности — обычный документ с постоянным URL, без модальных окон.
         if (pageId.Length == 0 && path.StartsWith("/blocks/", StringComparison.Ordinal))
             pageId = "blocks";

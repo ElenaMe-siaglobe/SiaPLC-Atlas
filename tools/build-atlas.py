@@ -42,8 +42,12 @@ HELP = os.path.join(PROJECT, "content", "help.json")
 HELP_IMAGES = os.path.join(PROJECT, "content", "images")
 LIBS = os.path.join(FBD, "libs")
 EXAMPLES = os.path.join(FBD, "Projects", "USER-STANDART-Projects", "examples")
+# Примеры пользователей — только явно отобранные куратором реальные проекты.
+# Это не автоматическое сканирование всех папок: User_DEMO и тестовые дубли
+# никогда не попадают в публичный список.
+USER_EXAMPLES_SOURCE = os.path.join(PROJECT, "content", "user-examples.json")
 
-VERSION = "3.0.0"
+VERSION = "3.1.0"
 LICENSE = ("MIT License · Copyright (c) 2026 Elena Me · SiaPLC-AiStudio (SiaGlobe, SiaPLC) · "
            "Source: https://siaplc.ru")
 BUILT_AT = datetime.now().astimezone().isoformat(timespec="seconds")
@@ -1142,6 +1146,156 @@ def build_examples(blocks_doc):
     return {"meta": meta_doc, "kind": "examples", "items": items}, known, source_files
 
 
+def build_user_examples(blocks_doc):
+    """Отобранные проекты из Projects/<пользователь>/<проект>.
+
+    Схема и settings.json читаются из живой папки пользователя. Кураторский
+    content/user-examples.json задаёт только текст, автора и точный скриншот.
+    User_DEMO здесь запрещён: хорошие работы должны лежать у реального
+    пользователя. Компиляция проверяется отдельно в FBD; здесь фиксируется
+    заявленный результат и хеши исходных файлов.
+    """
+    known = {}
+    for group in blocks_doc.get("groups") or []:
+        for item in group.get("items") or []:
+            known[item["id"]] = item
+    for item in blocks_doc.get("visuals") or []:
+        known[item["id"]] = item
+    if not os.path.isfile(USER_EXAMPLES_SOURCE):
+        problem("User examples: нет content/user-examples.json")
+        return {"meta": {"id": "user-examples", "title": t("Примеры пользователей", "User examples", "用户示例"),
+                         "desc": t("Кураторские примеры пользователей.", "Curated user examples.", "精选用户示例。"),
+                         "built_at": BUILT_AT, "freshness": "snapshot", "count": 0}, "kind": "user-examples", "items": []}, []
+    try:
+        source = load_json(USER_EXAMPLES_SOURCE)
+    except (ValueError, OSError) as error:
+        problem(f"User examples: битый content/user-examples.json: {error}")
+        return {"meta": {"id": "user-examples", "title": t("Примеры пользователей", "User examples", "用户示例"),
+                         "desc": t("Кураторские примеры пользователей.", "Curated user examples.", "精选用户示例。"),
+                         "built_at": BUILT_AT, "freshness": "snapshot", "count": 0}, "kind": "user-examples", "items": []}, []
+    projects_dir = os.path.join(FBD, "Projects")
+    items = []
+    source_files = []
+    seen = set()
+    for entry in source.get("items") or []:
+        slug = str(entry.get("slug") or "").strip()
+        user = str(entry.get("user") or "").strip()
+        project = str(entry.get("project") or "").strip()
+        if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", slug) or slug in seen:
+            problem(f"User examples: недопустимый или повторный slug: {slug!r}")
+            continue
+        seen.add(slug)
+        if (not user or not project or user == "User_DEMO" or any(x in user for x in ("/", "\\", ".."))
+                or any(x in project for x in ("/", "\\", ".."))):
+            problem(f"User examples: {slug}: автор или проект недопустимы (User_DEMO запрещён)")
+            continue
+        folder = os.path.join(projects_dir, user, project)
+        scheme_path = os.path.join(folder, "scheme.json")
+        settings_path = os.path.join(folder, "settings.json")
+        panel_path = os.path.join(folder, "panel.json")
+        if not os.path.isfile(scheme_path):
+            problem(f"User examples: {slug}: нет {rel(scheme_path, FBD)}")
+            continue
+        try:
+            scheme = load_json(scheme_path)
+            settings = load_json(settings_path) if os.path.isfile(settings_path) else None
+        except (ValueError, OSError) as error:
+            problem(f"User examples: {slug}: битый исходник: {error}")
+            continue
+        block_ids = collect_block_ids(scheme)
+        if not block_ids:
+            problem(f"User examples: {slug}: в схеме нет blocks[].passport")
+            continue
+        unknown = [bid for bid in block_ids if bid not in known and bid not in VISUAL_ONLY]
+        if unknown:
+            DIAG["warnings"].append(f"User examples: {slug}: неизвестные passport id: {', '.join(unknown)}")
+        shot_rel = str(entry.get("screenshot") or "").replace("\\", "/").strip()
+        shot_parts = shot_rel.split("/") if shot_rel else []
+        if (not shot_rel or shot_rel.startswith("/") or ".." in shot_parts or "." in shot_parts or "" in shot_parts
+                or not shot_rel.lower().endswith(".png")):
+            problem(f"User examples: {slug}: screenshot должен быть относительным путём к PNG внутри проекта")
+            continue
+        shot_path = os.path.abspath(os.path.join(folder, *shot_parts))
+        if not shot_path.startswith(os.path.abspath(folder) + os.sep) or not os.path.isfile(shot_path):
+            problem(f"User examples: {slug}: скриншот не найден внутри проекта: {shot_rel}")
+            continue
+        screen_info, screen_error = inspect_png(shot_path)
+        if screen_info is None:
+            problem(f"User examples: {slug}: скриншот не открывается: {screen_error}")
+            continue
+        files = [(scheme_path, FBD)]
+        if settings is not None:
+            files.append((settings_path, FBD))
+        if os.path.isfile(panel_path):
+            files.append((panel_path, FBD))
+        files.append((shot_path, FBD))
+        source_files.extend(files)
+        target = os.path.join(IMAGES, "user-examples", slug, "media", "scheme.png")
+        os.makedirs(os.path.dirname(target), exist_ok=True)
+        shutil.copyfile(shot_path, target)
+        screen_sha = sha256_of(shot_path)
+        screenshot = {
+            "exists": True,
+            "url": f"images/user-examples/{slug}/media/scheme.png?v={screen_sha[:12]}",
+            "source_path": rel(shot_path, FBD),
+            "sha256": screen_sha, "bytes": os.path.getsize(shot_path),
+            "width": screen_info["width"], "height": screen_info["height"],
+            "mtime": mtime_of(shot_path),
+        }
+        item = {
+            "schema": "siaplc/atlas/user-example/1",
+            "id": slug,
+            "slug": slug,
+            "contentVersion": "1.0.0",
+            "title": entry.get("title") or {"ru": slug, "en": slug, "zh": slug},
+            "summary": entry.get("summary") or {"ru": "", "en": "", "zh": ""},
+            "learn": entry.get("learn") or {},
+            "difficulty": entry.get("difficulty") or "practice",
+            "relatedBlocks": block_ids,
+            "publication": "user",
+            "author": user,
+            "project": project,
+            "blocks_count": len(block_ids),
+            "screenshot": screenshot,
+            "blocks": [{"id": bid, "name": known[bid]["name"] if bid in known else VISUAL_ONLY.get(bid, {"ru": bid, "en": bid, "zh": bid}),
+                        "known": bid in known, "passport_exists": bid in known,
+                        "visual_only": bool((known.get(bid) or {}).get("visual_only", False)) or (bid in VISUAL_ONLY and bid not in known)}
+                       for bid in block_ids],
+            "unresolved_blocks": unknown,
+            "blocks_source": "project/scheme.json blocks[].passport",
+            "source_path": rel(scheme_path, FBD),
+            "source_exists": True,
+            "source_files": [rel(path, FBD) for path, _ in files],
+            "source_sha256": {rel(path, FBD): sha256_of(path) for path, _ in files},
+            "source_mtime": max(mtime_of(path) for path, _ in files),
+            "source_program": "SiaPLC-FBD-Mini",
+            "source_version": FBD_VERSION,
+            "has_settings": settings is not None,
+            "has_panel": os.path.isfile(panel_path),
+            "verification": entry.get("verification") or {},
+            "learn_kind": type(entry.get("learn")).__name__,
+        }
+        items.append(item)
+    latest = max([os.path.getmtime(path) for path, _ in source_files], default=0)
+    meta_doc = {
+        "id": "user-examples",
+        "title": t("Примеры пользователей", "User examples", "用户示例"),
+        "desc": t("Отобранные работы пользователей SiaPLC-FBD-Mini. Схема и скриншот взяты из папки пользователя; указано, что именно проверено.",
+                  "Curated works by SiaPLC-FBD-Mini users. Scheme and screenshot come from the user's folder; the verification scope is stated explicitly.",
+                  "精选的 SiaPLC-FBD-Mini 用户作品。电路图和截图取自用户文件夹，并明确说明验证范围。"),
+        "built_at": BUILT_AT,
+        "updated_at": datetime.fromtimestamp(latest).astimezone().isoformat(timespec="seconds") if latest else "",
+        "source_path": "SiaPLC-FBD-Mini/Projects",
+        "source_program": "SiaPLC-FBD-Mini", "source_version": FBD_VERSION, "source_exists": True,
+        "source_files": len(source_files), "source_fingerprint": fingerprint(source_files) if source_files else "",
+        "freshness": "snapshot", "count": len(items),
+        "authors": sorted({item["author"] for item in items}),
+        "unresolved_block_links": sum(len(ex["unresolved_blocks"]) for ex in items),
+        "excluded": ["User_DEMO: служебный каталог не включается в публичную витрину"],
+    }
+    return {"meta": meta_doc, "kind": "user-examples", "items": items}, source_files
+
+
 # ── Навигация, главная, версия ────────────────────────────────────────────
 
 def build_sections(counts):
@@ -1158,6 +1312,7 @@ def build_sections(counts):
             {"id": "visual", "path": "/visual", "count": counts.get("visual", 0), "title": t("Визуал", "Visual", "视觉"), "desc": t("Только для плаката: декоративные элементы схемы оборудования, не рабочие блоки.", "Poster only: decorative hardware-scheme elements, not functional blocks.", "仅用于海报：设备示意图的装饰元素，不是工作模块。")},
             {"id": "widgets", "path": "/widgets", "count": counts.get("widgets", 0), "title": t("Виджеты", "Widgets", "组件"), "desc": t("Живой каталог виджетов HMI.", "Live HMI widget catalogue.", "实时 HMI 组件目录。")},
             {"id": "examples", "path": "/examples", "count": counts.get("examples", 0), "title": t("Примеры", "Examples", "示例"), "desc": t("Проверенные схемы и связи с блоками.", "Validated schemes and block links.", "已验证电路图及模块关联。")},
+            {"id": "user-examples", "path": "/user-examples", "count": counts.get("user-examples", 0), "title": t("Примеры Пользователей", "User Examples", "用户示例"), "desc": t("Отобранные проекты пользователей FBD: от учебного разреза часов до домофона и панели HMI.", "Curated FBD user projects: from an ordinary-block clock study to an intercom and an HMI panel.", "精选 FBD 用户项目：从普通模块时钟教学到门禁对讲和 HMI 面板。")},
             {"id": "help", "path": "/help", "count": counts.get("help", 0), "title": t("Руководство", "Manual", "手册"), "desc": t("Две программы — один проект: FBD и HMI, от первой схемы до панели и прошивки.", "Two programs, one project: FBD and HMI, from the first scheme to the panel and firmware.", "两个程序，一个项目：从第一张 FBD 电路图到 HMI 面板和固件。")},
         ],
      }
@@ -1212,6 +1367,10 @@ def build_home(sections, counts, examples_doc, showcase):
          "text": t("Опубликованные схемы FBD, связи «где применяется» и обратные ссылки на паспорта.",
                    "Published FBD schemes, usage links and backlinks to passports.",
                    "已发布的 FBD 电路图、用途关联和护照反向链接。")},
+        {"section": "user-examples", "title": t("Примеры Пользователей", "User Examples", "用户示例"),
+         "text": t("Проекты пользователей FBD из их рабочих папок: домофон, часы, MAX7219, CAN, панель HMI и учебный стенд.",
+                   "FBD user projects from their working folders: intercom, clocks, MAX7219, CAN, an HMI panel and a study stand.",
+                   "来自用户工作文件夹的 FBD 项目：门禁对讲、时钟、MAX7219、CAN、HMI 面板和教学展示。")},
         {"section": "libraries", "title": t("Библиотеки", "Libraries", "库"),
          "text": t("Шаблоны кода из Codegen/Templates и внешние библиотеки PlatformIO.",
                    "Code templates from Codegen/Templates and external PlatformIO libraries.",
@@ -1324,6 +1483,7 @@ def main():
     standards = build_standards()
     help_doc = build_help()
     examples, _known, _example_files = build_examples(blocks)
+    user_examples, _user_example_files = build_user_examples(blocks)
     visual = build_visual_document(blocks)
     showcase = build_showcase()
 
@@ -1336,6 +1496,7 @@ def main():
         "libraries": libraries["meta"]["count"],
         "standards": standards["meta"]["count"],
         "examples": examples["meta"]["count"],
+        "user-examples": user_examples["meta"]["count"],
     }
     sections = build_sections(counts)
     sections["languages"] = I18N["languages"]
@@ -1420,7 +1581,7 @@ def main():
 
     documents = {"sections": sections, "home": home, "blocks": blocks, "visual": visual, "help": help_doc,
                  "widgets": widgets, "standards": standards, "libraries": libraries,
-                 "examples": examples, "diagnostics": diagnostics}
+                 "examples": examples, "user-examples": user_examples, "diagnostics": diagnostics}
     for name, document in documents.items():
         path = os.path.join(DATA, name + ".json")
         with open(path, "w", encoding="utf-8", newline="\n") as fh:

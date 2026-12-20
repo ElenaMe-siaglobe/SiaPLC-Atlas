@@ -1,0 +1,321 @@
+{
+  "schema": "siaplc/atlas/user-examples-source/1",
+  "note": "Кураторский список примеров пользователей. Источник схем и скриншотов — рабочие папки Projects\\<user>\\<project> в SiaPLC-FBD-Mini. User_DEMO в публичный список не входит. Проверка здесь — компиляция без прошивки, не испытание на реальном оборудовании.",
+  "items": [
+    {
+      "slug": "user-elena-intercom",
+      "user": "ElenaMe",
+      "project": "Проект Домофон",
+      "title": {
+        "ru": "Домофон с RFID и веб-панелью",
+        "en": "Access intercom with RFID and web panel",
+        "zh": "带 RFID 和网页面板的门禁对讲"
+      },
+      "summary": {
+        "ru": "Большой проект ElenaMe: считыватель RC522, клавиатура, журнал событий, вызов, линии, реле замка и собственная панель HMI. 39 блоков и 21 виджет панели.",
+        "en": "A large ElenaMe project: RC522 reader, keypad, event log, call handling, lines, lock relay and its own HMI panel. 39 blocks and 21 panel widgets.",
+        "zh": "ElenaMe 的大型项目：RC522 读卡器、键盘、事件日志、呼叫、线路、门锁继电器和专用 HMI 面板。共 39 个模块、21 个面板控件。"
+      },
+      "learn": {
+        "ru": [
+          "Совместить RFID-считыватель RC522, клавиатуру и события вызова в одном проекте.",
+          "Хранить ключи и вести журнал событий, управлять задержкой отпирания.",
+          "Свести несколько источников сигнала через логику и MUX к реле замка.",
+          "Показать состояние домофона и управление на панели HMI."
+        ],
+        "en": [
+          "Combine an RC522 RFID reader, keypad and call events in one project.",
+          "Store keys, keep an event log and control the unlock delay.",
+          "Route several signal sources through logic and multiplexers to the lock relay.",
+          "Show intercom state and controls on the HMI panel."
+        ],
+        "zh": [
+          "在同一项目中组合 RC522 读卡器、键盘和呼叫事件。",
+          "保存密钥、记录事件日志并控制开锁延时。",
+          "通过逻辑与多路选择器把多个信号源接到门锁继电器。",
+          "在 HMI 面板上显示门禁状态和控制项。"
+        ]
+      },
+      "difficulty": "project",
+      "screenshot": "Скриншоты/Проект-Домофон-20261220-192407.png",
+      "verification": {
+        "kind": "compile_only",
+        "result": "success",
+        "app": "SiaPLC-FBD-Mini",
+        "version": "0.5.364",
+        "checked_at": "2026-12-20",
+        "note": "Собрано без прошивки. Работа на реальной плате и оборудовании не проверялась."
+      }
+    },
+    {
+      "slug": "user-elena-max7219-clock",
+      "user": "ElenaMe",
+      "project": "Демо MAX7219",
+      "title": {
+        "ru": "MAX7219: часы на матрице 64×8",
+        "en": "MAX7219: clock on a 64×8 matrix",
+        "zh": "MAX7219：64×8 点阵时钟"
+      },
+      "summary": {
+        "ru": "Рабочий пример часов ElenaMe: точное время по NTP, разбор часов и минут, цифры для матрицы MAX7219 64×8 и веб-панель с яркостью и состоянием сети.",
+        "en": "A working ElenaMe clock example: NTP time, hour and minute extraction, digits for a MAX7219 64×8 matrix and a web panel with brightness and network status.",
+        "zh": "ElenaMe 的可运行时钟示例：NTP 时间、时和分的拆分、MAX7219 64×8 点阵数字，以及带亮度和网络状态的网页面板。"
+      },
+      "learn": {
+        "ru": [
+          "Получить точное время по NTP и разобрать epoch на часы, минуты и секунды.",
+          "Сформировать строку для матрицы MAX7219 64×8 через logic.clock_face.",
+          "Управлять яркостью и заголовком из панели HMI.",
+          "Наблюдать Wi-Fi, NTP и встроенный RGB-светодиод в одном проекте."
+        ],
+        "en": [
+          "Read exact NTP time and split epoch into hours, minutes and seconds.",
+          "Build a string for the MAX7219 64×8 matrix with logic.clock_face.",
+          "Control brightness and the title from the HMI panel.",
+          "Observe Wi-Fi, NTP and the built-in RGB LED in one project."
+        ],
+        "zh": [
+          "通过 NTP 获取准确时间并把 epoch 拆分为时、分、秒。",
+          "用 logic.clock_face 生成 MAX7219 64×8 点阵字符串。",
+          "在 HMI 面板中控制亮度和标题。",
+          "在同一项目中观察 Wi-Fi、NTP 和板载 RGB LED。"
+        ]
+      },
+      "difficulty": "project",
+      "screenshot": "Скриншоты/Демо-MAX7219-20261220-192417.png",
+      "verification": {
+        "kind": "compile_only",
+        "result": "success",
+        "app": "SiaPLC-FBD-Mini",
+        "version": "0.5.364",
+        "checked_at": "2026-12-20",
+        "note": "Собрано без прошивки. Работа на реальной плате и оборудовании не проверялась."
+      }
+    },
+    {
+      "slug": "user-elena-can-example",
+      "user": "ElenaMe",
+      "project": "CAN Пример — передатчик и приёмник",
+      "title": {
+        "ru": "CAN: передатчик и приёмник ID 256",
+        "en": "CAN: transmitter and receiver, ID 256",
+        "zh": "CAN：ID 256 发送器与接收器"
+      },
+      "summary": {
+        "ru": "Учебная схема обмена по CAN: мигалка раз в секунду, уставки float и bool, отправка кадра ID 256 и приём на втором узле. Обе стороны обмена показаны рядом.",
+        "en": "A teaching scheme for CAN exchange: a one-second blink, float and bool setpoints, transmission of frame ID 256 and reception on a second node. Both sides are shown side by side.",
+        "zh": "CAN 通信教学电路图：每秒闪烁、float 和 bool 设定值、发送 ID 256 帧并在第二个节点接收；两侧并排展示。"
+      },
+      "learn": {
+        "ru": [
+          "Упаковать float, bool и текст в CAN-кадр со стандартным ID 256.",
+          "Настроить скорость 500 кбит/с и фильтр приёма по ID.",
+          "Преобразовать принятое число в строку для экрана.",
+          "Помнить о двух платах, CAN-трансиверах, общем проводе и терминаторах 120 Ом."
+        ],
+        "en": [
+          "Pack float, bool and text into a CAN frame with standard ID 256.",
+          "Configure 500 kbit/s and receive filtering by ID.",
+          "Convert a received number to a string for display.",
+          "Remember the two boards, CAN transceivers, common wire and 120 ohm terminators."
+        ],
+        "zh": [
+          "将 float、bool 和文本打包进标准 ID 256 的 CAN 帧。",
+          "配置 500 kbit/s 通信速率并按 ID 过滤接收。",
+          "把接收到的数值转换为屏幕字符串。",
+          "注意需要两块板、CAN 收发器、共线和 120 欧终端电阻。"
+        ]
+      },
+      "difficulty": "practice",
+      "screenshot": "Скриншоты/CAN-Пример-—-передатчик-и-приёмник-20261220-192427.png",
+      "verification": {
+        "kind": "compile_only",
+        "result": "success",
+        "app": "SiaPLC-FBD-Mini",
+        "version": "0.5.364",
+        "checked_at": "2026-12-20",
+        "note": "Собрано без прошивки. Работа CAN-шины на реальном оборудовании не проверялась."
+      }
+    },
+    {
+      "slug": "user-sergey-korobeinikov-ws2812-clock",
+      "user": "Сергей Коробейников",
+      "project": "А - Сергей Коробейников — Часы с прокруткой цифр WS2812",
+      "title": {
+        "ru": "Часы с прокруткой цифр на WS2812B 48×8",
+        "en": "Scrolling-digit clock on WS2812B 48×8",
+        "zh": "WS2812B 48×8 滚动数字时钟"
+      },
+      "summary": {
+        "ru": "Проект Сергея: оригинальная идея FLProg-часов собрана в SiaPLC из 16 блоков. NTP и DS3231 дают точное время, матрица 48×8 показывает часы и дату, меняющаяся цифра плавно выезжает снизу вверх. Есть панель HMI и девять виджетов.",
+        "en": "Sergey's project: the original FLProg clock idea is assembled in SiaPLC from 16 blocks. NTP and DS3231 provide exact time, the 48×8 matrix shows time and date, and a changed digit smoothly scrolls upward. It includes an HMI panel with nine widgets.",
+        "zh": "Sergey 的项目：用 16 个模块在 SiaPLC 中重建 FLProg 时钟创意。NTP 和 DS3231 提供准确时间，48×8 点阵显示时间和日期，变化的数字会平滑向上滚动。包含带九个控件的 HMI 面板。"
+      },
+      "learn": {
+        "ru": [
+          "Соединить Wi-Fi, NTP и DS3231 в канал точного времени.",
+          "Получить из времени часы, минуты, секунды и дату для матрицы.",
+          "Настроить яркость и вывод бегущих цифр на матрицу WS2812B 48×8.",
+          "Наблюдать на HMI состояние NTP/RTC, Wi-Fi и текущую строку матрицы."
+        ],
+        "en": [
+          "Combine Wi-Fi, NTP and DS3231 into an accurate time source.",
+          "Derive clock hours, minutes, seconds and date for the matrix.",
+          "Set brightness and output scrolling digits to the WS2812B 48×8 matrix.",
+          "Observe NTP/RTC state, Wi-Fi and the current matrix string on the HMI."
+        ],
+        "zh": [
+          "把 Wi-Fi、NTP 和 DS3231 组合成精确时间源。",
+          "从时间取得供点阵使用的时、分、秒和日期。",
+          "设置亮度并在 WS2812B 48×8 矩阵上输出滚动数字。",
+          "在 HMI 上观察 NTP/RTC 状态、Wi-Fi 和当前点阵字符串。"
+        ]
+      },
+      "difficulty": "project",
+      "screenshot": "Скриншоты/А---Сергей-Коробейников-—-Часы-с-прокруткой-цифр-WS2812-20261220-192437.png",
+      "verification": {
+        "kind": "compile_only",
+        "result": "success",
+        "app": "SiaPLC-FBD-Mini",
+        "version": "0.5.364",
+        "checked_at": "2026-12-20",
+        "note": "Собрано без прошивки. Работа на реальной плате, матрице и RTC не проверялась."
+      }
+    },
+    {
+      "slug": "user-sergey-korobeinikov-fbd-clock",
+      "user": "Сергей Коробейников",
+      "project": "Б - Сергей Коробейников — Часы из обычных FBD-блоков",
+      "title": {
+        "ru": "Часы из обычных FBD-блоков — учебный разрез",
+        "en": "A clock built from ordinary FBD blocks — inside view",
+        "zh": "由普通 FBD 模块搭成的时钟——内部解析"
+      },
+      "summary": {
+        "ru": "Тот же блок часов, показанный изнутри на 30 обычных логических кубиках. Слева — ход, время и получение цифры, справа — прокрутка цифры. Только логика: без матрицы, DS3231, Wi-Fi, NTP и HMI.",
+        "en": "The same clock block shown from inside with 30 ordinary logic blocks. On the left are timing, time and digit extraction; on the right is digit scrolling. Logic only: no matrix, DS3231, Wi-Fi, NTP or HMI.",
+        "zh": "用 30 个普通逻辑模块展示同一时钟模块的内部：左侧是节拍、时间和数字提取，右侧是数字滚动。只有逻辑，不含点阵、DS3231、Wi-Fi、NTP 和 HMI。"
+      },
+      "learn": {
+        "ru": [
+          "Получить часы, минуты и секунды из секундного счётчика через DIV и MOD.",
+          "Выделить десятки и единицы цифры и обнаружить её изменение.",
+          "Запустить фазу 0…8 по SR-триггеру и кадровому импульсу 50 мс.",
+          "Вычислить смещения старой и новой цифры: 9 − фаза и 8 − фаза."
+        ],
+        "en": [
+          "Derive hours, minutes and seconds from a seconds counter with DIV and MOD.",
+          "Extract the tens and ones of a digit and detect that it changed.",
+          "Run phase 0…8 from an SR latch and a 50 ms frame pulse.",
+          "Compute old and new digit offsets: 9 minus phase and 8 minus phase."
+        ],
+        "zh": [
+          "用 DIV 和 MOD 从秒计数器取得时、分、秒。",
+          "提取数字的十位和个位并检测其变化。",
+          "通过 SR 锁存器和 50 毫秒帧脉冲运行 0…8 相位。",
+          "计算旧数字和新数字的位移：9 减相位、8 减相位。"
+        ]
+      },
+      "difficulty": "practice",
+      "screenshot": "Скриншоты/Б---Сергей-Коробейников-—-Часы-из-обычных-FBD-блоков-20261220-192447.png",
+      "verification": {
+        "kind": "compile_only",
+        "result": "success",
+        "app": "SiaPLC-FBD-Mini",
+        "version": "0.5.364",
+        "checked_at": "2026-12-20",
+        "note": "Собрано без прошивки. Учебная логическая модель, не вывод на физическую матрицу."
+      }
+    },
+    {
+      "slug": "user-sergey-plc-anatomy",
+      "user": "Sergey",
+      "project": "PLC-Hardware-Anatomy-Demo",
+      "title": {
+        "ru": "Анатомия ПЛК: клеммы, опторазвязка и каскады",
+        "en": "PLC anatomy: terminals, isolation and cascades",
+        "zh": "PLC 结构剖析：端子、光电隔离与信号链路"
+      },
+      "summary": {
+        "ru": "Учебный визуальный стенд Sergey: NTC и дискретные входы, клеммные колодки, оптоизоляция, нормирующий аналоговый каскад, транзисторный и релейный выходы, SSR, вентилятор, нагреватель и RS-485.",
+        "en": "Sergey's educational visual stand: NTC and discrete inputs, terminal blocks, opto-isolation, an analog conditioning cascade, transistor and relay outputs, SSR, fan, heater and RS-485.",
+        "zh": "Sergey 的教学视觉展示：NTC 和离散输入、接线端子、光电隔离、模拟量调理链路、晶体管和继电器输出、SSR、风扇、加热器及 RS-485。"
+      },
+      "learn": {
+        "ru": [
+          "Проследить путь аналогового сигнала от NTC через клеммы и AI-каскад.",
+          "Отличить дискретный вход с опторазвязкой от аналогового измерительного канала.",
+          "Сравнить транзисторный выход для SSR, электромеханическое реле и интерфейс RS-485.",
+          "Понять, что это визуальная схема оборудования, а не готовая программа управления процессом."
+        ],
+        "en": [
+          "Trace an analog signal from the NTC through terminals and the AI cascade.",
+          "Distinguish an opto-isolated discrete input from an analog measurement channel.",
+          "Compare a transistor output for an SSR, an electromechanical relay and the RS-485 interface.",
+          "Understand that this is a visual hardware scheme, not a finished process-control program."
+        ],
+        "zh": [
+          "沿着 NTC 信号经过端子和 AI 调理链路的方向观察。",
+          "区分带光电隔离的离散输入与模拟量测量通道。",
+          "比较用于 SSR 的晶体管输出、电磁继电器和 RS-485 接口。",
+          "理解这是设备视觉示意图，不是完整的工艺控制程序。"
+        ]
+      },
+      "difficulty": "basic",
+      "screenshot": "Скриншоты/PLC-Hardware-Anatomy-Demo-20261220-192456.png",
+      "verification": {
+        "kind": "compile_only",
+        "result": "success",
+        "app": "SiaPLC-FBD-Mini",
+        "version": "0.5.364",
+        "checked_at": "2026-12-20",
+        "note": "Собрано без прошивки. Учебный визуальный стенд; реальное оборудование не проверялось."
+      }
+    },
+    {
+      "slug": "user-leon-bakery-panel",
+      "user": "Leon",
+      "project": "Хлебозавод · линия 2 · температура и давление",
+      "title": {
+        "ru": "Хлебозавод · линия 2: панель-витрина HMI",
+        "en": "Bakery line 2: HMI showcase panel",
+        "zh": "面包厂二号线：HMI 展示面板"
+      },
+      "summary": {
+        "ru": "Панель-витрина оператора Leon с 16 HMI-виджетами: температура печи, давление пара, влажность, этапы замеса, кнопки ПУСК/СТОП, индикаторы и журнал смены. В FBD-схеме — кнопка, счётчик замесов, лампа, шапка и веб-сервер.",
+        "en": "Leon's operator showcase panel with 16 HMI widgets: oven temperature, steam pressure, humidity, mixing stages, START/STOP buttons, indicators and a shift journal. The FBD scheme contains a button, batch counter, lamp, header and web server.",
+        "zh": "Leon 的 HMI 展示面板，含 16 个控件：炉温、蒸汽压力、湿度、搅拌阶段、启动/停止按钮、指示灯和班次日志。FBD 电路包含按钮、批次计数器、指示灯、页眉和 Web 服务器。"
+      },
+      "learn": {
+        "ru": [
+          "Собрать убедительную композицию HMI для промышленной линии: показания, шкалы, этапы, кнопки и журнал.",
+          "Связать кнопку «Пуск линии» со счётчиком замесов и лампой состояния.",
+          "Настроить общую веб-шапку и обновление панели через Веб-сервер.",
+          "Понимать границу примера: это демонстрационная панель, а не замкнутый контур управления печью."
+        ],
+        "en": [
+          "Build a convincing HMI composition for an industrial line: readings, gauges, stages, buttons and a journal.",
+          "Wire the line-start button to the batch counter and status lamp.",
+          "Set up the shared web header and panel refresh through the web server.",
+          "Understand the scope: this is a demonstration panel, not a closed-loop oven controller."
+        ],
+        "zh": [
+          "为工业产线搭建完整的 HMI 构图：读数、仪表、阶段、按钮和日志。",
+          "把启动按钮接到批次计数器和状态指示灯。",
+          "通过 Web 服务器配置公共页眉和面板刷新。",
+          "理解示例范围：这是演示面板，并非闭环炉温控制器。"
+        ]
+      },
+      "difficulty": "practice",
+      "screenshot": "Скриншоты/Хлебозавод-·-линия-2-·-температура-и-давление-20261220-192506.png",
+      "verification": {
+        "kind": "compile_only",
+        "result": "success",
+        "app": "SiaPLC-FBD-Mini",
+        "version": "0.5.364",
+        "checked_at": "2026-12-20",
+        "note": "Собрано без прошивки. Панель показывает демонстрационные данные; реальный процесс не проверялся."
+      }
+    }
+  ]
+}

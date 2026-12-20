@@ -11,15 +11,15 @@
    "en": "The live FBD and HMI catalogue contents. These are standard files, not Atlas copies.",
    "zh": "FBD 与 HMI 实时目录的组成，是标准文件而不是图集副本。"
   },
-  "built_at": "2026-12-20T12:46:37+10:00",
+  "built_at": "2026-12-20T19:29:17+10:00",
   "updated_at": "",
   "source_path": "SiaPLC-FBD-Mini/Standards + SiaPLC-HMI-Mini/Standards",
   "source_program": "SiaPLC-FBD-Mini",
-  "source_version": "0.5.355",
+  "source_version": "0.5.364",
   "source_exists": true,
   "freshness": "snapshot",
-  "version": "FBD 0.5.355 · HMI 0.1.64",
-  "count": 1020
+  "version": "FBD 0.5.364 · HMI 0.1.66",
+  "count": 1022
  },
  "kind": "standards",
  "numbered": {
@@ -29,7 +29,7 @@
   {
    "id": "passports",
    "title": "Паспорта",
-   "count": 198,
+   "count": 199,
    "purpose": {
     "ru": "Что делает блок: порты, параметры, кодогенерация.",
     "en": "Что делает блок: порты, параметры, кодогенерация.",
@@ -39,7 +39,7 @@
   {
    "id": "templates",
    "title": "Шаблоны кода",
-   "count": 161,
+   "count": 162,
    "purpose": {
     "ru": "Реальные .tpl из Codegen/Templates.",
     "en": "Реальные .tpl из Codegen/Templates.",
