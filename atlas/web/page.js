@@ -22,6 +22,8 @@
   var content = document.getElementById("content");
   var layout = document.getElementById("layout");
   var searchBox = document.getElementById("search");
+  var searchWrap = document.getElementById("searchWrap");
+  var searchGo = document.getElementById("searchGo");
   var metaBox = document.getElementById("meta");
   var themeBox = document.getElementById("themeSelect");
   var serverTheme = window.__ATLAS_THEME || "";
@@ -123,7 +125,7 @@
           replacedBy: "Чем заменить", widgetsAll: "Все виджеты",
           helpSearch: "Поиск по руководству: Wi-Fi, key, прошивка…", sources: "источники",
           helpSearchEmpty: "Ничего не найдено. Попробуйте другое слово или откройте главу слева.",
-          themeChoice: "Тема оформления" },
+          themeChoice: "Тема оформления", searchAction: "Искать в атласе" },
     en: { all: "All", search: "Search: name, purpose, id…", inputs: "Inputs", outputs: "Outputs",
           terminals: "Terminals", passport: "passport", found: "Found", more: "Open →", chapters: "chapters",
           files: "files", templates: "Code templates", external: "External libraries",
@@ -157,7 +159,7 @@
           replacedBy: "Replace with", widgetsAll: "All widgets",
           helpSearch: "Search the manual: Wi-Fi, key, flashing…", sources: "sources",
           helpSearchEmpty: "Nothing found. Try another word or open a chapter on the left.",
-          themeChoice: "Appearance theme" },
+          themeChoice: "Appearance theme", searchAction: "Search the atlas" },
     zh: { all: "全部", search: "搜索：名称、用途、ID…", inputs: "输入", outputs: "输出",
           terminals: "端子", passport: "护照", found: "找到", more: "打开 →", chapters: "章",
           files: "个文件", templates: "代码模板", external: "外部库",
@@ -191,7 +193,7 @@
           replacedBy: "替代模块", widgetsAll: "全部组件",
           helpSearch: "搜索手册：Wi-Fi、key、烧录…", sources: "来源",
           helpSearchEmpty: "没有找到。请尝试其他词，或在左侧打开章节。",
-          themeChoice: "外观主题" }
+          themeChoice: "外观主题", searchAction: "在图集中搜索" }
   };
 
   function lt(key) {
@@ -299,6 +301,7 @@
       // переходе в другой раздел с другим placeholder.
       var sectionChanged = searchBox.hidden || searchBox.placeholder !== placeholder;
       searchBox.hidden = false;
+      if (searchWrap) searchWrap.hidden = false;
       searchBox.placeholder = placeholder;
       if (sectionChanged) {
         searchBox.value = "";
@@ -306,6 +309,7 @@
       }
     } else {
       searchBox.hidden = true;
+      if (searchWrap) searchWrap.hidden = true;
     }
   }
 
@@ -1172,6 +1176,10 @@
       themeBox.title = lt("themeChoice");
       themeBox.setAttribute("aria-label", lt("themeChoice"));
     }
+    if (searchGo) {
+      searchGo.title = lt("searchAction") + " · Ctrl+F";
+      searchGo.setAttribute("aria-label", lt("searchAction"));
+    }
     renderFooter();
     renderFreshness();
     document.documentElement.lang = lang;
@@ -1199,6 +1207,21 @@
     else if (kind === "examples") renderExamples(page);
     else content.innerHTML = "<h1>Атлас</h1><p class=\"lead\">Раздел не найден.</p>";
   }
+
+  if (searchGo) {
+    searchGo.addEventListener("click", function () {
+      searchBox.focus();
+      searchBox.select();
+    });
+  }
+
+  document.addEventListener("keydown", function (event) {
+    if (!(event.ctrlKey || event.metaKey) || event.altKey || searchBox.hidden) return;
+    if (event.code !== "KeyF" && String(event.key || "").toLowerCase() !== "f") return;
+    event.preventDefault();
+    searchBox.focus();
+    searchBox.select();
+  });
 
   searchBox.addEventListener("input", function (event) {
     searchBox.value = String(event.target.value || "");

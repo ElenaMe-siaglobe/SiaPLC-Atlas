@@ -118,11 +118,31 @@ html, body {
 
 .tools { position: absolute; right: 20px; top: 12px; display: flex; gap: 10px; align-items: center; }
 
+.search-wrap { position: relative; display: flex; align-items: center; }
+.search-wrap[hidden] { display: none; }
+.search-go {
+  position: absolute;
+  left: 7px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 31px;
+  height: 31px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.search-go:hover, .search-go:focus-visible { color: var(--blue); background: var(--accent-soft); outline: none; }
+
 #search {
   width: min(38vw, 360px);
   font: inherit;
   font-size: max(13px, calc(var(--fs) * .68));
-  padding: 8px 14px;
+  padding: 8px 14px 8px 43px;
   border: 1px solid var(--line);
   border-radius: 999px;
   outline: none;

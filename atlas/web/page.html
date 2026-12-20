@@ -27,7 +27,12 @@
   <nav class="nav" id="nav"></nav>
 
   <div class="tools">
-    <input id="search" type="search" placeholder="Поиск…" autocomplete="off" hidden>
+    <div class="search-wrap" id="searchWrap" hidden>
+      <button id="searchGo" class="search-go" type="button" aria-label="Искать в атласе" title="Искать в атласе · Ctrl+F">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.4 15.4 21 21"></path></svg>
+      </button>
+      <input id="search" type="search" placeholder="Поиск…" autocomplete="off" hidden>
+    </div>
     <select id="themeSelect" class="theme-select" autocomplete="off" aria-label="Тема оформления" title="Тема оформления">{{THEME_OPTIONS}}</select>
     <div class="langs" id="langs" role="group" aria-label="Язык"></div>
   </div>
