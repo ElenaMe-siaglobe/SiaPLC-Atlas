@@ -1,0 +1,1630 @@
+{
+  "schema": "siaplc/atlas/manual/2",
+  "version": "2026.12.20-1",
+  "updated": "20.12.2026",
+  "title": {
+    "ru": "Руководство SiaPLC",
+    "en": "SiaPLC Manual",
+    "zh": "SiaPLC 手册"
+  },
+  "subtitle": {
+    "ru": "Две программы — один проект: от первой схемы до панели оператора и прошивки",
+    "en": "Two programs, one project: from the first diagram to the operator panel and firmware",
+    "zh": "两个程序，一个项目：从第一张功能块图到操作面板和固件"
+  },
+  "sections": [
+    {
+      "id": "start",
+      "title": {
+        "ru": "Главное: две программы в одном проекте",
+        "en": "The essentials: two programs in one project",
+        "zh": "要点：同一个项目中的两个程序"
+      },
+      "text": {
+        "ru": [
+          "Здесь начинается знакомство с SiaPLC. Комплекс состоит из двух самостоятельных программ, которые работают с одним проектом: SiaPLC-FBD-Mini собирает логику контроллера, а SiaPLC-HMI-Mini рисует экран оператора.",
+          "Сначала разберитесь, кто за что отвечает, затем пройдите четыре шага: схема, экран, проверка на стенде, прошивка. Опыт в программировании не обязателен: блоки и виджеты выбираются мышью, а технические слова по ходу объясняются."
+        ],
+        "en": [
+          "Start here to get to know SiaPLC. The suite consists of two independent programs that work with one project: SiaPLC-FBD-Mini builds the controller logic, and SiaPLC-HMI-Mini designs the operator screen.",
+          "First see which program does what, then follow four steps: diagram, screen, bench check, firmware. No programming experience is required: blocks and widgets are placed with the mouse, and technical terms are explained as they appear."
+        ],
+        "zh": [
+          "从认识 SiaPLC 开始。这套工具由两个各自独立、但共同使用一个项目的程序组成：SiaPLC-FBD-Mini 搭建控制器逻辑，SiaPLC-HMI-Mini 绘制操作员画面。",
+          "先弄清楚哪个程序负责什么，再走完四个步骤：功能块图、画面、台架检查、固件。不需要编程基础：功能块和控件都用鼠标放置，遇到的技术术语会随时解释。"
+        ]
+      },
+      "children": [
+        {
+          "id": "start-two",
+          "title": {
+            "ru": "Две программы — один проект",
+            "en": "Two programs, one project",
+            "zh": "两个程序，一个项目"
+          },
+          "text": {
+            "ru": [
+              "• SiaPLC-FBD-Mini — рабочее место инженера. Здесь собирают схему из функциональных блоков: датчик, сравнение, таймер, реле. Схема наглядна, её можно проверить на виртуальном стенде и превратить в прошивку контроллера.",
+              "• SiaPLC-HMI-Mini — рабочее место того, кто делает экран для оператора. Это не приложение к схеме, а равноправная программа со своим холстом, палитрой виджетов и свойствами. В ней собирают крупные приборы, кнопки, индикаторы, журналы и страницы.",
+              "Обе программы смотрят в одну папку проекта. Логику хранит scheme.json, внешний вид экрана — panel.json; рядом лежит и operator.json. Поэтому один и тот же экран открывается на планшете, телефоне и на странице платы в браузере.",
+              "Без HMI схема может работать сама по себе. Без схемы панель останется картинкой без данных. Сила комплекса в паре: схема считает и управляет, панель показывает и позволяет нажимать."
+            ],
+            "en": [
+              "• SiaPLC-FBD-Mini is the engineer's workplace. Here you assemble a diagram of function blocks: a sensor, a comparison, a timer, a relay. The diagram is visual, can be tested on a virtual bench and turned into controller firmware.",
+              "• SiaPLC-HMI-Mini is the workplace of the person who builds the operator screen. It is not an add-on to the diagram but an equal program with its own canvas, widget palette and properties. In it you arrange large instruments, buttons, indicators, logs and pages.",
+              "Both programs look into the same project folder. Logic lives in scheme.json, the screen layout in panel.json; operator.json sits next to them. That is why the same screen opens on a tablet, a phone and the board's page in a browser.",
+              "Without HMI, a diagram can work on its own. Without the diagram, a panel stays a picture with no data. The pair is the point: the diagram measures and controls, the panel shows and lets people press buttons."
+            ],
+            "zh": [
+              "• SiaPLC-FBD-Mini 是工程师的工作台。在这里用功能块拼出逻辑图：传感器、比较、定时器、继电器。图直观易懂，可以在虚拟台架上检查，再转换成控制器固件。",
+              "• SiaPLC-HMI-Mini 是制作操作员画面的人的工作台。它不是功能块图的附属品，而是拥有独立画布、控件面板和属性的对等程序。在它里面布置大号仪表、按钮、指示灯、日志和多个页面。",
+              "两个程序指向同一个项目文件夹。逻辑保存在 scheme.json，画面布局保存在 panel.json，旁边还有 operator.json。因此同一个画面可以在平板、手机和浏览器中开发板页面上打开。",
+              "没有 HMI，功能块图也能独立工作；没有功能块图，面板就只是一张没有数据的图片。两者的价值在于配合：图负责计算和控制，面板负责显示并接收按键。"
+            ]
+          }
+        },
+        {
+          "id": "start-flow",
+          "title": {
+            "ru": "Как всё работает: четыре шага",
+            "en": "How it works: four steps",
+            "zh": "工作原理：四个步骤"
+          },
+          "text": {
+            "ru": [
+              "1. Схема FBD. В SiaPLC-FBD-Mini ставите блоки, соединяете провода и задаёте параметры: что измерять, при каком пороге включать реле, сколько ждать.",
+              "2. Экран HMI. В SiaPLC-HMI-Mini собираете панель из виджетов и связываете их с веб-кубиками схемы общим ключом key. Оператор видит температуру и нажимает «Пуск» на том же экране.",
+              "3. Проверка на стенде. Виртуальный стенд подставляет значения вместо датчиков, а живой монитор и Serial-монитор помогают увидеть работу настоящей платы. Это этап, где ошибки дешевле всего найти.",
+              "4. Прошивка платы. Программа собирает код и через выбранный COM-порт загружает его в контроллер. После этого плата работает самостоятельно, без компьютера.",
+              "Порядок именно такой: сначала логика, потом экран, потом проверка, и только затем запись в железо. Можно возвращаться назад и повторять шаги сколько нужно."
+            ],
+            "en": [
+              "1. FBD diagram. In SiaPLC-FBD-Mini you place blocks, draw wires and set parameters: what to measure, at what threshold to switch a relay, how long to wait.",
+              "2. HMI screen. In SiaPLC-HMI-Mini you assemble a panel from widgets and link them to the diagram's web cubes with a common key. The operator sees the temperature and presses Start on that same screen.",
+              "3. Bench check. The virtual bench substitutes values for sensors, while the live monitor and Serial monitor let you watch a real board at work. This is the stage where mistakes are cheapest to find.",
+              "4. Flashing the board. The program builds the code and uploads it to the controller through the selected COM port. After that the board runs on its own, without a computer.",
+              "That is the order: logic first, then the screen, then testing, and only then writing to hardware. You can go back and repeat any step as often as you like."
+            ],
+            "zh": [
+              "1. FBD 功能块图。在 SiaPLC-FBD-Mini 中放置功能块、连接导线并设置参数：测什么、达到哪个阈值时吸合继电器、等待多久。",
+              "2. HMI 画面。在 SiaPLC-HMI-Mini 中用控件拼出面板，并通过共同的 key 键把它们与功能块图中的 Web 功能块关联起来。操作员在同一个画面上看到温度并按下“启动”。",
+              "3. 台架检查。虚拟台架用模拟值代替传感器，实时监视器和 Serial 监视器则帮助你观察真实开发板的运行。这是发现错误成本最低的阶段。",
+              "4. 烧录开发板。程序生成代码，并通过选定的 COM 端口把它写入控制器。之后开发板无需电脑即可独立运行。",
+              "顺序就是这样：先逻辑，再画面，然后检查，最后才写入硬件。任何一步都可以随时返回重做。"
+            ]
+          }
+        },
+        {
+          "id": "start-need",
+          "title": {
+            "ru": "Что понадобится",
+            "en": "What you will need",
+            "zh": "需要准备什么"
+          },
+          "text": {
+            "ru": [
+              "• Компьютер с Windows 10 или 11 и свободным местом на диске для сборщика, библиотек и прошивки.",
+              "• Плата ESP32-S3 (например, ESP32-S3-DevKitC-1) и USB-кабель, который передаёт данные, а не только заряжает аккумулятор.",
+              "• Wi-Fi 2,4 ГГц — если хотите открывать экран в браузере телефона, планшета или компьютера. Для первых опытов хватит одной платы и кнопки; датчики и реле подключайте по своей схеме.",
+              "• PlatformIO — сборщик прошивок. Программа умеет поставить его сама, но первая установка занимает время и может потребовать интернет или готовый комплект установки.",
+              "Контроллер SiaPLC-16MR-HMI есть в каталоге как имитируемое устройство для схем и обучения. Прошивка собирается под цель ESP32-S3; подробности и ограничения — в главе о сборке."
+            ],
+            "en": [
+              "• A computer with Windows 10 or 11 and free disk space for the builder, libraries and firmware.",
+              "• An ESP32-S3 board (for example, ESP32-S3-DevKitC-1) and a USB cable that transfers data, not just charges a battery.",
+              "• 2.4 GHz Wi-Fi if you want to open the screen in a phone, tablet or computer browser. For your first experiments one board and a button are enough; connect sensors and relays according to your own diagram.",
+              "• PlatformIO, the firmware builder. The program can install it for you, but the first installation takes time and may need the internet or a ready-made installation kit.",
+              "The SiaPLC-16MR-HMI controller is listed in the catalogue as a simulated device for diagrams and learning. Firmware is built for the ESP32-S3 target; see the build chapter for details and limitations."
+            ],
+            "zh": [
+              "• 一台 Windows 10 或 11 电脑，并为构建工具、库和固件预留磁盘空间。",
+              "• 一块 ESP32-S3 开发板（例如 ESP32-S3-DevKitC-1），以及一根能传输数据而不仅是充电的 USB 线。",
+              "• 2.4 GHz Wi-Fi（如果想在手机、平板或电脑浏览器中打开画面）。第一次试验有一块开发板和一个按钮就够了；传感器和继电器按自己的图连接。",
+              "• PlatformIO 固件构建工具。程序可以自动安装它，但第一次安装需要时间，并且可能需要联网或现成的离线安装包。",
+              "控制器 SiaPLC-16MR-HMI 在目录中是一个用于绘图和学习的仿真设备。固件针对 ESP32-S3 目标构建；详情和限制见“构建与烧录”一章。"
+            ]
+          }
+        },
+        {
+          "id": "start-first",
+          "title": {
+            "ru": "Первый запуск за десять минут",
+            "en": "First launch in ten minutes",
+            "zh": "十分钟完成第一次启动"
+          },
+          "text": {
+            "ru": [
+              "1. Запустите SiaPLC-FBD-Mini. Нажмите «Проекты», выберите готовый пример, например WiFi-NTC, и нажмите «Открыть». Схема не изменится, пока вы сами не сохраните её.",
+              "2. Осмотрите холст. Кнопка «Вписать» (F4) покажет всю схему. Слева — палитра, справа — свойства выбранного блока. Неудачный шаг отменяется кнопкой ↶ или Ctrl+Z.",
+              "3. Проверьте логику на стенде: включите «▶ Симуляция» и подвигайте виртуальные датчики. Убедитесь, что лампа или реле реагируют как задумано. Если сборка просит подтвердить безопасность, прочитайте вопрос и подтвердите, что силовая нагрузка отключена.",
+              "4. Откройте экран: нажмите «Панель HMI» в SiaPLC-FBD-Mini — запустится SiaPLC-HMI-Mini с текущим проектом. Посмотрите готовые виджеты и, если нужно, откройте «Пульт» на компьютере до подключения железа.",
+              "5. Когда схема и экран готовы, выберите COM-порт и нажмите сборку. В журнале появятся строки компиляции, а в конце — результат. Если порт не выбран, прошивка только соберётся; залить её можно позже. Десять минут — ориентир, а не обещание: первая установка PlatformIO и загрузка библиотек занимают больше времени."
+            ],
+            "en": [
+              "1. Start SiaPLC-FBD-Mini. Click Projects, pick a ready example such as WiFi-NTC and click Open. The diagram will not change until you save it yourself.",
+              "2. Look around the canvas. Fit (F4) shows the whole diagram. The palette is on the left, the selected block's properties on the right. A bad move is undone with ↶ or Ctrl+Z.",
+              "3. Check the logic on the bench: switch on Simulation mode and move the virtual sensors. Make sure the lamp or relay reacts as intended. If the build asks you to confirm safety, read the question and confirm that the power load is disconnected.",
+              "4. Open the screen: click the HMI Panel button in SiaPLC-FBD-Mini, and SiaPLC-HMI-Mini starts with the current project. Look at the ready widgets and, if you like, open the Control Panel on the computer before connecting hardware.",
+              "5. When the diagram and screen are ready, select the COM port and click build. Compilation lines appear in the log, followed by the result. With no port selected, the firmware is only built and can be uploaded later. Ten minutes is a guide, not a promise: the first PlatformIO installation and library downloads take longer."
+            ],
+            "zh": [
+              "1. 启动 SiaPLC-FBD-Mini。点击“项目”，选择一个现成示例，例如 WiFi-NTC，然后点击“打开”。在你保存之前，图不会发生变化。",
+              "2. 熟悉画布。“适应窗口”(F4) 会显示整张图。左侧是功能块面板，右侧是选中功能块的属性。误操作可以用 ↶ 或 Ctrl+Z 撤销。",
+              "3. 在台架上检查逻辑：打开“▶ 仿真”，拖动虚拟传感器，确认指示灯或继电器按预期动作。如果构建过程要求确认安全，请阅读提示并确认动力负载已断开。",
+              "4. 打开画面：在 SiaPLC-FBD-Mini 中点击“HMI 面板”，SiaPLC-HMI-Mini 会带着当前项目启动。查看已有控件，如有需要，在连接硬件前先在电脑上打开“控制台”试试。",
+              "5. 图和画面都准备好后，选择 COM 端口并点击构建。日志中会出现编译信息，最后是结果。如果没有选择端口，固件只会被构建，可以稍后再上传。十分钟只是大致目标，不是保证：第一次安装 PlatformIO 和下载库需要更长时间。"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "canvas",
+      "title": {
+        "ru": "Схема на холсте (SiaPLC-FBD-Mini)",
+        "en": "Diagram on the canvas (SiaPLC-FBD-Mini)",
+        "zh": "画布上的功能块图（SiaPLC-FBD-Mini）"
+      },
+      "text": {
+        "ru": [
+          "Холст — это поле, на котором схема собирается из карточек-блоков и проводов. Здесь решается, что контроллер будет измерять, сравнивать и включать.",
+          "Начните с палитры и пары блоков. Не стремитесь сразу нарисовать большой проект: маленькая работающая схема учит быстрее, чем длинная и непонятная."
+        ],
+        "en": [
+          "The canvas is the field where a diagram is assembled from block cards and wires. Here you decide what the controller measures, compares and switches on.",
+          "Start with the palette and a couple of blocks. Do not try to draw a big project at once: a small working diagram teaches faster than a long confusing one."
+        ],
+        "zh": [
+          "画布是用功能块卡片和导线拼出功能块图的场地。控制器测量什么、比较什么、接通什么，都在这里决定。",
+          "从功能块面板和两三个功能块开始。不要一开始就画大项目：一张小而能工作的图，比一张又长又难懂的图更容易学会。"
+        ]
+      },
+      "children": [
+        {
+          "id": "canvas-grid",
+          "title": {
+            "ru": "Холст и сетка",
+            "en": "Canvas and grid",
+            "zh": "画布与网格"
+          },
+          "text": {
+            "ru": [
+              "Холст — большое поле в центре окна с разлинованной сеткой. По ней блоки встают ровно, как по клеточкам тетради. Масштаб меняется колесом мыши, а перетаскивание пустого места двигает всю схему.",
+              "Кнопка «Вписать» (F4) возвращает схему в окно целиком — выручает, если чертёж уехал за край. Размер клетки выбирается в «Доп. настройках»: 8, 12, 16, 24, 32 или 48 пикселей.",
+              "Привязка к сетке включает и выключает прилипание блоков к клеткам. Если она выключена, блок можно поставить свободно; Shift при перетаскивании удерживает привязку на один шаг.",
+              "Вид блока переключается в свойствах: «Текст» — обычная карточка с подписями, «Чип» — компактная карточка вида SR[1] или CTU[1]. Провода остаются на месте при смене вида."
+            ],
+            "en": [
+              "The canvas is the large field in the middle of the window, ruled with a grid. Blocks line up on it like on squared paper. Turn the mouse wheel to zoom; drag empty space to move the whole diagram.",
+              "Fit (F4) brings the whole diagram back into view, which helps when the drawing has drifted off the edge. The cell size is chosen in Additional settings: 8, 12, 16, 24, 32 or 48 pixels.",
+              "Snap to grid turns block snapping on and off. When it is off, a block can be placed freely; holding Shift while dragging snaps it to the grid for one step.",
+              "A block's view is switched in its properties: Text is a normal card with labels, Chip is a compact card such as SR[1] or CTU[1]. Wires stay in place when the view changes."
+            ],
+            "zh": [
+              "画布是窗口中央划有网格的大片区域。功能块像在方格本上一样整齐地排列。滚动鼠标滚轮可以缩放，拖动空白处可以平移整张图。",
+              "“适应窗口”(F4) 会把整张图重新放进视野，在图纸跑出边界时很有用。网格大小在“附加设置”中选择：8、12、16、24、32 或 48 像素。",
+              "“吸附到网格”开关控制功能块是否对齐格子。关闭后可以自由放置；拖动时按住 Shift 可临时按一个步长吸附。",
+              "功能块的显示样式在属性中切换：“文本”是带标注的普通卡片，“芯片”是形如 SR[1] 或 CTU[1] 的紧凑卡片。切换样式时导线保持不动。"
+            ]
+          }
+        },
+        {
+          "id": "canvas-palette",
+          "title": {
+            "ru": "Палитра блоков: десять групп",
+            "en": "Block palette: ten groups",
+            "zh": "功能块面板：十个分组"
+          },
+          "text": {
+            "ru": [
+              "Слева расположена палитра блоков. В каталоге на 20.12.2026 — 186 рабочих блоков, разложенных по десяти функциональным группам. Группа подсказывает задачу блока на объекте, а не технический префикс его имени:",
+              "• Входы (8): кнопки, энкодеры, аналоговый и дискретный входы.",
+              "• Датчики (9): температура, влажность, освещённость, давление, расстояние, RFID.",
+              "• Исполнители (18): реле, твёрдотельное реле, моторы, сервоприводы, нагрев, зуммер.",
+              "• Дисплеи и индикация (17): OLED и LCD, семисегментные индикаторы, лампы, светодиодные ленты.",
+              "• Сеть и интерфейсы связи (20): Wi-Fi, Modbus RTU, CAN, UART, HTTP-клиент.",
+              "• Таймеры и время (12): задержки TON, TOF, импульс TP, часы реального времени, NTP, расписания.",
+              "• Данные и память (19): массивы, строки, журнал событий, NVS, EEPROM, SD-карта, рецепты.",
+              "• Веб и HMI (12): Веб-сервер и веб-кубики hmi.web_*; устаревший web.dashboard показан как антипример.",
+              "• Питание и безопасность (7): блоки питания, предохранители, супервизор безопасности, элемент SiaPLC-16MR-HMI.",
+              "• Логика (64): И, ИЛИ, НЕ, сравнения, триггеры RS и SR, счётчики, таймерные функции, математика, строки, PID, рецепты.",
+              "Отдельно в каталоге есть 10 визуальных паспортов ui.* с пометкой «Только для плаката»: клеммы, разъёмы, экран, плата. Они помогают нарисовать устройство, но логику не выполняют, железом не управляют и код не генерируют. Не считайте их рабочими блоками.",
+              "Над списком есть поиск по названию, группе и подсказке: попробуйте «таймер», «GPIO» или «Wi-Fi». Кнопки сворачивания раскрывают или прячут все группы сразу. Числа блоков относятся к каталогу на 20.12.2026 и могут измениться после обновления."
+            ],
+            "en": [
+              "The block palette is on the left. In the catalogue of 20.12.2026 there are 186 working blocks arranged in ten functional groups. A group reflects the block's job on the plant floor, not a technical prefix in its name:",
+              "• Inputs (8): pushbuttons, encoders, analog and digital inputs.",
+              "• Sensors (9): temperature, humidity, light, pressure, distance, RFID.",
+              "• Actuators (18): relays, solid-state relays, motors, servos, heaters, buzzers.",
+              "• Displays and indication (17): OLED and LCD, seven-segment displays, lamps, LED strips.",
+              "• Network and communication interfaces (20): Wi-Fi, Modbus RTU, CAN, UART, HTTP client.",
+              "• Timers and time (12): TON and TOF delays, TP pulses, real-time clocks, NTP, schedules.",
+              "• Data and memory (19): arrays, strings, event log, NVS, EEPROM, SD card, recipes.",
+              "• Web and HMI (12): the web server and hmi.web_* web cubes; the outdated web.dashboard is shown as a counter-example.",
+              "• Power and safety (7): power supplies, fuses, safety supervisor, the SiaPLC-16MR-HMI element.",
+              "• Logic (64): AND, OR, NOT, comparisons, RS and SR flip-flops, counters, timer functions, math, strings, PID, recipes.",
+              "Separately there are 10 visual ui.* passports marked Poster only: terminals, connectors, a screen, a board. They help draw the equipment but perform no logic, drive no hardware and generate no code. Do not treat them as working blocks.",
+              "Above the list is a search across name, group and tip: try timer, GPIO or Wi-Fi. The collapse buttons show or hide all groups at once. The block counts refer to the catalogue of 20.12.2026 and may change after an update."
+            ],
+            "zh": [
+              "左侧是功能块面板。20.12.2026 的目录中有 186 个可工作功能块，分为十个功能分组。分组反映功能块在现场承担的任务，而不是名字里的技术前缀：",
+              "• 输入（8）：按钮、编码器、模拟量和开关量输入。",
+              "• 传感器（9）：温度、湿度、光照、压力、距离、RFID。",
+              "• 执行器（18）：继电器、固态继电器、电机、舵机、加热器、蜂鸣器。",
+              "• 显示与指示（17）：OLED 和 LCD、数码管、指示灯、LED 灯带。",
+              "• 网络与通信接口（20）：Wi-Fi、Modbus RTU、CAN、UART、HTTP 客户端。",
+              "• 定时器与时间（12）：TON、TOF 延时，TP 脉冲，实时时钟，NTP，时间表。",
+              "• 数据与存储（19）：数组、字符串、事件日志、NVS、EEPROM、SD 卡、配方。",
+              "• Web 与 HMI（12）：Web 服务器和 hmi.web_* Web 功能块；过时的 web.dashboard 作为反例显示。",
+              "• 电源与安全（7）：电源、保险丝、安全监控器、SiaPLC-16MR-HMI 元件。",
+              "• 逻辑（64）：与、或、非、比较、RS 和 SR 触发器、计数器、定时功能、数学、字符串、PID、配方。",
+              "目录中另有 10 个标为“仅用于海报”的 ui.* 视觉护照：接线端子、接插件、屏幕、电路板。它们帮助画出设备外观，但不执行逻辑、不控制硬件、不生成代码，不要把它们当作可工作功能块。",
+              "列表上方可按名称、分组和提示搜索，例如输入“定时器”“GPIO”或“Wi-Fi”。折叠按钮可一次展开或收起所有分组。功能块数量对应 20.12.2026 的目录，更新后可能变化。"
+            ]
+          }
+        },
+        {
+          "id": "canvas-add",
+          "title": {
+            "ru": "Как поставить и соединить блоки",
+            "en": "Placing and connecting blocks",
+            "zh": "如何放置和连接功能块"
+          },
+          "text": {
+            "ru": [
+              "Найдите блок в палитре и перетащите его на холст; двойной щелчок по названию ставит блок в центр.",
+              "Блок выглядит карточкой: название и назначение, входы слева, выходы справа. Двигайте карточку за заголовок. Если нужен компактный вид, переключите в свойствах «Вид блока: Текст / Чип» — провода останутся на месте.",
+              "Провод тяните от выхода справа ко входу другого блока: отпускайте кнопку мыши только на подходящем входе. Несовместимые типы программа соединить не даст, а занятый вход подсветит как ошибку.",
+              "Чтобы удалить выбранный блок или провод, нажмите Delete. Кнопка «Удалить блок» есть и в свойствах. Случайное действие отменяется кнопкой ↶ или Ctrl+Z; вернуть — кнопкой ↷ или Ctrl+Y / Ctrl+Shift+Z.",
+              "Один вход принимает только один провод. Если на одно действие должны влиять два условия, соедините их блоком И, ИЛИ или используйте отдельные входы блока. После правок проверьте схему подсказками и стендом."
+            ],
+            "en": [
+              "Find a block in the palette and drag it onto the canvas; double-clicking its name places the block in the centre.",
+              "A block looks like a card: name and purpose, inputs on the left, outputs on the right. Move the card by its title. For a compact view switch Block view: Text / Chip in the properties; wires stay where they are.",
+              "Drag a wire from an output on the right to an input of another block, and release the mouse button only over a compatible input. Incompatible types cannot be connected, and an occupied input is highlighted as an error.",
+              "To delete the selected block or wire, press Delete. The Delete block button is also available in the properties. A mistake is undone with ↶ or Ctrl+Z and restored with ↷ or Ctrl+Y / Ctrl+Shift+Z.",
+              "An input takes only one wire. If two conditions must affect one action, combine them with an AND or OR block, or use separate inputs of the block. After editing, check the diagram with hints and on the bench."
+            ],
+            "zh": [
+              "在面板中找到功能块并拖到画布上；双击名称会把功能块放到画布中央。",
+              "功能块呈卡片状：名称和用途，左边是输入，右边是输出。拖动标题可以移动卡片。需要紧凑显示时，在属性中切换“功能块外观：文本 / 芯片”，导线位置不会改变。",
+              "从右侧输出端拖出导线，连到另一个功能块的输入端，并且只在合适的输入端上松开鼠标。类型不兼容时程序不会连接，已占用的输入端会以错误高亮。",
+              "选中功能块或导线后按 Delete 可删除。属性中也有“删除功能块”按钮。误操作可用 ↶ 或 Ctrl+Z 撤销，用 ↷ 或 Ctrl+Y / Ctrl+Shift+Z 恢复。",
+              "一个输入端只能接一根导线。如果同一个动作要受两个条件影响，请用“与”“或”功能块合并条件，或使用功能块的不同输入端。修改后请结合提示和台架检查功能块图。"
+            ]
+          }
+        },
+        {
+          "id": "canvas-wires",
+          "title": {
+            "ru": "Провода и типы данных",
+            "en": "Wires and data types",
+            "zh": "导线与数据类型"
+          },
+          "text": {
+            "ru": [
+              "Провод передаёт значение от выхода блока к его входу. Тип данных — это вид значения, который понимает вход. Основные типы: bool — «да/нет» для кнопок, ламп и реле; integer — целое число, например номер шага; float, он же real, — число с дробной частью: температура, давление; string — текст. Встречаются и массивы — упорядоченные списки значений, например таблица рецептов.",
+              "Цвет провода подсказывает тип. Совместимые типы соединяются, несовместимые — нет; красный провод или красная подсветка означает проблему. Наведите мышь на провод или вход, чтобы прочитать подсказку.",
+              "В один вход идёт ровно один источник. Если значение нужно нескольким блокам, ведите провод от выхода к каждому подходящему входу. Если на один вход должны влиять разные события, используйте отдельные входы блока (next, hold, reset) или узел слияния.",
+              "Провод можно переложить, потянув за середину, и удалить клавишей Delete. После изменения схемы проверьте связи заново: программа проверяет типы и занятость входов ещё до сборки."
+            ],
+            "en": [
+              "A wire carries a value from a block's output to an input. A data type is the kind of value an input understands. The main types are bool — yes/no for buttons, lamps and relays; integer — a whole number such as a step number; float (also called real) — a number with a fractional part, such as temperature or pressure; and string — text. Arrays also occur: ordered lists of values, for example a recipe table.",
+              "The wire colour hints at the type. Compatible types connect, incompatible ones do not; a red wire or red highlight means a problem. Hover over a wire or input to read the hint.",
+              "An input has exactly one source. If several blocks need the same value, run a wire from the output to each suitable input. If different events must affect one input, use the block's separate inputs (next, hold, reset) or a merging block.",
+              "A wire can be rerouted by dragging its middle and deleted with Delete. After changing the diagram, check the connections again: types and occupied inputs are verified before the build."
+            ],
+            "zh": [
+              "导线把数值从功能块的输出端送到输入端。数据类型是输入端能够理解的值种类。主要类型有：bool——按钮、指示灯和继电器用的“是/否”；integer——整数，例如步骤号；float（也叫 real）——带小数的数，例如温度、压力；string——文本。还会遇到数组，即有序的值列表，例如配方表。",
+              "导线颜色提示数据类型。兼容的类型可以连接，不兼容的连不上；红色导线或红色高亮表示有问题。把鼠标停在导线或输入端上可查看提示。",
+              "一个输入端只能有一个来源。如果多个功能块都需要同一个值，就从输出端分别连到各个合适的输入端。如果不同事件要影响同一个输入端，请使用功能块的不同输入端（next、hold、reset）或合并节点。",
+              "按住导线中段可以重新布线，按 Delete 可以删除。修改功能块图后请重新检查连接：程序在构建前就会检查类型和输入端占用情况。"
+            ]
+          }
+        },
+        {
+          "id": "canvas-props",
+          "title": {
+            "ru": "Свойства блока и пины GPIO",
+            "en": "Block properties and GPIO pins",
+            "zh": "功能块属性与 GPIO 引脚"
+          },
+          "text": {
+            "ru": [
+              "Выделите блок — справа откроется панель свойств. Здесь задаются его параметры: номер вывода, время задержки, порог, адрес, цвет, подпись. Изменения сразу видны на карточке; поле с ошибкой подсвечивается и сопровождается подсказкой.",
+              "Поля-списки предлагают готовые варианты, числовые поля имеют допустимый диапазон и шаг. В новых сборках у чисел есть кнопки «+/−». Вводите значение из предложенного диапазона, иначе поле будет считаться недопустимым.",
+              "GPIO — это физический вывод микроконтроллера, к которому подключены датчик, реле или кнопка. Номер GPIO выбирают в параметрах аппаратного блока. Он должен совпадать с реальной распайкой и не конфликтовать с выводами других блоков.",
+              "У ESP32-S3 выводы работают с напряжением 3,3 В. Подавать 5 В на входной вывод нельзя — он может выйти из строя. Силовую нагрузку подключайте через реле, транзистор или драйвер, а не напрямую к выводу платы.",
+              "Не все выводы одинаково свободны: часть занята USB, флеш-памятью или встроенным светодиодом (например, GPIO48). Если сомневаетесь, сверьтесь с паспортом платы и выберите свободный вывод; панель свойств и предупреждения схемы помогут заметить конфликт."
+            ],
+            "en": [
+              "Select a block and the properties panel opens on the right. Here you set its parameters: pin number, delay time, threshold, address, colour, label. Changes appear on the card at once; an invalid field is highlighted and accompanied by a hint.",
+              "List fields offer ready-made choices, numeric fields have an allowed range and step. Recent builds add +/− buttons to numbers. Enter a value within the offered range, otherwise the field will be treated as invalid.",
+              "A GPIO is a physical microcontroller pin to which a sensor, relay or button is wired. The GPIO number is chosen in the hardware block's parameters. It must match the real wiring and must not clash with pins used by other blocks.",
+              "On the ESP32-S3 the pins operate at 3.3 V. Never apply 5 V to an input pin — it may be damaged. Switch a power load through a relay, transistor or driver, never directly from a board pin.",
+              "Not every pin is equally free: some are used by USB, flash memory or the built-in LED (GPIO48, for example). When in doubt, check the board passport and choose a free pin; the properties panel and diagram warnings help spot a conflict."
+            ],
+            "zh": [
+              "选中功能块后，右侧会打开属性面板。这里设置它的参数：引脚号、延时、阈值、地址、颜色、标签。修改会立即显示在卡片上；有错的字段会高亮并给出提示。",
+              "列表字段提供现成选项，数值字段有允许范围和步长。新版本的数值框带有“+/−”按钮。请输入范围内的值，否则字段会被视为无效。",
+              "GPIO 是微控制器的物理引脚，传感器、继电器或按钮就接在它上面。GPIO 编号在硬件功能块的参数中选择。它必须与实际接线一致，并且不能和其他功能块使用的引脚冲突。",
+              "ESP32-S3 的引脚工作在 3.3 V。绝对不要向输入引脚施加 5 V，否则可能损坏芯片。动力负载要通过继电器、晶体管或驱动器接通，不能直接接到开发板引脚上。",
+              "并非所有引脚都同样空闲：有些被 USB、闪存或板载指示灯占用（例如 GPIO48）。拿不准时请查阅开发板护照并选择空闲引脚；属性面板和功能块图警告会帮助发现冲突。"
+            ]
+          }
+        },
+        {
+          "id": "canvas-groups",
+          "title": {
+            "ru": "Группы, заметки и порядок выполнения",
+            "en": "Groups, notes and execution order",
+            "zh": "分组、便笺与执行顺序"
+          },
+          "text": {
+            "ru": [
+              "Несколько блоков можно выделить рамкой и собрать в группу — как папку на рабочем столе. Группа двигается целиком, а её название помогает быстро найти нужный участок схемы.",
+              "Заметка — жёлтая карточка с текстом. Пишите в неё человеческим языком: «нагрев», «авария», «полив по времени», «здесь ждём 10 секунд». Через неделю такая подпись сэкономит время.",
+              "Порядок выполнения задают соединения и сами блоки, а не расстояние между карточками. Комбинационная логика сразу отражает текущие входы; таймеры, счётчики и триггеры помнят состояние; импульсные блоки срабатывают по фронту. Не переставляйте блоки в надежде изменить логику — меняйте связи и параметры.",
+              "Там, где у блока несколько событийных входов (next, hold, reset), роль каждого входа определяет его название и описание в свойствах. Прочитайте подсказку паспорта, прежде чем соединять такой вход.",
+              "Хорошая схема читается слева направо и сверху вниз: слева входы и датчики, в середине логика, справа исполнители и индикация. Не бойтесь пустого места: лучше раздвинуть карточки, чем рисовать паутину из проводов."
+            ],
+            "en": [
+              "Several blocks can be selected with a frame and collected into a group, like a folder on the desktop. The group moves as a whole, and its name helps you find the right part of the diagram quickly.",
+              "A note is a yellow card with text. Write in plain words: heating, alarm, timed watering, wait 10 seconds here. In a week that label will save you time.",
+              "Execution order is defined by the connections and the blocks themselves, not by the distance between cards. Combinational logic reflects its current inputs at once; timers, counters and flip-flops remember state; edge blocks react to a transition. Do not rearrange blocks hoping to change the logic — change the connections and parameters.",
+              "Where a block has several event inputs (next, hold, reset), the role of each is defined by its name and description in the properties. Read the passport hint before wiring such an input.",
+              "A good diagram reads left to right and top to bottom: inputs and sensors on the left, logic in the middle, actuators and indication on the right. Do not fear empty space: spreading cards out is better than drawing a web of wires."
+            ],
+            "zh": [
+              "可以用框选多个功能块，把它们收进一个分组，就像桌面上的文件夹。分组整体移动，名称能帮助你快速找到图中的某一段。",
+              "便笺是一张带文字的黄色卡片。请用日常语言写：加热、报警、定时浇水、这里等待 10 秒。一周之后，这些标注会替你省下时间。",
+              "执行顺序由连接和功能块本身决定，而不是由卡片之间的距离决定。组合逻辑立即反映当前输入；定时器、计数器和触发器保存状态；脉冲功能块在边沿触发。不要指望靠挪动功能块来改变逻辑——要改连接和参数。",
+              "当功能块有多个事件输入端（next、hold、reset）时，每个输入端的作用由名称和属性中的说明决定。连接这类输入端之前，请先阅读护照中的提示。",
+              "好的图按从左到右、从上到下的方向阅读：左边是输入和传感器，中间是逻辑，右边是执行器和指示。不要怕留白：把卡片拉开，总比画出一团导线网好。"
+            ]
+          }
+        },
+        {
+          "id": "canvas-errors",
+          "title": {
+            "ru": "Ошибки схемы и подсказки",
+            "en": "Diagram errors and hints",
+            "zh": "功能块图错误与提示"
+          },
+          "text": {
+            "ru": [
+              "Программа старается сказать об ошибке до сборки. В нижней полосе появляется предупреждение, а журнал хранит подробности. Нажмите на предупреждение или откройте «Лог», чтобы прочитать, что именно поправить.",
+              "• «Блоки наложились» — две карточки стоят друг на друге. Прошивку это обычно не ломает, но схему невозможно читать: раздвиньте блоки.",
+              "• «Провод не соединён» — конец висит в воздухе. Соедините его или удалите провод. Красный провод означает несовместимый тип или занятый вход; подсказка при наведении объяснит причину.",
+              "• Красная рамка блока — не хватает обязательного параметра или есть конфликт входов. Проверьте свойства выделенного блока: числовое поле может быть вне диапазона или не попадать в шаг.",
+              "• Ошибка сборки — красная строка в колонке «СБОРКА» журнала. Скопируйте текст ошибки и проверьте библиотеки, COM-порт и путь к установленному PlatformIO. Начинайте с самого первого сообщения: следующие часто лишь его следствие."
+            ],
+            "en": [
+              "The program tries to report a problem before the build. A warning appears in the bottom bar, and the log keeps the details. Click the warning or open the Log to read what exactly to fix.",
+              "• Overlapping blocks — two cards sit on top of each other. This usually does not break the firmware, but the diagram becomes unreadable: move the blocks apart.",
+              "• Unconnected wire — an end hangs in the air. Connect it or delete the wire. A red wire means an incompatible type or an occupied input; the hover hint explains which.",
+              "• A red block border — a required parameter is missing or inputs conflict. Check the selected block's properties: a numeric field may be out of range or off its step.",
+              "• A build error — a red line in the BUILD column of the log. Copy the error text and check the libraries, the COM port and the PlatformIO installation path. Start with the very first message: the following ones are often just its consequences."
+            ],
+            "zh": [
+              "程序会尽量在构建前报告问题。下方状态栏会出现警告，日志里保存详细原因。点击警告或打开“日志”，就能看到具体要改什么。",
+              "• “功能块重叠”——两张卡片叠在一起。通常不影响固件，但图会无法阅读：请把它们分开。",
+              "• “导线未连接”——有一端悬空。请连上或删除这根导线。红色导线表示类型不兼容或输入端已被占用；鼠标悬停提示会说明原因。",
+              "• 功能块红框——缺少必填参数或输入端冲突。检查选中功能块的属性：数值可能超出范围或不符合步长。",
+              "• 构建错误——日志“构建”栏中的红色行。复制错误文本，并检查库、COM 端口和 PlatformIO 的安装路径。请从第一条消息读起：后面的往往只是它的结果。"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "hmi",
+      "title": {
+        "ru": "Экран оператора (SiaPLC-HMI-Mini)",
+        "en": "Operator screen (SiaPLC-HMI-Mini)",
+        "zh": "操作员画面（SiaPLC-HMI-Mini）"
+      },
+      "text": {
+        "ru": [
+          "Экран оператора — это то, что видит человек у оборудования: температура крупными цифрами, давление на шкале, кнопки «Пуск» и «Стоп», лампы готовности и аварии. В SiaPLC он собирается в отдельной программе SiaPLC-HMI-Mini.",
+          "Панель не заменяет логику контроллера. Она показывает значения, которые пришли из схемы, и отправляет обратно команды оператора. Поэтому HMI и FBD равноправны: у каждой программы свой холст, свои инструменты и общий проект."
+        ],
+        "en": [
+          "The operator screen is what a person at the equipment sees: temperature in large digits, pressure on a gauge, Start and Stop buttons, ready and alarm lamps. In SiaPLC it is built in a separate program, SiaPLC-HMI-Mini.",
+          "The panel does not replace controller logic. It shows values coming from the diagram and sends operator commands back. That is why HMI and FBD are equal partners: each has its own canvas and tools, and they share one project."
+        ],
+        "zh": [
+          "操作员画面是现场人员看到的内容：大号数字的温度、仪表上的压力、“启动”和“停止”按钮、就绪和报警指示灯。在 SiaPLC 中，它在独立程序 SiaPLC-HMI-Mini 里制作。",
+          "面板并不取代控制器逻辑。它显示来自功能块图的值，并把操作员的命令送回去。因此 HMI 和 FBD 是对等的：各有自己的画布和工具，共用同一个项目。"
+        ]
+      },
+      "children": [
+        {
+          "id": "hmi-editor",
+          "title": {
+            "ru": "Конструктор панели оператора",
+            "en": "The operator panel designer",
+            "zh": "操作员面板编辑器"
+          },
+          "text": {
+            "ru": [
+              "SiaPLC-HMI-Mini — отдельная программа для сборки экрана оператора. Обычно её открывают кнопкой «Панель HMI» в SiaPLC-FBD-Mini: запускается HMI и сразу получает текущий проект. Программы можно держать открытыми рядом — они читают одну папку проекта.",
+              "Зачем отдельно от логики? Инженер думает о сигналах, датчиках и блокировках, а оператор — о понятной картинке и удобных кнопках. Разделение позволяет менять внешний вид панели, не переписывая схему, и наоборот.",
+              "Окно редактора делится на три зоны: слева палитра виджетов по категориям, в центре холст экрана, справа свойства выбранного виджета — подпись, шрифт, цвет, привязка и чувствительность. Сверху расположены команды, список страниц, выбор пресета экрана, масштаб, сетка и привязка.",
+              "Виджет перетаскивают из палитры на холст в точку под курсором; двойной щелчок ставит его в центр. Одиночный клик только выбирает строку. Отмена и возврат — Ctrl+Z и Ctrl+Y (или Ctrl+Shift+Z), сохранение — «Сохранить» или Ctrl+S. В режиме симуляции правка и история заблокированы.",
+              "Экран может состоять из нескольких страниц с меню перехода. Шапка, меню и полоса тревоги выносятся в общий слой: правишь один раз — меняется на всех страницах. Сохранение ручное: статус в шапке показывает «Сохранено» или «Есть несохранённые изменения»."
+            ],
+            "en": [
+              "SiaPLC-HMI-Mini is a separate program for building the operator screen. It is usually opened with the HMI Panel button in SiaPLC-FBD-Mini: HMI starts and immediately receives the current project. The two programs can stay open side by side because they read the same project folder.",
+              "Why keep it separate from logic? The engineer thinks about signals, sensors and interlocks; the operator thinks about a clear picture and convenient buttons. The split lets you change the panel's appearance without rewriting the diagram, and vice versa.",
+              "The editor window has three zones: the widget palette by category on the left, the screen canvas in the centre, and the selected widget's properties on the right — label, font, colour, binding and sensitivity. Across the top are commands, the page list, the screen preset, zoom, grid and snapping.",
+              "Drag a widget from the palette onto the canvas at the cursor position; double-clicking places it in the centre. A single click only selects a row. Undo and redo are Ctrl+Z and Ctrl+Y (or Ctrl+Shift+Z); save with Save or Ctrl+S. Editing and history are locked in simulation mode.",
+              "A screen may consist of several pages with a navigation menu. The header, menu and alarm strip go into a shared layer: edit once and it changes on every page. Saving is manual: the header status shows Saved or Unsaved changes."
+            ],
+            "zh": [
+              "SiaPLC-HMI-Mini 是制作操作员画面的独立程序。通常从 SiaPLC-FBD-Mini 的“HMI 面板”按钮打开：HMI 启动并立即载入当前项目。两个程序可以并排打开，因为它们读取同一个项目文件夹。",
+              "为什么要和逻辑分开？工程师关心信号、传感器和联锁，操作员关心清晰的画面和顺手的按钮。分开后，可以只改面板外观而不动功能块图，反之亦然。",
+              "编辑器窗口分三个区域：左侧是按类别排列的控件面板，中间是画面画布，右侧是选中控件的属性——标签、字体、颜色、绑定和敏感度。顶部是命令、页面列表、屏幕预设、缩放、网格和吸附设置。",
+              "控件从面板拖到画布上光标所在的位置；双击则放到画布中央。单击只会选中条目。撤销和重做是 Ctrl+Z 和 Ctrl+Y（或 Ctrl+Shift+Z），保存是“保存”或 Ctrl+S。仿真模式下编辑和撤销历史会被锁定。",
+              "画面可以有多页并带导航菜单。页眉、菜单和报警条放在公共层：改一次，所有页面一起变化。保存是手动的：顶部状态显示“已保存”或“有未保存的更改”。"
+            ]
+          }
+        },
+        {
+          "id": "hmi-canvas",
+          "title": {
+            "ru": "Холст экрана и восемь групп виджетов",
+            "en": "Screen canvas and eight widget groups",
+            "zh": "画面画布与八大控件分组"
+          },
+          "text": {
+            "ru": [
+              "Холст экрана — рабочее поле панели. На нём виджеты расставляют по страницам и пресетам: «Планшет», «Смартфон», «Квадрат», «Широкий», «Баннер». У каждого виджета своя раскладка под каждый пресет, поэтому одна панель по-разному выглядит у оператора, на щите и на узком баннере.",
+              "В библиотеке 110 виджетов, объединённых в 8 групп верхнего уровня и 28 подразделов. Палитра строится из содержимого папки Standards\\widgets и повторяет её структуру, поэтому набор может меняться с обновлениями. Восемь групп по назначению:",
+              "• Оболочка, навигация и сеть: веб-оболочка, шапка, меню, разметка и текст, настройка Wi-Fi.",
+              "• Управление и ввод: команды и аварийный останов, переключатели и режимы, уставки, регуляторы, числовой ввод.",
+              "• Приборы и измерения: температура, давление и вакуум, уровень и расход, шкалы и указатели, цифровые табло, графики.",
+              "• Индикация и сигнализация: аварии и звук, лампы и состояния, табло и матрицы.",
+              "• Время, программы и этапы: программы и рецепты, этапы и шаги, часы.",
+              "• Данные, журналы и настройки: журналы и диагностика, таблицы и списки, формы и настройки.",
+              "• Оборудование, стенды и мнемосхемы: исполнительные механизмы, технологические объекты, настройки оборудования и стенды.",
+              "• Специализированные панели и эксперименты: автомобильный щиток приборов, лампы и поворотники, медиацентр, визуальные эффекты и гибриды.",
+              "У каждого виджета есть паспорт widget.json и файлы внешнего вида. Проверенные отмечены жёлтой меткой «Стандарт». Возьмите готовый прибор — термометр, манометр, лампу, кнопку, — перетащите на холст и настройте подпись, шкалу и единицы измерения в свойствах."
+            ],
+            "en": [
+              "The screen canvas is the panel's working field. Widgets are arranged there across pages and presets: Tablet, Smartphone, Square, Wide and Banner. Each widget has its own layout for each preset, so one panel looks different at an operator station, on a cabinet and on a narrow banner.",
+              "The library holds 110 widgets combined into 8 top-level groups and 28 subdivisions. The palette is built from the contents of Standards\\widgets and follows its structure, so the set may change with updates. The eight groups by purpose are:",
+              "• Shell, navigation and network: web shell, header, menu, layout and text, Wi-Fi setup.",
+              "• Control and input: commands and emergency stop, switches and modes, setpoints, controllers, numeric entry.",
+              "• Instruments and measurements: temperature, pressure and vacuum, level and flow, gauges and pointers, digital readouts, charts.",
+              "• Indication and alarms: alarms and sound, lamps and states, scoreboards and matrices.",
+              "• Time, programs and steps: programs and recipes, stages and steps, clocks.",
+              "• Data, logs and settings: logs and diagnostics, tables and lists, forms and settings.",
+              "• Equipment, benches and mimic diagrams: actuators, process objects, equipment settings and benches.",
+              "• Specialised panels and experiments: automotive instrument cluster, lamps and turn signals, media centre, visual effects and hybrids.",
+              "Every widget has a widget.json passport and appearance files. Approved ones carry the yellow Standard mark. Take a ready instrument — a thermometer, gauge, lamp or button — drag it onto the canvas and set its label, scale and units in the properties."
+            ],
+            "zh": [
+              "画面画布是面板的工作区域。控件按页面和预设摆放在这里：平板、手机、方形、宽屏、横幅。每个控件对每种预设都有自己的布局，所以同一个面板在操作员面前、在控制柜上和窄横幅上的样子各不相同。",
+              "控件库共有 110 个控件，归入 8 个顶级分组和 28 个子类。面板根据 Standards\\widgets 文件夹的内容生成，并沿用其目录结构，因此更新后控件集合可能变化。按用途分为八组：",
+              "• 外壳、导航与网络：Web 外壳、页眉、菜单、布局与文本、Wi-Fi 设置。",
+              "• 控制与输入：命令与急停、开关与模式、设定值、调节器、数字输入。",
+              "• 仪表与测量：温度、压力与真空、液位与流量、刻度与指针、数字显示、曲线图。",
+              "• 指示与报警：报警与声音、指示灯与状态、显示牌与点阵。",
+              "• 时间、程序与阶段：程序与配方、阶段与步骤、时钟。",
+              "• 数据、日志与设置：日志与诊断、表格与列表、表单与设置。",
+              "• 设备、台架与模拟图：执行机构、工艺对象、设备设置与台架。",
+              "• 专用面板与实验：汽车仪表盘、车灯与转向灯、媒体中心、视觉效果与混合控件。",
+              "每个控件都有 widget.json 护照和外观文件。通过验收的带有黄色“标准”标记。选一个现成的仪表——温度计、压力表、指示灯、按钮——拖到画布上，在属性中设置标签、刻度和单位即可。"
+            ]
+          }
+        },
+        {
+          "id": "hmi-key",
+          "title": {
+            "ru": "Связь со схемой через ключ key",
+            "en": "Linking to the diagram with a key",
+            "zh": "通过 key 键与功能块图关联"
+          },
+          "text": {
+            "ru": [
+              "Связь панели со схемой держится на ключе key. Ключ — это имя сигнала, которое вы задаёте в свойствах веб-кубика (его параметр params.key). Придумайте понятные имена: temperature, setpoint, run. Виджет ищет блок не по подписи и не по месту на холсте, а по этому ключу, поэтому переименование блока связь не рвёт.",
+              "В panel.json у виджета хранятся поля bind, targetKey и action. bind — какой ключ виджет читает; targetKey — на какой ключ отправляет команду; action — что именно делает. Два разных кубика не должны делить один ключ, иначе схема начнёт путать источники.",
+              "В свойствах виджета предложены только совместимые кубики. Табло, индикатор, шкала и полоса мощности читают значения. Кнопка, переключатель, слайдер и ввод числа отправляют команды. Направление обмена простое: FBD-блок вырабатывает значение под ключом — виджет с bind получает его и показывает. Оператор нажимает — виджет шлёт команду на targetKey.",
+              "Кнопка отправляет импульс pulse, переключатель — toggle, слайдер и ввод числа — setNumber. Веб-кубик превращает команду в сигнал схемы, и дальше работают обычные блоки: триггер, реле, таймер. Один кубик может кормить несколько виджетов: например, температура идёт одновременно на табло и на шкалу.",
+              "В свойствах кнопки и ползунка можно быстро создать подходящий веб-кубик: он добавится в scheme.json с резервной копией и привяжется к виджету. Провода от его пинов к логике подключите уже на холсте схемы. Проверить привязки поможет кнопка «Связи» в шапке редактора панели: она показывает, какие кубики привязаны к каким виджетам и страницам, какие еще свободны и какие ссылки битые. На карточке веб-кубика в SiaPLC-FBD-Mini есть индикатор с числом виджетов, которые на него ссылаются. Ноль означает, что ключ есть, но на панели его пока никто не использует."
+            ],
+            "en": [
+              "The panel and the diagram are joined by a key. A key is a signal name you define in the web cube's properties (its params.key parameter). Choose clear names: temperature, setpoint, run. A widget looks up a block by this key rather than by its label or position on the canvas, so renaming the block does not break the link.",
+              "In panel.json a widget stores bind, targetKey and action. bind is the key the widget reads; targetKey is the key it sends a command to; action is what it does. Two different cubes must not share one key, or the diagram will confuse their sources.",
+              "The widget properties offer only compatible cubes. Readouts, indicators, gauges and power bars read values. Buttons, switches, sliders and numeric inputs send commands. The direction is simple: an FBD block produces a value under a key — the widget with bind receives and displays it. The operator presses — the widget sends a command to targetKey.",
+              "A button sends the pulse command, a switch toggle, a slider and numeric input setNumber. The web cube turns the command into a diagram signal, and ordinary blocks take over: a flip-flop, a relay, a timer. One cube can feed several widgets, for example temperature shown on a readout and a gauge at the same time.",
+              "In a button's or slider's properties you can quickly create a suitable web cube: it is added to scheme.json with a backup and linked to the widget. Then wire its pins to the logic on the diagram canvas. The Links button in the panel editor header checks the bindings: which cubes are linked to which widgets and pages, which are still free and which references are broken. On a web cube's card in SiaPLC-FBD-Mini an indicator shows how many panel widgets refer to it. Zero means the key exists but no widget uses it yet."
+            ],
+            "zh": [
+              "面板和功能块图靠 key 键关联。键是信号的名字，由你在 Web 功能块的属性中设定（参数 params.key）。请起清楚的名字：temperature、setpoint、run。控件按键查找功能块，而不是按标签或画布位置，所以给功能块改名不会断开关联。",
+              "在 panel.json 中，控件保存 bind、targetKey 和 action 字段。bind 是控件读取的键；targetKey 是它发送命令的目标键；action 是具体动作。两个不同的功能块不能共用一个键，否则功能块图会分不清数据来源。",
+              "控件的属性中只列出兼容的功能块。显示牌、指示灯、刻度和功率条读取数值；按钮、开关、滑块和数字输入发送命令。交换方向很简单：FBD 功能块在某个键下产生数值——带 bind 的控件接收并显示；操作员按下——控件把命令发到 targetKey。",
+              "按钮发送脉冲 pulse，开关发送 toggle，滑块和数字输入发送 setNumber。Web 功能块把命令变成功能块图里的信号，之后由普通功能块接手：触发器、继电器、定时器。一个功能块可以同时供给多个控件，例如温度同时显示在数字牌和刻度上。",
+              "在按钮和滑块的属性中可以快速创建合适的 Web 功能块：它会带着备份写入 scheme.json，并绑定到控件上。至于它的引脚如何连到逻辑，则在功能块图画布上接线。面板编辑器顶部的“关联”按钮可以检查绑定：哪些功能块绑到了哪些控件和页面，哪些还空闲，哪些引用已失效。在 SiaPLC-FBD-Mini 的 Web 功能块卡片上还有指示器，显示有多少个面板控件引用它。数字为零表示键存在，但面板上暂时没有控件使用它。"
+            ]
+          }
+        },
+        {
+          "id": "hmi-adapt",
+          "title": {
+            "ru": "Адаптивность: планшет и телефон",
+            "en": "Adaptive layout: tablet and phone",
+            "zh": "自适应：平板与手机"
+          },
+          "text": {
+            "ru": [
+              "Одна панель рассчитана на разные экраны. Пять пресетов задают размер и пропорции холста: «Планшет», «Смартфон», «Квадрат», «Широкий», «Баннер». Переключайте пресет в верхней части редактора и смотрите, как панель выглядит на выбранном устройстве.",
+              "У каждого виджета есть своя раскладка под каждый пресет. Поэтому на широком экране приборы и табло можно поставить рядом, а на узком — выстроить столбиком, крупными и читаемыми. Это не отдельная копия панели: вы настраиваете один проект и его вкладки.",
+              "В системной веб-шапке web_header предусмотрен переключатель вида «Смартфон / Планшет / Авто». Он помогает оператору выбрать привычное представление на странице устройства. Проверяйте результат на реальном телефоне или планшете: размеры экранов и шрифтов у людей разные.",
+              "Не делайте подписи слишком мелкими, а кнопки — слишком тесными. Если на смартфоне элементы наезжают друг на друга, разнесите их по разным страницам или выберите другой пресет. Внешний вид и нажатия до прошивки удобно проверить в «Пульте» на компьютере."
+            ],
+            "en": [
+              "One panel is meant for different screens. Five presets set the size and proportions of the canvas: Tablet, Smartphone, Square, Wide and Banner. Switch the preset at the top of the editor and see how the panel looks on the chosen device.",
+              "Each widget has its own layout for every preset. That is why on a wide screen instruments and readouts can sit side by side, while on a narrow one they can be stacked in a readable column. This is not a separate copy of the panel: you configure one project and its tabs.",
+              "The system web header web_header includes a view switch: Smartphone / Tablet / Auto. It helps the operator choose a familiar presentation on the device page. Check the result on a real phone or tablet: screen sizes and font scaling differ from person to person.",
+              "Do not make labels tiny or buttons cramped. If elements overlap on a smartphone, spread them across pages or choose another preset. Before flashing, it is convenient to check appearance and presses in the Control Panel on the computer."
+            ],
+            "zh": [
+              "同一个面板面向不同的屏幕。五种预设决定画布的尺寸和比例：平板、手机、方形、宽屏、横幅。在编辑器顶部切换预设，看看面板在所选设备上的样子。",
+              "每个控件对每种预设都有独立的布局。因此在宽屏上，仪表和数字显示可以并排放置；在窄屏上，则可以排成一列，保持大而清晰。这不是面板的另一份副本：你配置的仍是同一个项目及其页面。",
+              "系统 Web 页眉 web_header 带有视图切换：“手机 / 平板 / 自动”。它帮助操作员在设备页面上选择习惯的显示方式。请务必在真实的手机或平板上检查效果：每个人的屏幕尺寸和字体缩放都不同。",
+              "标签不要太小，按钮不要挤在一起。如果手机上元素互相重叠，请把它们分到不同页面或换一个预设。烧录前，在电脑上的“控制台”中检查外观和点击效果很方便。"
+            ]
+          }
+        },
+        {
+          "id": "hmi-wifi",
+          "title": {
+            "ru": "Подключение по Wi-Fi: STA и AP",
+            "en": "Wi-Fi connection: STA and AP",
+            "zh": "Wi-Fi 连接：STA 与 AP"
+          },
+          "text": {
+            "ru": [
+              "Wi-Fi нужен, чтобы плата отдавала страницу панели в браузер телефона, планшета или компьютера. В палитре есть блок «WiFi STA/AP» (net.wifi). STA — Station, режим клиента: плата подключается к вашей сети. AP — Access Point, режим точки доступа: плата сама создаёт сеть.",
+              "Блок работает так: сначала плата пытается подключиться к основной сети (STA). Если связи нет, примерно через 15 секунд она поднимает резервную точку доступа с именем SiaPLC-Mini (имя и пароль можно изменить в параметрах). Выходы блока сообщают схеме: staConnected — есть ли основная сеть, apActive — работает ли точка доступа, ip — адрес платы, apSsid — имя резервной сети.",
+              "Имя и пароль основной сети не вписывают в схему: они хранятся в защищённых данных программы и подставляются при сборке. Не выкладывайте эти данные в переписку, отчёты и скриншоты. На панели сетевые поля и секреты по умолчанию размыты; кнопка с глазом в шапке временно показывает их.",
+              "Для страницы нужен системный блок «Веб-сервер» (web.server). Проект, в котором есть net.wifi и web.server, обязан иметь на панели виджет настройки Wi-Fi, иначе сборка остановится с понятной диагностикой. А проект с web.server без пары «блок hmi.web_header + виджет web_header» не соберётся вовсе.",
+              "Плата работает в диапазоне 2,4 ГГц; сети 5 ГГц ей не подходят. Для проверки подключите телефон к той же сети, что и плату, либо к резервной точке доступа. Адрес платы ищите в Serial-мониторе в строке вида FBD:IP=…."
+            ],
+            "en": [
+              "Wi-Fi lets the board serve the panel page to a phone, tablet or computer browser. The palette has a WiFi STA/AP block (net.wifi). STA means Station, client mode: the board joins your network. AP means Access Point: the board creates a network of its own.",
+              "The block works like this: first the board tries to join the main network (STA). If there is no connection, after about 15 seconds it raises a fallback access point named SiaPLC-Mini (the name and password can be changed in the parameters). The block outputs tell the diagram: staConnected — whether the main network is available, apActive — whether the access point is running, ip — the board's address, apSsid — the fallback network name.",
+              "The main network name and password are not written into the diagram: they are kept in protected program data and inserted during the build. Do not share them in chats, reports or screenshots. On the panel, network fields and secrets are blurred by default; the eye button in the header reveals them temporarily.",
+              "The page needs the system Web server block (web.server). A project containing net.wifi and web.server must have a Wi-Fi setup widget on the panel, otherwise the build stops with a clear diagnostic. And a project with web.server cannot be built at all without the pair hmi.web_header block + web_header widget.",
+              "The board operates in the 2.4 GHz band; 5 GHz networks will not work. For a test, connect the phone to the same network as the board, or to the fallback access point. Look for the board's address in the Serial monitor in a line like FBD:IP=…."
+            ],
+            "zh": [
+              "Wi-Fi 让开发板把面板页面提供给手机、平板或电脑的浏览器。面板中有“WiFi STA/AP”功能块（net.wifi）。STA 即 Station，客户端模式：开发板连接到你的网络。AP 即 Access Point，热点模式：开发板自己创建一个网络。",
+              "该功能块的工作方式：开发板先尝试连接主网络（STA）。如果没有连接，大约 15 秒后它会开启名为 SiaPLC-Mini 的备用热点（名称和密码可在参数中修改）。功能块输出告诉功能块图：staConnected——主网络是否可用，apActive——热点是否工作，ip——开发板地址，apSsid——备用网络名称。",
+              "主网络的名称和密码不写进功能块图：它们保存在程序受保护的数据里，在构建时填入。不要把这些信息发到聊天、报告或截图中。面板上的网络字段和密钥默认模糊显示；页眉上的眼睛按钮可临时显示它们。",
+              "页面需要系统功能块“Web 服务器”（web.server）。只要项目里有 net.wifi 和 web.server，面板上就必须有 Wi-Fi 设置控件，否则构建会以明确的诊断停下。而带有 web.server 的项目如果缺少“hmi.web_header 功能块 + web_header 控件”这一对，就无法构建。",
+              "开发板工作在 2.4 GHz 频段，5 GHz 网络不适用。测试时把手机连到与开发板相同的网络，或连到备用热点。开发板地址可在 Serial 监视器中形如 FBD:IP=… 的行里找到。"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "blocks",
+      "title": {
+        "ru": "Блоки, веб-кубики и виджеты",
+        "en": "Blocks, web cubes and widgets",
+        "zh": "功能块、Web 功能块与控件"
+      },
+      "text": {
+        "ru": [
+          "FBD-блоки, веб-кубики и виджеты часто путают, потому что все они выглядят как небольшие карточки. На самом деле они живут в разных местах и делают разное. Эта глава помогает разложить их по полкам.",
+          "Достаточно запомнить три вопроса: что считает или переключает сигнал? что принимает значение с экрана и отдаёт его в схему? что человек видит и нажимает на панели? Ответы ниже."
+        ],
+        "en": [
+          "FBD blocks, web cubes and widgets are often confused because all of them look like small cards. In fact they live in different places and do different jobs. This chapter sorts them out.",
+          "Just remember three questions: what calculates or switches a signal? what takes a value from the screen and feeds it into the diagram? what does a person see and press on the panel? The answers follow."
+        ],
+        "zh": [
+          "FBD 功能块、Web 功能块和控件经常被混淆，因为它们看起来都像小卡片。其实它们所处的层次和承担的工作各不相同。这一章帮你把它们分清。",
+          "只需记住三个问题：什么在计算或切换信号？什么从画面接收数值并送回功能块图？人在面板上看到并按下的是什么？答案就在下面。"
+        ]
+      },
+      "children": [
+        {
+          "id": "blocks-fbd",
+          "title": {
+            "ru": "FBD-блок — кубик логики и оборудования",
+            "en": "An FBD block: a piece of logic or hardware",
+            "zh": "FBD 功能块：逻辑或设备的基本单元"
+          },
+          "text": {
+            "ru": [
+              "FBD расшифровывается как Function Block Diagram — схема из функциональных блоков. Это наглядный язык автоматики: прямоугольники-действия соединены проводами, как элементы в электронной схеме. Писать программу строка за строкой не нужно.",
+              "FBD-блок — описание одного законченного действия: сложить два числа, сравнить температуру с уставкой, подождать десять секунд, включить реле. У блока есть входы (что приходит), выходы (что уходит), параметры (настройки) и паспорт — описание детали.",
+              "Пример: блок «И» (AND) выдаёт «да» только тогда, когда «да» на обоих входах. «ИЛИ» (OR) — когда «да» хотя бы на одном. Блок «TON» включает выход через заданное время после появления сигнала на входе. Блок реле связывает логический выход с физическим выводом платы.",
+              "Именно рабочие FBD-блоки превращаются в код прошивки. Отдельно есть визуальные элементы «только для плаката»: они показывают устройство на схеме, но сигнал не обрабатывают и в прошивку не идут."
+            ],
+            "en": [
+              "FBD stands for Function Block Diagram, a diagram made of function blocks. It is a visual language of automation: action rectangles are joined by wires, like components in an electronic circuit. You do not write a program line by line.",
+              "An FBD block describes one complete action: add two numbers, compare temperature with a setpoint, wait ten seconds, switch a relay. A block has inputs (what comes in), outputs (what goes out), parameters (settings) and a passport — its description.",
+              "For example, the AND block outputs yes only when both inputs are yes. OR outputs yes when at least one input is yes. A TON block switches its output on after a set time once its input becomes active. A relay block links a logic output to a physical pin on the board.",
+              "Working FBD blocks are what turns into firmware code. Separately there are visual elements marked Poster only: they show equipment in a diagram but process no signal and do not go into firmware."
+            ],
+            "zh": [
+              "FBD 是 Function Block Diagram 的缩写，即由功能块组成的图。它是自动化的直观语言：表示动作的矩形用导线相连，就像电子电路中的元件。不需要一行一行地写程序。",
+              "一个 FBD 功能块描述一件完整的事情：两个数相加、把温度和设定值比较、等待十秒、接通继电器。功能块有输入（送进来的量）、输出（送出去的量）、参数（设置）和护照（说明）。",
+              "例如，“与”功能块（AND）只有在两个输入都为“是”时才输出“是”；“或”（OR）只要有一个输入为“是”就输出“是”。TON 功能块在输入信号出现后经过设定时间才接通输出。继电器功能块把逻辑输出和开发板的物理引脚关联起来。",
+              "真正变成固件代码的是可工作的 FBD 功能块。另外还有标为“仅用于海报”的视觉元件：它们只用来在图上表现设备，不处理信号，也不会进入固件。"
+            ]
+          }
+        },
+        {
+          "id": "blocks-web",
+          "title": {
+            "ru": "Веб-кубик (hmi.web_*) — мост между схемой и экраном",
+            "en": "A web cube (hmi.web_*): the bridge between diagram and screen",
+            "zh": "Web 功能块（hmi.web_*）：功能块图与画面的桥梁"
+          },
+          "text": {
+            "ru": [
+              "Веб-кубик — это тоже FBD-блок, но его работа — связать схему со страницей устройства в браузере. Он не рисует экран и не хранит подписи; он принимает от панели команды или отдаёт ей значения по ключу key.",
+              "Названия начинаются с hmi.web_: «Веб-кнопка» (hmi.web_button), «Веб-переключатель» (hmi.web_switch), «Веб-слайдер» (hmi.web_slider), «Веб-ввод числа» (hmi.web_number). Это управляющие кубики: они дают схеме сигнал с экрана. Для отображения служат «Веб-табло» (hmi.web_display), «Веб-индикатор» (hmi.web_indicator), «Веб-шкала» (hmi.web_gauge), «Веб-мощность» (hmi.web_power).",
+              "Есть системные кубики. «Веб-шапка» (hmi.web_header) публикует заголовок, статус связи, часы и тревогу для виджета web_header. Она обязательна вместе с веб-сервером: проект с web.server без пары «блок hmi.web_header + виджет web_header» не собирается. «Веб-сервер» (web.server) один на проект: он задаёт порт страницы, имя хоста, период обновления и при необходимости ПИН-код запуска симуляции; датчиков и кнопок внутри него нет.",
+              "Старый «Веб-интерфейс» (web.dashboard) — комбайн, куда когда-то свалено всё сразу. Теперь он показывается как устаревший антипример, а не рабочая схема. Правильный подход: один системный «Веб-сервер» плюс однозадачные веб-кубики, у каждого один смысл и явные пины.",
+              "Запомните разницу: веб-кубик живёт в схеме и в прошивке, работает с сигналом и ключом; виджет живёт в панели и показывает значение человеку."
+            ],
+            "en": [
+              "A web cube is an FBD block too, but its job is to connect the diagram with the device page in a browser. It does not draw the screen or store labels; it accepts commands from the panel or gives it values by key.",
+              "Their names start with hmi.web_: Web button (hmi.web_button), Web switch (hmi.web_switch), Web slider (hmi.web_slider), Web number input (hmi.web_number). These are control cubes: they deliver a screen signal to the diagram. Display is handled by Web display (hmi.web_display), Web indicator (hmi.web_indicator), Web gauge (hmi.web_gauge), Web power (hmi.web_power).",
+              "There are also system cubes. Web header (hmi.web_header) publishes the title, connection status, clock and alarm for the web_header widget. It is mandatory together with the web server: a project with web.server but without the pair hmi.web_header block + web_header widget will not build. The Web server (web.server) is one per project: it sets the page port, host name, refresh period and, if needed, a simulation start PIN; there are no sensors or buttons inside it.",
+              "The old Web interface (web.dashboard) is a monolith that once crammed everything together. It now appears as an outdated counter-example rather than a working diagram. The right way is one system Web server plus single-purpose web cubes, each with one meaning and explicit pins.",
+              "Remember the difference: a web cube lives in the diagram and firmware and works with signals and keys; a widget lives in the panel and shows the value to a person."
+            ],
+            "zh": [
+              "Web 功能块也是 FBD 功能块，但它的任务是把功能块图与浏览器中的设备页面连接起来。它不画画面、不保存标签；它接收来自面板的命令，或按键把数值提供给面板。",
+              "它们的名字以 hmi.web_ 开头：“Web 按钮”(hmi.web_button)、“Web 开关”(hmi.web_switch)、“Web 滑块”(hmi.web_slider)、“Web 数字输入”(hmi.web_number)。这些是控制类功能块：把画面上的信号送进功能块图。用于显示的有“Web 数字显示”(hmi.web_display)、“Web 指示灯”(hmi.web_indicator)、“Web 刻度”(hmi.web_gauge)、“Web 功率”(hmi.web_power)。",
+              "还有系统功能块。“Web 页眉”(hmi.web_header) 为 web_header 控件发布标题、连接状态、时钟和报警。它和 Web 服务器必须成对出现：带有 web.server 但缺少“hmi.web_header 功能块 + web_header 控件”的项目无法构建。“Web 服务器”(web.server) 每个项目只有一个：它设置页面端口、主机名、刷新周期，需要时还设置仿真启动 PIN 码；里面没有传感器和按钮。",
+              "旧的“Web 界面”(web.dashboard) 是把所有东西堆在一起的“大杂烩”。现在它只作为过时的反例显示，而不是可工作的功能块图。正确做法是一个系统级“Web 服务器”加上一批单一职责的 Web 功能块，每个只做一件事，引脚明确。",
+              "请记住区别：Web 功能块住在功能块图和固件里，处理信号和键；控件住在面板里，把数值显示给人看。"
+            ]
+          }
+        },
+        {
+          "id": "blocks-widget",
+          "title": {
+            "ru": "Виджет — прибор на панели оператора",
+            "en": "A widget: an instrument on the operator panel",
+            "zh": "控件：操作员面板上的仪表"
+          },
+          "text": {
+            "ru": [
+              "Виджет — готовый элемент экрана оператора: крупный термометр, стрелочный манометр, лампа, табло, ползунок, кнопка, график, таблица, меню, часы. Он рисует значение, принятое от схемы, и отправляет команду, когда оператор нажимает или двигает элемент.",
+              "Виджеты лежат в библиотеке SiaPLC-HMI-Mini (папка Standards\\widgets), у каждого свой паспорт widget.json и файлы внешнего вида widget.html, widget.js, widget.css. Проверенные виджеты отмечены жёлтой меткой «Стандарт». Из них на холсте собирается панель проекта panel.json.",
+              "Виджет ничего не измеряет и не решает, когда включать нагрев. Его задача — показать человеку то, что уже посчитала схема, и передать его команду обратно. Поэтому внешний вид панели можно менять, не трогая логику.",
+              "Один и тот же виджет работает в редакторе панели, в «Пульте» на компьютере и на странице платы в браузере. Чем крупнее и понятнее прибор, тем меньше ошибок у оператора: подписывайте единицы измерения и не перегружайте экран."
+            ],
+            "en": [
+              "A widget is a ready-made element of the operator screen: a large thermometer, a dial gauge, a lamp, a readout, a slider, a button, a chart, a table, a menu, a clock. It draws a value received from the diagram and sends a command when the operator presses or moves it.",
+              "Widgets live in the SiaPLC-HMI-Mini library (the Standards\\widgets folder), each with its own widget.json passport and appearance files widget.html, widget.js, widget.css. Approved widgets carry the yellow Standard mark. On the canvas they form the project panel, panel.json.",
+              "A widget measures nothing and does not decide when to switch heating on. Its job is to show a person what the diagram has already calculated and pass the person's command back. That is why the panel's appearance can change without touching the logic.",
+              "The same widget works in the panel editor, in the Control Panel on the computer and on the board's page in a browser. The larger and clearer the instrument, the fewer operator mistakes: label units and do not overload the screen."
+            ],
+            "zh": [
+              "控件是操作员画面上的现成元素：大号温度计、指针压力表、指示灯、数字牌、滑块、按钮、曲线图、表格、菜单、时钟。它绘制从功能块图收到的数值，并在操作员按下或拖动时把命令发送回去。",
+              "控件位于 SiaPLC-HMI-Mini 的库中（Standards\\widgets 文件夹），每个都有自己的 widget.json 护照和外观文件 widget.html、widget.js、widget.css。通过验收的控件带有黄色的“标准”标记。在画布上用它们拼出项目的 panel.json 面板。",
+              "控件本身不测量任何东西，也不决定何时加热。它的任务是把功能块图已经算出的结果给人看，并把人的命令传回去。因此可以只改面板外观而不动逻辑。",
+              "同一个控件在面板编辑器、电脑上的“控制台”和开发板的浏览器页面里都能工作。仪表越大、越清楚，操作员出错就越少：请标注计量单位，不要让画面过于拥挤。"
+            ]
+          }
+        },
+        {
+          "id": "blocks-diff",
+          "title": {
+            "ru": "Чем отличаются — коротко",
+            "en": "The difference at a glance",
+            "zh": "简要区分"
+          },
+          "text": {
+            "ru": [
+              "• FBD-блок — что делает схема. Живёт в схеме и прошивке: считает, сравнивает, ждёт, включает выход.",
+              "• Веб-кубик — FBD-блок особого рода. Тоже часть схемы и прошивки, но берёт команды с экрана или отдаёт значения экрану по ключу.",
+              "• Виджет — как это выглядит на панели и что нажимает оператор. Живёт в panel.json и библиотеке HMI; код прошивки не рисует.",
+              "• Паспорт — описание блока или виджета: назначение, входы, выходы, параметры, связи. Его читают не только программа, но и человек.",
+              "Проверка себя: если элемент можно нажать на экране — это виджет. Если он считает, сравнивает или переключает сигнал — это FBD-блок. Если он ждёт нажатия с экрана и передаёт сигнал в схему — это веб-кубик. Если перед вами описание детали в JSON — это паспорт.",
+              "Ещё проще: схема — рецепт, FBD-блоки — его шаги, веб-кубики — окно приёма заказов, виджеты — табло и кнопки на раздаче, паспорт — этикетка с составом и инструкцией."
+            ],
+            "en": [
+              "• An FBD block is what the diagram does. It lives in the diagram and firmware: it calculates, compares, waits, switches an output.",
+              "• A web cube is a special kind of FBD block. It is also part of the diagram and firmware, but takes commands from the screen or gives values to it by key.",
+              "• A widget is how it looks on the panel and what the operator presses. It lives in panel.json and the HMI library and draws no firmware code.",
+              "• A passport is the description of a block or widget: purpose, inputs, outputs, parameters, links. Both the program and people read it.",
+              "Test yourself: if you can press it on the screen, it is a widget. If it calculates, compares or switches a signal, it is an FBD block. If it waits for a screen press and passes a signal into the diagram, it is a web cube. If you are looking at a description of a part in JSON, it is a passport.",
+              "Even simpler: the diagram is a recipe, FBD blocks are its steps, web cubes are the order counter, widgets are the scoreboard and buttons at the counter, and the passport is the label with ingredients and instructions."
+            ],
+            "zh": [
+              "• FBD 功能块——图做什么。它住在功能块图和固件里：计算、比较、等待、接通输出。",
+              "• Web 功能块——特殊的一类 FBD 功能块。它也是功能块图和固件的一部分，但从画面接收命令，或按键把数值送给画面。",
+              "• 控件——面板上看起来是什么样、操作员按的是什么。它住在 panel.json 和 HMI 库中，不绘制固件代码。",
+              "• 护照——功能块或控件的说明：用途、输入、输出、参数、关联。不仅程序会读它，人也会读它。",
+              "自我检验：能在画面上按的，是控件；会计算、比较或切换信号的，是 FBD 功能块；等待画面按动并把信号送进功能块图的，是 Web 功能块；眼前是 JSON 格式的零件说明，那就是护照。",
+              "再简单一点：功能块图是菜谱，FBD 功能块是其中的步骤，Web 功能块是接单窗口，控件是取餐口的显示屏和按钮，护照则是写着配料和做法的标签。"
+            ]
+          }
+        },
+        {
+          "id": "blocks-passport",
+          "title": {
+            "ru": "Открытый JSON-паспорт блока и виджета",
+            "en": "The open JSON passport of a block and a widget",
+            "zh": "功能块与控制件的开放 JSON 护照"
+          },
+          "text": {
+            "ru": [
+              "Паспорт — открытое описание блока или виджета в формате JSON. JSON — простой текстовый формат: имена полей и значения в фигурных скобках, которые читает и программа, и человек. Никакого закрытого кода внутри нет.",
+              "У FBD-блока паспорт лежит в Standards\\Passports (папки hardware, logic, ui). В нём указаны id и имя, назначение человеческим языком (problem, how, tip), входы и выходы с типами, параметры с диапазонами и значениями по умолчанию, а также сведения для генератора: какой шаблон и какой класс использовать. Идентификатор id — имя блока в схеме и в проводах.",
+              "У виджета паспорт widget.json описывает категорию и подраздел, название, назначение, свойства и привязку. Рядом лежат файлы внешнего вида. Виджеты объединены в дерево из восьми категорий и 28 подразделов; категория и подраздел должны совпадать с папкой.",
+              "Зачем это пользователю? Чтобы понимать поведение элемента и проверять его: в SiaPLC-Atlas паспорт показан на отдельной странице вместе с пинами, параметрами и примерами схем, где блок встречается. Слева — данные элемента, справа — где он применяется.",
+              "Открытость не означает, что паспорт нужно править при каждой задаче. Для обычной работы достаточно читать его и выбирать параметры в свойствах. Как устроен паспорт для авторов новых блоков и шаблонов, рассказано в конце руководства, в справочнике автора."
+            ],
+            "en": [
+              "A passport is an open description of a block or widget in JSON. JSON is a simple text format: field names and values inside curly braces, readable by both programs and people. There is no hidden code inside.",
+              "An FBD block's passport sits in Standards\\Passports (the hardware, logic and ui folders). It gives the id and name, the purpose in plain language (problem, how, tip), inputs and outputs with types, parameters with ranges and defaults, and information for the generator: which template and which class to use. The id is the block's name in the diagram and in wires.",
+              "A widget's widget.json passport describes its category and subdivision, title, purpose, properties and binding. Appearance files sit next to it. Widgets form a tree of eight categories and 28 subdivisions; category and subdivision must match the folder.",
+              "Why does a user care? To understand an element's behaviour and check it: in SiaPLC-Atlas the passport is shown on its own page together with pins, parameters and example diagrams where the block occurs. Data is on the left, where the element is used on the right.",
+              "Openness does not mean editing the passport for every task. Ordinary work only needs reading it and choosing parameters in the properties. How a passport is organised for authors of new blocks and templates is described at the end of the manual, in the author's reference."
+            ],
+            "zh": [
+              "护照是功能块或控件的开放说明，采用 JSON 格式。JSON 是一种简单的文本格式：花括号里是字段名和值，程序和人能读懂。里面没有隐藏的代码。",
+              "FBD 功能块的护照放在 Standards\\Passports（hardware、logic、ui 文件夹）。其中写明 id 和名称、用日常语言写的用途（problem、how、tip）、带类型的输入和输出、带范围和默认值的参数，以及给生成器的信息：使用哪个模板和哪个类。id 就是功能块在功能块图和连线中的名字。",
+              "控件的 widget.json 护照说明它所属的类别和子类、名称、用途、属性和绑定。外观文件放在旁边。控件组成一棵有 8 个类别、28 个子类的树；类别和子类必须与文件夹一致。",
+              "这对用户有什么用？可以帮助理解元件的行为并核对它：在 SiaPLC-Atlas 中，护照单独占一页，同时显示引脚、参数以及使用该功能块的示例图。左边是元件数据，右边是它用在哪里。",
+              "开放并不意味着每个任务都要改护照。日常使用只需阅读护照并在属性中选择参数。作者在编写新功能块和模板时如何组织护照，在手册最后的作者参考中说明。"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "bench",
+      "title": {
+        "ru": "Проверка на стенде и отладка",
+        "en": "Bench testing and debugging",
+        "zh": "台架测试与调试"
+      },
+      "text": {
+        "ru": [
+          "Стенд и мониторы нужны, чтобы не гадать. Один режим подставляет виртуальные значения вместо датчиков, другие показывают, что происходит в настоящей схеме и на плате.",
+          "Сначала проверьте логику без железа. Когда она ведёт себя правильно, подключите плату и посмотрите живые сигналы и сообщения порта."
+        ],
+        "en": [
+          "The bench and monitors exist so you do not have to guess. One mode substitutes virtual values for sensors; the others show what is happening in the real diagram and on the board.",
+          "First test the logic without hardware. Once it behaves correctly, connect the board and watch live signals and port messages."
+        ],
+        "zh": [
+          "台架和监视器的意义在于不靠猜。一种模式用虚拟值代替传感器；另外几种则显示真实功能块图和开发板上正在发生什么。",
+          "先在无硬件的情况下检查逻辑。行为正确后，再连接开发板，观察实时信号和端口消息。"
+        ]
+      },
+      "children": [
+        {
+          "id": "bench-stand",
+          "title": {
+            "ru": "Виртуальный стенд: симуляция без платы",
+            "en": "Virtual bench: simulation without a board",
+            "zh": "虚拟台架：无需开发板的仿真"
+          },
+          "text": {
+            "ru": [
+              "Стенд — это виртуальные датчики и кнопки. Программа подставляет значения вместо настоящих, а схема работает как обычно: сравнивает, считает, включает выходы. Плата для такой проверки не нужна.",
+              "Включите режим «▶ Симуляция» (в старой справке также Ctrl+M). На стенде появляются ползунки температуры, переключатели и кнопки. Двигайте их и смотрите, как загорается лампа, срабатывает таймер или меняется табло. Это безопасно: ничего не греется и не щёлкает.",
+              "Когда стенд активен, силовой выход блокируется: даже если схема решит включить нагрев, железо не включится. Так задумано специально. Значения стенда подписаны как стендовые; их нельзя путать с показаниями настоящего датчика.",
+              "Современные сборки могут попросить два подтверждения перед запуском симуляции: что силовая линия обесточена и что вы действительно хотите включить режим. Если в паспорте «Веб-сервера» задан ПИН-код simPin, понадобится он. Прочитайте сообщение и не подтверждайте вслепую.",
+              "На виртуальном стенде проверяют логику и пороги: что будет при перегреве, при пропаже сигнала, при нажатии «Стоп». После проверки отключите симуляцию, чтобы вернуться к обычной работе."
+            ],
+            "en": [
+              "The bench is a set of virtual sensors and buttons. The program substitutes values for real ones, and the diagram works as usual: compares, counts, switches outputs. No board is needed for this check.",
+              "Switch on Simulation mode (▶), also Ctrl+M in the older help. Sliders for temperature, switches and buttons appear on the bench. Move them and watch the lamp light, the timer trip or the readout change. It is safe: nothing heats up or clicks.",
+              "While the bench is active, the power output is blocked: even if the diagram decides to switch heating on, the hardware will not turn on. This is deliberate. Bench values are labelled as simulated; never confuse them with readings from a real sensor.",
+              "Recent builds may ask for two confirmations before starting simulation: that the power line is de-energised and that you really want to enter the mode. If the Web server passport has a simPin set, it will be required. Read the message and do not confirm blindly.",
+              "Use the virtual bench to check logic and thresholds: what happens on overheating, on a lost signal, on pressing Stop. After the check, switch simulation off to return to normal operation."
+            ],
+            "zh": [
+              "台架是一组虚拟传感器和按钮。程序用模拟值代替真实值，功能块图照常工作：比较、计数、接通输出。这种检查不需要开发板。",
+              "打开“▶ 仿真”模式（旧版帮助中也记为 Ctrl+M）。台架上会出现温度滑块、开关和按钮。拖动它们，观察指示灯亮起、定时器动作或数字牌变化。这是安全的：没有东西会发热或吸合。",
+              "台架激活时，动力输出会被闭锁：即使功能块图决定打开加热，硬件也不会接通。这是有意设计的。台架数值标为模拟值，不能与真实传感器的读数混淆。",
+              "较新的版本在启动仿真前可能要求两次确认：动力线路已断电，并且你确实想进入该模式。如果“Web 服务器”护照中设置了 simPin 码，还需要输入它。请仔细阅读提示，不要盲目确认。",
+              "在虚拟台架上检查逻辑和阈值：过热时会怎样、信号丢失时会怎样、按下“停止”会怎样。检查结束后关闭仿真，回到正常工作状态。"
+            ]
+          }
+        },
+        {
+          "id": "bench-monitor",
+          "title": {
+            "ru": "Живой монитор сигналов на проводах",
+            "en": "Live signal monitor on the wires",
+            "zh": "连线上的实时信号监视器"
+          },
+          "text": {
+            "ru": [
+              "Живой монитор показывает, что происходит на настоящей плате, по Wi-Fi. Это не симуляция: значения приходят с работающего контроллера, поэтому монитор отдельный от виртуального стенда.",
+              "Подключите питание платы, убедитесь, что она в той же сети, что и компьютер, и что прошивка собрана с веб-сервером. Включите живой монитор и подождите, пока плата ответит. Рядом появится адрес платы и число сигналов.",
+              "В схеме на проводах начинают бежать значения: видно, где «да», а где «нет», какие числа приходят с датчиков. По ним удобно искать причину: не тот порог, перепутанный вход, неверная уставка.",
+              "Если связи нет, сначала проверьте, что плата и компьютер в одной сети, а прошивка действительно содержит веб-сервер. Адрес платы она сообщает в Serial-мониторе строкой вида FBD:IP=….",
+              "Помните: живой монитор — про чтение сигналов для отладки. Команды на реальные выходы подавайте осознанно; при сомнениях используйте виртуальный стенд."
+            ],
+            "en": [
+              "The live monitor shows what is happening on a real board over Wi-Fi. It is not a simulation: values come from the running controller, so it is separate from the virtual bench.",
+              "Power the board, make sure it is on the same network as the computer and that the firmware was built with the web server. Switch on the live monitor and wait for the board to answer. Its address and the number of signals will appear nearby.",
+              "Values start running along the wires in the diagram: you can see where it is yes or no and which numbers come from the sensors. This makes it easier to find the cause: a wrong threshold, a swapped input, an incorrect setpoint.",
+              "If there is no connection, first check that the board and the computer share a network and that the firmware really includes the web server. The board announces its address in the Serial monitor in a line like FBD:IP=….",
+              "Remember: the live monitor is for reading signals while debugging. Send commands to real outputs deliberately; when in doubt, use the virtual bench."
+            ],
+            "zh": [
+              "实时监视器通过 Wi-Fi 显示真实开发板上正在发生什么。它不是仿真：数值来自运行中的控制器，所以它和虚拟台架是分开的。",
+              "给开发板上电，确认它与电脑在同一网络，并且固件是带 Web 服务器构建的。打开实时监视器，等待开发板应答。旁边会出现开发板地址和信号数量。",
+              "功能块图的导线上开始流动数值：能看到哪里是“是”、哪里是“否”，传感器送来的是什么数。借此很容易查找原因：阈值不对、输入接错、设定值有误。",
+              "如果没有连接，先检查开发板和电脑是否在同一网络，以及固件是否确实包含 Web 服务器。开发板会在 Serial 监视器里以形如 FBD:IP=… 的行报告自己的地址。",
+              "请记住：实时监视器用于调试时读取信号。向真实输出发送命令要谨慎；有疑问时请使用虚拟台架。"
+            ]
+          }
+        },
+        {
+          "id": "bench-serial",
+          "title": {
+            "ru": "Serial-монитор и диагностика",
+            "en": "Serial monitor and diagnostics",
+            "zh": "串口监视器与诊断"
+          },
+          "text": {
+            "ru": [
+              "Serial-монитор — окно внизу холста. Оно показывает сообщения, которые плата печатает в последовательный порт: адрес Wi-Fi, показания датчиков, этапы запуска, ошибки. Включается переключателем «Serial» в «Доп. настройках».",
+              "Выберите COM-порт монитора и нажмите «Подключить». Скорость 115200, восемь бит, без чётности — обычный стандарт для платы. «Очистить» убирает старые строки.",
+              "Перед сборкой и прошивкой монитор автоматически освобождает порт на время загрузки, чтобы не мешать. После прошивки он сам не открывается — подключите его заново, когда понадобится.",
+              "Если плата молчит, проверьте кабель, драйвер CP210x или CH340, выбранный порт и то, что другая программа его не держит. Если плата греется или пахнет — сразу отключите USB: это не программная ошибка."
+            ],
+            "en": [
+              "The Serial monitor is a pane at the bottom of the canvas. It shows messages the board prints to its serial port: Wi-Fi address, sensor readings, boot stages, errors. It is switched on by Serial in Additional settings.",
+              "Choose the monitor's COM port and click Connect. The speed is 115200, eight data bits, no parity — the usual setting for the board. Clear removes old lines.",
+              "Before building and flashing, the monitor automatically releases the port during upload so as not to interfere. After flashing it does not reopen by itself — connect it again when you need it.",
+              "If the board stays silent, check the cable, the CP210x or CH340 driver, the selected port and that another program is not holding it. If the board gets hot or smells odd, unplug USB at once: this is not a software error."
+            ],
+            "zh": [
+              "Serial 监视器是画布下方的一个窗格。它显示开发板打印到串口的消息：Wi-Fi 地址、传感器读数、启动阶段、错误。通过“附加设置”中的“Serial”开关启用。",
+              "选择监视器的 COM 端口并点击“连接”。速度为 115200，8 位数据位，无校验——这是开发板的常用设置。“清除”会删掉旧行。",
+              "在构建和烧录之前，监视器会自动释放端口，避免干扰上传。烧录后它不会自行重新打开——需要时请再次连接。",
+              "如果开发板没有输出，请检查线缆、CP210x 或 CH340 驱动、所选端口，以及是否有其他程序占用了端口。如果开发板发烫或有异味，请立即拔掉 USB：这不是软件错误。"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "title": {
+        "ru": "Сборка и прошивка контроллера",
+        "en": "Building and flashing the controller",
+        "zh": "控制器的构建与烧录"
+      },
+      "text": {
+        "ru": [
+          "Сборка превращает схему в готовую программу для платы. Прошивка — сама программа, которая живёт в памяти контроллера и запускается при каждом включении. Компьютер нужен только для того, чтобы её собрать и загрузить.",
+          "В этой главе — что происходит внутри, для какой платы собирается прошивка, откуда берутся библиотеки, как выбрать порт и что означают сообщения об ошибках."
+        ],
+        "en": [
+          "The build turns a diagram into a ready program for the board. Firmware is that program: it lives in the controller's memory and starts every time power is applied. The computer is only needed to build and upload it.",
+          "This chapter explains what happens inside, which board the firmware is built for, where libraries come from, how to choose the port and what error messages mean."
+        ],
+        "zh": [
+          "构建把功能块图变成可在开发板上运行的程序。固件就是这个程序：它保存在控制器的存储器里，每次上电都会启动。电脑只用于构建和上传它。",
+          "这一章讲解内部过程、固件针对哪块开发板构建、库从哪里来、如何选择端口，以及各种错误消息是什么意思。"
+        ]
+      },
+      "children": [
+        {
+          "id": "build-firmware",
+          "title": {
+            "ru": "Что такое прошивка и как схема превращается в код",
+            "en": "What firmware is and how a diagram becomes code",
+            "zh": "什么是固件，功能块图如何变成代码"
+          },
+          "text": {
+            "ru": [
+              "Прошивка — это программа для платы. Она лежит во флеш-памяти ESP32-S3 и запускается при включении питания. Без прошивки плата — просто текстолит с разъёмами; с прошивкой она читает датчики, считает, щёлкает реле и отдаёт страницу в браузере.",
+              "Как схема превращается в код. 1) Схема сохранена в scheme.json: список блоков, связей и параметров. 2) Генератор читает паспорта блоков и готовые шаблоны кода, подставляет параметры (номер вывода, время, адрес) и собирает исходный текст программы main.cpp. 3) PlatformIO подключает библиотеки, компилирует текст в машинный код и связывает его в один файл firmware.bin. 4) Если выбран COM-порт, сборщик отправляет файл на плату по USB и перезагружает её.",
+              "Всё это видно в журнале построчно. Если что-то не так, красная строка скажет, где именно. Человеку не нужно писать код вручную: он собирает схему и проверяет её, а генератор выполняет техническую часть.",
+              "Прошивку можно заливать заново после каждой правки схемы или панели, сколько угодно раз. После загрузки компьютер отключают: плата продолжает работать сама. Чтобы обновить её позже, снова понадобится компьютер с SiaPLC."
+            ],
+            "en": [
+              "Firmware is the program for the board. It lives in the ESP32-S3 flash memory and starts when power is applied. Without firmware the board is just a circuit board with connectors; with it, the board reads sensors, calculates, clicks relays and serves a page in a browser.",
+              "How a diagram becomes code. 1) The diagram is saved in scheme.json: a list of blocks, links and parameters. 2) The generator reads block passports and ready-made code templates, substitutes parameters (pin number, time, address) and assembles the source text of main.cpp. 3) PlatformIO pulls in libraries, compiles the text into machine code and links it into one firmware.bin file. 4) If a COM port is selected, the builder sends the file to the board over USB and reboots it.",
+              "All of this is visible line by line in the log. If something is wrong, a red line says where. People do not need to write code by hand: they assemble and check the diagram, while the generator does the technical work.",
+              "Firmware can be uploaded again after every change to the diagram or panel, as often as you like. After upload the computer can be disconnected: the board keeps running on its own. To update it later, you will need a computer with SiaPLC again."
+            ],
+            "zh": [
+              "固件是给开发板的程序。它存放在 ESP32-S3 的闪存中，上电就启动。没有固件时，开发板只是一块带接插件的电路板；有了固件，它才能读取传感器、计算、吸合继电器，并在浏览器中提供页面。",
+              "功能块图如何变成代码：1）图保存在 scheme.json 中：功能块、连接和参数。2）生成器读取功能块护照和现成的代码模板，填入参数（引脚号、时间、地址），拼出 main.cpp 的源代码文本。3）PlatformIO 引入库，把文本编译成机器码，链接成一个 firmware.bin 文件。4）如果选定了 COM 端口，构建器通过 USB 把文件送到开发板并让它重启。",
+              "所有这些都会逐行显示在日志中。出了问题，红色行会指出位置。人不需要手写代码：人负责搭图和检查，生成器负责技术性工作。",
+              "每次修改功能块图或面板后都可以重新烧录固件，次数不限。上传完成后可以断开电脑：开发板会继续独立工作。以后要更新它，再次需要装有 SiaPLC 的电脑。"
+            ]
+          }
+        },
+        {
+          "id": "build-boards",
+          "title": {
+            "ru": "Плата ESP32-S3 и контроллер SiaPLC-16MR-HMI",
+            "en": "The ESP32-S3 board and the SiaPLC-16MR-HMI controller",
+            "zh": "ESP32-S3 开发板与 SiaPLC-16MR-HMI 控制器"
+          },
+          "text": {
+            "ru": [
+              "Цель сборки в текущей версии — платформа ESP32-S3. Плата ESP32-S3-DevKitC-1 удобна для первых опытов: у неё есть USB, Wi-Fi и достаточный запас памяти. Прошейте её и убедитесь, что схема работает, прежде чем усложнять проект.",
+              "Что важно помнить об ESP32-S3. Логика питается от 3,3 В; подавать 5 В на выводы нельзя. Аналоговые входы измеряют напряжение и преобразуют его в число (12 бит). ШИМ позволяет плавно менять мощность: яркость лампы, обороты мотора. NVS — энергонезависимая память для настроек, которые переживают выключение. Встроенный RGB-светодиод подключён к GPIO48.",
+              "Что такое SiaPLC-16MR-HMI. В каталоге он представлен как имитируемое устройство: в модели указан микроконтроллер STM32F407, но схема лишь изображает его входы и выходы. Блок Plc16MrHmi имитирует входы AD/X и выходы Y/AO, а исполняется всё на цели сборки ESP32-S3.",
+              "Генератора и сборки прошивки под STM32 в программе нет. Это значит: схему с SiaPLC-16MR-HMI можно нарисовать для обучения, плаката или отработки логики, но получить настоящую прошивку для его процессора SiaPLC не обещает. Не считайте такую схему проверенной на реальном промышленном контроллере.",
+              "Если вам нужен физический SiaPLC-16MR-HMI, возможность его программирования и распиновку уточняйте по документации производителя и у специалиста. Руководство не подтверждает работу с ним как с реальным железом. Перед подключением любых нагрузок проверяйте питание и согласование уровней."
+            ],
+            "en": [
+              "The current build target is the ESP32-S3 platform. The ESP32-S3-DevKitC-1 board is convenient for first experiments: it has USB, Wi-Fi and enough memory. Flash it and make sure the diagram works before making the project more complex.",
+              "What to remember about the ESP32-S3. Its logic runs at 3.3 V; never apply 5 V to the pins. Analog inputs measure voltage and convert it to a number (12 bits). PWM lets you change power smoothly: lamp brightness, motor speed. NVS is non-volatile memory for settings that survive power-off. The built-in RGB LED is connected to GPIO48.",
+              "What the SiaPLC-16MR-HMI is. The catalogue presents it as a simulated device: its model names an STM32F407 microcontroller, but the diagram only depicts its inputs and outputs. The Plc16MrHmi block imitates inputs AD/X and outputs Y/AO, and everything executes on the ESP32-S3 build target.",
+              "There is no generator or firmware build for STM32 in the program. So you can draw a diagram with SiaPLC-16MR-HMI for learning, a poster or logic practice, but SiaPLC does not promise a real firmware for its processor. Do not regard such a diagram as tested on real industrial hardware.",
+              "If you need a physical SiaPLC-16MR-HMI, check its programmability and pinout with the manufacturer's documentation and a specialist. This manual does not confirm operation with it as real hardware. Before connecting any loads, verify power and level matching."
+            ],
+            "zh": [
+              "当前版本的构建目标是 ESP32-S3 平台。ESP32-S3-DevKitC-1 开发板适合入门：它有 USB、Wi-Fi 和足够的内存。在把项目变复杂之前，先烧录并确认功能块图能工作。",
+              "关于 ESP32-S3 要记住：逻辑电压为 3.3 V，绝不能向引脚施加 5 V。模拟输入测量电压并把它转换成数字（12 位）。PWM 可以平滑调节功率：灯的亮度、电机的转速。NVS 是非易失存储器，用来保存断电后仍保留的设置。板载 RGB 指示灯接在 GPIO48 上。",
+              "什么是 SiaPLC-16MR-HMI。目录把它列为仿真设备：模型中标明微控制器为 STM32F407，但功能块图只描绘它的输入和输出。Plc16MrHmi 功能块模拟输入 AD/X 和输出 Y/AO，所有内容都在 ESP32-S3 构建目标上执行。",
+              "程序中并没有针对 STM32 的生成器和固件构建。也就是说，可以用 SiaPLC-16MR-HMI 画图用于学习、海报或逻辑演练，但 SiaPLC 不承诺为其处理器生成真实固件。不要把这样的图当作已在真实工业控制器上验证过。",
+              "如果您需要实物的 SiaPLC-16MR-HMI，请向厂商文档和专业人员确认它的可编程性与引脚定义。本手册不确认它能作为真实硬件使用。在连接任何负载之前，请检查供电和电平匹配。"
+            ]
+          }
+        },
+        {
+          "id": "build-libs",
+          "title": {
+            "ru": "Библиотеки проекта",
+            "en": "Project libraries",
+            "zh": "项目库"
+          },
+          "text": {
+            "ru": [
+              "Библиотеки проекта — готовые наборы кода для датчиков, экранов, реле и протоколов. Их не нужно искать по сайтам: список нужных библиотек программа составляет по паспортам блоков, которые вы используете.",
+              "Окно «Библиотеки» находится в «Доп. настройках» (значок ползунков на верхней панели). Вверху видно папку библиотек libs и кнопку «Открыть папку». Справа — список: название, описание, версия, требуемый диапазон, каким блокам нужна библиотека и состояние — «в кэше», «нет в кэше» или «версия ниже требуемой».",
+              "Кнопка «Закачка библиотек» по очереди скачивает недостающие, показывая общую шкалу и проценты для каждой. «Обновить список» перечитывает паспорта и папку libs. Когда все нужные библиотеки на месте, сборка может идти без интернета: PlatformIO берёт их с диска.",
+              "Когда нажимать? Если сборка ругается «library not found» или вы добавили блок с новой библиотекой. Сначала подготовьте библиотеки, потом собирайте: так сборка будет быстрой и предсказуемой.",
+              "После обновления программы список может измениться: появятся новые библиотеки. Откройте окно и проверьте статусы. Не удаляйте папку libs вручную во время сборки."
+            ],
+            "en": [
+              "Project libraries are ready-made code packages for sensors, displays, relays and protocols. You do not search for them on websites: the program compiles the list from the passports of the blocks you use.",
+              "The Libraries window is in Additional settings (the sliders icon on the top bar). At the top you see the libs folder and the Open folder button. On the right is the list: name, description, version, required range, which blocks need the library and its state — in cache, not in cache, or version below required.",
+              "Download libraries fetches the missing ones one by one, showing an overall bar and a percentage for each. Refresh list re-reads the passports and the libs folder. Once all needed libraries are present, the build can run without the internet: PlatformIO takes them from disk.",
+              "When to use it? If the build complains library not found, or you added a block that needs a new library. Prepare libraries first, then build: the build will be fast and predictable.",
+              "After a program update the list may change as new libraries appear. Open the window and check the states. Do not delete the libs folder by hand while a build is running."
+            ],
+            "zh": [
+              "项目库是用于传感器、显示屏、继电器和通信协议的现成代码包。不需要到各个网站上找：程序会根据你所用功能块的护照自动列出需要哪些库。",
+              "“库”窗口位于“附加设置”（顶部栏上的滑块图标）。上方显示库文件夹 libs 和“打开文件夹”按钮。右侧是列表：名称、说明、版本、要求的版本范围、哪些功能块需要它，以及状态——“已缓存”“未缓存”或“版本低于要求”。",
+              "“下载库”按钮逐个下载缺少的库，同时显示总进度条和每个库的百分比。“刷新列表”会重新读取护照和 libs 文件夹。所需的库都准备好后，构建可以离线进行：PlatformIO 直接从磁盘取用。",
+              "什么时候用？当构建报 “library not found”，或者你添加了需要新库的功能块时。先准备好库，再构建：这样构建又快又可预测。",
+              "程序更新后列表可能变化，会出现新的库。打开窗口检查状态。构建进行时不要手动删除 libs 文件夹。"
+            ]
+          }
+        },
+        {
+          "id": "build-port",
+          "title": {
+            "ru": "COM-порт и загрузка в плату",
+            "en": "The COM port and uploading to the board",
+            "zh": "COM 端口与上传到开发板"
+          },
+          "text": {
+            "ru": [
+              "Чтобы залить прошивку, программе нужен COM-порт платы. Он появляется, когда плата подключена USB-кабелем с передачей данных. Выберите порт в списке «Порт»; вариант «None» означает «только собрать, не прошивать».",
+              "Если порт не выбран, а плата одна, программа может попробовать выбрать её сама. Надёжнее выбрать явно. Во время прошивки порт занят: Serial-монитор автоматически освобождает его и после загрузки сам не открывается.",
+              "Плата может не отвечать с первого раза. Зажмите кнопку BOOT, нажмите RESET и отпустите BOOT — плата войдёт в режим загрузки; затем повторите прошивку. Некоторым платам нужен драйвер CP210x или CH340 — он зависит от USB-переходника на плате.",
+              "Держите открытой только одну программу, которая прошивает плату. SiaPLC-FBD-Mini и демонстрационная программа могут одновременно найти одну плату и бороться за порт; тогда заливка падает с ошибкой «доступ к порту закрыт». Закройте лишнюю программу.",
+              "Если порт занят другой программой или второй копией — закройте её. Во время загрузки не вынимайте кабель. После успешной прошивки плата перезагрузится, и в Serial-мониторе можно увидеть её сообщения и адрес вида FBD:IP=…."
+            ],
+            "en": [
+              "To upload firmware the program needs the board's COM port. It appears when the board is connected with a USB cable that carries data. Select the port in the Port list; None means build only, do not flash.",
+              "If no port is selected and there is only one board, the program may try to pick it automatically. Choosing explicitly is more reliable. During flashing the port is busy: the Serial monitor releases it automatically and does not reopen by itself afterwards.",
+              "The board may not answer on the first try. Hold BOOT, press RESET, release BOOT — the board enters download mode; then repeat the upload. Some boards need the CP210x or CH340 driver, depending on the USB bridge on the board.",
+              "Keep only one program that flashes the board open. SiaPLC-FBD-Mini and the demo program may both find the same board and fight over the port; then upload fails with access to the port denied. Close the extra program.",
+              "If the port is busy with another program or a second copy, close it. Do not unplug the cable during upload. After a successful flash the board reboots, and the Serial monitor shows its messages and an address like FBD:IP=…."
+            ],
+            "zh": [
+              "要上传固件，程序需要开发板的 COM 端口。用能传输数据的 USB 线连接开发板后，端口就会出现。在“端口”列表中选择它；“None”表示“只构建，不烧录”。",
+              "如果没有选择端口而只有一块开发板，程序可能尝试自动选择。手动指定更可靠。烧录期间端口被占用：Serial 监视器会自动释放它，烧录后不会自行重新打开。",
+              "开发板可能第一次不应答。按住 BOOT 键，按一下 RESET，再松开 BOOT——开发板进入下载模式；然后重新烧录。有些开发板需要 CP210x 或 CH340 驱动，具体取决于板上的 USB 转接芯片。",
+              "只保留一个正在烧录的开发板程序。SiaPLC-FBD-Mini 和演示程序可能同时找到同一块开发板并争抢端口，这时上传会报“无法访问端口”。请关闭多余的程序。",
+              "如果端口被其他程序或第二个程序副本占用，请关闭它。上传期间不要拔线。烧录成功后开发板会重启，在 Serial 监视器中可以看到它的消息和形如 FBD:IP=… 的地址。"
+            ]
+          }
+        },
+        {
+          "id": "build-result",
+          "title": {
+            "ru": "Что появляется после сборки и как исправить ошибки",
+            "en": "What appears after the build, and how to fix errors",
+            "zh": "构建产物与错误处理"
+          },
+          "text": {
+            "ru": [
+              "После сборки рядом с программой появляется рабочая папка firmware. В ней: src\\main.cpp — сгенерированный исходный текст программы; firmware.bin — готовая прошивка внутри папки сборки PlatformIO; build.log — полный вывод сборки, даже если журнал в окне уже очищен; кэш PlatformIO, благодаря которому следующая сборка идёт быстрее.",
+              "Папку firmware можно удалить — программа создаст её заново. Но первая сборка после этого будет долгой. Если вы просто меняете схему, кэш лучше не трогать.",
+              "Типичные сообщения и что делать. «PlatformIO не найден» — откройте окно PlatformIO в дополнительных настройках, установите комплект или укажите папку. «Путь слишком длинный» — перенесите PlatformIO в короткий путь (например, C:\\PlatformIO) и используйте более короткий путь проекта. «Не хватает места» — освободите диск. «Порт занят» — закройте монитор и другие программы. «Библиотека не найдена» — откройте «Библиотеки» и докачайте. «Плата не отвечает» — проверьте кабель, драйвер и режим загрузки BOOT.",
+              "Если сборка прошла, а плата молчит: проверьте питание, правильность выбранной цели (ESP32-S3) и сообщения в Serial-мониторе. Возможно, схема просто ничего не выводит на подключённый выход. Подключите монитор и посмотрите, что печатает плата.",
+              "Если непонятно, что случилось, скопируйте красные строки из журнала: по ним видно причину. В журнале есть кнопка копирования, фильтр «только ошибки» и очистка. Не переустанавливайте всё подряд — сначала прочитайте первое красное сообщение."
+            ],
+            "en": [
+              "After a build, the working folder firmware appears next to the program. It contains src\\main.cpp — the generated source text; firmware.bin — the ready firmware inside the PlatformIO build folder; build.log — the full build output even if the window log has been cleared; and the PlatformIO cache that makes the next build faster.",
+              "The firmware folder can be deleted — the program will recreate it. But the first build after that will be slow. If you are only changing the diagram, better leave the cache alone.",
+              "Typical messages and what to do. PlatformIO not found — open the PlatformIO window in additional settings, install the kit or point to the folder. Path too long — move PlatformIO to a short path (for example, C:\\PlatformIO) and use a shorter project path. Not enough space — free up disk space. Port busy — close the monitor and other programs. Library not found — open Libraries and download. Board not responding — check the cable, the driver and BOOT download mode.",
+              "If the build succeeded but the board is silent: check power, that the target is ESP32-S3 and the messages in the Serial monitor. Perhaps the diagram simply drives nothing on the connected output. Connect the monitor and see what the board prints.",
+              "If you cannot tell what happened, copy the red lines from the log: they show the cause. The log has a copy button, an errors-only filter and a clear button. Do not reinstall everything at once — read the first red message first."
+            ],
+            "zh": [
+              "构建完成后，程序旁边会出现工作文件夹 firmware。里面有：src\\main.cpp——生成的源代码文本；firmware.bin——PlatformIO 构建文件夹中的成品固件；build.log——完整的构建输出，即使窗口里的日志已经清除；以及 PlatformIO 缓存，它让下一次构建更快。",
+              "文件夹 firmware 可以删除——程序会重新创建它。但之后的第一次构建会很慢。如果只是修改功能块图，最好不要动缓存。",
+              "常见消息及处理：“找不到 PlatformIO”——在附加设置中打开 PlatformIO 窗口，安装套件或指定文件夹；“路径太长”——把 PlatformIO 移到较短的路径（例如 C:\\PlatformIO），并使用较短的项目路径；“空间不足”——清理磁盘；“端口被占用”——关闭监视器和其他程序；“找不到库”——打开“库”并下载；“开发板不应答”——检查线缆、驱动和 BOOT 下载模式。",
+              "如果构建成功但开发板毫无反应：检查供电、所选目标是否正确（ESP32-S3），以及 Serial 监视器里的消息。也可能只是功能块图没有向所接的输出送任何东西。连上监视器，看看开发板打印了什么。",
+              "如果弄不清原因，请复制日志中的红色行：原因就写在那里。日志有复制按钮、“仅错误”过滤器和清除按钮。不要急着重装一切——先读第一条红色消息。"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "workspace",
+      "title": {
+        "ru": "Рабочее место, окна и файлы",
+        "en": "Workspace, windows and files",
+        "zh": "工作区、窗口与文件"
+      },
+      "text": {
+        "ru": [
+          "Программа хранит не только схему, но и всё окружение: проекты, настройки окна, журналы, выбранный язык и тему. Здесь — куда смотреть, если нужно открыть другой проект, найти инструмент или вернуть пропавшую панель.",
+          "Большинство действий собрано в верхних полосах окна и в «Доп. настройках». Запоминать всё не нужно: достаточно знать, где искать."
+        ],
+        "en": [
+          "The program keeps not only the diagram but the whole environment: projects, window settings, logs, the chosen language and theme. This chapter shows where to look when you need another project, a tool or a missing panel.",
+          "Most actions are gathered in the top bars of the window and in Additional settings. You do not have to memorise everything — just know where to look."
+        ],
+        "zh": [
+          "程序不仅保存功能块图，还保存整个工作环境：项目、窗口设置、日志、所选语言和主题。本章告诉你，需要打开另一个项目、寻找工具或找回丢失的面板时该看哪里。",
+          "大多数操作集中在窗口顶部各栏和“附加设置”中。不必死记，只要知道去哪里找。"
+        ]
+      },
+      "children": [
+        {
+          "id": "workspace-projects",
+          "title": {
+            "ru": "Диспетчер проектов и папка проекта",
+            "en": "Project manager and the project folder",
+            "zh": "项目管理器与项目文件夹"
+          },
+          "text": {
+            "ru": [
+              "Кнопка «Проекты» открывает диспетчер проектов. Слева — дерево папок: пользователь → проект → вложенные папки. Справа — карточка выбранного проекта: схема FBD, панель HMI, симуляция, файлы и краткое описание. Поиск и фильтры помогают найти проект по названию, контроллеру или статусу; «Сбросить» возвращает полный список.",
+              "• «+ Создать проект» — новый проект: имя, папка, контроллер.",
+              "• Двойной щелчок или «Открыть» — загрузить проект в редактор. Если в текущей схеме есть несохранённые изменения, программа спросит, что с ними делать.",
+              "• «Удалить» — сначала ползунок до 100 %, потом кнопка: защита от случайного нажатия.",
+              "• «Упаковать в ZIP» — собрать самодостаточный архив: схема, панель, метаданные и копии использованных паспортов, шаблонов и файлов виджетов в папке specs, рядом manifest.json со списком файлов.",
+              "Проект — это обычная папка. В ней лежат scheme.json (схема: блоки, провода, параметры), panel.json (панель: виджеты, страницы, подписи) и operator.json. Рядом могут быть settings.json с именем проекта и служебными настройками, снимок панели для каталога preview-480.png и папка «Скриншоты» с PNG схемы. Точный набор зависит от версии и от того, что вы сохраняли.",
+              "Чтобы перенести проект на другой компьютер, скопируйте его папку целиком. У каждого человека своя головная папка в Projects: проекты разных людей не смешиваются, даже если называются одинаково. Текущий пользователь показан в капсуле «ПОЛЬЗОВАТЕЛЬ»; сменить его можно в диспетчере проектов."
+            ],
+            "en": [
+              "The Projects button opens the project manager. On the left is the folder tree: user → project → subfolders. On the right is the selected project's card: FBD diagram, HMI panel, simulation, files and a short description. Search and filters find a project by name, controller or status; Reset brings back the full list.",
+              "• + Create project — a new project: name, folder, controller.",
+              "• Double-click or Open loads the project into the editor. If the current diagram has unsaved changes, the program asks what to do with them.",
+              "• Delete asks you to drag a slider to 100 % and then press the button: protection against an accidental click.",
+              "• Pack to ZIP builds a self-contained archive: diagram, panel, metadata and copies of the used passports, templates and widget files in the specs folder, with manifest.json listing the files next to them.",
+              "A project is an ordinary folder. It holds scheme.json (diagram: blocks, wires, parameters), panel.json (panel: widgets, pages, labels) and operator.json. Alongside may be settings.json with the project name and service settings, a panel snapshot preview-480.png for the catalogue, and a Screenshots folder with PNG images of the diagram. The exact set depends on the version and on what you have saved.",
+              "To move a project to another computer, copy its whole folder. Each person has their own top folder in Projects: different people's projects do not mix even when they share a name. The current user is shown in the USER capsule; switch it in the project manager."
+            ],
+            "zh": [
+              "“项目”按钮打开项目管理器。左边是文件夹树：用户 → 项目 → 子文件夹。右边是所选项目的卡片：FBD 图、HMI 面板、仿真、文件和简要说明。搜索和筛选可以按名称、控制器或状态查找项目；“重置”恢复完整列表。",
+              "• “+ 新建项目”——新项目：名称、文件夹、控制器。",
+              "• 双击或“打开”把项目载入编辑器。如果当前图有未保存的修改，程序会询问如何处理。",
+              "• “删除”——先把滑块拖到 100%，再按按钮：防止误删。",
+              "• “打包为 ZIP”——生成自包含的压缩包：图、面板、元数据，以及所用护照、模板和控件文件的副本放在 specs 文件夹里，旁边是列出文件清单的 manifest.json。",
+              "项目就是一个普通文件夹。里面有 scheme.json（图：功能块、导线、参数）、panel.json（面板：控件、页面、标签）和 operator.json。旁边还可能有带项目名称和服务设置的 settings.json、供目录使用的面板快照 preview-480.png，以及存放图的 PNG 截图的“截图”文件夹。具体内容取决于版本和你保存过什么。",
+              "要把项目搬到另一台电脑，把整个文件夹复制过去即可。每个人在 Projects 下都有自己的主文件夹：不同人的项目即使同名也不会混在一起。当前用户显示在“用户”标签里；可在项目管理器中切换。"
+            ]
+          }
+        },
+        {
+          "id": "workspace-tools",
+          "title": {
+            "ru": "Верхняя панель, инструменты и горячие клавиши",
+            "en": "Top bar, tools and keyboard shortcuts",
+            "zh": "顶部栏、工具与快捷键"
+          },
+          "text": {
+            "ru": [
+              "Верхняя панель SiaPLC-FBD-Mini — это вывеска с именем проекта и кнопками файлов: открыть, сохранить, «Сохранить как», вписать схему в окно и шестерёнка настроек. Горячие клавиши: Ctrl+O — открыть, Ctrl+S — сохранить, Ctrl+Shift+S — сохранить как.",
+              "Вторая панель — рабочая. На ней размер сетки и переключатель привязки, переключатели панелей «Блоки», «Свойства», «Монитор», инструменты «Идея», «Панель», выбор COM-порта и кнопки сборки и очистки схемы. «PlatformIO» и «Библиотеки» находятся в полосе «Доп. настройки» (значок ползунков).",
+              "• Отмена и возврат: Ctrl+Z и Ctrl+Y (или Ctrl+Shift+Z). • Журнал: Ctrl+L. • Симуляция: Ctrl+M. • Вписать схему: F4. • Справка: F1, закрыть справку или форму: Esc. • Удалить выбранное: Delete. • Масштаб холста: колесо мыши. • Shift при перетаскивании блока удерживает привязку к сетке.",
+              "В «Доп. настройках» также живут размер сетки (8–48 пикселей), привязка, «Вписать в окно», «Развернуть при запуске», показ Serial-монитора, «Пульт», «Снимок», «Библиотеки» и кнопка очистки схемы. Она убирает всё с холста, и отменить это нельзя — поэтому стоит отдельно. Тема и язык выбираются в шапке программы и в её настройках.",
+              "В SiaPLC-HMI-Mini свои горячие клавиши: Ctrl+S — сохранить, Ctrl+Z / Ctrl+Y — отменить и вернуть, Ctrl+D — дублировать виджет, стрелки — двигать выбранный виджет, F1 — справка. Как и в FBD, в «Доп. настройках» прячутся редкие инструменты, а повседневные кнопки — на виду."
+            ],
+            "en": [
+              "The top bar of SiaPLC-FBD-Mini carries the project name and file buttons: open, save, Save as, fit diagram to window and the settings gear. Shortcuts: Ctrl+O — open, Ctrl+S — save, Ctrl+Shift+S — save as.",
+              "The second bar is the working one. It has grid size and snapping, toggles for the Blocks, Properties and Monitor panels, the Idea and Panel tools, COM port selection and buttons to build and clear the diagram. PlatformIO and Libraries live in the Additional settings strip (the sliders icon).",
+              "• Undo and redo: Ctrl+Z and Ctrl+Y (or Ctrl+Shift+Z). • Log: Ctrl+L. • Simulation: Ctrl+M. • Fit diagram: F4. • Help: F1; close help or a form: Esc. • Delete selection: Delete. • Canvas zoom: mouse wheel. • Holding Shift while dragging a block snaps it to the grid.",
+              "Additional settings also holds grid size (8–48 pixels), snapping, Fit to window, Maximise on start, the Serial monitor toggle, Control Panel, Snapshot, Libraries and the button that clears the diagram. It removes everything from the canvas and cannot be undone, which is why it stands apart. Theme and language are chosen in the program header and its settings.",
+              "SiaPLC-HMI-Mini has its own shortcuts: Ctrl+S — save, Ctrl+Z / Ctrl+Y — undo and redo, Ctrl+D — duplicate widget, arrow keys — move the selected widget, F1 — help. As in FBD, rarely used tools sit in Additional settings while everyday buttons stay in view."
+            ],
+            "zh": [
+              "SiaPLC-FBD-Mini 的顶部栏显示项目名称和文件按钮：打开、保存、“另存为”、适应窗口以及设置齿轮。快捷键：Ctrl+O 打开，Ctrl+S 保存，Ctrl+Shift+S 另存为。",
+              "第二条是工作栏。上面有网格大小和吸附开关，“功能块”“属性”“监视器”面板开关，“想法”“面板”工具，COM 端口选择，以及构建和清空功能块图的按钮。“PlatformIO”和“库”位于“附加设置”栏（滑块图标）。",
+              "• 撤销与重做：Ctrl+Z 和 Ctrl+Y（或 Ctrl+Shift+Z）。• 日志：Ctrl+L。• 仿真：Ctrl+M。• 适应窗口：F4。• 帮助：F1；关闭帮助或表单：Esc。• 删除所选：Delete。• 画布缩放：鼠标滚轮。• 拖动功能块时按住 Shift 可保持网格吸附。",
+              "“附加设置”中还有网格大小（8–48 像素）、吸附、“适应窗口”、“启动时最大化”、显示 Serial 监视器、“控制台”、“快照”、“库”以及清空功能块图的按钮。它会清除画布上的所有内容且无法撤销，所以单独放置。主题和语言在程序顶部栏和设置中选择。",
+              "SiaPLC-HMI-Mini 有自己的快捷键：Ctrl+S 保存，Ctrl+Z / Ctrl+Y 撤销和重做，Ctrl+D 复制控件，方向键移动选中的控件，F1 帮助。与 FBD 一样，少用的工具收在“附加设置”里，常用按钮则放在明处。"
+            ]
+          }
+        },
+        {
+          "id": "workspace-env",
+          "title": {
+            "ru": "Пульт, журнал событий и настройки среды",
+            "en": "Control panel, event log and environment settings",
+            "zh": "控制台、事件日志与环境设置"
+          },
+          "text": {
+            "ru": [
+              "Пульт — это панель проекта, ожившая на компьютере. Кнопки нажимаются, ползунки двигаются, лампы загораются, а вместо платы внутри работает симулятор. Он помогает проверить панель до прошивки: всё ли на месте, понятны ли подписи, не перекрываются ли виджеты, доходят ли нажатия до схемы. Если что-то не так, поправьте панель в SiaPLC-HMI-Mini и сохраните.",
+              "Журнал открывается кнопкой «Лог» или Ctrl+L. Слева колонка «СИСТЕМА» — события программы: проекты, порты, сохранение, ошибки. Справа «СБОРКА» — вывод PlatformIO: компиляция, линковка, прошивка, размеры. Красная строка — ошибка, жёлтая — предупреждение, зелёная — успех. Есть кнопки копирования, очистки и фильтр «только ошибки»; высота окна запоминается.",
+              "Настройки открываются шестерёнкой. В собственных настройках SiaPLC можно выбрать язык интерфейса (русский, английский, китайский; «авто» берёт язык системы), тему оформления, шрифт, масштаб, поведение окна и трея, а также проверить обновление. Язык меняет подписи окон и подсказки, но не переводит содержимое вашей схемы.",
+              "Доступны четыре темы: QUBIT-11 (по умолчанию), LUMA-1, VECTRA-9, KIBER-7. Тема меняет и нативное окно, и холст. Кнопка проверки обновления только сообщает, есть ли новая версия, и предлагает ссылки на скачивание; программа не устанавливает обновление сама.",
+              "Настройки хранятся в config.json и ui.json рядом с программой. Если окно ведёт себя странно после смены монитора или масштаба, верните масштаб и перезапустите программу. Язык и тему можно менять без перезапуска."
+            ],
+            "en": [
+              "The Control Panel is the project panel brought to life on the computer. Buttons press, sliders move, lamps light, and a simulator works inside instead of a board. It helps check the panel before flashing: is everything in place, are labels clear, do widgets overlap, do presses reach the diagram. If something is wrong, fix the panel in SiaPLC-HMI-Mini and save.",
+              "The log opens with Log or Ctrl+L. The SYSTEM column on the left shows program events: projects, ports, saving, errors. BUILD on the right shows PlatformIO output: compilation, linking, flashing, sizes. A red line is an error, yellow a warning, green success. There are copy and clear buttons and an errors-only filter; the window height is remembered.",
+              "Settings open from the gear. In SiaPLC's own settings you choose the interface language (Russian, English, Chinese; auto follows the system), theme, font, scale, window and tray behaviour, and check for updates. Language changes window labels and hints but does not translate the content of your diagram.",
+              "Four themes are available: QUBIT-11 (default), LUMA-1, VECTRA-9, KIBER-7. A theme changes both the native window and the canvas. The update check only reports whether a new version exists and offers download links; the program does not install updates itself.",
+              "Settings are kept in config.json and ui.json next to the program. If the window behaves oddly after changing monitors or scale, reset the scale and restart the program. Language and theme can be changed without a restart."
+            ],
+            "zh": [
+              "控制台是在电脑上“活起来”的项目面板。按钮可以按，滑块可以拖，指示灯会亮，内部用仿真器代替开发板。它帮助在烧录前检查面板：东西是否齐全、标签是否清楚、控件是否重叠、按键是否到达功能块图。如有问题，在 SiaPLC-HMI-Mini 中修改面板并保存。",
+              "日志用“日志”按钮或 Ctrl+L 打开。左栏“系统”显示程序事件：项目、端口、保存、错误。右栏“构建”显示 PlatformIO 输出：编译、链接、烧录、大小。红色行是错误，黄色是警告，绿色是成功。有复制、清除按钮和“仅错误”过滤器；窗口高度会被记住。",
+              "设置由齿轮打开。在 SiaPLC 自己的设置中可以选择界面语言（俄语、英语、中文；“自动”跟随系统）、主题、字体、缩放、窗口和托盘行为，并检查更新。语言只改变窗口标签和提示，不会翻译你的功能块图内容。",
+              "提供四种主题：QUBIT-11（默认）、LUMA-1、VECTRA-9、KIBER-7。主题同时改变原生窗口和画布。检查更新按钮只报告是否有新版本并提供下载链接；程序不会自行安装更新。",
+              "设置保存在程序旁的 config.json 和 ui.json 中。如果更换显示器或缩放后窗口表现异常，请恢复缩放并重新启动程序。语言和主题可以无需重启就切换。"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": {
+        "ru": "Частые вопросы",
+        "en": "Frequently asked questions",
+        "zh": "常见问题"
+      },
+      "text": {
+        "ru": [
+          "В этой главе — короткие ответы на вопросы, которые чаще всего возникают при работе со схемой и панелью. Они собраны из реальных ситуаций: пропало окно, не сохраняется схема, плата не прошивается, страница не открывается с телефона.",
+          "Если готового ответа нет, откройте журнал и прочитайте первое сообщение об ошибке. В большинстве случаев там уже названа причина."
+        ],
+        "en": [
+          "This chapter gives short answers to the questions that arise most often while working with the diagram and panel: the window disappeared, the diagram will not save, the board will not flash, the page does not open on a phone.",
+          "If no ready answer fits, open the log and read the first error message. In most cases the cause is already named there."
+        ],
+        "zh": [
+          "本章解答使用功能块图和面板时最常遇到的问题：窗口不见了、图保存不了、开发板烧录不进去、手机打不开页面。",
+          "如果没有现成的答案，请打开日志，读第一条错误消息。多数情况下原因就写在里面。"
+        ]
+      },
+      "children": [
+        {
+          "id": "faq-window",
+          "title": {
+            "ru": "Куда пропало окно или панель?",
+            "en": "Where did the window or a panel go?",
+            "zh": "窗口或面板不见了怎么办？"
+          },
+          "text": {
+            "ru": [
+              "Окно программы могло спрятаться в трей — маленькую область со значками у часов справа внизу на панели задач. Крестик в углу окна не закрывает SiaPLC, а прячет его: работа продолжается. Щёлкните по значку программы один раз — окно вернётся развёрнутым.",
+              "Если значка не видно, нажмите стрелку «показать скрытые значки» рядом с часами. Правый клик по значку открывает меню: «Открыть SiaPLC-FBD-Mini» и «Выход». «Выход» закрывает программу по-настоящему; если схема не сохранена, появится вопрос.",
+              "Пропала боковая панель или журнал? Их скрывают переключатели на второй полосе: «Блоки», «Свойства», «Монитор». Нижнее окно сообщений включает переключатель «Serial» в «Доп. настройках». Панель HMI открывается кнопкой «Панель HMI» в шапке FBD.",
+              "Если вы случайно закрыли окно настроек, откройте его снова шестерёнкой. Закрытие настроек не завершает работу программы. Окно SiaPLC-HMI-Mini — отдельная программа: если его не видно, запустите её кнопкой «Панель HMI» или найдите её значок."
+            ],
+            "en": [
+              "The program window may have hidden in the tray — the small area with icons next to the clock at the bottom right of the taskbar. The cross in the window corner does not close SiaPLC, it hides it: work continues. Click the program icon once and the window comes back maximised.",
+              "If you cannot see the icon, click the show hidden icons arrow next to the clock. Right-clicking the icon opens a menu: Open SiaPLC-FBD-Mini and Exit. Exit really closes the program; if the diagram is unsaved, it will ask.",
+              "A side panel or the log missing? The toggles on the second bar hide them: Blocks, Properties, Monitor. The bottom message pane is switched by Serial in Additional settings. The HMI panel opens with the HMI Panel button in the FBD header.",
+              "If you accidentally closed the settings window, reopen it with the gear. Closing settings does not quit the program. The SiaPLC-HMI-Mini window belongs to a separate program: if you cannot see it, start it with HMI Panel or look for its icon."
+            ],
+            "zh": [
+              "程序窗口可能藏进了托盘——任务栏右下角时钟旁的小图标区域。窗口角落的叉号不会关闭 SiaPLC，只是把它藏起来：工作仍在继续。单击一次程序图标，窗口就会以最大化状态回来。",
+              "如果看不到图标，请点击时钟旁的“显示隐藏的图标”箭头。右键点击图标会打开菜单：“打开 SiaPLC-FBD-Mini”和“退出”。“退出”才是真正关闭程序；如果有未保存的图，程序会询问。",
+              "侧边面板或日志不见了？第二条栏上的开关可以隐藏它们：“功能块”“属性”“监视器”。下方消息窗格由“附加设置”中的“Serial”开关控制。HMI 面板通过 FBD 顶部的“HMI 面板”按钮打开。",
+              "如果不小心关掉了设置窗口，用齿轮重新打开即可。关闭设置不会退出程序。SiaPLC-HMI-Mini 的窗口属于另一个程序：如果看不到它，用“HMI 面板”按钮启动，或寻找它的图标。"
+            ]
+          }
+        },
+        {
+          "id": "faq-second",
+          "title": {
+            "ru": "Как открыть второй проект параллельно?",
+            "en": "How do I open a second project at the same time?",
+            "zh": "如何同时打开第二个项目？"
+          },
+          "text": {
+            "ru": [
+              "Одновременно SiaPLC-FBD-Mini работает с одним активным проектом. Второй экземпляр программы не создаст независимое окно: он только попросит уже открытую копию показать окно и завершится. Так программа защищается от двух копий, которые мешают друг другу.",
+              "Чтобы открыть другой проект, нажмите «Проекты», выберите его в списке и нажмите «Открыть» (или дважды щёлкните). Если в текущей схеме есть несохранённые изменения, программа спросит, сохранить ли их. После сохранения текущий проект заменится новым.",
+              "Если нужно видеть схему и экран одного проекта рядом, это удобно: SiaPLC-FBD-Mini и SiaPLC-HMI-Mini — две отдельные программы и могут быть открыты одновременно. Они работают с одной папкой проекта. Но два разных проекта в одном окне FBD одновременно не редактируются: переключайтесь между ними через «Проекты».",
+              "Перед переключением сохраните изменения, чтобы точно не потерять правки. Для копии используйте «Сохранить как»."
+            ],
+            "en": [
+              "At any one time SiaPLC-FBD-Mini works with one active project. A second instance of the program will not create an independent window: it only asks the already open copy to show its window and exits. This protects you from two copies getting in each other's way.",
+              "To open another project, click Projects, select it in the list and click Open (or double-click it). If the current diagram has unsaved changes, the program asks whether to save them. After saving, the current project is replaced by the new one.",
+              "If you want to see the diagram and the screen of one project side by side, that works well: SiaPLC-FBD-Mini and SiaPLC-HMI-Mini are two separate programs and can be open at the same time. They work with one project folder. But two different projects cannot be edited in one FBD window at once: switch between them through Projects.",
+              "Save your changes before switching so you definitely do not lose edits. Use Save as to make a copy."
+            ],
+            "zh": [
+              "SiaPLC-FBD-Mini 同一时间只处理一个活动项目。程序的第二个副本不会创建独立窗口：它只会请已打开的副本显示窗口，然后自己退出。这样可以避免两个副本互相干扰。",
+              "要打开另一个项目，点击“项目”，在列表中选择它并点击“打开”（或双击）。如果当前图有未保存的修改，程序会询问是否保存。保存后，当前项目会被新项目替换。",
+              "如果想并排查看同一个项目的图和画面，这是可行的：SiaPLC-FBD-Mini 和 SiaPLC-HMI-Mini 是两个独立的程序，可以同时打开，并共用同一个项目文件夹。但同一个 FBD 窗口不能同时编辑两个不同的项目：请通过“项目”切换。",
+              "切换前请保存修改，确保不会丢失。要做副本请用“另存为”。"
+            ]
+          }
+        },
+        {
+          "id": "faq-save",
+          "title": {
+            "ru": "Почему схема не сохраняется?",
+            "en": "Why is the diagram not being saved?",
+            "zh": "为什么图没有保存？"
+          },
+          "text": {
+            "ru": [
+              "Посмотрите на имя проекта: звёздочка ✱ рядом означает, что есть несохранённые изменения. В SiaPLC-HMI-Mini в шапке статус «● Есть несохранённые изменения». Программа не пишет файлы автоматически при каждом движении — сохранение ручное.",
+              "Нажмите «Сохранить» или Ctrl+S. При закрытии, если появится вопрос о несохранённых изменениях, выберите «Сохранить», а не «Не сохранять». Панель HMI сохраняется отдельно: закрытие FBD не сохраняет правки панели, и наоборот.",
+              "Если сохранение всё равно не идёт, откройте журнал: возможно, папка проекта недоступна для записи, файл занят другой программой или на диске кончилось место. Проверьте, что файлы проекта не открыты в другом редакторе, который держит их заблокированными. Сохранение в сетевую папку может занять время.",
+              "Не удаляйте файл scheme.json и папку проекта, пока хотите сохранить работу. Проект — обычная папка; её можно скопировать как резервную."
+            ],
+            "en": [
+              "Look at the project name: an asterisk ✱ next to it means there are unsaved changes. SiaPLC-HMI-Mini shows Unsaved changes in the header. The program does not write files automatically on every move — saving is manual.",
+              "Press Save or Ctrl+S. When closing, if asked about unsaved changes, choose Save, not Don't save. The HMI panel is saved separately: closing FBD does not save panel edits, and vice versa.",
+              "If saving still fails, open the log: the project folder may be read-only, the file may be locked by another program, or the disk may be full. Check that the project files are not open in another editor that keeps them locked. Saving to a network folder may take time.",
+              "Do not delete scheme.json or the project folder while you still want the work. A project is an ordinary folder; copy it as a backup."
+            ],
+            "zh": [
+              "看看项目名称：旁边的星号 ✱ 表示有未保存的修改。SiaPLC-HMI-Mini 顶部会显示“有未保存的更改”。程序不会在每次移动时自动写文件——保存是手动的。",
+              "按“保存”或 Ctrl+S。关闭时如果询问未保存的修改，请选择“保存”，而不是“不保存”。HMI 面板是单独保存的：关闭 FBD 不会保存面板的修改，反之亦然。",
+              "如果仍然保存不了，请打开日志：可能项目文件夹不可写、文件被其他程序占用，或磁盘已满。检查项目文件是否在另一个编辑器里被打开并锁定。保存到网络文件夹可能需要时间。",
+              "在还需要保留工作时，不要删除 scheme.json 或项目文件夹。项目就是普通文件夹；可以把它复制一份作为备份。"
+            ]
+          }
+        },
+        {
+          "id": "faq-board",
+          "title": {
+            "ru": "Плата не видна или не прошивается",
+            "en": "The board is not detected or will not flash",
+            "zh": "找不到开发板或无法烧录"
+          },
+          "text": {
+            "ru": [
+              "• Кабель должен передавать данные, а не только заряжать. Попробуйте другой USB-кабель и другой порт компьютера.",
+              "• Поставьте драйвер CP210x или CH340 — зависит от платы. Проверьте в диспетчере устройств, появляется ли COM-порт при подключении.",
+              "• Выберите COM-порт в списке «Порт» и убедитесь, что открыта только одна программа, которая прошивает плату: FBD и демонстрационная программа не должны работать одновременно.",
+              "• Если плата не переходит в режим загрузки сама: зажмите BOOT, нажмите RESET, отпустите BOOT. Закройте Serial-монитор и другие программы, которые держат порт.",
+              "• Сборка прошла, а устройство не отвечает? Проверьте питание, правильность выбранной цели ESP32-S3 и строки в Serial-мониторе. Если плата греется или пахнет — сразу отключите USB: это не программная ошибка.",
+              "• Помните: SiaPLC-16MR-HMI в каталоге — имитируемое устройство, под STM32 прошивка не собирается. Если вы пытаетесь прошить именно его как ESP32-S3, это не сработает."
+            ],
+            "en": [
+              "• The cable must carry data, not just charge. Try another USB cable and another computer port.",
+              "• Install the CP210x or CH340 driver — it depends on the board. Check in Device Manager whether a COM port appears when you plug the board in.",
+              "• Select the COM port in the Port list and make sure only one program that flashes the board is open: FBD and the demo program must not run at the same time.",
+              "• If the board does not enter download mode by itself: hold BOOT, press RESET, release BOOT. Close the Serial monitor and other programs holding the port.",
+              "• Build succeeded but the device does not respond? Check power, that the ESP32-S3 target is selected and the lines in the Serial monitor. If the board gets hot or smells odd, unplug USB at once: this is not a software error.",
+              "• Remember: SiaPLC-16MR-HMI in the catalogue is a simulated device; no firmware is built for STM32. Trying to flash it as an ESP32-S3 will not work."
+            ],
+            "zh": [
+              "• 线缆必须能传数据，而不只是充电。换一根 USB 线或电脑上的另一个端口试试。",
+              "• 安装 CP210x 或 CH340 驱动——具体取决于开发板。在设备管理器中查看插入开发板后是否出现 COM 端口。",
+              "• 在“端口”列表中选择 COM 端口，并确认只有一个烧录程序在运行：FBD 和演示程序不能同时工作。",
+              "• 如果开发板不能自行进入下载模式：按住 BOOT，按一下 RESET，再松开 BOOT。关闭 Serial 监视器和其他占用端口的程序。",
+              "• 构建成功但设备不响应？检查供电、是否选中了 ESP32-S3 目标，以及 Serial 监视器里的内容。如果开发板发烫或有异味，请立即拔掉 USB：这不是软件错误。",
+              "• 请记住：目录中的 SiaPLC-16MR-HMI 是仿真设备，不会为 STM32 构建固件。把它当作 ESP32-S3 来烧录是不会成功的。"
+            ]
+          }
+        },
+        {
+          "id": "faq-page",
+          "title": {
+            "ru": "Страница устройства не открывается с телефона или планшета",
+            "en": "The device page does not open on a phone or tablet",
+            "zh": "手机或平板打不开设备页面"
+          },
+          "text": {
+            "ru": [
+              "• Плата и телефон должны быть в одной сети Wi-Fi; ESP32-S3 работает в диапазоне 2,4 ГГц. Если плата подняла резервную точку доступа, подключите телефон к ней.",
+              "• Адрес платы смотрите в Serial-мониторе: строка вида FBD:IP=… . В браузере телефона наберите http:// и этот адрес.",
+              "• Если страница не открывается, прошивка могла быть собрана без веб-сервера. Добавьте «Веб-сервер» и нужные веб-кубики, соберите заново. Проверьте, что на панели есть виджет Wi-Fi, если в проекте используются net.wifi и web.server, и что шапка web_header стоит в паре с hmi.web_header.",
+              "• Если страница открывается, но кнопки не работают — проверьте «Связи» в редакторе панели и ключи key: у виджета и веб-кубика они должны совпадать. После исправления пересоберите и залейте прошивку.",
+              "• Если сеть гостевая или с изоляцией клиентов, устройства могут не видеть друг друга. Подключите телефон к резервной точке доступа платы или к обычной домашней сети без изоляции."
+            ],
+            "en": [
+              "• The board and the phone must be on the same Wi-Fi network; the ESP32-S3 works in the 2.4 GHz band. If the board raised a fallback access point, connect the phone to it.",
+              "• Find the board's address in the Serial monitor: a line like FBD:IP=… . Type http:// followed by that address in the phone browser.",
+              "• If the page does not open, the firmware may have been built without a web server. Add the Web server and the needed web cubes and build again. Check that the panel has a Wi-Fi widget if the project uses net.wifi and web.server, and that the web_header panel sits together with hmi.web_header.",
+              "• If the page opens but the buttons do not work, check Links in the panel editor and the keys: the widget and the web cube must match. After fixing, rebuild and upload the firmware again.",
+              "• On a guest network or a network with client isolation, devices may not see each other. Connect the phone to the board's fallback access point or to a normal home network without isolation."
+            ],
+            "zh": [
+              "• 开发板和手机必须连接同一个 Wi-Fi 网络；ESP32-S3 工作在 2.4 GHz 频段。如果开发板开启了备用热点，请把手机连接到它。",
+              "• 在 Serial 监视器中查找开发板地址：形如 FBD:IP=… 的行。在手机浏览器中输入 http:// 加上这个地址。",
+              "• 如果页面打不开，固件可能是在没有 Web 服务器的情况下构建的。添加“Web 服务器”和所需的 Web 功能块，重新构建。如果项目使用了 net.wifi 和 web.server，请检查面板上是否有 Wi-Fi 控件，以及 web_header 是否与 hmi.web_header 成对。",
+              "• 如果页面能打开但按钮无效，请检查面板编辑器中的“关联”和 key 键：控件与 Web 功能块的键必须一致。修改后请重新构建并烧录固件。",
+              "• 如果使用的是访客网络或启用了客户端隔离的网络，设备之间可能互相看不到。请把手机连接到开发板的备用热点，或连接到没有隔离的普通家庭网络。"
+            ]
+          }
+        },
+        {
+          "id": "faq-ai",
+          "title": {
+            "ru": "Можно ли работать с локальным ИИ-ассистентом?",
+            "en": "Can I work with a local AI assistant?",
+            "zh": "可以使用本地 AI 助手吗？"
+          },
+          "text": {
+            "ru": [
+              "Да. У SiaPLC есть локальный API на 127.0.0.1 — он доступен только на этом компьютере. По нему ИИ-помощник может прочитать состояние программы и схему, помочь разобраться в проекте и подготовить правки в рамках открытого проекта. Обычная работа без ИИ полностью возможна: он необязателен.",
+              "Команды, которые что-то меняют, закрыты локальным токеном. Токен лежит в папке программы пользователя и нужен, чтобы чужая страница в браузере не дёргала программу от вашего имени. Не пересылайте его.",
+              "ИИ не заменяет проверку человека. Сборка и прошивка запускаются вручную из окна программы; API не принимает файлы, не запускает сборку и не удаляет проекты. Схему, ключи и результат на плате по-прежнему проверяет человек.",
+              "Если ИИ не видит программу, проверьте, что она запущена: API поднимается вместе с окном. Проверьте, что помощник обращается именно к локальному адресу 127.0.0.1, а не к внешнему серверу."
+            ],
+            "en": [
+              "Yes. SiaPLC has a local API on 127.0.0.1, reachable only on this computer. Through it an AI assistant can read the program state and the diagram, help you understand the project and prepare edits within the open project. Normal work without AI is entirely possible: it is optional.",
+              "Commands that change anything are protected by a local token. The token sits in the user's program folder and exists so that a foreign page in a browser cannot pull the program around in your name. Do not forward it.",
+              "AI does not replace human checking. Build and flashing are started by hand from the program window; the API accepts no files, starts no build and deletes no projects. A person still checks the diagram, the keys and the result on the board.",
+              "If the AI cannot see the program, check that it is running: the API starts together with the window. Check that the assistant addresses the local 127.0.0.1 rather than an external server."
+            ],
+            "zh": [
+              "可以。SiaPLC 有位于 127.0.0.1 的本地 API，只能在这台电脑上访问。通过它，AI 助手可以读取程序状态和功能块图，帮助理解项目，并在已打开项目的范围内准备修改。没有 AI 也完全可以正常工作：它是可选的。",
+              "会改变内容的命令由本地令牌保护。令牌保存在用户的程序文件夹中，作用是防止浏览器里的外来页面冒用你的名义操作程序。请不要转发令牌。",
+              "AI 不能代替人的检查。构建和烧录必须由人在程序窗口中手动启动；API 不接受文件、不启动构建，也不删除项目。功能块图、键以及开发板上的结果仍然要由人核对。",
+              "如果 AI 看不到程序，请检查程序是否正在运行：API 随窗口一起启动。还要确认助手访问的是本地地址 127.0.0.1，而不是外部服务器。"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "reference",
+      "title": {
+        "ru": "Словарь и справочник автора",
+        "en": "Glossary and author reference",
+        "zh": "术语表与作者参考"
+      },
+      "text": {
+        "ru": [
+          "Справочник в конце руководства — для тех, кто хочет глубже понять устройство комплекса: что означают термины, как устроены шаблоны кода и паспорта блоков, откуда берутся изображения для Атласа. Новичку читать его сразу не обязательно.",
+          "Первые восемь глав описывают ежедневную работу инженера и технолога. Здесь же собраны сведения для авторов новых блоков и виджетов: C++ и .tpl, внутренние поля паспортов, Фотостудия. Если вы просто собираете схему и панель, эти подробности можно пропустить.",
+          "Материалы для авторов объясняют принцип, а не являются пошаговой инструкцией по выпуску нового стандартного блока. Мастер-каталог и код меняет разработчик в отдельной рабочей копии, а затем проверяет сборкой и Атласом."
+        ],
+        "en": [
+          "The reference at the end of the manual is for those who want a deeper look at how the suite works: what the terms mean, how code templates and block passports are built, where Atlas images come from. A beginner does not have to read it right away.",
+          "The first eight chapters cover the daily work of an engineer and a technologist. Here you find material for authors of new blocks and widgets: C++ and .tpl, internal passport fields, the Photo Studio. If you only assemble diagrams and panels, you can skip these details.",
+          "The author material explains principles rather than giving a step-by-step recipe for releasing a new standard block. The master catalogue and code are changed by a developer in a separate working copy and then verified by a build and by Atlas."
+        ],
+        "zh": [
+          "手册末尾的参考部分面向想深入了解这套工具的人：术语是什么意思，代码模板和功能块护照如何组织，Atlas 的图片从哪里来。初学者不必马上阅读。",
+          "前八章讲的是工程师和工艺人员的日常工作。这里汇集的是给新功能块和新控件作者的资料：C++ 与 .tpl、护照的内部字段、摄影棚。如果你只是拼功能块图和面板，这些细节可以跳过。",
+          "作者资料讲的是原理，而不是发布新标准功能块的分步教程。主目录和代码由开发者在单独的工作副本中修改，然后通过构建和 Atlas 验证。"
+        ]
+      },
+      "children": [
+        {
+          "id": "reference-dictionary",
+          "title": {
+            "ru": "Словарь терминов от А до Я",
+            "en": "Glossary from A to Z",
+            "zh": "术语表（A 到 Z）"
+          },
+          "text": {
+            "ru": [
+              "• FBD (Function Block Diagram) — язык схем из функциональных блоков и проводов.",
+              "• Блок — кубик на схеме: одно действие или один элемент оборудования.",
+              "• Вход и выход — слева блок принимает сигнал, справа отдаёт.",
+              "• Провод — связь между выходом одного блока и входом другого.",
+              "• Паспорт — открытое JSON-описание блока или виджета: назначение, пины, параметры, связи.",
+              "• HMI (Human-Machine Interface) — человеко-машинный интерфейс: экран и кнопки для оператора.",
+              "• Виджет — готовый элемент экрана оператора: лампа, прибор, табло, ползунок, кнопка.",
+              "• Веб-кубик — FBD-блок, который связывает схему с экраном через ключ.",
+              "• key (ключ) — имя сигнала, общее для веб-кубика и виджета.",
+              "• Веб-сервер (web.server) — системный блок страницы: порт, имя хоста, период обновления, ПИН-код симуляции.",
+              "• Веб-шапка (hmi.web_header + виджет web_header) — системная шапка страницы: заголовок, связь, часы, тревога.",
+              "• tpl (template) — шаблон кода для одного блока; подробнее в этом разделе.",
+              "• C++ — язык программирования, на котором написаны шаблоны блоков.",
+              "• Прошивка — программа, которая хранится в памяти платы и запускается при включении.",
+              "• PlatformIO — сборщик прошивок: компилирует код и загружает его на плату.",
+              "• COM-порт — канал связи с платой по USB.",
+              "• GPIO — физический вывод микроконтроллера для датчика, реле или кнопки.",
+              "• ШИМ (PWM) — широтно-импульсная модуляция: плавное управление мощностью, яркостью или оборотами.",
+              "• NVS — энергонезависимая память платы для настроек, которые сохраняются при выключении.",
+              "• Serial-монитор — окно сообщений платы, которые она печатает в последовательный порт.",
+              "• Стенд — виртуальные датчики и кнопки для проверки схемы без железа.",
+              "• STA — режим клиента Wi-Fi: плата подключается к вашей сети.",
+              "• AP — режим точки доступа: плата создаёт собственную сеть.",
+              "• JSON — текстовый формат данных; в нём хранятся схема scheme.json и панель panel.json.",
+              "• scheme.json — файл схемы: блоки, провода, параметры.",
+              "• panel.json — файл панели: виджеты, страницы, подписи, привязки.",
+              "• operator.json — ещё один файл проекта, лежащий рядом со схемой и панелью."
+            ],
+            "en": [
+              "• FBD (Function Block Diagram) — a diagram language of function blocks and wires.",
+              "• Block — a piece on the diagram: one action or one item of equipment.",
+              "• Input and output — a block receives a signal on the left and gives it out on the right.",
+              "• Wire — a link from one block's output to another block's input.",
+              "• Passport — an open JSON description of a block or widget: purpose, pins, parameters, links.",
+              "• HMI (Human-Machine Interface) — the screen and buttons for the operator.",
+              "• Widget — a ready-made operator screen element: a lamp, instrument, readout, slider, button.",
+              "• Web cube — an FBD block that links the diagram with the screen through a key.",
+              "• key — the signal name shared by a web cube and a widget.",
+              "• Web server (web.server) — the system page block: port, host name, refresh period, simulation PIN.",
+              "• Web header (hmi.web_header + web_header widget) — the system page header: title, link, clock, alarm.",
+              "• tpl (template) — a code template for one block; see this section for details.",
+              "• C++ — the programming language in which block templates are written.",
+              "• Firmware — the program stored in the board's memory and started on power-up.",
+              "• PlatformIO — the firmware builder: compiles code and uploads it to the board.",
+              "• COM port — the communication channel with the board over USB.",
+              "• GPIO — a physical microcontroller pin for a sensor, relay or button.",
+              "• PWM — pulse-width modulation: smooth control of power, brightness or speed.",
+              "• NVS — non-volatile board memory for settings that survive power-off.",
+              "• Serial monitor — a window showing messages the board prints to its serial port.",
+              "• Bench — virtual sensors and buttons for testing a diagram without hardware.",
+              "• STA — Wi-Fi client mode: the board joins your network.",
+              "• AP — access point mode: the board creates its own network.",
+              "• JSON — a text data format; scheme.json and panel.json are stored in it.",
+              "• scheme.json — the diagram file: blocks, wires, parameters.",
+              "• panel.json — the panel file: widgets, pages, labels, bindings.",
+              "• operator.json — another project file stored next to the diagram and panel."
+            ],
+            "zh": [
+              "• FBD（Function Block Diagram）——由功能块和导线组成的图语言。",
+              "• 功能块——图上的一个方块：一个动作或一个设备元件。",
+              "• 输入与输出——功能块左侧接收信号，右侧送出信号。",
+              "• 导线——把一个功能块的输出连到另一个功能块的输入。",
+              "• 护照——功能块或控件的开放 JSON 说明：用途、引脚、参数、关联。",
+              "• HMI（人机界面）——给操作员使用的画面和按钮。",
+              "• 控件——操作员画面上的现成元素：指示灯、仪表、数字牌、滑块、按钮。",
+              "• Web 功能块——通过键把功能块图与画面关联起来的 FBD 功能块。",
+              "• key（键）——Web 功能块和控件共用的信号名称。",
+              "• Web 服务器（web.server）——页面的系统功能块：端口、主机名、刷新周期、仿真 PIN 码。",
+              "• Web 页眉（hmi.web_header + web_header 控件）——页面的系统页眉：标题、连接状态、时钟、报警。",
+              "• tpl（template，模板）——单个功能块的代码模板；详见本节。",
+              "• C++——编写功能块模板所用的编程语言。",
+              "• 固件——保存在开发板存储器中、上电即启动的程序。",
+              "• PlatformIO——固件构建工具：编译代码并上传到开发板。",
+              "• COM 端口——与开发板进行 USB 通信的通道。",
+              "• GPIO——微控制器的物理引脚，用来连接传感器、继电器或按钮。",
+              "• PWM（脉冲宽度调制）——平滑调节功率、亮度或转速。",
+              "• NVS——开发板的非易失存储器，断电后仍保存设置。",
+              "• Serial 监视器——显示开发板打印到串口消息的窗口。",
+              "• 台架——用虚拟传感器和按钮在没有硬件时检查功能块图。",
+              "• STA——Wi-Fi 客户端模式：开发板连接到你的网络。",
+              "• AP——接入点模式：开发板自己创建网络。",
+              "• JSON——文本数据格式；scheme.json 和 panel.json 都用它保存。",
+              "• scheme.json——功能块图文件：功能块、导线、参数。",
+              "• panel.json——面板文件：控件、页面、标签、绑定。",
+              "• operator.json——与功能块图和面板放在一起的另一个项目文件。"
+            ]
+          }
+        },
+        {
+          "id": "reference-tpl",
+          "title": {
+            "ru": "Что такое .tpl, C++ и паспорт блока для авторов",
+            "en": "What .tpl, C++ and a block passport are for authors",
+            "zh": "供作者了解：.tpl、C++ 与功能块护照"
+          },
+          "text": {
+            "ru": [
+              "Этот раздел — для авторов новых блоков; обычному пользователю он не нужен, готовые блоки уже есть в палитре. tpl (template) — шаблон, фрагмент текста на языке C++ для одного блока. Шаблоны лежат в папке Codegen\\Templates\\blocks; в каталоге на 20.12.2026 их 161. C++ — язык программирования, на котором пишутся шаблоны; собирающему схему писать на нём не нужно. Когда схема готова, генератор берёт шаблон каждого блока, подставляет параметры (номер вывода, время, адрес) и складывает всё в main.cpp.",
+              "Если для блока нет шаблона, сборка остановится и скажет, какого файла не хватает. Это подсказка автору, а не поломка. Свои паспорта и шаблоны кладут в открытую папку USER-STANDART рядом с программой: паспорт — в USER-STANDART\\Passports\\имя_группы\\id_блока.json, шаблон — по пути из codegen.snippet внутри USER-STANDART\\Templates (либо по этому же пути от корня USER-STANDART). Одинаковый id паспорта или путь шаблона из USER-STANDART перекрывает мастер-версию. Мастер-папку Standards ради своих блоков не меняют.",
+              "Паспорт — JSON-файл формата siaplc/passport/1. Поле id — уникальное имя блока в схеме и проводах; kind — техническая природа (logic, hardware, ui); у рабочего блока group — одна из десяти функциональных групп, а визуальные ui.* помечаются отдельно как «только для плаката»; human (problem, how, tip) — объяснение для человека, которое видно в подсказках; inputs и outputs — пины с типами bool, integer, float/real, string; parameters — настройки с типами, диапазонами, шагом и значениями по умолчанию. Блок codegen — мост к генератору: class — имя класса в прошивке, snippet — путь к шаблону, method — как вызывать вход или выход, default — что подставить, если пин не подключён; init и update — функции начала и цикла; libraries — нужные библиотеки. Имя класса, метода и шаблона должно совпадать с тем, что реально есть в коде.",
+              "Пример tpl: таймер TON. Вот сокращённый фрагмент настоящего шаблона blocks/ton.cpp.tpl:",
+              "class Ton {",
+              " public:",
+              "  explicit Ton(uint32_t delayMs) : delayMs_(delayMs) {}",
+              "  void begin() {}",
+              "  void setIn(bool value) { in_ = value; }",
+              "  void update(uint32_t now) {",
+              "    if (!in_) { q_ = false; et_ = 0; running_ = false; return; }",
+              "    if (!running_) { running_ = true; start_ = now; }",
+              "    et_ = now - start_;",
+              "    if (et_ >= delayMs_) { et_ = delayMs_; q_ = true; }",
+              "  }",
+              "  bool q() const { return q_; }",
+              "};",
+              "Класс Ton хранит уставку delayMs_ и состояние. setIn принимает сигнал входа, update вызывается каждый цикл и считает прошедшее время, q возвращает выход. Флаг running_ нужен потому, что ноль — законное значение времени: по «start_ == 0» нельзя понять, запущен ли таймер. Из шаблонов генератор собирает main.cpp: для каждого блока на схеме — свой экземпляр класса, свои вызовы setIn и q."
+            ],
+            "en": [
+              "This section is for authors of new blocks; an ordinary user does not need it, ready blocks are already in the palette. tpl (template) is a template, a piece of C++ text for one block. Templates live in Codegen\\Templates\\blocks; the catalogue of 20.12.2026 has 161 of them. C++ is the programming language the templates are written in; a person drawing a diagram does not need to write it. When the diagram is ready, the generator takes each block's template, substitutes parameters (pin number, time, address) and puts everything into main.cpp.",
+              "If a block has no template, the build stops and says which file is missing. That is a hint to the author, not a breakdown. Custom passports and templates go into the open USER-STANDART folder next to the program: a passport into USER-STANDART\\Passports\\group_name\\block_id.json, a template along the path from codegen.snippet inside USER-STANDART\\Templates (or the same path from the USER-STANDART root). The same passport id or template path in USER-STANDART overrides the master version. The master Standards folder is not changed for custom blocks.",
+              "A passport is a JSON file of format siaplc/passport/1. id is the unique block name in diagrams and wires; kind is its technical nature (logic, hardware, ui); for a working block group is one of the ten functional groups, while visual ui.* items are marked separately as poster-only; human (problem, how, tip) is the plain-language explanation shown in hints; inputs and outputs are pins with types bool, integer, float/real, string; parameters are settings with types, ranges, steps and defaults. The codegen block is the bridge to the generator: class is the class name in firmware, snippet is the template path, method says how to call an input or output, default is what to use when a pin is unconnected; init and update are start and cycle functions; libraries lists needed libraries. Class, method and template names must match what actually exists in the code.",
+              "Example tpl: the TON timer. Here is a shortened excerpt of the real blocks/ton.cpp.tpl template:",
+              "class Ton {",
+              " public:",
+              "  explicit Ton(uint32_t delayMs) : delayMs_(delayMs) {}",
+              "  void begin() {}",
+              "  void setIn(bool value) { in_ = value; }",
+              "  void update(uint32_t now) {",
+              "    if (!in_) { q_ = false; et_ = 0; running_ = false; return; }",
+              "    if (!running_) { running_ = true; start_ = now; }",
+              "    et_ = now - start_;",
+              "    if (et_ >= delayMs_) { et_ = delayMs_; q_ = true; }",
+              "  }",
+              "  bool q() const { return q_; }",
+              "};",
+              "The Ton class stores the delayMs_ setpoint and its state. setIn takes the input signal, update is called every cycle and counts elapsed time, q returns the output. The running_ flag exists because zero is a legitimate time value: start_ == 0 cannot tell whether the timer is running. From templates the generator builds main.cpp: each block on the diagram gets its own class instance and its own setIn and q calls."
+            ],
+            "zh": [
+              "本节面向新功能块的作者；普通用户不需要它，现成的功能块已经在面板里。tpl（template，模板）是单个功能块的一段 C++ 文本。模板放在 Codegen\\Templates\\blocks 文件夹；20.12.2026 的目录中共有 161 个。C++ 是编写模板所用的编程语言；画图的人不需要用它写程序。图准备好后，生成器取每个功能块的模板，填入参数（引脚号、时间、地址），汇总成 main.cpp。",
+              "如果某个功能块没有模板，构建会停下并指出缺少哪个文件。这是给作者的提示，不是故障。自己的护照和模板放在程序旁的开放文件夹 USER-STANDART 中：护照放在 USER-STANDART\\Passports\\group_name\\block_id.json，模板放在 USER-STANDART\\Templates 下 codegen.snippet 指定的路径（或从 USER-STANDART 根开始的同一路径）。USER-STANDART 中相同的护照 id 或模板路径会覆盖主版本。不要为了自己的功能块去改主目录 Standards。",
+              "护照是格式为 siaplc/passport/1 的 JSON 文件。id 是功能块在功能块图和导线中的唯一名称；kind 是技术性质（logic、hardware、ui）；对于可工作的功能块，group 是十个功能分组之一，而视觉类 ui.* 单独标为“仅用于海报”；human（problem、how、tip）是显示在提示中的日常语言说明；inputs 和 outputs 是带类型的引脚，类型有 bool、integer、float/real、string；parameters 是带类型、范围、步长和默认值的设置。codegen 块是通往生成器的桥梁：class 是固件中的类名，snippet 是模板路径，method 说明如何调用输入或输出，default 是引脚未连接时使用的值；init 和 update 是初始化和循环函数；libraries 列出需要的库。类名、方法名和模板名必须与代码中实际存在的内容一致。",
+              "tpl 示例：TON 定时器。下面是真实模板 blocks/ton.cpp.tpl 的节选：",
+              "class Ton {",
+              " public:",
+              "  explicit Ton(uint32_t delayMs) : delayMs_(delayMs) {}",
+              "  void begin() {}",
+              "  void setIn(bool value) { in_ = value; }",
+              "  void update(uint32_t now) {",
+              "    if (!in_) { q_ = false; et_ = 0; running_ = false; return; }",
+              "    if (!running_) { running_ = true; start_ = now; }",
+              "    et_ = now - start_;",
+              "    if (et_ >= delayMs_) { et_ = delayMs_; q_ = true; }",
+              "  }",
+              "  bool q() const { return q_; }",
+              "};",
+              "类 Ton 保存设定值 delayMs_ 和自身状态。setIn 接收输入信号，update 每个周期被调用并计算已过时间，q 返回输出。running_ 标志之所以必要，是因为零也是合法的时间值：不能用 start_ == 0 判断定时器是否在运行。生成器用这些模板拼出 main.cpp：图上的每个功能块都有自己的类实例，以及自己的 setIn 和 q 调用。"
+            ]
+          }
+        },
+        {
+          "id": "reference-studio",
+          "title": {
+            "ru": "Фотостудия блоков и виджетов",
+            "en": "The block and widget photo studio",
+            "zh": "功能块与控件摄影棚"
+          },
+          "text": {
+            "ru": [
+              "Фотостудия — инструмент SiaPLC-FBD-Mini для авторов документации и каталога. Она открывается кнопкой «Студия» на рабочей панели (в прежних сборках — в «Доп. настройках»). В обычной работе со схемой она не нужна: это внутренний инструмент для получения аккуратных изображений. «Студия» показывает блоки на чистом фоне — как карточки для книги, справки или витрины. Поиск сверху ищет по названию и назначению; «← Назад» или Esc возвращают к схеме.",
+              "Снимок блока делается в режиме текста: видны имя, назначение и подписи пинов с типами. Кадр обрезается по рамке блока с небольшими полями, поэтому блок не обрезается на сайте. Готовые PNG раскладываются в assets/fbd-mini/widgets/группа/id.png, рядом лежит gallery.json с группами, описаниями и карточками. Для Атласа источником служат только этот gallery.json и перечисленные в нём PNG.",
+              "Виджеты снимаются отдельно — со своих страниц на ровном фоне. Результат — assets/fbd-mini/hmi/id.png и hmi/gallery.json. В Атласе картинка виджета берётся только из его канонического preview.png рядом с widget.json; если файла нет, сборка завершается ошибкой с указанием id.",
+              "Авторам важно: превью — не украшение, а часть паспорта. Меняете внешний вид блока или виджета — обновите снимок и проверьте, что он попал в каталог. Изображения делают на чистом фоне и без секретов: никаких реальных IP, SSID, паролей и локальных путей. Перед публикацией снимки проверяют на отсутствие таких данных.",
+              "Фотостудия помогает и в повседневной работе: снимок блока удобно вставить в отчёт или инструкцию. Но она не заменяет саму схему и не влияет на прошивку."
+            ],
+            "en": [
+              "The Photo Studio is a tool of SiaPLC-FBD-Mini for authors of documentation and the catalogue. It opens with the Studio button on the working bar (in earlier builds, in Additional settings). Ordinary work with a diagram does not need it: it is an internal tool for producing tidy images. The Studio shows blocks on a clean background, like cards for a book, help page or showcase. The search at the top looks by name and purpose; Back or Esc returns to the diagram.",
+              "A block is captured in text mode: its name, purpose and pin labels with types are visible. The frame is cropped to the block border with small margins, so the block is not clipped on the site. Finished PNGs go to assets/fbd-mini/widgets/group/id.png, with gallery.json nearby holding groups, descriptions and cards. For Atlas the only sources are that gallery.json and the PNGs it lists.",
+              "Widgets are captured separately, from their own pages on a flat background. The result is assets/fbd-mini/hmi/id.png and hmi/gallery.json. In Atlas a widget's image comes only from its canonical preview.png next to widget.json; if the file is missing, the build fails with an error naming the id.",
+              "For authors: a preview is not decoration but part of the passport. If you change a block's or widget's appearance, refresh the image and check that it reached the catalogue. Images are made on a clean background and without secrets: no real IP addresses, SSIDs, passwords or local paths. Before publishing, images are checked for such data.",
+              "The Photo Studio also helps in everyday work: a block image is handy in a report or instruction. But it does not replace the diagram itself and does not affect firmware."
+            ],
+            "zh": [
+              "摄影棚是 SiaPLC-FBD-Mini 给文档和目录作者使用的工具。通过工作栏上的“工作室”按钮打开（旧版本在“附加设置”中）。日常画图并不需要它：这是生成整洁图片的内部工具。“工作室”在纯色背景上显示功能块，像供书籍、帮助页或展示区使用的卡片。上方搜索按名称和用途查找；“← 返回”或 Esc 回到画布。",
+              "功能块以文本模式拍摄：可以看到名称、用途以及带类型的引脚标注。画面按功能块边框裁切并留出小边距，因此在网站上不会被截断。成品 PNG 放入 assets/fbd-mini/widgets/group/id.png，旁边的 gallery.json 保存分组、说明和卡片信息。Atlas 只使用这个 gallery.json 及其中列出的 PNG 作为来源。",
+              "控件单独拍摄——从它们各自的页面在纯色背景上取景。结果放在 assets/fbd-mini/hmi/id.png 和 hmi/gallery.json。在 Atlas 中，控件图片只取 widget.json 旁边规范位置的 preview.png；如果文件缺失，构建会报错并指出该 id。",
+              "对作者来说，预览不是装饰，而是护照的一部分。修改了功能块或控件的外观，就要更新图片并确认它进入了目录。图片在干净背景上制作，不能包含机密：不得出现真实的 IP、SSID、密码和本地路径。发布前会检查图片中是否有这类数据。",
+              "摄影棚在日常工作中也有用：功能块的图片方便放进报告或说明。但它不能代替图本身，也不会影响固件。"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,269 @@
+<!-- MIT License · Copyright (c) 2026 Elena Me · SiaPLC-AiStudio (SiaGlobe, SiaPLC) · Source: https://siaplc.ru · MANIFEST-CODE-MIT -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:SiaPLC.FbdMini.Controls"
+        x:Class="SiaPLC.FbdMini.Views.SettingsWindow"
+        Title="SiaPLC-Atlas — Настройки"
+        Width="940" Height="712" MinWidth="760" MinHeight="600"
+        ShowInTaskbar="True"
+        WindowStartupLocation="CenterScreen"
+        WindowDecorations="None"
+        TransparencyLevelHint="Transparent" Background="Transparent"
+        FontFamily="{DynamicResource ThUiFont}" FontSize="16">
+
+  <Window.Styles>
+    <Style Selector="controls|ThemeCard.card">
+      <Setter Property="Fill" Value="{DynamicResource ThPanelBrush}"/>
+      <Setter Property="Stroke" Value="{DynamicResource ThLineBrush}"/>
+      <Setter Property="StrokeThickness" Value="{DynamicResource ThCardBorderThickness}"/>
+      <Setter Property="Radius" Value="{DynamicResource ThCardRadius}"/>
+      <Setter Property="Padding" Value="14,12"/>
+      <Setter Property="HudMode" Value="{DynamicResource ThHudMode}"/>
+      <Setter Property="Accent" Value="{DynamicResource ThAccentBrush}"/>
+      <Setter Property="ClipToBounds" Value="False"/>
+    </Style>
+    <Style Selector="ComboBox">
+      <Setter Property="Background" Value="{DynamicResource ThInputBgBrush}"/>
+      <Setter Property="Foreground" Value="{DynamicResource ThTextBrush}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource ThLineStrongBrush}"/>
+      <Setter Property="BorderThickness" Value="1.5"/>
+      <Setter Property="CornerRadius" Value="{DynamicResource ThButtonRadius}"/>
+      <Setter Property="FontSize" Value="15"/>
+      <Setter Property="Padding" Value="10,6"/>
+      <Setter Property="MinHeight" Value="36"/>
+    </Style>
+    <Style Selector="ComboBox:pointerover /template/ Border#Background">
+      <Setter Property="BorderBrush" Value="{DynamicResource ThAccentBrush}"/>
+      <Setter Property="Background" Value="{DynamicResource ThInputBgBrush}"/>
+    </Style>
+
+    <Style Selector="TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource ThTextBrush}"/>
+    </Style>
+    <Style Selector="TextBlock.cardTitle">
+      <Setter Property="FontSize" Value="15"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="Foreground" Value="{DynamicResource ThTextBrush}"/>
+    </Style>
+    <Style Selector="TextBlock.caption">
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="Foreground" Value="{DynamicResource ThMutedBrush}"/>
+    </Style>
+    <Style Selector="TextBlock.small">
+      <Setter Property="FontSize" Value="12.5"/>
+      <Setter Property="Foreground" Value="{DynamicResource ThMutedBrush}"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+    <Style Selector="TextBlock.aboutLine">
+      <Setter Property="FontSize" Value="12.5"/>
+      <Setter Property="Foreground" Value="{DynamicResource ThTextBrush}"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="Button.choice">
+      <Setter Property="Background" Value="{DynamicResource ThPanelAltBrush}"/>
+      <Setter Property="Foreground" Value="{DynamicResource ThTextBrush}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource ThLineBrush}"/>
+      <Setter Property="BorderThickness" Value="1.5"/>
+      <Setter Property="CornerRadius" Value="{DynamicResource ThButtonRadius}"/>
+      <Setter Property="Padding" Value="14,5"/>
+      <Setter Property="MinHeight" Value="32"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style Selector="Button.choice:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource ThAccentSoftBrush}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource ThAccentBrush}"/>
+      <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThAccentBrush}"/>
+    </Style>
+    <Style Selector="Button.choice.active">
+      <Setter Property="Background" Value="{DynamicResource ThAccentSoftBrush}"/>
+      <Setter Property="Foreground" Value="{DynamicResource ThAccentBrush}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource ThAccentBrush}"/>
+    </Style>
+    <Style Selector="Button.tool">
+      <Setter Property="Background" Value="{DynamicResource ThPanelAltBrush}"/>
+      <Setter Property="Foreground" Value="{DynamicResource ThTextBrush}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource ThLineBrush}"/>
+      <Setter Property="BorderThickness" Value="2"/>
+      <Setter Property="CornerRadius" Value="{DynamicResource ThButtonRadius}"/>
+      <Setter Property="Padding" Value="14,8"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="MinHeight" Value="36"/>
+      <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style Selector="Button.tool:pointerover">
+      <Setter Property="Foreground" Value="{DynamicResource ThAccentBrush}"/>
+    </Style>
+    <Style Selector="Button.tool:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource ThAccentSoftBrush}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource ThAccentBrush}"/>
+    </Style>
+    <Style Selector="Button.link">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="MinHeight" Value="0"/>
+      <Setter Property="Foreground" Value="{DynamicResource ThAccentBrush}"/>
+      <Setter Property="FontSize" Value="12.5"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style Selector="Button.link:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThAccentHoverBrush}"/>
+    </Style>
+    <Style Selector="Button.sysBtn">
+      <Setter Property="Width" Value="42"/>
+      <Setter Property="Height" Value="32"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="CornerRadius" Value="{DynamicResource ThButtonRadius}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="Button.sysBtn TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource ThHeaderTextBrush}"/>
+      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="HorizontalAlignment" Value="Center"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="Button.sysBtn:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource ThPanelAltBrush}"/>
+    </Style>
+    <Style Selector="Button.sysBtn.close:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource ThAlarmBrush}"/>
+    </Style>
+    <Style Selector="CheckBox">
+      <Setter Property="CornerRadius" Value="{DynamicResource ThButtonRadius}"/>
+      <Setter Property="Foreground" Value="{DynamicResource ThTextBrush}"/>
+      <Setter Property="FontSize" Value="13.5"/>
+      <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style Selector="CheckBox /template/ Border#NormalRectangle">
+      <Setter Property="CornerRadius" Value="{DynamicResource ThButtonRadius}"/>
+    </Style>
+  </Window.Styles>
+
+  <Border Background="{DynamicResource ThBorderBrush}"
+          CornerRadius="{DynamicResource ThCardRadius}"
+          Padding="{DynamicResource ThWindowBorderThickness}" ClipToBounds="True">
+    <Border Background="{DynamicResource ThBgBrush}"
+            CornerRadius="{DynamicResource ThWindowInnerRadius}" ClipToBounds="True">
+      <Grid RowDefinitions="Auto,*">
+
+        <Border x:Name="TitleBar" Grid.Row="0" Height="56"
+                Background="{DynamicResource ThHeaderBrush}"
+                BorderBrush="{DynamicResource ThLineBrush}" BorderThickness="0,0,0,1">
+          <Grid ColumnDefinitions="*,Auto">
+            <StackPanel Orientation="Horizontal" Spacing="10" Margin="16,0,0,0" VerticalAlignment="Center">
+              <Border Width="28" Height="28" Background="{DynamicResource ThAccentBrush}"
+                      CornerRadius="{DynamicResource ThButtonRadius}" VerticalAlignment="Center">
+                <Path Data="M3 12h4l2-6 4 12 2-6h4" Stroke="{DynamicResource ThLogoFgBrush}"
+                      StrokeThickness="1.75" StrokeLineCap="Round" StrokeJoin="Round" Fill="Transparent"
+                      Stretch="Uniform" Width="20" Height="20" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+              </Border>
+              <TextBlock Text="SiaPLC-Atlas — Настройки" FontSize="17" FontWeight="Bold"
+                         Foreground="{DynamicResource ThHeaderTextBrush}" VerticalAlignment="Center"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,4,0">
+              <Button Classes="sysBtn" Click="OnMinimizeClick"><TextBlock Text="—"/></Button>
+              <Button Classes="sysBtn" Click="OnMaximizeClick"><TextBlock x:Name="SettingsMaximizeGlyph" Text="□"/></Button>
+              <Button Classes="sysBtn close" Click="OnCloseClick"><TextBlock Text="✕"/></Button>
+            </StackPanel>
+          </Grid>
+        </Border>
+
+        <LayoutTransformControl x:Name="SettingsScaleHost" Grid.Row="1">
+          <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <Grid Margin="18,16,18,18" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="12">
+
+              <!-- Общие параметры: одна широкая карточка -->
+              <controls:ThemeCard Grid.Row="0" Classes="card" Padding="18,14,18,16">
+                <StackPanel Spacing="10">
+                  <TextBlock Classes="cardTitle" Text="Общие параметры"/>
+                  <StackPanel Spacing="6">
+                    <TextBlock Classes="caption" Text="Язык интерфейса"/>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                      <Button x:Name="SettingsLangRuButton" Classes="choice" Content="RU" Tag="ru" Click="OnLanguageClick"/>
+                      <Button x:Name="SettingsLangEnButton" Classes="choice" Content="EN" Tag="en" Click="OnLanguageClick"/>
+                      <Button x:Name="SettingsLangZhButton" Classes="choice" Content="ZH" Tag="zh" Click="OnLanguageClick"/>
+                    </StackPanel>
+                  </StackPanel>
+                  <StackPanel Spacing="6">
+                    <TextBlock Classes="caption" Text="Тема оформления"/>
+                    <ComboBox x:Name="ThemePicker" AutomationProperties.AutomationId="SettingsThemePicker" MinWidth="230" HorizontalAlignment="Left"/>
+                  </StackPanel>
+                  <Border Height="1" Background="{DynamicResource ThLineBrush}"/>
+                  <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                    <StackPanel VerticalAlignment="Center" Spacing="2">
+                      <TextBlock Text="Обновление" FontSize="13" FontWeight="Bold"
+                                 Foreground="{DynamicResource ThTextBrush}"/>
+                      <TextBlock x:Name="UpdateStatusText" Classes="small"/>
+                    </StackPanel>
+                    <Button Grid.Column="1" Classes="tool" Content="Проверить обновление"
+                            Click="OnUpdateClick" VerticalAlignment="Center"/>
+                  </Grid>
+                </StackPanel>
+              </controls:ThemeCard>
+
+              <!-- Отображение: одна широкая карточка, два слайдера Slider.aged в ряд -->
+              <controls:ThemeCard Grid.Row="1" Classes="card" Padding="18,14,18,16">
+                <StackPanel Spacing="8">
+                  <TextBlock Classes="cardTitle" Text="Отображение"/>
+                  <Grid ColumnDefinitions="*,*" ColumnSpacing="18">
+                    <StackPanel Grid.Column="0" Spacing="6">
+                      <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Classes="caption" Text="Размер шрифта"/>
+                        <TextBlock x:Name="FontValueText" Grid.Column="1" Foreground="{DynamicResource ThAccentBrush}" FontWeight="Bold"/>
+                      </Grid>
+                      <Slider x:Name="FontSlider" Classes="aged" Minimum="14" Maximum="32" TickFrequency="1" IsSnapToTickEnabled="True"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Spacing="6">
+                      <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Classes="caption" Text="Масштаб интерфейса"/>
+                        <TextBlock x:Name="ZoomValueText" Grid.Column="1" Foreground="{DynamicResource ThAccentBrush}" FontWeight="Bold"/>
+                      </Grid>
+                      <Slider x:Name="ZoomSlider" Classes="aged" Minimum="0.8" Maximum="1.4" TickFrequency="0.05" IsSnapToTickEnabled="True"/>
+                    </StackPanel>
+                  </Grid>
+                </StackPanel>
+              </controls:ThemeCard>
+
+              <!-- Ярлык и трей: отдельная широкая карточка, два чекбокса в один ряд -->
+              <controls:ThemeCard Grid.Row="2" Classes="card" Padding="18,14,18,16">
+                <StackPanel Spacing="10">
+                  <TextBlock Classes="cardTitle" Text="Ярлык и трей"/>
+                  <Grid ColumnDefinitions="*,*" ColumnSpacing="18">
+                    <CheckBox Grid.Column="0" x:Name="StartInTrayCheck" Content="Запускать свёрнуто в трей" VerticalAlignment="Center"/>
+                    <CheckBox Grid.Column="1" x:Name="OpenMaximizedCheck" Content="Открывать окно на весь экран" VerticalAlignment="Center"/>
+                  </Grid>
+                </StackPanel>
+              </controls:ThemeCard>
+
+              <!-- О программе: полное каноническое описание и кликабельные ссылки -->
+              <controls:ThemeCard Grid.Row="3" Classes="card" Padding="18,14,18,16">
+                <StackPanel Spacing="8">
+                  <TextBlock Classes="cardTitle" Text="О программе и разработчик"/>
+                  <TextBlock x:Name="AboutPurposeText" Text="SiaPLC-Atlas — атлас блоков и справка линейки SiaPLC." FontSize="16" FontWeight="Bold" TextWrapping="Wrap"/>
+                  <TextBlock x:Name="AboutVersionText" Classes="small"/>
+                  <WrapPanel Orientation="Horizontal" Margin="0,4,0,0">
+                    <TextBlock Classes="aboutLine" Text="SiaGlobe © 2026"/>
+                    <Button Classes="link" Click="OnOpenSiteClick" Content="Сайт: https://siaplc.ru" Margin="8,0,0,0"/>
+                    <TextBlock Classes="aboutLine" Text="Разработчик: Elena Me" Margin="8,0,0,0"/>
+                    <Button Classes="link" Click="OnOpenAuthorClick" Content="https://vk.ru/siaplc" Margin="4,0,0,0"/>
+                    <TextBlock Classes="aboutLine" Text="Лицензия: MIT" Margin="8,0,0,0"/>
+                  </WrapPanel>
+                </StackPanel>
+              </controls:ThemeCard>
+
+            </Grid>
+          </ScrollViewer>
+        </LayoutTransformControl>
+      </Grid>
+    </Border>
+  </Border>
+</Window>

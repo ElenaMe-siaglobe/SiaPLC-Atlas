@@ -1,0 +1,42 @@
+# SiaPLC-Atlas — source repository.
+# Build output, local machine data and release binaries are produced by SiaPublish.
+bin/
+obj/
+publish/
+publish-debug/
+publish-test/
+.publish/
+*.WebView2/
+runtimes/
+TestResults/
+*.pdb
+*.user
+*.suo
+*.cache
+.vs/
+.idea/
+.vscode/
+tools/__pycache__/
+**/__pycache__/
+*.pyc
+
+# Built binaries, shortcuts and local secrets
+*.exe
+*.dll
+*.nupkg
+*.lnk
+api.token
+*.log
+*.bak
+*.tmp
+*.partial
+*.new
+
+# Local UI session preferences (config.json is a safe runtime example and stays tracked)
+ui.json
+ui.json.bak
+
+# OS/editor
+Thumbs.db
+Desktop.ini
+.DS_Store

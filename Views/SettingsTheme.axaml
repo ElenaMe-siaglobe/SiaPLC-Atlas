@@ -1,0 +1,160 @@
+<!-- MIT License · Copyright (c) 2026 Elena Me · SiaPLC-FBD-Mini (SiaGlobe, SiaPLC) · Source: https://siaplc.ru · MANIFEST-CODE-MIT -->
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- Кнопки диалогов: основная по токенам Primary*, мягкая — по PanelAlt/Text/Line. -->
+  <Style Selector="Button.primary">
+    <Setter Property="Background" Value="{DynamicResource ThPrimaryBgBrush}"/>
+    <Setter Property="Foreground" Value="#FFFFFF"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource ThPrimaryBorderBrush}"/>
+    <Setter Property="FontWeight" Value="Bold"/>
+  </Style>
+  <Style Selector="Button.primary:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource ThPrimaryHoverBgBrush}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource ThPrimaryHoverBorderBrush}"/>
+    <Setter Property="TextBlock.Foreground" Value="#FFFFFF"/>
+  </Style>
+  <Style Selector="Button.primary:pressed /template/ ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource ThPrimaryHoverBgBrush}"/>
+    <Setter Property="TextBlock.Foreground" Value="#FFFFFF"/>
+  </Style>
+  <Style Selector="Button.soft">
+    <Setter Property="Background" Value="{DynamicResource ThPanelAltBrush}"/>
+    <Setter Property="Foreground" Value="{DynamicResource ThTextBrush}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource ThLineStrongBrush}"/>
+  </Style>
+  <Style Selector="Button.soft:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource ThAccentSoftBrush}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource ThAccentBrush}"/>
+    <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThTextBrush}"/>
+  </Style>
+  <Style Selector="Button.soft:pressed /template/ ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource ThAccentBrush}"/>
+    <Setter Property="TextBlock.Foreground" Value="#FFFFFF"/>
+  </Style>
+
+    <!-- Галочка — в цветах активной темы: Accent-заливка и контрастная ThLogoFg галочка.
+         Форма из ButtonRadius темы: LUMA-1/KIBER-7/QUBIT-11 мягкая, VECTRA-9 квадратная. -->
+    <Style Selector="CheckBox">
+      <Setter Property="Foreground" Value="{DynamicResource ThTextBrush}"/>
+      <Setter Property="FontSize" Value="15"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Grid Background="Transparent" ColumnDefinitions="Auto,*">
+            <Border Name="Box" Width="24" Height="24"
+                    CornerRadius="{DynamicResource ThButtonRadius}"
+                    BorderThickness="2"
+                    BorderBrush="{DynamicResource ThLineStrongBrush}"
+                    Background="{DynamicResource ThInputBgBrush}"
+                    VerticalAlignment="Center">
+              <Path Name="Check" Data="M 3,9 L 9,15 L 21,3"
+                    Stroke="{DynamicResource ThLogoFgBrush}" StrokeThickness="3"
+                    StrokeLineCap="Round" StrokeJoin="Round" IsVisible="False"
+                    Width="16" Height="16" Stretch="Uniform"
+                    HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ContentPresenter Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center"
+                              Content="{TemplateBinding Content}"
+                              ContentTemplate="{TemplateBinding ContentTemplate}"/>
+          </Grid>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="CheckBox:checked /template/ Path#Check">
+      <Setter Property="IsVisible" Value="True"/>
+    </Style>
+    <Style Selector="CheckBox:checked /template/ Border#Box">
+      <Setter Property="Background" Value="{DynamicResource ThAccentBrush}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource ThAccentBrush}"/>
+    </Style>
+    <Style Selector="CheckBox:pointerover /template/ Border#Box">
+      <Setter Property="BorderBrush" Value="{DynamicResource ThAccentBrush}"/>
+    </Style>
+    <Style Selector="CheckBox:checked:pointerover /template/ Border#Box">
+      <Setter Property="Background" Value="{DynamicResource ThAccentHoverBrush}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource ThAccentHoverBrush}"/>
+    </Style>
+    <Style Selector="ToggleSwitch">
+      <Setter Property="Foreground" Value="{DynamicResource ThTextBrush}"/>
+      <Setter Property="FontSize" Value="15"/>
+    </Style>
+    <Style Selector="RadioButton">
+      <Setter Property="Foreground" Value="{DynamicResource ThTextBrush}"/>
+      <Setter Property="FontSize" Value="15"/>
+    </Style>
+    <!-- Эталон SiaVolumeControl: собственный Slider.aged, единая ровная дорожка и крупный бегунок. -->
+    <Style Selector="Slider.aged">
+      <Setter Property="FocusAdorner" Value="{x:Null}"/>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Grid Background="Transparent">
+            <Border Name="TrackBg" Background="{DynamicResource ThSliderTrackBrush}"
+                    CornerRadius="{DynamicResource ThButtonRadius}"
+                    Height="{DynamicResource ThSliderTrackThick}" VerticalAlignment="Center"/>
+            <Track Name="PART_Track" Minimum="{TemplateBinding Minimum}" Maximum="{TemplateBinding Maximum}"
+                   Value="{TemplateBinding Value, Mode=TwoWay}" Orientation="{TemplateBinding Orientation}"
+                   IsDirectionReversed="{TemplateBinding IsDirectionReversed}" ClipToBounds="False">
+              <Track.DecreaseButton><RepeatButton Name="PART_DecreaseButton" Background="Transparent" BorderThickness="0" Focusable="False"/></Track.DecreaseButton>
+              <Track.Thumb>
+                <Thumb Name="PART_Thumb" Width="{DynamicResource ThSliderThumbSize}" Height="{DynamicResource ThSliderThumbSize}"
+                       Background="{DynamicResource ThAccentBrush}" BorderBrush="{DynamicResource ThPanelBrush}" BorderThickness="2"
+                       CornerRadius="{DynamicResource ThButtonRadius}">
+                  <Thumb.Template>
+                    <ControlTemplate>
+                      <Border Background="{DynamicResource ThAccentBrush}" BorderBrush="{DynamicResource ThPanelBrush}"
+                              BorderThickness="2" CornerRadius="{DynamicResource ThButtonRadius}"/>
+                    </ControlTemplate>
+                  </Thumb.Template>
+                </Thumb>
+              </Track.Thumb>
+              <Track.IncreaseButton><RepeatButton Name="PART_IncreaseButton" Background="Transparent" BorderThickness="0" Focusable="False"/></Track.IncreaseButton>
+            </Track>
+          </Grid>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="Slider.aged[Orientation=Vertical]">
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Grid Background="Transparent">
+            <Border Name="TrackBg" Background="{DynamicResource ThSliderTrackBrush}"
+                    CornerRadius="{DynamicResource ThButtonRadius}"
+                    Width="{DynamicResource ThSliderTrackThick}" HorizontalAlignment="Center" VerticalAlignment="Stretch"/>
+            <Line StartPoint="0,0" EndPoint="1,0" Stretch="Fill" VerticalAlignment="Center"
+                  Stroke="{DynamicResource ThMutedBrush}" StrokeThickness="2" StrokeDashArray="3,3" IsHitTestVisible="False" Opacity="0.55"/>
+            <Track Name="PART_Track" Minimum="{TemplateBinding Minimum}" Maximum="{TemplateBinding Maximum}"
+                   Value="{TemplateBinding Value, Mode=TwoWay}" Orientation="{TemplateBinding Orientation}"
+                   IsDirectionReversed="{TemplateBinding IsDirectionReversed}" ClipToBounds="False">
+              <Track.DecreaseButton><RepeatButton Name="PART_DecreaseButton" Background="Transparent" BorderThickness="0" Focusable="False"/></Track.DecreaseButton>
+              <Track.Thumb>
+                <Thumb Name="PART_Thumb" Width="{DynamicResource ThSliderThumbSize}" Height="{DynamicResource ThSliderThumbSize}"
+                       Background="{DynamicResource ThAccentBrush}" BorderBrush="{DynamicResource ThPanelBrush}" BorderThickness="2"
+                       CornerRadius="{DynamicResource ThButtonRadius}">
+                  <Thumb.Template>
+                    <ControlTemplate>
+                      <Border Background="{DynamicResource ThAccentBrush}" BorderBrush="{DynamicResource ThPanelBrush}"
+                              BorderThickness="2" CornerRadius="{DynamicResource ThButtonRadius}"/>
+                    </ControlTemplate>
+                  </Thumb.Template>
+                </Thumb>
+              </Track.Thumb>
+              <Track.IncreaseButton><RepeatButton Name="PART_IncreaseButton" Background="Transparent" BorderThickness="0" Focusable="False"/></Track.IncreaseButton>
+            </Track>
+          </Grid>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="Slider.aged RepeatButton">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderBrush" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Focusable" Value="False"/>
+      <Setter Property="FocusAdorner" Value="{x:Null}"/>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Background="Transparent"/>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+</Styles>

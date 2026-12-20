@@ -1,0 +1,349 @@
+{
+ "meta": {
+  "id": "home",
+  "title": {
+   "ru": "Главная",
+   "en": "Home",
+   "zh": "首页"
+  },
+  "desc": {
+   "ru": "SiaPLC-Atlas: паспорта FBD, виджеты HMI, примеры и руководство.",
+   "en": "SiaPLC-Atlas: FBD passports, HMI widgets, examples and manual.",
+   "zh": "SiaPLC-Atlas：FBD 护照、HMI 组件、示例和手册。"
+  },
+  "built_at": "2026-12-20T10:41:57+10:00",
+  "updated_at": "",
+  "source_path": "showcase/program.ru.json",
+  "source_program": "SiaPLC-Atlas",
+  "source_version": "0.1.37",
+  "source_exists": true,
+  "freshness": "snapshot",
+  "blocks_total": 196,
+  "blocks_functional": 186,
+  "blocks_visual": 10
+ },
+ "kind": "home",
+ "intro": {
+  "title": {
+   "ru": "SiaPLC — это схема, панель и прошивка в одном окне",
+   "en": "SiaPLC is a scheme, panel and firmware in one window",
+   "zh": "SiaPLC：电路图、面板与固件，一个窗口完成"
+  },
+  "lead": {
+   "ru": "Атлас читает паспорта и шаблоны из установленного FBD, виджеты — из HMI. Это сборка-снимок: дата и версии источников видны в шапке; после изменения программ индекс нужно пересобрать.",
+   "en": "The Atlas reads passports and templates from installed FBD and widgets from HMI. This is a snapshot build: source dates and versions are visible above; rebuild the index after programs change.",
+   "zh": "图集从已安装的 FBD 读取护照和模板，从 HMI 读取组件。这是快照构建：来源的日期和版本显示在上方；程序变更后需要重建索引。"
+  },
+  "points": [
+   {
+    "ru": "Блок — паспорт: что делает, какие входы и выходы, какие настройки.",
+    "en": "A block is a passport: what it does, its pins, its settings.",
+    "zh": "模块就是护照：做什么、输入输出、参数。"
+   },
+   {
+    "ru": "Пример показывает блок в настоящей схеме; связь строится по паспортам внутри scheme.json.",
+    "en": "An example shows the block in a real scheme; links come from passports in scheme.json.",
+    "zh": "示例展示模块在真实电路图中的用法；链接来自 scheme.json 中的护照。"
+   },
+   {
+    "ru": "Нет перевода или канонической картинки — это видно на карточке, запись не исчезает молча.",
+    "en": "A missing translation or canonical picture is visible on the card; an entry is never dropped silently.",
+    "zh": "缺少翻译或标准图片时会在卡片上标明，不会悄悄丢弃条目。"
+   }
+  ]
+ },
+ "doors": [
+  {
+   "section": "help",
+   "title": {
+    "ru": "Руководство пользователя",
+    "en": "User manual",
+    "zh": "用户手册"
+   },
+   "text": {
+    "ru": "Две программы — один проект: схема FBD, экран HMI, проверка на стенде, сборка и прошивка простыми словами.",
+    "en": "Two programs, one project: FBD scheme, HMI screen, bench check, build and flashing in plain language.",
+    "zh": "两个程序，一个项目：用通俗语言讲解 FBD 电路图、HMI 画面、试验台检查、构建和烧录。"
+   },
+   "count": 9
+  },
+  {
+   "section": "blocks",
+   "title": {
+    "ru": "Блоки",
+    "en": "Blocks",
+    "zh": "模块"
+   },
+   "text": {
+    "ru": "Карточки из живых паспортов FBD: порты, параметры, шаблон и примеры применения.",
+    "en": "Cards from live FBD passports: ports, parameters, template and usage examples.",
+    "zh": "来自实时 FBD 护照的卡片：端口、参数、模板与应用示例。"
+   },
+   "count": 186
+  },
+  {
+   "section": "visual",
+   "title": {
+    "ru": "Визуал — только для плаката",
+    "en": "Visual — poster only",
+    "zh": "视觉 — 仅用于海报"
+   },
+   "text": {
+    "ru": "Декоративные блоки для плаката и схемы оборудования. Не логика, не управление железом, код не генерируется.",
+    "en": "Decorative blocks for a hardware poster or illustrative scheme. No logic, no hardware control, no generated code.",
+    "zh": "用于设备海报或示意图的装饰模块。不含逻辑、不控制硬件、不生成代码。"
+   },
+   "count": 10
+  },
+  {
+   "section": "widgets",
+   "title": {
+    "ru": "Виджеты",
+    "en": "Widgets",
+    "zh": "组件"
+   },
+   "text": {
+    "ru": "Живой каталог HMI. Если канонического превью нет, карточка честно показывает заглушку.",
+    "en": "Live HMI catalogue. Without a canonical preview the card shows an explicit placeholder.",
+    "zh": "实时 HMI 目录。没有标准预览时，卡片会明确显示占位图。"
+   },
+   "count": 110
+  },
+  {
+   "section": "examples",
+   "title": {
+    "ru": "Примеры схем",
+    "en": "Examples",
+    "zh": "示例"
+   },
+   "text": {
+    "ru": "Опубликованные схемы FBD, связи «где применяется» и обратные ссылки на паспорта.",
+    "en": "Published FBD schemes, usage links and backlinks to passports.",
+    "zh": "已发布的 FBD 电路图、用途关联和护照反向链接。"
+   },
+   "count": 176
+  },
+  {
+   "section": "libraries",
+   "title": {
+    "ru": "Библиотеки",
+    "en": "Libraries",
+    "zh": "库"
+   },
+   "text": {
+    "ru": "Шаблоны кода из Codegen/Templates и внешние библиотеки PlatformIO.",
+    "en": "Code templates from Codegen/Templates and external PlatformIO libraries.",
+    "zh": "来自 Codegen/Templates 的代码模板与外部 PlatformIO 库。"
+   },
+   "count": 175
+  },
+  {
+   "section": "standards",
+   "title": {
+    "ru": "Стандарты",
+    "en": "Standards",
+    "zh": "标准"
+   },
+   "text": {
+    "ru": "Состав живых каталогов стандартов FBD и HMI.",
+    "en": "Contents of the live FBD and HMI standard catalogues.",
+    "zh": "实时 FBD 与 HMI 标准目录的组成。"
+   },
+   "count": 1020
+  }
+ ],
+ "route": {
+  "title": {
+   "ru": "С чего начать за пять минут",
+   "en": "Where to start in five minutes",
+   "zh": "五分钟上手"
+  },
+  "steps": [
+   {
+    "n": 1,
+    "title": {
+     "ru": "Открыть холст",
+     "en": "Open the canvas",
+     "zh": "打开画布"
+    },
+    "text": {
+     "ru": "Запустить SiaPLC-FBD-Mini и создать проект.",
+     "en": "Start SiaPLC-FBD-Mini and create a project.",
+     "zh": "启动 SiaPLC-FBD-Mini 并新建项目。"
+    },
+    "chapter": "canvas"
+   },
+   {
+    "n": 2,
+    "title": {
+     "ru": "Поставить блок и кнопку",
+     "en": "Place a block and a button",
+     "zh": "放置模块和按钮"
+    },
+    "text": {
+     "ru": "Перетащить блок из палитры, соединить проводом, добавить кнопку.",
+     "en": "Drag a block from the palette, wire it, add a button.",
+     "zh": "从面板拖入模块、连线并添加按钮。"
+    },
+    "chapter": "blocks"
+   },
+   {
+    "n": 3,
+    "title": {
+     "ru": "Проверить на стенде",
+     "en": "Test on the bench",
+     "zh": "在试验台上验证"
+    },
+    "text": {
+     "ru": "Стендовый контур подставит виртуальные датчики и заблокирует силовой выход.",
+     "en": "The bench contour substitutes virtual sensors and blocks the power output.",
+     "zh": "试验台回路会代入虚拟传感器并锁定功率输出。"
+    },
+    "chapter": "bench"
+   },
+   {
+    "n": 4,
+    "title": {
+     "ru": "Прошить плату",
+     "en": "Flash the board",
+     "zh": "烧录开发板"
+    },
+    "text": {
+     "ru": "Собрать прошивку и записать её на ESP32 через PlatformIO.",
+     "en": "Build firmware and write it to ESP32 via PlatformIO.",
+     "zh": "编译固件并通过 PlatformIO 写入 ESP32。"
+    },
+    "chapter": "flash"
+   }
+  ]
+ },
+ "showcase": {
+  "schema": "sia.showcase/1",
+  "source_program": "SiaPLC-Atlas",
+  "source_version": "0.1.37",
+  "source_path": "showcase",
+  "source_exists": true,
+  "source_files": 3,
+  "source_fingerprint": "71aab6a0062e8b982de16730155489d630a6b47202a1b50a40ebd8f5a46a7978",
+  "observed_at": "2026-12-20T09:48:51+10:00",
+  "by_lang": {
+   "ru": {
+    "title": "SiaPLC-Atlas — полная справка и атлас SiaPLC",
+    "summary": "Локальный атлас и справка SiaPLC: 196 действующих паспортов FBD-блоков, 110 виджетов HMI, шаблоны кода, стандарты, примеры схем и руководство — на трёх языках, в локальной сети и без интернета.",
+    "app_version": "0.1.35",
+    "captured_at": "2026-12-20T09:48:40+10:00",
+    "description": [
+     {
+      "title": "Что это",
+      "text": "SiaPLC-Atlas — справочник и атлас всей линейки SiaPLC. Он поднимает локальный веб-сервер: страницы открываются на этом ПК и в локальной сети — на планшетах, проекторе и в окнах программ. Индекс — честный снимок: дата сборки и версии FBD/HMI видны в шапке; после изменения программ его пересобирают."
+     },
+     {
+      "title": "Что внутри",
+      "text": "Разделы «Блоки», «Стандарты», «Библиотеки», «Виджеты», «Примеры схем» и «Руководство». Блоки — все 196 паспортов установленного FBD с портами, параметрами, шаблоном и переводами; виджеты — 110 из живого HMI. Где канонического превью пока нет, карточка явно показывает заглушку, а не старую картинку."
+     },
+     {
+      "title": "Примеры и стандарты",
+      "text": "Опубликованные учебные схемы с уровнем сложности и двусторонними ссылками «Где применяется». В разделе стандартов — живые счётчики состава FBD/HMI и нумерованные стандарты программ."
+     }
+    ],
+    "features": [
+     {
+      "title": "Локальная сеть без интернета",
+      "text": "Сервер слушает адрес этого ПК; адрес страницы и порт задаются в конфигурации программы."
+     },
+     {
+      "title": "Связь с программами",
+      "text": "Паспорта и шаблоны читаются из установленного FBD, виджеты — из HMI; у записей есть источник, версия и SHA-256."
+     },
+     {
+      "title": "Примеры и обратные ссылки",
+      "text": "Четыре канонических урока: основы И и мигалки, отдельные CAN-передатчик и CAN-приёмник. Связь с блоками строится автоматически по паспортам схемы."
+     },
+     {
+      "title": "Три языка",
+      "text": "Русский, English и 中文 — переключатель языка в шапке каждой страницы."
+     }
+    ],
+    "themes": []
+   },
+   "en": {
+    "title": "SiaPLC-Atlas — complete SiaPLC reference and atlas",
+    "summary": "Local SiaPLC atlas and reference: 196 live FBD block passports, 110 HMI widgets, code templates, standards, example schemes and manual — in three languages, on the local network, without the internet.",
+    "app_version": "0.1.35",
+    "captured_at": "2026-12-20T09:48:40+10:00",
+    "description": [
+     {
+      "title": "What it is",
+      "text": "SiaPLC-Atlas is the reference and atlas for the SiaPLC family. It runs a local web server: pages open on this PC and on the local network — tablets, projectors and program windows. The index is an honest snapshot: its build date and FBD/HMI source versions are shown in the header and it is rebuilt after program changes."
+     },
+     {
+      "title": "What is inside",
+      "text": "Sections for Blocks, Standards, Libraries, Widgets, Example schemes and Manual. Blocks are all 196 passports of the installed FBD with pins, parameters, template status and translations; widgets are 110 from the live HMI. Where no canonical preview exists yet, the card explicitly shows a placeholder instead of an outdated picture."
+     },
+     {
+      "title": "Examples and standards",
+      "text": "Published learning schemes with a difficulty level and two-way \"Used in\" links. The Standards section shows live FBD/HMI contents counters and the numbered program standards."
+     }
+    ],
+    "features": [
+     {
+      "title": "Local network, no internet",
+      "text": "The server listens on this PC; the page address and port are set in the program configuration."
+     },
+     {
+      "title": "Connected to the programs",
+      "text": "Passports and templates are read from the installed FBD, widgets from the HMI; records carry their source, version and SHA-256."
+     },
+     {
+      "title": "Examples and backlinks",
+      "text": "Four canonical lessons: AND basics and blinking, separate CAN transmitter and CAN receiver. Links to blocks are built automatically from the passports in each scheme."
+     },
+     {
+      "title": "Three languages",
+      "text": "Russian, English and 中文 — the language switch is in the header of every page."
+     }
+    ],
+    "themes": []
+   },
+   "zh": {
+    "title": "SiaPLC-Atlas — SiaPLC 完整参考与图集",
+    "summary": "SiaPLC 本地图集与参考：196 个有效的 FBD 模块护照、110 个 HMI 控件、代码模板、标准、示例电路和手册——三种语言，局域网内，无需互联网。",
+    "app_version": "0.1.35",
+    "captured_at": "2026-12-20T09:48:40+10:00",
+    "description": [
+     {
+      "title": "这是什么",
+      "text": "SiaPLC-Atlas 是 SiaPLC 系列的参考手册和图集。它启动本地 Web 服务器：页面可在这台电脑和局域网中的平板、投影仪及程序窗口里打开。索引是有明确来源的快照：页眉显示构建日期和 FBD/HMI 版本，程序更改后重新生成索引。"
+     },
+     {
+      "title": "内容",
+      "text": "包括模块、标准、库、控件、示例电路和手册。模块来自已安装 FBD 的全部 196 个护照，显示引脚、参数、模板状态和翻译；控件来自实时 HMI 的 110 个条目。尚无正式预览时，卡片会明确显示占位符，而不是旧图片。"
+     },
+     {
+      "title": "示例与标准",
+      "text": "已发布的教学电路带有难度等级和双向“用在哪里”链接。标准栏目显示 FBD/HMI 的实时组成计数和带编号的程序标准。"
+     }
+    ],
+    "features": [
+     {
+      "title": "局域网，无需互联网",
+      "text": "服务器监听本机地址；页面地址和端口由程序配置指定。"
+     },
+     {
+      "title": "与程序相连",
+      "text": "护照和模板读取自已安装的 FBD，控件读取自 HMI；每条记录都有来源、版本和 SHA-256。"
+     },
+     {
+      "title": "示例与反向链接",
+      "text": "四个标准课程：AND 基础与闪烁，以及独立的 CAN 发送端和 CAN 接收端。模块链接按电路图中的护照自动建立。"
+     },
+     {
+      "title": "三种语言",
+      "text": "俄语、英语和中文——每个页面标题栏都有语言切换。"
+     }
+    ],
+    "themes": []
+   }
+  }
+ }
+}

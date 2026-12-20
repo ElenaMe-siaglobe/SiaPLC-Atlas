@@ -1,0 +1,850 @@
+{
+  "code": "en",
+  "name": "English",
+  "flag": "flags/en.png",
+  "phrases": {
+    "SiaPLC-Atlas — Настройки": "SiaPLC-Atlas — Settings",
+    "SiaPLC-Atlas — атлас блоков и справка линейки SiaPLC.": "SiaPLC-Atlas — block atlas and reference for the SiaPLC line.",
+    "Общие параметры": "General",
+    "Язык интерфейса": "Interface language",
+    "Отображение": "Display",
+    "Размер шрифта": "Font size",
+    "Масштаб интерфейса": "Interface scale",
+    "Ярлык и трей": "Shortcut and tray",
+    "Запускать свёрнуто в трей": "Start minimized to tray",
+    "Открывать окно на весь экран": "Open window maximized",
+    "О программе и разработчик": "About the program and developer",
+    "Сайт: https://siaplc.ru": "Website: https://siaplc.ru",
+    "Разработчик: Elena Me": "Developer: Elena Me",
+    "Лицензия: MIT": "License: MIT",
+    "Режим сборки": "Build mode",
+    "Панель окна": "Window chrome",
+    "Светлая": "Light",
+    "Тёмная": "Dark",
+    "Проекты": "Projects",
+    "▶ Симуляция": "▶ Simulation",
+    "■ Остановить": "■ Stop",
+    "Симуляция схемы": "Scheme simulation",
+    "Запустить симуляцию · Ctrl+M": "Start simulation · Ctrl+M",
+    "Остановить симуляцию · Ctrl+M": "Stop simulation · Ctrl+M",
+    "Симуляция": "Simulation",
+    "Идея": "Idea",
+    "Сохранить": "Save",
+    "Сохранить как": "Save as",
+    "Настройки": "Settings",
+    "Блоки": "Blocks",
+    "Свойства": "Properties",
+    "Вписать": "Fit",
+    "Лог": "Log",
+    "Форма": "More",
+    "Панель HMI": "HMI panel",
+    "Порт": "Port",
+    "Библиотеки": "Libraries",
+    "Сборка": "Build",
+    "Очистить": "Clear",
+    "Сетка": "Grid",
+    "Привязка": "Snap",
+    "Авто-вписывание": "Auto-fit",
+    "Студия": "Studio",
+    "Пульт": "Console",
+    "Собрать и прошить": "Build & flash",
+    "порт не выбран": "no port selected",
+    "ЦЕЛЬ": "TARGET",
+    "Проект: —": "Project: —",
+    "Список проектов (Ctrl+O)": "Project list (Ctrl+O)",
+    "Прислать идею (форма и лента)": "Send an idea (form and feed)",
+    "Сохранить (Ctrl+S)": "Save (Ctrl+S)",
+    "Сохранить как (Ctrl+Shift+S)": "Save as (Ctrl+Shift+S)",
+    "Развернуть до низа монитора (поверх панели задач)": "Extend to the bottom of the screen (over the taskbar)",
+    "Показать/скрыть палитру блоков": "Show/hide the block palette",
+    "Показать/скрыть панель свойств": "Show/hide the properties panel",
+    "Показать/скрыть Serial-монитор": "Show/hide the serial monitor",
+    "Вписать схему в окно (F4)": "Fit the scheme to the window (F4)",
+    "Редактор интерфейса HMI: panel.json проекта": "HMI interface editor: the project panel",
+    "None": "None",
+    "Очистить схему (отмены нет)": "Clear the scheme (no undo)",
+    "Показать/скрыть журнал": "Show/hide the log",
+    "Редкие настройки": "Rare settings",
+    "Входы": "Inputs",
+    "Датчики": "Sensors",
+    "Дисплеи и индикация": "Displays & indicators",
+    "Исполнительные устройства": "Actuators",
+    "Связь и сеть": "Communication & network",
+    "Логические операции": "Logic",
+    "Триггеры и счётчики": "Triggers & counters",
+    "Таймеры": "Timers",
+    "Математика": "Math",
+    "Строки и данные": "Strings & data",
+    "Веб-кубики": "Web cubes",
+    "ПЛК (визуал)": "PLC (visual)",
+    "Комментарии": "Notes",
+    "Пустая схема": "Empty scheme",
+    "Нажмите блок в палитре или перетащите его сюда.": "Click a block in the palette or drag it here.",
+    "Поиск: таймер, И, GPIO…": "Search: timer, AND, GPIO…",
+    "Выберите блок или провод": "Select a block or a wire",
+    "Параметры": "Parameters",
+    "Удалить блок": "Delete block",
+    "▣ Свернуть в блок": "▣ Collapse into block",
+    "Развернуть блоки": "Expand blocks",
+    "Свернуть обратно": "Collapse back",
+    "Разгруппировать": "Ungroup",
+    "Название кубика": "Block name",
+    "Узел": "Node",
+    "нет связей": "no links",
+    "свёрнуто · схема внутри сохранена": "collapsed · inner scheme preserved",
+    "Соберите узел в один кубик: внешние связи останутся на его контактах, а внутренняя схема — в scheme.json. Тяните любую карточку группы — сдвинутся все. Delete удаляет выделенное.": "Fold the selected blocks into one block: external links stay on its pins, while the inner scheme remains in scheme.json. Drag any card to move the whole group. Delete removes the selection.",
+    "Логика не изменилась: блоки и провода остаются в scheme.json. Меняется только вид — свёрнутый узел показывает внешние контакты, внутренние связи возвращаются при развороте.": "The logic is unchanged: blocks and wires stay in scheme.json. Only the view changes — a collapsed node shows external pins, and inner links return when expanded.",
+    "Вид": "View",
+    "Текст": "Text",
+    "Чип": "Compact",
+    "Заметка": "Note",
+    "Пояснение": "Explanation",
+    "Каталог проектов": "Project catalog",
+    "0 проектов": "0 projects",
+    "Создать проект": "New project",
+    "Имя проекта": "Project name",
+    "Поиск по названию, описанию и компонентам…": "Search by name, description and components…",
+    "Все контроллеры": "All controllers",
+    "Все статусы": "All statuses",
+    "Готов к открытию": "Ready to open",
+    "Черновик": "Draft",
+    "Сбросить": "Reset",
+    "Закрыть": "Close",
+    "Открыть": "Open",
+    "Дублировать": "Duplicate",
+    "Удалить": "Delete",
+    "Идея или доработка": "Idea or improvement",
+    "Новая заявка": "New request",
+    "Что уже предложили": "What has been suggested",
+    "Тип": "Type",
+    "Раздел": "Section",
+    "Отправить": "Send",
+    "Доработка": "Improvement",
+    "Ошибка": "Error",
+    "Блоки и железо": "Blocks & hardware",
+    "Логика и прошивка": "Logic & firmware",
+    "Интерфейс и кнопки": "Interface & buttons",
+    "Ошибки": "Errors",
+    "Сотрудничество": "Cooperation",
+    "Другое": "Other",
+    "Фотостудия блоков": "Block studio",
+    "Блоки на чистом фоне": "Blocks on a clean background",
+    "← В редактор": "← Back to editor",
+    "Поиск блока": "Search block",
+    "Редактор интерфейса": "Interface editor",
+    "Планшет": "Tablet",
+    "Смартфон": "Phone",
+    "Загрузить": "Load",
+    "ВИДЖЕТЫ": "WIDGETS",
+    "СТРАНИЦЫ": "PAGES",
+    "загрузка паспортов…": "Loading passports…",
+    "Нет связи с программой (WebView2 не найден)": "No connection to the program (WebView2 not found)",
+    "сохраняю scheme.json…": "Saving scheme…",
+    "Схема сохранена": "Scheme saved",
+    "редактор загружается": "Editor loading",
+    "Не подключён": "Not connected",
+    "не подключён": "not connected",
+    "115200 · 8-N-1 · порт освобождается на время прошивки": "115200 · 8-N-1 · the port is released during flashing",
+    "Подключить": "Connect",
+    "Отключить": "Disconnect",
+    "Serial-монитор": "Serial monitor",
+    "Показать/скрыть блоки": "Show/hide blocks",
+    "Показать/скрыть свойства": "Show/hide properties",
+    "Свернуть/показать блоки": "Collapse/show blocks",
+    "Свернуть/показать свойства": "Collapse/show properties",
+    "Свернуть/показать Serial-монитор": "Collapse/show the serial monitor",
+    "SiaPLC-FBD-Mini · SiaGlobe © 2026 · Сайт: ": "SiaPLC-FBD-Mini · SiaGlobe © 2026 · Site: ",
+    " · Разработчик: Elena Me · ": " · Developer: Elena Me · ",
+    " · Лицензия: MIT": " · License: MIT",
+    "изменения": "modified",
+    "окно на весь монитор — панель задач перекрыта": "full-screen window — taskbar covered",
+    "Редактор интерфейса HMI": "HMI interface editor",
+    "Обновить": "Reload",
+    "Перечитать панель из проекта": "Reload panel from the project",
+    "Доп. настройки": "More settings",
+    "Доп. настройки холста": "Canvas settings",
+    "Тема оформления": "Interface theme",
+    "Открыть SiaPLC-Atlas в браузере — локальный адрес этой сети (F1)": "Open SiaPLC-Atlas in your browser — local network address (F1)",
+    "Развернуть на весь экран (поверх панели задач)": "Expand to full screen (above the taskbar)",
+    "Вернуть стартовый размер окна": "Restore the initial window size",
+    "Сохранить панель в проект (Ctrl+S)": "Save the panel to the project (Ctrl+S)",
+    "Тема": "Theme",
+    "Бета": "Beta",
+    "Программа в бета-тестировании": "Program is in beta testing",
+    "Идёт проверка и стандартизация всех виджетов. Мы приводим их к единому стандарту: некоторые виджеты могут получить новые названия, быть разделены на части или изменить набор параметров.": "All widgets are being reviewed and standardized. Some widgets may get new names, be split into parts, or change their set of parameters.",
+    "Поэтому панель, собранная в бета-версии, после обновления может потребоваться проверить и поправить. Это не значит, что изменится всё — затронуты будут только виджеты, которых коснулась стандартизация.": "Therefore a panel built in the beta version may need to be checked and adjusted after an update. This does not mean everything will change — only widgets affected by standardization.",
+    "Понятно": "Got it",
+    "Сохранение…": "Saving…",
+    "Панель сохранена в проект": "Panel saved to the project",
+    "Не удалось сохранить: программа не отвечает": "Could not save: the program is not responding",
+    "Не удалось загрузить панель: программа не отвечает": "Could not load the panel: the program is not responding",
+      "демо без проекта": "demo without a project",
+      "Обновление": "Updates",
+      "Обновления выпускает SiaPublish.": "Releases are published via SiaPublish.",
+      "Проверить обновление": "Check for updates",
+      "Проверьте, есть ли новая версия на сайте и в GitHub.": "Check whether a new version is available on the website and on GitHub.",
+      "Проверяю обновления…": "Checking for updates…",
+      "Есть новая версия.": "A new version is available.",
+      "У вас последняя версия.": "You have the latest version.",
+      "Публичного обновления нет.": "No public update is available.",
+      "Не удалось проверить обновления.": "Could not check for updates.",
+      "Проверка обновлений": "Update check",
+      "Доступна новая версия {version}": "New version {version} is available",
+      "У вас последняя версия {version}": "You have the latest version {version}",
+      "Публичного обновления нет": "No public update is available",
+      "Не удалось проверить обновления": "Could not check for updates",
+      "Текущая версия: {version}. Скачайте новую версию по доступной ссылке.": "Current version: {version}. Download the new version using one of the available links.",
+      "Публичная версия программы пока не опубликована. Установленная версия: {version}.": "No public version of this program has been released yet. Installed version: {version}.",
+      "Обновление не требуется.": "No update is required.",
+      "Проверьте подключение к интернету и попробуйте ещё раз.": "Check your internet connection and try again.",
+      "Не удалось проверить часть источников. Показаны только доступные варианты.": "Some sources could not be checked. Only the available options are shown.",
+      "Скачать с сайта": "Download from website",
+      "Скачать с GitHub": "Download from GitHub"
+  },
+  "patterns": [
+    {
+      "re": "^Выбрано: (\\d+)$",
+      "repl": "Selected: $1"
+    },
+    {
+      "re": "^(\\d+) (?:блок|блока|блоков) · входов: (\\d+) · выходов: (\\d+)$",
+      "repl": "$1 blocks · inputs: $2 · outputs: $3"
+    },
+    {
+      "re": "^(\\d+) бл\\.$",
+      "repl": "$1 bl."
+    },
+    {
+      "re": "^Узел: (.+)$",
+      "repl": "Node: $1"
+    },
+    {
+      "re": "^▣ (.+) · свернуть$",
+      "repl": "▣ $1 · collapse"
+    },
+    {
+      "re": "^Проект: (.+)$",
+      "repl": "Project: $1"
+    },
+    {
+      "re": "^Схема: (.+)$",
+      "repl": "Scheme: $1"
+    },
+    {
+      "re": "^схема: (.+)$",
+      "repl": "scheme: $1"
+    },
+    {
+      "re": "^загружено блоков: (\\d+)$",
+      "repl": "Loaded blocks: $1"
+    },
+    {
+      "re": "^паспортов: (\\d+) · схема готова$",
+      "repl": "passports: $1 · scheme ready"
+    },
+    {
+      "re": "^паспортов: (\\d+)$",
+      "repl": "passports: $1"
+    },
+    {
+      "re": "^блоков: (\\d+)$",
+      "repl": "blocks: $1"
+    },
+    {
+      "re": "^масштаб: (\\d+) % · (\\d+) блоков · (\\d+) пров\\.$",
+      "repl": "zoom: $1% · $2 blocks · $3 wires"
+    },
+    {
+      "re": "^масштаб: (\\d+) % · (\\d+) блок\\. / (\\d+) пров\\. · изменения$",
+      "repl": "zoom: $1% · $2 blocks / $3 wires · modified"
+    },
+    {
+      "re": "^масштаб: (\\d+) % · (\\d+) блок\\. / (\\d+) пров\\.$",
+      "repl": "zoom: $1% · $2 blocks / $3 wires"
+    },
+    {
+      "re": "^масштаб: (\\d+) % · изменения$",
+      "repl": "zoom: $1% · modified"
+    },
+    {
+      "re": "^масштаб: (\\d+) %$",
+      "repl": "zoom: $1%"
+    }
+  ],
+  "blocks": {
+    "io.adc": {
+      "name": "Analog ADC input"
+    },
+    "logic.bounce": {
+      "name": "Debounce"
+    },
+    "io.digital_input": {
+      "name": "Digital input"
+    },
+    "input.touch": {
+      "name": "Capacitive button (ESP32)"
+    },
+    "input.button": {
+      "name": "Button",
+      "problem": "A physical button must give a clean signal.",
+      "how": "Reads a GPIO with pull-up and debounce."
+    },
+    "logic.button": {
+      "name": "Button"
+    },
+    "input.keypad": {
+      "name": "Matrix keypad 4×4"
+    },
+    "io.expander_mcp23017": {
+      "name": "MCP23017 expander"
+    },
+    "input.encoder": {
+      "name": "Encoder (A/B + button)"
+    },
+    "sensor.ads1115": {
+      "name": "ADS1115 ADC (I2C)"
+    },
+    "sensor.bh1750": {
+      "name": "BH1750 light sensor"
+    },
+    "sensor.bme280": {
+      "name": "BME280 sensor"
+    },
+    "sensor.dht22": {
+      "name": "DHT22 sensor"
+    },
+    "sensor.ds18b20": {
+      "name": "DS18B20 temperature sensor"
+    },
+    "sensor.hcsr04": {
+      "name": "HC-SR04 ultrasonic distance"
+    },
+    "sensor.rtc_ds3231": {
+      "name": "DS3231 real-time clock"
+    },
+    "logic.ntc": {
+      "name": "NTC read"
+    },
+    "sensor.ntc": {
+      "name": "NTC thermistor",
+      "problem": "Need a cheap temperature reading.",
+      "how": "NTC resistance drops with heat; firmware converts it to °C by R25/B."
+    },
+    "sensor.rfid_rc522": {
+      "name": "RFID RC522"
+    },
+    "display.seg_gpio": {
+      "name": "7-segment · direct GPIO"
+    },
+    "display.seg_595": {
+      "name": "74HC595 · 4 digits"
+    },
+    "output.ws2812b-strip": {
+      "name": "WS2812B LED strip"
+    },
+    "status.rgb_led": {
+      "name": "Built-in RGB LED"
+    },
+    "logic.effects": {
+      "name": "Light effects engine"
+    },
+    "logic.seven_seg": {
+      "name": "7-segment decoder"
+    },
+    "logic.buzzer": {
+      "name": "Alarm sound"
+    },
+    "output.buzzer": {
+      "name": "Buzzer"
+    },
+    "load.lamp": {
+      "name": "“Heat / Run” lamp"
+    },
+    "load.alarm": {
+      "name": "“Alarm” lamp / siren"
+    },
+    "output.piezo": {
+      "name": "Piezo tone"
+    },
+    "logic.tone": {
+      "name": "Tone / signal"
+    },
+    "logic.clock_display": {
+      "name": "Clock for display"
+    },
+    "logic.lcd": {
+      "name": "LCD screen driver"
+    },
+    "display.lcd1602_i2c": {
+      "name": "LCD 16x2 I2C"
+    },
+    "display.max7219": {
+      "name": "MAX7219 · 4/8 digits"
+    },
+    "display.oled_ssd1306": {
+      "name": "OLED SSD1306 (I2C)"
+    },
+    "output.rgb_led": {
+      "name": "RGB LED"
+    },
+    "display.tm1637": {
+      "name": "TM1637 · 4 digits"
+    },
+    "load.fan": {
+      "name": "Cooling fan",
+      "problem": "Cooling must switch on when needed.",
+      "how": "Drives a relay or MOSFET output for the fan."
+    },
+    "io.digital_output": {
+      "name": "Digital output"
+    },
+    "output.gpio": {
+      "name": "Digital GPIO output"
+    },
+    "load.heater": {
+      "name": "Heater",
+      "problem": "Need to control a real heater.",
+      "how": "Drives a relay or SSR output; the power section is external."
+    },
+    "io.expander_74hc595": {
+      "name": "74HC595 expander"
+    },
+    "actuator.relay": {
+      "name": "Relay"
+    },
+    "io.servo": {
+      "name": "Servo"
+    },
+    "actuator.ssr": {
+      "name": "Solid-state relay SSR 25 A"
+    },
+    "logic.relay": {
+      "name": "Relay control"
+    },
+    "dac.mcp4725": {
+      "name": "MCP4725 DAC (I2C)"
+    },
+    "load.stepper": {
+      "name": "Stepper motor (STEP/DIR)"
+    },
+    "io.pwm": {
+      "name": "PWM output"
+    },
+    "load.dc_motor": {
+      "name": "DC motor (PWM + direction)"
+    },
+    "pwm.pca9685": {
+      "name": "PCA9685 · 16 PWM/servo (I2C)"
+    },
+    "system.ntp_schedule": {
+      "name": "NTP schedule"
+    },
+    "net.ntp": {
+      "name": "NTP clock"
+    },
+    "io.can": {
+      "name": "CAN (TWAI ESP32-S3)"
+    },
+    "logic.wifi-fallback": {
+      "name": "Fallback STA → AP"
+    },
+    "logic.modbus_master": {
+      "name": "Modbus RTU master"
+    },
+    "logic.modbus_slave": {
+      "name": "Modbus RTU slave"
+    },
+    "logic.uart": {
+      "name": "UART: receive/transmit"
+    },
+    "net.web_client": {
+      "name": "WebClient (HTTP GET)"
+    },
+    "logic.wifi": {
+      "name": "WiFi"
+    },
+    "net.wifi": {
+      "name": "WiFi STA/AP"
+    },
+    "logic.switch_case": {
+      "name": "SWITCH-CASE select"
+    },
+    "logic.hysteresis": {
+      "name": "Hysteresis",
+      "problem": "The heater chatters around the setpoint.",
+      "how": "Turns on below target − offset, off above target + offset."
+    },
+    "logic.demux": {
+      "name": "Demultiplexer DMS"
+    },
+    "logic.and": {
+      "name": "AND",
+      "problem": "Both conditions must be true at once.",
+      "how": "Output is on only when both inputs are on."
+    },
+    "logic.or": {
+      "name": "OR",
+      "problem": "Any of the conditions is enough.",
+      "how": "Output is on when at least one input is on."
+    },
+    "logic.xor": {
+      "name": "XOR"
+    },
+    "logic.eq": {
+      "name": "EQ comparator (=)"
+    },
+    "logic.ge": {
+      "name": "GE comparator (≥)"
+    },
+    "logic.gt": {
+      "name": "GT comparator (>)"
+    },
+    "logic.le": {
+      "name": "LE comparator (≤)"
+    },
+    "logic.lt": {
+      "name": "LT comparator (<)"
+    },
+    "logic.ne": {
+      "name": "NE comparator (≠)"
+    },
+    "logic.not": {
+      "name": "NOT"
+    },
+    "logic.mux_bool": {
+      "name": "Boolean multiplexer"
+    },
+    "logic.mux_float": {
+      "name": "Float multiplexer"
+    },
+    "logic.mux": {
+      "name": "MUX multiplexer"
+    },
+    "logic.select": {
+      "name": "SWITCH selector"
+    },
+    "logic.program": {
+      "name": "Recipe program"
+    },
+    "logic.purge": {
+      "name": "Purge"
+    },
+    "logic.safety": {
+      "name": "Safety supervisor"
+    },
+    "logic.f_trig": {
+      "name": "Falling-edge detector"
+    },
+    "logic.change_bool": {
+      "name": "Bit-change detector"
+    },
+    "logic.change_number": {
+      "name": "Number-change detector"
+    },
+    "logic.r_trig": {
+      "name": "Rising-edge detector"
+    },
+    "logic.menu": {
+      "name": "Menu (steps)"
+    },
+    "logic.ctud": {
+      "name": "CTUD up/down counter"
+    },
+    "logic.speed_counter": {
+      "name": "Speed counter"
+    },
+    "logic.ctu": {
+      "name": "CTU up counter"
+    },
+    "logic.ctd": {
+      "name": "CTD down counter"
+    },
+    "logic.rs": {
+      "name": "RS flip-flop (reset priority)"
+    },
+    "logic.sr": {
+      "name": "SR flip-flop (set priority)"
+    },
+    "logic.blink": {
+      "name": "Blink"
+    },
+    "logic.delay_bool": {
+      "name": "One-cycle delay",
+      "problem": "A pulse must last one control cycle.",
+      "how": "Delays a boolean by one scan."
+    },
+    "logic.delay_float": {
+      "name": "Number delay"
+    },
+    "logic.pulse": {
+      "name": "Pulse output"
+    },
+    "logic.soft_start": {
+      "name": "Soft start (PWM ramp)"
+    },
+    "logic.ton": {
+      "name": "TON on-delay timer",
+      "problem": "Turn on only after the input stays on.",
+      "how": "Starts timing on a rising edge and switches after the preset time."
+    },
+    "logic.tof": {
+      "name": "TOF off-delay timer"
+    },
+    "logic.tp": {
+      "name": "TP pulse timer"
+    },
+    "logic.sub": {
+      "name": "SUB subtract"
+    },
+    "logic.div": {
+      "name": "DIV divide"
+    },
+    "logic.sim_thermal": {
+      "name": "Thermal simulator"
+    },
+    "logic.calibration": {
+      "name": "Calibration"
+    },
+    "logic.cos": {
+      "name": "COS"
+    },
+    "logic.max": {
+      "name": "MAX"
+    },
+    "logic.scale": {
+      "name": "SCALE"
+    },
+    "logic.min": {
+      "name": "MIN"
+    },
+    "logic.abs": {
+      "name": "ABS"
+    },
+    "logic.limit": {
+      "name": "LIMIT"
+    },
+    "logic.mod": {
+      "name": "Modulo"
+    },
+    "logic.in_range": {
+      "name": "IN_RANGE"
+    },
+    "logic.sin": {
+      "name": "SIN"
+    },
+    "logic.add": {
+      "name": "ADD"
+    },
+    "logic.random": {
+      "name": "RANDOM"
+    },
+    "logic.mul": {
+      "name": "MUL"
+    },
+    "logic.filter": {
+      "name": "Digital filter"
+    },
+    "logic.pid": {
+      "name": "PID controller"
+    },
+    "logic.string_length": {
+      "name": "String length"
+    },
+    "logic.ring_buffer": {
+      "name": "Ring buffer"
+    },
+    "logic.array_values": {
+      "name": "Array values"
+    },
+    "logic.array_push": {
+      "name": "Array: push"
+    },
+    "logic.array_find": {
+      "name": "Array: find"
+    },
+    "logic.array_sum": {
+      "name": "Array: sum"
+    },
+    "logic.array_get": {
+      "name": "Array: get"
+    },
+    "logic.string_trim": {
+      "name": "Trim spaces"
+    },
+    "logic.string_substring": {
+      "name": "Substring"
+    },
+    "logic.string_find": {
+      "name": "Find substring"
+    },
+    "logic.record_split": {
+      "name": "Parse record"
+    },
+    "logic.string_case": {
+      "name": "String case"
+    },
+    "logic.string_char_at": {
+      "name": "Character at"
+    },
+    "logic.string_concat": {
+      "name": "Concatenate"
+    },
+    "logic.record_make": {
+      "name": "Build record"
+    },
+    "logic.nvs": {
+      "name": "Save settings"
+    },
+    "logic.string_list": {
+      "name": "String list"
+    },
+    "logic.string_array_find": {
+      "name": "String list: find"
+    },
+    "logic.string_compare": {
+      "name": "Compare strings"
+    },
+    "logic.string_to_number": {
+      "name": "String → number"
+    },
+    "logic.string_at": {
+      "name": "String by index"
+    },
+    "logic.number_to_string": {
+      "name": "Number → string"
+    },
+    "storage.eeprom": {
+      "name": "EEPROM (flash emulation)"
+    },
+    "storage.nvs": {
+      "name": "NVS"
+    },
+    "system.nvs_value": {
+      "name": "NVS setpoint"
+    },
+    "storage.sd": {
+      "name": "SD card (logging)"
+    },
+    "hmi.web_button": {
+      "name": "Web button"
+    },
+    "hmi.web_control": {
+      "name": "Web button/switch"
+    },
+    "hmi.web_switch": {
+      "name": "Web switch",
+      "problem": "Need a switch on the web panel.",
+      "how": "Stores the state in NVS and exposes it as a boolean."
+    },
+    "hmi.web_slider": {
+      "name": "Web slider"
+    },
+    "power.5v": {
+      "name": "5 V power supply"
+    },
+    "ui.mcu_esp32s3": {
+      "name": "ESP32-S3 compute core"
+    },
+    "ui.rs485": {
+      "name": "RS-485 interface (Modbus RTU)"
+    },
+    "ui.terminal": {
+      "name": "Terminal block"
+    },
+    "ui.hmi_panel": {
+      "name": "HMI front panel"
+    },
+    "ui.analog_front": {
+      "name": "AI scaling stage"
+    },
+    "ui.optocoupler": {
+      "name": "DI optocoupler"
+    },
+    "ui.power_rtc": {
+      "name": "Power & RTC (CR1220)"
+    },
+    "safety.pressure-relief": {
+      "name": "Pressure relief valve"
+    },
+    "ui.relay_out": {
+      "name": "Relay output (dry contact)"
+    },
+    "power.mains": {
+      "name": "230 V mains"
+    },
+    "safety.thermal-cutoff": {
+      "name": "Thermal fuse"
+    },
+    "ui.transistor_out": {
+      "name": "Transistor output (PWM)"
+    },
+    "level.3v3-5v": {
+      "name": "Level shifter 3.3–5 V"
+    },
+    "plc.siaplc_16mr_hmi": {
+      "name": "SiaPLC-16MR-HMI · STM32F407"
+    },
+    "web.server": {
+      "name": "Web server"
+    },
+    "hmi.web_number": {
+      "name": "Web number input"
+    },
+    "hmi.web_display": {
+      "name": "Web display"
+    },
+    "hmi.web_indicator": {
+      "name": "Web indicator"
+    },
+    "hmi.web_gauge": {
+      "name": "Web gauge"
+    },
+    "hmi.web_power": {
+      "name": "Web power"
+    }
+  },
+  "cards": {
+    "sensor.ntc": [
+      "NTC {r25} Ω · β {beta}",
+      "divider {dividerOhms} Ω · GPIO{pin}"
+    ],
+    "hmi.web_display": [
+      "key {key} · number or text",
+      "live widget: info value"
+    ],
+    "hmi.web_gauge": [
+      "key {key} · level on screen",
+      "live widget: gauge bar"
+    ],
+    "hmi.web_indicator": [
+      "key {key} · status lamp",
+      "live widget: status lamp"
+    ],
+    "hmi.web_number": [
+      "key {key} · keyboard input",
+      "live widget: HMI form"
+    ],
+    "hmi.web_power": [
+      "key {key} · 100% / 0%",
+      "live widget: power bar"
+    ],
+    "hmi.web_switch": [
+      "key {key} · websw_toggle command"
+    ],
+    "logic.delay_float": [
+      "one cycle · numeric"
+    ],
+    "logic.hysteresis": [
+      "band {signed:lowerOffsetC}…{signed:upperOffsetC} °C",
+      "limits {minTemperatureC}…{maxTemperatureC} °C"
+    ],
+    "logic.sim_thermal": [
+      "room {roomC} °C · {heatRateCPerSec} °C/s",
+      "range {minC}…{maxC} °C · ×{timeScale}"
+    ],
+    "web.server": [
+      "port {port} · refresh {refreshMs} ms",
+      "address {host}"
+    ]
+  }
+}

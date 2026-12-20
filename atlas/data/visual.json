@@ -1,0 +1,1351 @@
+{
+ "meta": {
+  "id": "visual",
+  "title": {
+   "ru": "Визуальные блоки — только для плаката",
+   "en": "Visual blocks — poster only",
+   "zh": "视觉模块 — 仅用于海报"
+  },
+  "desc": {
+   "ru": "Это не рабочие FBD-блоки. Декоративные элементы для плаката или схемы оборудования: не выполняют логику, не управляют железом, код не генерируется. На холсте просто пропускают сигнал для наглядности.",
+   "en": "These are not functional FBD blocks. They are decorative elements for a hardware poster or illustrative scheme: they perform no logic, control no hardware and generate no code. On the canvas they only pass a signal through for visual clarity.",
+   "zh": "这些不是可工作的 FBD 模块，而是用于设备海报或示意图的装饰元素：不执行逻辑、不控制硬件、不生成代码；在画布上仅用于直观展示信号通过。"
+  },
+  "built_at": "2026-12-20T10:41:57+10:00",
+  "updated_at": "2026-12-20T09:15:37+10:00",
+  "source_path": "SiaPLC-FBD-Mini/Standards/Passports",
+  "source_program": "SiaPLC-FBD-Mini",
+  "source_version": "0.5.354",
+  "source_exists": true,
+  "freshness": "snapshot",
+  "count": 10,
+  "visual_only": true,
+  "blocks_total": 196,
+  "blocks_functional": 186,
+  "blocks_visual": 10
+ },
+ "kind": "visual",
+ "items": [
+  {
+   "id": "ui.analog_front",
+   "name": {
+    "ru": "Нормирующий каскад AI",
+    "en": "Нормирующий каскад AI",
+    "zh": "Нормирующий каскад AI"
+   },
+   "desc": {
+    "ru": "NTC, 0–10 В и 4–20 мА нельзя подать на АЦП напрямую.",
+    "en": "NTC, 0–10 В и 4–20 мА нельзя подать на АЦП напрямую.",
+    "zh": "NTC, 0–10 В и 4–20 мА нельзя подать на АЦП напрямую."
+   },
+   "how": {
+    "ru": "Делитель, фильтр и буфер приводят сигнал к 0–3.3 В для 12-бит АЦП; сигнал проходит сквозь блок.",
+    "en": "Делитель, фильтр и буфер приводят сигнал к 0–3.3 В для 12-бит АЦП; сигнал проходит сквозь блок.",
+    "zh": "Делитель, фильтр и буфер приводят сигнал к 0–3.3 В для 12-бит АЦП; сигнал проходит сквозь блок."
+   },
+   "purpose": {
+    "ru": "",
+    "en": "",
+    "zh": ""
+   },
+   "tip": {
+    "ru": "Визуальный слой: NTC / 0–10В / 4–20мА → 12-бит АЦП STM32.",
+    "en": "Визуальный слой: NTC / 0–10В / 4–20мА → 12-бит АЦП STM32.",
+    "zh": "Визуальный слой: NTC / 0–10В / 4–20мА → 12-бит АЦП STM32."
+   },
+   "inputs": [
+    {
+     "id": "in",
+     "type": "any",
+     "title": ""
+    }
+   ],
+   "outputs": [
+    {
+     "id": "out",
+     "type": "any",
+     "title": ""
+    }
+   ],
+   "terminals": [],
+   "parameters": [
+    {
+     "name": "label",
+     "type": "string",
+     "default": "AD0 / GND",
+     "title": {
+      "ru": "",
+      "en": "",
+      "zh": ""
+     }
+    },
+    {
+     "name": "note",
+     "type": "string",
+     "default": "NTC / 0–10В / 4–20мА → 12-бит АЦП STM32",
+     "title": {
+      "ru": "",
+      "en": "",
+      "zh": ""
+     }
+    }
+   ],
+   "version": "1.0.0",
+   "category": "hardware-ui",
+   "kind": "ui",
+   "group": "",
+   "visual_only": true,
+   "block_role": "visual",
+   "deprecated": false,
+   "replaced_by": [],
+   "widget": "",
+   "binding": {},
+   "codegen": {
+    "class": "",
+    "snippet": "",
+    "init": "",
+    "update": "",
+    "constructor": "",
+    "libraries": []
+   },
+   "template": {
+    "status": "not_required",
+    "label": "генерация не предусмотрена"
+   },
+   "image": "images/blocks/plc/ui.analog_front.png?v=77e329c9ed2f",
+   "image_status": "ready",
+   "image_reason": "",
+   "image_source": "assets/fbd-mini/widgets/plc/ui.analog_front.png",
+   "image_source_exists": true,
+   "image_sha256": "77e329c9ed2f1b4fe870d8d7cf38a4c89966c59991ce8e8751236ef8720f29c8",
+   "image_bytes": 33186,
+   "image_mtime": "2026-12-08T01:49:32+10:00",
+   "image_captured_at": "2026-12-19T22:31:37.252Z",
+   "image_width": 600,
+   "image_height": 336,
+   "image_format": "png",
+   "passport": "ui/ui.analog_front.json",
+   "source_path": "Standards/Passports/ui/ui.analog_front.json",
+   "source_exists": true,
+   "source_sha256": "c23de209162806519e24cbd25bcec943865c014529da76641733243654f43aac",
+   "source_mtime": "2026-12-02T12:54:20+10:00",
+   "source_program": "SiaPLC-FBD-Mini",
+   "source_version": "0.5.354",
+   "translation": {
+    "complete": false,
+    "fallback_to_ru": [
+     "en",
+     "zh"
+    ],
+    "available_languages": [
+     "ru"
+    ]
+   },
+   "examples": [],
+   "visual_notice": {
+    "ru": "Декоративный визуальный блок для плаката/схемы оборудования. Не выполняет логику, не управляет железом, код не генерируется; на холсте просто пропускает сигнал для наглядности.",
+    "en": "Decorative visual block for a hardware poster or illustrative scheme. It performs no logic, controls no hardware and generates no code; on the canvas it only passes a signal through for visual clarity.",
+    "zh": "用于设备海报或示意图的装饰性视觉模块。不执行逻辑、不控制硬件、不生成代码；在画布上仅用于直观展示信号通过。"
+   }
+  },
+  {
+   "id": "ui.hmi_panel",
+   "name": {
+    "ru": "Лицевая панель HMI",
+    "en": "Лицевая панель HMI",
+    "zh": "Лицевая панель HMI"
+   },
+   "desc": {
+    "ru": "Оператору нужны экран и кнопки прямо на корпусе ПЛК.",
+    "en": "Оператору нужны экран и кнопки прямо на корпусе ПЛК.",
+    "zh": "Оператору нужны экран и кнопки прямо на корпусе ПЛК."
+   },
+   "how": {
+    "ru": "Экран 128×64 и кнопки Up / Down / Ok / Back; визуальный слой, код не генерирует.",
+    "en": "Экран 128×64 и кнопки Up / Down / Ok / Back; визуальный слой, код не генерирует.",
+    "zh": "Экран 128×64 и кнопки Up / Down / Ok / Back; визуальный слой, код не генерирует."
+   },
+   "purpose": {
+    "ru": "",
+    "en": "",
+    "zh": ""
+   },
+   "tip": {
+    "ru": "Показывает статусы, температуру и режим без телефона и Wi-Fi.",
+    "en": "Показывает статусы, температуру и режим без телефона и Wi-Fi.",
+    "zh": "Показывает статусы, температуру и режим без телефона и Wi-Fi."
+   },
+   "inputs": [
+    {
+     "id": "display",
+     "type": "any",
+     "title": ""
+    }
+   ],
+   "outputs": [
+    {
+     "id": "buttons",
+     "type": "any",
+     "title": ""
+    }
+   ],
+   "terminals": [],
+   "parameters": [
+    {
+     "name": "label",
+     "type": "string",
+     "default": "LCD 128×64 · Up / Down / Ok / Back",
+     "title": {
+      "ru": "",
+      "en": "",
+      "zh": ""
+     }
+    },
+    {
+     "name": "note",
+     "type": "string",
+     "default": "Встроенное табло и 4 кнопки навигации",
+     "title": {
+      "ru": "",
+      "en": "",
+      "zh": ""
+     }
+    }
+   ],
+   "version": "1.0.0",
+   "category": "hardware-ui",
+   "kind": "ui",
+   "group": "",
+   "visual_only": true,
+   "block_role": "visual",
+   "deprecated": false,
+   "replaced_by": [],
+   "widget": "",
+   "binding": {},
+   "codegen": {
+    "class": "",
+    "snippet": "",
+    "init": "",
+    "update": "",
+    "constructor": "",
+    "libraries": []
+   },
+   "template": {
+    "status": "not_required",
+    "label": "генерация не предусмотрена"
+   },
+   "image": "images/blocks/plc/ui.hmi_panel.png?v=62e7038c7d4d",
+   "image_status": "ready",
+   "image_reason": "",
+   "image_source": "assets/fbd-mini/widgets/plc/ui.hmi_panel.png",
+   "image_source_exists": true,
+   "image_sha256": "62e7038c7d4de102e4a791b4cc74c2f6c824de72cfb58a888a94cfebfd14a280",
+   "image_bytes": 37876,
+   "image_mtime": "2026-12-08T01:49:30+10:00",
+   "image_captured_at": "2026-12-19T22:31:37.252Z",
+   "image_width": 600,
+   "image_height": 344,
+   "image_format": "png",
+   "passport": "ui/ui.hmi_panel.json",
+   "source_path": "Standards/Passports/ui/ui.hmi_panel.json",
+   "source_exists": true,
+   "source_sha256": "d6f3cd17b6755523f020579cc1906c0aebf3d6babc44aca0461af8bc36ad7aad",
+   "source_mtime": "2026-12-02T12:54:20+10:00",
+   "source_program": "SiaPLC-FBD-Mini",
+   "source_version": "0.5.354",
+   "translation": {
+    "complete": false,
+    "fallback_to_ru": [
+     "en",
+     "zh"
+    ],
+    "available_languages": [
+     "ru"
+    ]
+   },
+   "examples": [],
+   "visual_notice": {
+    "ru": "Декоративный визуальный блок для плаката/схемы оборудования. Не выполняет логику, не управляет железом, код не генерируется; на холсте просто пропускает сигнал для наглядности.",
+    "en": "Decorative visual block for a hardware poster or illustrative scheme. It performs no logic, controls no hardware and generates no code; on the canvas it only passes a signal through for visual clarity.",
+    "zh": "用于设备海报或示意图的装饰性视觉模块。不执行逻辑、不控制硬件、不生成代码；在画布上仅用于直观展示信号通过。"
+   }
+  },
+  {
+   "id": "ui.mcu_esp32s3",
+   "name": {
+    "ru": "Вычислительное ядро ESP32-S3",
+    "en": "Вычислительное ядро ESP32-S3",
+    "zh": "Вычислительное ядро ESP32-S3"
+   },
+   "desc": {
+    "ru": "Нужно показать, что управляет всей логикой и периферией ПЛК.",
+    "en": "Нужно показать, что управляет всей логикой и периферией ПЛК.",
+    "zh": "Нужно показать, что управляет всей логикой и периферией ПЛК."
+   },
+   "how": {
+    "ru": "Dual-Core 240 МГц, Wi-Fi/BLE, NVS, АЦП 12-бит, ШИМ, UART; визуальный слой, код не генерирует.",
+    "en": "Dual-Core 240 МГц, Wi-Fi/BLE, NVS, АЦП 12-бит, ШИМ, UART; визуальный слой, код не генерирует.",
+    "zh": "Dual-Core 240 МГц, Wi-Fi/BLE, NVS, АЦП 12-бит, ШИМ, UART; визуальный слой, код не генерирует."
+   },
+   "purpose": {
+    "ru": "",
+    "en": "",
+    "zh": ""
+   },
+   "tip": {
+    "ru": "Сюда сходятся полевые входы, отсюда выходят ШИМ, реле, AO, RS-485 и HMI.",
+    "en": "Сюда сходятся полевые входы, отсюда выходят ШИМ, реле, AO, RS-485 и HMI.",
+    "zh": "Сюда сходятся полевые входы, отсюда выходят ШИМ, реле, AO, RS-485 и HMI."
+   },
+   "inputs": [
+    {
+     "id": "di",
+     "type": "any",
+     "title": ""
+    },
+    {
+     "id": "ai",
+     "type": "any",
+     "title": ""
+    },
+    {
+     "id": "power",
+     "type": "any",
+     "title": ""
+    }
+   ],
+   "outputs": [
+    {
+     "id": "pwm",
+     "type": "any",
+     "title": ""
+    },
+    {
+     "id": "relay",
+     "type": "any",
+     "title": ""
+    },
+    {
+     "id": "ao",
+     "type": "any",
+     "title": ""
+    },
+    {
+     "id": "bus",
+     "type": "any",
+     "title": ""
+    },
+    {
+     "id": "hmi",
+     "type": "any",
+     "title": ""
+    }
+   ],
+   "terminals": [],
+   "parameters": [
+    {
+     "name": "label",
+     "type": "string",
+     "default": "ESP32-S3 · Dual-Core 240 МГц",
+     "title": {
+      "ru": "",
+      "en": "",
+      "zh": ""
+     }
+    },
+    {
+     "name": "note",
+     "type": "string",
+     "default": "Wi-Fi / BLE · NVS · АЦП 12-бит · ШИМ · UART",
+     "title": {
+      "ru": "",
+      "en": "",
+      "zh": ""
+     }
+    }
+   ],
+   "version": "1.0.0",
+   "category": "hardware-ui",
+   "kind": "ui",
+   "group": "",
+   "visual_only": true,
+   "block_role": "visual",
+   "deprecated": false,
+   "replaced_by": [],
+   "widget": "",
+   "binding": {},
+   "codegen": {
+    "class": "",
+    "snippet": "",
+    "init": "",
+    "update": "",
+    "constructor": "",
+    "libraries": []
+   },
+   "template": {
+    "status": "not_required",
+    "label": "генерация не предусмотрена"
+   },
+   "image": "images/blocks/plc/ui.mcu_esp32s3.png?v=3959847b9162",
+   "image_status": "ready",
+   "image_reason": "",
+   "image_source": "assets/fbd-mini/widgets/plc/ui.mcu_esp32s3.png",
+   "image_source_exists": true,
+   "image_sha256": "3959847b9162a5256cf8e0110f2051472a8d72574a6d959d443d3c1964344837",
+   "image_bytes": 37978,
+   "image_mtime": "2026-12-08T01:49:24+10:00",
+   "image_captured_at": "2026-12-19T22:31:37.252Z",
+   "image_width": 600,
+   "image_height": 369,
+   "image_format": "png",
+   "passport": "ui/ui.mcu_esp32s3.json",
+   "source_path": "Standards/Passports/ui/ui.mcu_esp32s3.json",
+   "source_exists": true,
+   "source_sha256": "fe5945bd0501529eeb68e9e34a0243f9e5ab992208e8ed732f0a0e119aa164c4",
+   "source_mtime": "2026-12-02T12:54:20+10:00",
+   "source_program": "SiaPLC-FBD-Mini",
+   "source_version": "0.5.354",
+   "translation": {
+    "complete": false,
+    "fallback_to_ru": [
+     "en",
+     "zh"
+    ],
+    "available_languages": [
+     "ru"
+    ]
+   },
+   "examples": [],
+   "visual_notice": {
+    "ru": "Декоративный визуальный блок для плаката/схемы оборудования. Не выполняет логику, не управляет железом, код не генерируется; на холсте просто пропускает сигнал для наглядности.",
+    "en": "Decorative visual block for a hardware poster or illustrative scheme. It performs no logic, controls no hardware and generates no code; on the canvas it only passes a signal through for visual clarity.",
+    "zh": "用于设备海报或示意图的装饰性视觉模块。不执行逻辑、不控制硬件、不生成代码；在画布上仅用于直观展示信号通过。"
+   }
+  },
+  {
+   "id": "ui.optocoupler",
+   "name": {
+    "ru": "Опторазвязка DI",
+    "en": "Опторазвязка DI",
+    "zh": "Опторазвязка DI"
+   },
+   "desc": {
+    "ru": "Полевые 24 В не должны попадать на 3.3 В логику.",
+    "en": "Полевые 24 В не должны попадать на 3.3 В логику.",
+    "zh": "Полевые 24 В не должны попадать на 3.3 В логику."
+   },
+   "how": {
+    "ru": "Светодиод → фототранзистор, RC-фильтр и защита входа; сигнал проходит сквозь блок.",
+    "en": "Светодиод → фототранзистор, RC-фильтр и защита входа; сигнал проходит сквозь блок.",
+    "zh": "Светодиод → фототранзистор, RC-фильтр и защита входа; сигнал проходит сквозь блок."
+   },
+   "purpose": {
+    "ru": "",
+    "en": "",
+    "zh": ""
+   },
+   "tip": {
+    "ru": "Визуальный слой: LTV-847 / PC817, 5 кВ, 24 В → 3.3 В.",
+    "en": "Визуальный слой: LTV-847 / PC817, 5 кВ, 24 В → 3.3 В.",
+    "zh": "Визуальный слой: LTV-847 / PC817, 5 кВ, 24 В → 3.3 В."
+   },
+   "inputs": [
+    {
+     "id": "in",
+     "type": "any",
+     "title": ""
+    }
+   ],
+   "outputs": [
+    {
+     "id": "out",
+     "type": "any",
+     "title": ""
+    }
+   ],
+   "terminals": [],
+   "parameters": [
+    {
+     "name": "label",
+     "type": "string",
+     "default": "LTV-847",
+     "title": {
+      "ru": "",
+      "en": "",
+      "zh": ""
+     }
+    },
+    {
+     "name": "note",
+     "type": "string",
+     "default": "Гальваническая развязка 5 кВ · 24В → 3.3В + RC-фильтр",
+     "title": {
+      "ru": "",
+      "en": "",
+      "zh": ""
+     }
+    },
+    {
+     "name": "channels",
+     "type": "number",
+     "default": 1,
+     "title": {
+      "ru": "Каналов",
+      "en": "Каналов",
+      "zh": "Каналов"
+     },
+     "min": 1,
+     "max": 16,
+     "step": 1
+    }
+   ],
+   "version": "1.0.0",
+   "category": "hardware-ui",
+   "kind": "ui",
+   "group": "",
+   "visual_only": true,
+   "block_role": "visual",
+   "deprecated": false,
+   "replaced_by": [],
+   "widget": "",
+   "binding": {},
+   "codegen": {
+    "class": "",
+    "snippet": "",
+    "init": "",
+    "update": "",
+    "constructor": "",
+    "libraries": []
+   },
+   "template": {
+    "status": "not_required",
+    "label": "генерация не предусмотрена"
+   },
+   "image": "images/blocks/plc/ui.optocoupler.png?v=d7de0fe7d73b",
+   "image_status": "ready",
+   "image_reason": "",
+   "image_source": "assets/fbd-mini/widgets/plc/ui.optocoupler.png",
+   "image_source_exists": true,
+   "image_sha256": "d7de0fe7d73b2afd81c6c0f0e886e6995294cf9ebe013b1992dcc60cff929d9d",
+   "image_bytes": 32186,
+   "image_mtime": "2026-12-08T01:49:34+10:00",
+   "image_captured_at": "2026-12-19T22:31:37.252Z",
+   "image_width": 600,
+   "image_height": 336,
+   "image_format": "png",
+   "passport": "ui/ui.optocoupler.json",
+   "source_path": "Standards/Passports/ui/ui.optocoupler.json",
+   "source_exists": true,
+   "source_sha256": "c7817ee8ce6a30ad68567c96d65e5a48ef43bb9e9985c63c47c155b0ef2ce0e0",
+   "source_mtime": "2026-12-02T12:54:20+10:00",
+   "source_program": "SiaPLC-FBD-Mini",
+   "source_version": "0.5.354",
+   "translation": {
+    "complete": false,
+    "fallback_to_ru": [
+     "en",
+     "zh"
+    ],
+    "available_languages": [
+     "ru"
+    ]
+   },
+   "examples": [],
+   "visual_notice": {
+    "ru": "Декоративный визуальный блок для плаката/схемы оборудования. Не выполняет логику, не управляет железом, код не генерируется; на холсте просто пропускает сигнал для наглядности.",
+    "en": "Decorative visual block for a hardware poster or illustrative scheme. It performs no logic, controls no hardware and generates no code; on the canvas it only passes a signal through for visual clarity.",
+    "zh": "用于设备海报或示意图的装饰性视觉模块。不执行逻辑、不控制硬件、不生成代码；在画布上仅用于直观展示信号通过。"
+   }
+  },
+  {
+   "id": "ui.power_rtc",
+   "name": {
+    "ru": "Питание и RTC (CR1220)",
+    "en": "Питание и RTC (CR1220)",
+    "zh": "Питание и RTC (CR1220)"
+   },
+   "desc": {
+    "ru": "ПЛК должен работать от промышленных 24 В и помнить время без сети.",
+    "en": "ПЛК должен работать от промышленных 24 В и помнить время без сети.",
+    "zh": "ПЛК должен работать от промышленных 24 В и помнить время без сети."
+   },
+   "how": {
+    "ru": "DC-DC 24В → 3.3В с гальванической развязкой и RTC на батарейке CR1220; визуальный слой.",
+    "en": "DC-DC 24В → 3.3В с гальванической развязкой и RTC на батарейке CR1220; визуальный слой.",
+    "zh": "DC-DC 24В → 3.3В с гальванической развязкой и RTC на батарейке CR1220; визуальный слой."
+   },
+   "purpose": {
+    "ru": "",
+    "en": "",
+    "zh": ""
+   },
+   "tip": {
+    "ru": "Вход 24 В DC · выход 3.3 В · резервное время CR1220.",
+    "en": "Вход 24 В DC · выход 3.3 В · резервное время CR1220.",
+    "zh": "Вход 24 В DC · выход 3.3 В · резервное время CR1220."
+   },
+   "inputs": [
+    {
+     "id": "in",
+     "type": "any",
+     "title": ""
+    }
+   ],
+   "outputs": [
+    {
+     "id": "out",
+     "type": "any",
+     "title": ""
+    }
+   ],
+   "terminals": [],
+   "parameters": [
+    {
+     "name": "label",
+     "type": "string",
+     "default": "24V DC → 3.3V · RTC CR1220",
+     "title": {
+      "ru": "",
+      "en": "",
+      "zh": ""
+     }
+    },
+    {
+     "name": "note",
+     "type": "string",
+     "default": "Гальванически развязанный DC-DC · резервное время CR1220",
+     "title": {
+      "ru": "",
+      "en": "",
+      "zh": ""
+     }
+    }
+   ],
+   "version": "1.0.0",
+   "category": "hardware-ui",
+   "kind": "ui",
+   "group": "",
+   "visual_only": true,
+   "block_role": "visual",
+   "deprecated": false,
+   "replaced_by": [],
+   "widget": "",
+   "binding": {},
+   "codegen": {
+    "class": "",
+    "snippet": "",
+    "init": "",
+    "update": "",
+    "constructor": "",
+    "libraries": []
+   },
+   "template": {
+    "status": "not_required",
+    "label": "генерация не предусмотрена"
+   },
+   "image": "images/blocks/plc/ui.power_rtc.png?v=03383bf8a453",
+   "image_status": "ready",
+   "image_reason": "",
+   "image_source": "assets/fbd-mini/widgets/plc/ui.power_rtc.png",
+   "image_source_exists": true,
+   "image_sha256": "03383bf8a45302f50d956f6e08ec32b0670aebc88b08d16685d1c645faa04172",
+   "image_bytes": 38280,
+   "image_mtime": "2026-12-08T01:49:36+10:00",
+   "image_captured_at": "2026-12-19T22:31:37.252Z",
+   "image_width": 600,
+   "image_height": 363,
+   "image_format": "png",
+   "passport": "ui/ui.power_rtc.json",
+   "source_path": "Standards/Passports/ui/ui.power_rtc.json",
+   "source_exists": true,
+   "source_sha256": "b750ca437e467fe3e23b435bb61d1559301c738269af6bd23293d49a28c3585f",
+   "source_mtime": "2026-12-02T12:54:20+10:00",
+   "source_program": "SiaPLC-FBD-Mini",
+   "source_version": "0.5.354",
+   "translation": {
+    "complete": false,
+    "fallback_to_ru": [
+     "en",
+     "zh"
+    ],
+    "available_languages": [
+     "ru"
+    ]
+   },
+   "examples": [],
+   "visual_notice": {
+    "ru": "Декоративный визуальный блок для плаката/схемы оборудования. Не выполняет логику, не управляет железом, код не генерируется; на холсте просто пропускает сигнал для наглядности.",
+    "en": "Decorative visual block for a hardware poster or illustrative scheme. It performs no logic, controls no hardware and generates no code; on the canvas it only passes a signal through for visual clarity.",
+    "zh": "用于设备海报或示意图的装饰性视觉模块。不执行逻辑、不控制硬件、不生成代码；在画布上仅用于直观展示信号通过。"
+   }
+  },
+  {
+   "id": "ui.relay_out",
+   "name": {
+    "ru": "Релейный выход (сухой контакт)",
+    "en": "Релейный выход (сухой контакт)",
+    "zh": "Релейный выход (сухой контакт)"
+   },
+   "desc": {
+    "ru": "Релейный выход должен быть развязан и защищён.",
+    "en": "Релейный выход должен быть развязан и защищён.",
+    "zh": "Релейный выход должен быть развязан и защищён."
+   },
+   "how": {
+    "ru": "Катушка, контакт и снаббер; гальваническая развязка 5 А / 250 В AC; сигнал проходит сквозь блок.",
+    "en": "Катушка, контакт и снаббер; гальваническая развязка 5 А / 250 В AC; сигнал проходит сквозь блок.",
+    "zh": "Катушка, контакт и снаббер; гальваническая развязка 5 А / 250 В AC; сигнал проходит сквозь блок."
+   },
+   "purpose": {
+    "ru": "",
+    "en": "",
+    "zh": ""
+   },
+   "tip": {
+    "ru": "Визуальный слой: электромагнитное реле · 5 А / 250 В AC.",
+    "en": "Визуальный слой: электромагнитное реле · 5 А / 250 В AC.",
+    "zh": "Визуальный слой: электромагнитное реле · 5 А / 250 В AC."
+   },
+   "inputs": [
+    {
+     "id": "in",
+     "type": "any",
+     "title": ""
+    }
+   ],
+   "outputs": [
+    {
+     "id": "out",
+     "type": "any",
+     "title": ""
+    }
+   ],
+   "terminals": [],
+   "parameters": [
+    {
+     "name": "label",
+     "type": "string",
+     "default": "Y0 / COM · 250V AC",
+     "title": {
+      "ru": "",
+      "en": "",
+      "zh": ""
+     }
+    },
+    {
+     "name": "note",
+     "type": "string",
+     "default": "Реле 5 А / 250 В AC · гальваника · RC-снаббер",
+     "title": {
+      "ru": "",
+      "en": "",
+      "zh": ""
+     }
+    },
+    {
+     "name": "channels",
+     "type": "number",
+     "default": 1,
+     "title": {
+      "ru": "Каналов",
+      "en": "Каналов",
+      "zh": "Каналов"
+     },
+     "min": 1,
+     "max": 16,
+     "step": 1
+    }
+   ],
+   "version": "1.0.0",
+   "category": "hardware-ui",
+   "kind": "ui",
+   "group": "",
+   "visual_only": true,
+   "block_role": "visual",
+   "deprecated": false,
+   "replaced_by": [],
+   "widget": "",
+   "binding": {},
+   "codegen": {
+    "class": "",
+    "snippet": "",
+    "init": "",
+    "update": "",
+    "constructor": "",
+    "libraries": []
+   },
+   "template": {
+    "status": "not_required",
+    "label": "генерация не предусмотрена"
+   },
+   "image": "images/blocks/plc/ui.relay_out.png?v=ba98e903e7b1",
+   "image_status": "ready",
+   "image_reason": "",
+   "image_source": "assets/fbd-mini/widgets/plc/ui.relay_out.png",
+   "image_source_exists": true,
+   "image_sha256": "ba98e903e7b1827a3674511cb8d071708b80617d2cae1dd4be5b6ce75c2d917e",
+   "image_bytes": 35745,
+   "image_mtime": "2026-12-08T01:49:40+10:00",
+   "image_captured_at": "2026-12-19T22:31:37.252Z",
+   "image_width": 600,
+   "image_height": 336,
+   "image_format": "png",
+   "passport": "ui/ui.relay_out.json",
+   "source_path": "Standards/Passports/ui/ui.relay_out.json",
+   "source_exists": true,
+   "source_sha256": "888c02ac8d2c116b29bb893926e0a1da279e482418c0100b1e5072774f0ff144",
+   "source_mtime": "2026-12-02T12:54:20+10:00",
+   "source_program": "SiaPLC-FBD-Mini",
+   "source_version": "0.5.354",
+   "translation": {
+    "complete": false,
+    "fallback_to_ru": [
+     "en",
+     "zh"
+    ],
+    "available_languages": [
+     "ru"
+    ]
+   },
+   "examples": [],
+   "visual_notice": {
+    "ru": "Декоративный визуальный блок для плаката/схемы оборудования. Не выполняет логику, не управляет железом, код не генерируется; на холсте просто пропускает сигнал для наглядности.",
+    "en": "Decorative visual block for a hardware poster or illustrative scheme. It performs no logic, controls no hardware and generates no code; on the canvas it only passes a signal through for visual clarity.",
+    "zh": "用于设备海报或示意图的装饰性视觉模块。不执行逻辑、不控制硬件、不生成代码；在画布上仅用于直观展示信号通过。"
+   }
+  },
+  {
+   "id": "ui.rs485",
+   "name": {
+    "ru": "Интерфейс RS-485 (Modbus RTU)",
+    "en": "Интерфейс RS-485 (Modbus RTU)",
+    "zh": "Интерфейс RS-485 (Modbus RTU)"
+   },
+   "desc": {
+    "ru": "Промышленный ПЛК без RS-485 — не промышленный ПЛК.",
+    "en": "Промышленный ПЛК без RS-485 — не промышленный ПЛК.",
+    "zh": "Промышленный ПЛК без RS-485 — не промышленный ПЛК."
+   },
+   "how": {
+    "ru": "Дифференциальные линии A/B, гальваническая изоляция и терминатор 120 Ом; сигнал проходит сквозь блок.",
+    "en": "Дифференциальные линии A/B, гальваническая изоляция и терминатор 120 Ом; сигнал проходит сквозь блок.",
+    "zh": "Дифференциальные линии A/B, гальваническая изоляция и терминатор 120 Ом; сигнал проходит сквозь блок."
+   },
+   "purpose": {
+    "ru": "",
+    "en": "",
+    "zh": ""
+   },
+   "tip": {
+    "ru": "Визуальный слой: RS-485 A/B · Modbus RTU · терминатор 120 Ом.",
+    "en": "Визуальный слой: RS-485 A/B · Modbus RTU · терминатор 120 Ом.",
+    "zh": "Визуальный слой: RS-485 A/B · Modbus RTU · терминатор 120 Ом."
+   },
+   "inputs": [
+    {
+     "id": "in",
+     "type": "any",
+     "title": ""
+    }
+   ],
+   "outputs": [
+    {
+     "id": "out",
+     "type": "any",
+     "title": ""
+    }
+   ],
+   "terminals": [],
+   "parameters": [
+    {
+     "name": "label",
+     "type": "string",
+     "default": "RS-485 A / B",
+     "title": {
+      "ru": "",
+      "en": "",
+      "zh": ""
+     }
+    },
+    {
+     "name": "note",
+     "type": "string",
+     "default": "Гальваническая изоляция · Modbus RTU · терминатор 120 Ом",
+     "title": {
+      "ru": "",
+      "en": "",
+      "zh": ""
+     }
+    }
+   ],
+   "version": "1.0.0",
+   "category": "hardware-ui",
+   "kind": "ui",
+   "group": "",
+   "visual_only": true,
+   "block_role": "visual",
+   "deprecated": false,
+   "replaced_by": [],
+   "widget": "",
+   "binding": {},
+   "codegen": {
+    "class": "",
+    "snippet": "",
+    "init": "",
+    "update": "",
+    "constructor": "",
+    "libraries": []
+   },
+   "template": {
+    "status": "not_required",
+    "label": "генерация не предусмотрена"
+   },
+   "image": "images/blocks/plc/ui.rs485.png?v=c3f0a0cfe86f",
+   "image_status": "ready",
+   "image_reason": "",
+   "image_source": "assets/fbd-mini/widgets/plc/ui.rs485.png",
+   "image_source_exists": true,
+   "image_sha256": "c3f0a0cfe86f2b827252b20892652b931dfea2deecde466165c4fe7cd1f60e6f",
+   "image_bytes": 35283,
+   "image_mtime": "2026-12-08T01:49:26+10:00",
+   "image_captured_at": "2026-12-19T22:31:37.252Z",
+   "image_width": 600,
+   "image_height": 360,
+   "image_format": "png",
+   "passport": "ui/ui.rs485.json",
+   "source_path": "Standards/Passports/ui/ui.rs485.json",
+   "source_exists": true,
+   "source_sha256": "b30804eb7ad3a2c5de8ede038b1720a33bc7f9adb2cd74440c62bccc19352a85",
+   "source_mtime": "2026-12-02T12:54:20+10:00",
+   "source_program": "SiaPLC-FBD-Mini",
+   "source_version": "0.5.354",
+   "translation": {
+    "complete": false,
+    "fallback_to_ru": [
+     "en",
+     "zh"
+    ],
+    "available_languages": [
+     "ru"
+    ]
+   },
+   "examples": [],
+   "visual_notice": {
+    "ru": "Декоративный визуальный блок для плаката/схемы оборудования. Не выполняет логику, не управляет железом, код не генерируется; на холсте просто пропускает сигнал для наглядности.",
+    "en": "Decorative visual block for a hardware poster or illustrative scheme. It performs no logic, controls no hardware and generates no code; on the canvas it only passes a signal through for visual clarity.",
+    "zh": "用于设备海报或示意图的装饰性视觉模块。不执行逻辑、不控制硬件、不生成代码；在画布上仅用于直观展示信号通过。"
+   }
+  },
+  {
+   "id": "ui.screen_panel",
+   "name": {
+    "ru": "Экран платы",
+    "en": "Экран платы",
+    "zh": "Экран платы"
+   },
+   "desc": {
+    "ru": "У платы есть свой экран, и оператор должен видеть панель прямо на корпусе, без телефона и Wi-Fi.",
+    "en": "У платы есть свой экран, и оператор должен видеть панель прямо на корпусе, без телефона и Wi-Fi.",
+    "zh": "У платы есть свой экран, и оператор должен видеть панель прямо на корпусе, без телефона и Wi-Fi."
+   },
+   "how": {
+    "ru": "Объявляет встроенный экран устройства: какой он по справочнику экранов, как повёрнут и насколько ярко горит. Сами виджеты на нём — та же панель из редактора интерфейса, только собрана под этот экран.",
+    "en": "Объявляет встроенный экран устройства: какой он по справочнику экранов, как повёрнут и насколько ярко горит. Сами виджеты на нём — та же панель из редактора интерфейса, только собрана под этот экран.",
+    "zh": "Объявляет встроенный экран устройства: какой он по справочнику экранов, как повёрнут и насколько ярко горит. Сами виджеты на нём — та же панель из редактора интерфейса, только собрана под этот экран."
+   },
+   "purpose": {
+    "ru": "объявляет встроенный экран платы",
+    "en": "объявляет встроенный экран платы",
+    "zh": "объявляет встроенный экран платы"
+   },
+   "tip": {
+    "ru": "Пресет «Квадрат 480×480» — экран платы (ST7701, тач GT911). Прокрутки на нём нет: на экран кладут только то, что нужно видеть сразу.",
+    "en": "Пресет «Квадрат 480×480» — экран платы (ST7701, тач GT911). Прокрутки на нём нет: на экран кладут только то, что нужно видеть сразу.",
+    "zh": "Пресет «Квадрат 480×480» — экран платы (ST7701, тач GT911). Прокрутки на нём нет: на экран кладут только то, что нужно видеть сразу."
+   },
+   "inputs": [],
+   "outputs": [],
+   "terminals": [],
+   "parameters": [
+    {
+     "name": "preset",
+     "type": "select",
+     "default": "square",
+     "title": {
+      "ru": "Экран",
+      "en": "Экран",
+      "zh": "Экран"
+     }
+    },
+    {
+     "name": "orientation",
+     "type": "select",
+     "default": "0",
+     "title": {
+      "ru": "Ориентация",
+      "en": "Ориентация",
+      "zh": "Ориентация"
+     },
+     "options": [
+      {
+       "value": "0",
+       "label": "0° — как на столе"
+      },
+      {
+       "value": "90",
+       "label": "90° — повернуть вправо"
+      },
+      {
+       "value": "180",
+       "label": "180° — вверх ногами"
+      },
+      {
+       "value": "270",
+       "label": "270° — повернуть влево"
+      }
+     ]
+    },
+    {
+     "name": "brightness",
+     "type": "integer",
+     "default": 80,
+     "title": {
+      "ru": "Яркость, %",
+      "en": "Яркость, %",
+      "zh": "Яркость, %"
+     },
+     "min": 10,
+     "max": 100,
+     "step": 5
+    }
+   ],
+   "version": "1.0.0",
+   "category": "hardware-ui",
+   "kind": "ui",
+   "group": "",
+   "visual_only": true,
+   "block_role": "visual",
+   "deprecated": false,
+   "replaced_by": [],
+   "widget": "",
+   "binding": {},
+   "codegen": {
+    "class": "",
+    "snippet": "",
+    "init": "",
+    "update": "",
+    "constructor": "",
+    "libraries": []
+   },
+   "template": {
+    "status": "not_required",
+    "label": "генерация не предусмотрена"
+   },
+   "image": "images/blocks/displays/ui.screen_panel.png?v=0f0778abef39",
+   "image_status": "ready",
+   "image_reason": "",
+   "image_source": "assets/fbd-mini/widgets/displays/ui.screen_panel.png",
+   "image_source_exists": true,
+   "image_sha256": "0f0778abef3926823d49a10fbe3ea55092de7be41626f0fcf8cb112420d2088a",
+   "image_bytes": 34344,
+   "image_mtime": "2026-12-20T08:31:37+10:00",
+   "image_captured_at": "2026-12-19T22:31:37.252Z",
+   "image_width": 600,
+   "image_height": 295,
+   "image_format": "png",
+   "passport": "ui/ui.screen_panel.json",
+   "source_path": "Standards/Passports/ui/ui.screen_panel.json",
+   "source_exists": true,
+   "source_sha256": "9da609c5dc56f3746af45915b6cdb144bae5c790148abd3714fd94de5d7e0bd9",
+   "source_mtime": "2026-12-10T16:40:51+10:00",
+   "source_program": "SiaPLC-FBD-Mini",
+   "source_version": "0.5.354",
+   "translation": {
+    "complete": false,
+    "fallback_to_ru": [
+     "en",
+     "zh"
+    ],
+    "available_languages": [
+     "ru"
+    ]
+   },
+   "examples": [],
+   "visual_notice": {
+    "ru": "Декоративный визуальный блок для плаката/схемы оборудования. Не выполняет логику, не управляет железом, код не генерируется; на холсте просто пропускает сигнал для наглядности.",
+    "en": "Decorative visual block for a hardware poster or illustrative scheme. It performs no logic, controls no hardware and generates no code; on the canvas it only passes a signal through for visual clarity.",
+    "zh": "用于设备海报或示意图的装饰性视觉模块。不执行逻辑、不控制硬件、不生成代码；在画布上仅用于直观展示信号通过。"
+   }
+  },
+  {
+   "id": "ui.terminal",
+   "name": {
+    "ru": "Клеммная колодка",
+    "en": "Клеммная колодка",
+    "zh": "Клеммная колодка"
+   },
+   "desc": {
+    "ru": "Схема без клемм выглядит как «ноги процессора в воздухе».",
+    "en": "Схема без клемм выглядит как «ноги процессора в воздухе».",
+    "zh": "Схема без клемм выглядит как «ноги процессора в воздухе»."
+   },
+   "how": {
+    "ru": "Показывает маркировку полевых клемм, сечение и защиту TVS/варистором; сигнал проходит сквозь блок.",
+    "en": "Показывает маркировку полевых клемм, сечение и защиту TVS/варистором; сигнал проходит сквозь блок.",
+    "zh": "Показывает маркировку полевых клемм, сечение и защиту TVS/варистором; сигнал проходит сквозь блок."
+   },
+   "purpose": {
+    "ru": "",
+    "en": "",
+    "zh": ""
+   },
+   "tip": {
+    "ru": "Визуальный слой: композер пропускает сигнал напрямую и не генерирует код.",
+    "en": "Визуальный слой: композер пропускает сигнал напрямую и не генерирует код.",
+    "zh": "Визуальный слой: композер пропускает сигнал напрямую и не генерирует код."
+   },
+   "inputs": [
+    {
+     "id": "in",
+     "type": "any",
+     "title": ""
+    }
+   ],
+   "outputs": [
+    {
+     "id": "out",
+     "type": "any",
+     "title": ""
+    }
+   ],
+   "terminals": [],
+   "parameters": [
+    {
+     "name": "label",
+     "type": "string",
+     "default": "X0 / S/S · 24V DC",
+     "title": {
+      "ru": "",
+      "en": "",
+      "zh": ""
+     }
+    },
+    {
+     "name": "note",
+     "type": "string",
+     "default": "TVS / варистор · 2.5 мм²",
+     "title": {
+      "ru": "",
+      "en": "",
+      "zh": ""
+     }
+    },
+    {
+     "name": "channels",
+     "type": "number",
+     "default": 1,
+     "title": {
+      "ru": "Каналов",
+      "en": "Каналов",
+      "zh": "Каналов"
+     },
+     "min": 1,
+     "max": 16,
+     "step": 1
+    }
+   ],
+   "version": "1.0.0",
+   "category": "hardware-ui",
+   "kind": "ui",
+   "group": "",
+   "visual_only": true,
+   "block_role": "visual",
+   "deprecated": false,
+   "replaced_by": [],
+   "widget": "",
+   "binding": {},
+   "codegen": {
+    "class": "",
+    "snippet": "",
+    "init": "",
+    "update": "",
+    "constructor": "",
+    "libraries": []
+   },
+   "template": {
+    "status": "not_required",
+    "label": "генерация не предусмотрена"
+   },
+   "image": "images/blocks/plc/ui.terminal.png?v=51ca3eda30a6",
+   "image_status": "ready",
+   "image_reason": "",
+   "image_source": "assets/fbd-mini/widgets/plc/ui.terminal.png",
+   "image_source_exists": true,
+   "image_sha256": "51ca3eda30a67dfa70d3a8725b92db564417ce737c6506916ea6b3a1555bbc29",
+   "image_bytes": 31744,
+   "image_mtime": "2026-12-08T01:49:28+10:00",
+   "image_captured_at": "2026-12-19T22:31:37.252Z",
+   "image_width": 600,
+   "image_height": 340,
+   "image_format": "png",
+   "passport": "ui/ui.terminal.json",
+   "source_path": "Standards/Passports/ui/ui.terminal.json",
+   "source_exists": true,
+   "source_sha256": "89ec28e8806c019ab7d3a95eca9bd6603dd897647b88fd09c3e0f63e2695e327",
+   "source_mtime": "2026-12-02T12:54:20+10:00",
+   "source_program": "SiaPLC-FBD-Mini",
+   "source_version": "0.5.354",
+   "translation": {
+    "complete": false,
+    "fallback_to_ru": [
+     "en",
+     "zh"
+    ],
+    "available_languages": [
+     "ru"
+    ]
+   },
+   "examples": [],
+   "visual_notice": {
+    "ru": "Декоративный визуальный блок для плаката/схемы оборудования. Не выполняет логику, не управляет железом, код не генерируется; на холсте просто пропускает сигнал для наглядности.",
+    "en": "Decorative visual block for a hardware poster or illustrative scheme. It performs no logic, controls no hardware and generates no code; on the canvas it only passes a signal through for visual clarity.",
+    "zh": "用于设备海报或示意图的装饰性视觉模块。不执行逻辑、不控制硬件、不生成代码；在画布上仅用于直观展示信号通过。"
+   }
+  },
+  {
+   "id": "ui.transistor_out",
+   "name": {
+    "ru": "Транзисторный выход (ШИМ)",
+    "en": "Транзисторный выход (ШИМ)",
+    "zh": "Транзисторный выход (ШИМ)"
+   },
+   "desc": {
+    "ru": "SSR нужен быстрый ШИМ, а реле для этого слишком медленное.",
+    "en": "SSR нужен быстрый ШИМ, а реле для этого слишком медленное.",
+    "zh": "SSR нужен быстрый ШИМ, а реле для этого слишком медленное."
+   },
+   "how": {
+    "ru": "Оптопара PC817 и MOSFET-ключ 24 В DC; сигнал проходит сквозь блок.",
+    "en": "Оптопара PC817 и MOSFET-ключ 24 В DC; сигнал проходит сквозь блок.",
+    "zh": "Оптопара PC817 и MOSFET-ключ 24 В DC; сигнал проходит сквозь блок."
+   },
+   "purpose": {
+    "ru": "",
+    "en": "",
+    "zh": ""
+   },
+   "tip": {
+    "ru": "Визуальный слой: PC817 + MOSFET · быстрый ШИМ-выход для SSR.",
+    "en": "Визуальный слой: PC817 + MOSFET · быстрый ШИМ-выход для SSR.",
+    "zh": "Визуальный слой: PC817 + MOSFET · быстрый ШИМ-выход для SSR."
+   },
+   "inputs": [
+    {
+     "id": "in",
+     "type": "any",
+     "title": ""
+    }
+   ],
+   "outputs": [
+    {
+     "id": "out",
+     "type": "any",
+     "title": ""
+    }
+   ],
+   "terminals": [],
+   "parameters": [
+    {
+     "name": "label",
+     "type": "string",
+     "default": "Y6 / COM · 24V",
+     "title": {
+      "ru": "",
+      "en": "",
+      "zh": ""
+     }
+    },
+    {
+     "name": "note",
+     "type": "string",
+     "default": "PC817 + MOSFET · быстрый ШИМ-выход для SSR",
+     "title": {
+      "ru": "",
+      "en": "",
+      "zh": ""
+     }
+    },
+    {
+     "name": "channels",
+     "type": "number",
+     "default": 1,
+     "title": {
+      "ru": "Каналов",
+      "en": "Каналов",
+      "zh": "Каналов"
+     },
+     "min": 1,
+     "max": 16,
+     "step": 1
+    }
+   ],
+   "version": "1.0.0",
+   "category": "hardware-ui",
+   "kind": "ui",
+   "group": "",
+   "visual_only": true,
+   "block_role": "visual",
+   "deprecated": false,
+   "replaced_by": [],
+   "widget": "",
+   "binding": {},
+   "codegen": {
+    "class": "",
+    "snippet": "",
+    "init": "",
+    "update": "",
+    "constructor": "",
+    "libraries": []
+   },
+   "template": {
+    "status": "not_required",
+    "label": "генерация не предусмотрена"
+   },
+   "image": "images/blocks/plc/ui.transistor_out.png?v=b5d7e65325af",
+   "image_status": "ready",
+   "image_reason": "",
+   "image_source": "assets/fbd-mini/widgets/plc/ui.transistor_out.png",
+   "image_source_exists": true,
+   "image_sha256": "b5d7e65325afd1a1377975a8c4d003af7a20fa845ab2f2b9a95c776a6b4c6622",
+   "image_bytes": 34517,
+   "image_mtime": "2026-12-08T01:49:46+10:00",
+   "image_captured_at": "2026-12-19T22:31:37.252Z",
+   "image_width": 600,
+   "image_height": 336,
+   "image_format": "png",
+   "passport": "ui/ui.transistor_out.json",
+   "source_path": "Standards/Passports/ui/ui.transistor_out.json",
+   "source_exists": true,
+   "source_sha256": "37f9a22141ec276e63364463a61c8b0629962d2b27cdb5aea247244373c3407f",
+   "source_mtime": "2026-12-02T12:54:20+10:00",
+   "source_program": "SiaPLC-FBD-Mini",
+   "source_version": "0.5.354",
+   "translation": {
+    "complete": false,
+    "fallback_to_ru": [
+     "en",
+     "zh"
+    ],
+    "available_languages": [
+     "ru"
+    ]
+   },
+   "examples": [],
+   "visual_notice": {
+    "ru": "Декоративный визуальный блок для плаката/схемы оборудования. Не выполняет логику, не управляет железом, код не генерируется; на холсте просто пропускает сигнал для наглядности.",
+    "en": "Decorative visual block for a hardware poster or illustrative scheme. It performs no logic, controls no hardware and generates no code; on the canvas it only passes a signal through for visual clarity.",
+    "zh": "用于设备海报或示意图的装饰性视觉模块。不执行逻辑、不控制硬件、不生成代码；在画布上仅用于直观展示信号通过。"
+   }
+  }
+ ]
+}

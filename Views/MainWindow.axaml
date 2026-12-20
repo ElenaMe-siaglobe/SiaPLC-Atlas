@@ -1,0 +1,39 @@
+<!-- MIT License · Copyright (c) 2026 Elena Me · SiaPLC-AiStudio (SiaGlobe, SiaPLC) · Source: https://siaplc.ru · MANIFEST-CODE-MIT -->
+<chrome:ChromeWindow xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:chrome="using:SiaPLC.FbdMini.Controls"
+        xmlns:ctl="using:SiaPLC.FbdMini.Controls"
+        x:Class="SiaPLCAtlas.Views.MainWindow"
+        Title="SiaPLC-Atlas"
+        Width="1500" Height="950"
+        MinWidth="1000" MinHeight="650"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource ThBgBrush}"
+        FontFamily="{DynamicResource ThUiFont}"
+        FontSize="14">
+
+  <chrome:ChromeWindow.Body>
+    <Grid RowDefinitions="*,Auto">
+      <!-- Тот же проверенный WebView2-хост, что в HMI/FBD: controller.Bounds в physical px,
+           BoundsMode=UseRasterizationScale, перерасчёт при изменении размеров/DPI. -->
+      <ctl:WebView2Panel Grid.Row="0" x:Name="WebHost" UserDataName="Atlas" />
+
+      <Border Grid.Row="1" Height="32" Background="{DynamicResource ThPanelAltBrush}"
+              BorderBrush="{DynamicResource ThLineBrush}" BorderThickness="0,1,0,0">
+        <Grid ColumnDefinitions="*,Auto,*" Margin="12,0">
+          <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+            <TextBlock x:Name="LanLabel" FontSize="12" Foreground="{DynamicResource ThMutedBrush}" VerticalAlignment="Center" />
+            <SelectableTextBlock x:Name="LanUrlText" FontSize="12.5" FontWeight="SemiBold"
+                                 Foreground="{DynamicResource ThAccentBrush}" VerticalAlignment="Center" />
+            <TextBlock x:Name="LanStatusText" FontSize="12" Foreground="{DynamicResource ThMutedBrush}"
+                       VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+          </StackPanel>
+          <TextBlock Grid.Column="1" x:Name="StatusCenterText" FontSize="12"
+                     Foreground="{DynamicResource ThTextBrush}" VerticalAlignment="Center" HorizontalAlignment="Center" />
+          <TextBlock Grid.Column="2" x:Name="VersionText" FontSize="12" FontFamily="Consolas"
+                     Foreground="{DynamicResource ThMutedBrush}" VerticalAlignment="Center" HorizontalAlignment="Right" />
+        </Grid>
+      </Border>
+    </Grid>
+  </chrome:ChromeWindow.Body>
+</chrome:ChromeWindow>

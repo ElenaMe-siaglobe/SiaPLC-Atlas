@@ -1,0 +1,42 @@
+{
+  "schema": "sia.showcase/1",
+  "id": "SiaPLC-Atlas",
+  "lang": "en",
+  "app_version": "0.1.35",
+  "captured_at": "2026-12-20T09:48:40+10:00",
+  "title": "SiaPLC-Atlas — complete SiaPLC reference and atlas",
+  "summary": "Local SiaPLC atlas and reference: 196 live FBD block passports, 110 HMI widgets, code templates, standards, example schemes and manual — in three languages, on the local network, without the internet.",
+  "description": [
+    {
+      "title": "What it is",
+      "text": "SiaPLC-Atlas is the reference and atlas for the SiaPLC family. It runs a local web server: pages open on this PC and on the local network — tablets, projectors and program windows. The index is an honest snapshot: its build date and FBD/HMI source versions are shown in the header and it is rebuilt after program changes."
+    },
+    {
+      "title": "What is inside",
+      "text": "Sections for Blocks, Standards, Libraries, Widgets, Example schemes and Manual. Blocks are all 196 passports of the installed FBD with pins, parameters, template status and translations; widgets are 110 from the live HMI. Where no canonical preview exists yet, the card explicitly shows a placeholder instead of an outdated picture."
+    },
+    {
+      "title": "Examples and standards",
+      "text": "Published learning schemes with a difficulty level and two-way \"Used in\" links. The Standards section shows live FBD/HMI contents counters and the numbered program standards."
+    }
+  ],
+  "features": [
+    {
+      "title": "Local network, no internet",
+      "text": "The server listens on this PC; the page address and port are set in the program configuration."
+    },
+    {
+      "title": "Connected to the programs",
+      "text": "Passports and templates are read from the installed FBD, widgets from the HMI; records carry their source, version and SHA-256."
+    },
+    {
+      "title": "Examples and backlinks",
+      "text": "Four canonical lessons: AND basics and blinking, separate CAN transmitter and CAN receiver. Links to blocks are built automatically from the passports in each scheme."
+    },
+    {
+      "title": "Three languages",
+      "text": "Russian, English and 中文 — the language switch is in the header of every page."
+    }
+  ],
+  "themes": []
+}

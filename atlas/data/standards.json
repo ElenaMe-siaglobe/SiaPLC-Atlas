@@ -1,0 +1,100 @@
+{
+ "meta": {
+  "id": "standards",
+  "title": {
+   "ru": "Стандарты",
+   "en": "Standards",
+   "zh": "标准"
+  },
+  "desc": {
+   "ru": "Состав живых каталогов FBD и HMI. Это файлы стандартов, а не копии Атласа.",
+   "en": "The live FBD and HMI catalogue contents. These are standard files, not Atlas copies.",
+   "zh": "FBD 与 HMI 实时目录的组成，是标准文件而不是图集副本。"
+  },
+  "built_at": "2026-12-20T10:41:57+10:00",
+  "updated_at": "",
+  "source_path": "SiaPLC-FBD-Mini/Standards + SiaPLC-HMI-Mini/Standards",
+  "source_program": "SiaPLC-FBD-Mini",
+  "source_version": "0.5.354",
+  "source_exists": true,
+  "freshness": "snapshot",
+  "version": "FBD 0.5.354 · HMI 0.1.63",
+  "count": 1020
+ },
+ "kind": "standards",
+ "numbered": {
+  "items": []
+ },
+ "parts": [
+  {
+   "id": "passports",
+   "title": "Паспорта",
+   "count": 198,
+   "purpose": {
+    "ru": "Что делает блок: порты, параметры, кодогенерация.",
+    "en": "Что делает блок: порты, параметры, кодогенерация.",
+    "zh": "Что делает блок: порты, параметры, кодогенерация."
+   }
+  },
+  {
+   "id": "templates",
+   "title": "Шаблоны кода",
+   "count": 161,
+   "purpose": {
+    "ru": "Реальные .tpl из Codegen/Templates.",
+    "en": "Реальные .tpl из Codegen/Templates.",
+    "zh": "Реальные .tpl из Codegen/Templates."
+   }
+  },
+  {
+   "id": "widgets",
+   "title": "Виджеты HMI",
+   "count": 655,
+   "purpose": {
+    "ru": "Master-каталог Standards/widgets программы HMI.",
+    "en": "Master-каталог Standards/widgets программы HMI.",
+    "zh": "Master-каталог Standards/widgets программы HMI."
+   }
+  },
+  {
+   "id": "boards",
+   "title": "Платы",
+   "count": 1,
+   "purpose": {
+    "ru": "Платы и цели из FBD.",
+    "en": "Платы и цели из FBD.",
+    "zh": "Платы и цели из FBD."
+   }
+  },
+  {
+   "id": "panel_templates",
+   "title": "Шаблоны панели",
+   "count": 1,
+   "purpose": {
+    "ru": "Шаблоны панели FBD.",
+    "en": "Шаблоны панели FBD.",
+    "zh": "Шаблоны панели FBD."
+   }
+  },
+  {
+   "id": "targets",
+   "title": "Цели сборки",
+   "count": 1,
+   "purpose": {
+    "ru": "Цели сборки FBD.",
+    "en": "Цели сборки FBD.",
+    "zh": "Цели сборки FBD."
+   }
+  },
+  {
+   "id": "i18n",
+   "title": "Переводы",
+   "count": 3,
+   "purpose": {
+    "ru": "Файлы языков паспортов.",
+    "en": "Файлы языков паспортов.",
+    "zh": "Файлы языков паспортов."
+   }
+  }
+ ]
+}

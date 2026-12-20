@@ -1,0 +1,155 @@
+{
+ "meta": {
+  "id": "sections",
+  "title": {
+   "ru": "Разделы атласа",
+   "en": "Atlas sections",
+   "zh": "图集栏目"
+  },
+  "desc": {
+   "ru": "Единая навигация по атласу.",
+   "en": "Single navigation across the atlas.",
+   "zh": "图集统一导航。"
+  },
+  "built_at": "2026-12-20T10:41:57+10:00",
+  "freshness": "snapshot"
+ },
+ "kind": "sections",
+ "sections": [
+  {
+   "id": "home",
+   "path": "/",
+   "count": 0,
+   "title": {
+    "ru": "Главная",
+    "en": "Home",
+    "zh": "首页"
+   },
+   "desc": {
+    "ru": "Что такое SiaPLC и с чего начать.",
+    "en": "What SiaPLC is and where to start.",
+    "zh": "SiaPLC 是什么、从哪里开始。"
+   }
+  },
+  {
+   "id": "standards",
+   "path": "/standards",
+   "count": 1020,
+   "title": {
+    "ru": "Стандарты",
+    "en": "Standards",
+    "zh": "标准"
+   },
+   "desc": {
+    "ru": "Состав живых каталогов FBD и HMI.",
+    "en": "Live FBD and HMI catalogue contents.",
+    "zh": "FBD 与 HMI 实时目录的组成。"
+   }
+  },
+  {
+   "id": "libraries",
+   "path": "/libraries",
+   "count": 175,
+   "title": {
+    "ru": "Библиотеки",
+    "en": "Libraries",
+    "zh": "库"
+   },
+   "desc": {
+    "ru": "Шаблоны кода и внешние библиотеки.",
+    "en": "Code templates and external libraries.",
+    "zh": "代码模板与外部库。"
+   }
+  },
+  {
+   "id": "blocks",
+   "path": "/blocks",
+   "count": 186,
+   "title": {
+    "ru": "Блоки",
+    "en": "Blocks",
+    "zh": "模块"
+   },
+   "desc": {
+    "ru": "Карточки из живых паспортов FBD.",
+    "en": "Cards from live FBD passports.",
+    "zh": "来自实时 FBD 护照的卡片。"
+   }
+  },
+  {
+   "id": "visual",
+   "path": "/visual",
+   "count": 10,
+   "title": {
+    "ru": "Визуал",
+    "en": "Visual",
+    "zh": "视觉"
+   },
+   "desc": {
+    "ru": "Только для плаката: декоративные элементы схемы оборудования, не рабочие блоки.",
+    "en": "Poster only: decorative hardware-scheme elements, not functional blocks.",
+    "zh": "仅用于海报：设备示意图的装饰元素，不是工作模块。"
+   }
+  },
+  {
+   "id": "widgets",
+   "path": "/widgets",
+   "count": 110,
+   "title": {
+    "ru": "Виджеты",
+    "en": "Widgets",
+    "zh": "组件"
+   },
+   "desc": {
+    "ru": "Живой каталог виджетов HMI.",
+    "en": "Live HMI widget catalogue.",
+    "zh": "实时 HMI 组件目录。"
+   }
+  },
+  {
+   "id": "examples",
+   "path": "/examples",
+   "count": 176,
+   "title": {
+    "ru": "Примеры",
+    "en": "Examples",
+    "zh": "示例"
+   },
+   "desc": {
+    "ru": "Проверенные схемы и связи с блоками.",
+    "en": "Validated schemes and block links.",
+    "zh": "已验证电路图及模块关联。"
+   }
+  },
+  {
+   "id": "help",
+   "path": "/help",
+   "count": 9,
+   "title": {
+    "ru": "Руководство",
+    "en": "Manual",
+    "zh": "手册"
+   },
+   "desc": {
+    "ru": "Две программы — один проект: FBD и HMI, от первой схемы до панели и прошивки.",
+    "en": "Two programs, one project: FBD and HMI, from the first scheme to the panel and firmware.",
+    "zh": "两个程序，一个项目：从第一张 FBD 电路图到 HMI 面板和固件。"
+   }
+  }
+ ],
+ "languages": [
+  {
+   "code": "ru",
+   "title": "Русский"
+  },
+  {
+   "code": "en",
+   "title": "English"
+  },
+  {
+   "code": "zh",
+   "title": "中文"
+  }
+ ],
+ "default_language": "ru"
+}

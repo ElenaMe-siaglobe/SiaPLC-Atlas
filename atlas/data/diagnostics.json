@@ -1,0 +1,59 @@
+{
+ "schema": "siaplc/atlas/diagnostics/1",
+ "built_at": "2026-12-20T10:41:57+10:00",
+ "sources": {
+  "SiaPLC-FBD-Mini": {
+   "version": "0.5.354",
+   "version_source": "SiaPLC-FBD-Mini.csproj",
+   "root": "RELEASE/SiaPLC-FBD-Mini",
+   "passports": 196,
+   "functional": 186,
+   "visual": 10,
+   "templates": 161
+  },
+  "SiaPLC-HMI-Mini": {
+   "version": "0.1.63",
+   "version_source": "SiaPLC-HMI-Mini.csproj",
+   "root": "RELEASE/SiaPLC-HMI-Mini",
+   "widgets": 110
+  }
+ },
+ "counts": {
+  "blocks": 186,
+  "visual": 10,
+  "blocks_total": 196,
+  "help": 9,
+  "widgets": 110,
+  "libraries": 175,
+  "standards": 1020,
+  "examples": 176
+ },
+ "blocks_total": 196,
+ "blocks_functional": 186,
+ "blocks_visual": 10,
+ "translation_fallback_blocks": 177,
+ "template_missing_blocks": 0,
+ "passports_without_codegen_template": 22,
+ "example_block_links": 160,
+ "example_unresolved_links": 0,
+ "images": {
+  "blocks_ready": 196,
+  "blocks_total": 196,
+  "blocks_functional_ready": 186,
+  "blocks_visual_ready": 10,
+  "widgets_ready": 110,
+  "widgets_total": 110,
+  "missing_blocks": [],
+  "missing_widgets": [],
+  "missing_images": [],
+  "duplicate_images": []
+ },
+ "errors": [],
+ "warnings": [
+  "FBD: картинка logic.modbus_slave имеет ширину 570px (канон требует 600px; файл не подменяется)",
+  "FBD: картинка logic.program имеет ширину 570px (канон требует 600px; файл не подменяется)",
+  "FBD: картинка logic.seven_seg имеет ширину 570px (канон требует 600px; файл не подменяется)",
+  "FBD: картинка plc.siaplc_16mr_hmi имеет ширину 342px (канон требует 600px; файл не подменяется)",
+  "FBD: картинка sensor.rtc_ds3231 имеет ширину 570px (канон требует 600px; файл не подменяется)"
+ ]
+}

@@ -1,0 +1,48 @@
+<!-- SiaPLC-AiStudio · SiaGlobe © 2026 · Сайт: https://siaplc.ru · Разработчик: Elena Me · https://vk.ru/siaplc · Лицензия: MIT · MANIFEST-FOOTER-FREE -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SiaPLC-Atlas — справка и атлас</title>
+<style>:root { --fs: {{FS}}px; }</style>
+<link rel="stylesheet" href="{{BASE}}/web/page.css">
+<style id="atlas-theme">{{THEME_CSS}}</style>
+</head>
+<body>
+
+<header class="head">
+  <div class="brand">
+    <span class="dot">A</span>
+    <div>
+      <div class="brand-title">Атлас SiaPLC</div>
+      <div class="brand-sub">индекс из живых FBD/HMI · локальная сеть · пересборка снимка</div>
+    </div>
+  </div>
+
+  <nav class="nav" id="nav"></nav>
+
+  <div class="tools">
+    <input id="search" type="search" placeholder="Поиск…" autocomplete="off" hidden>
+    <div class="langs" id="langs" role="group" aria-label="Язык"></div>
+  </div>
+</header>
+
+<section class="freshness" id="freshness" aria-live="polite"></section>
+
+<main class="layout" id="layout">
+  <nav class="side" id="side" hidden></nav>
+  <section class="content" id="content"></section>
+</main>
+
+<footer class="foot">
+  <span id="meta"></span>
+  <span>SiaPLC-AiStudio · SiaGlobe © 2026 · Лицензия MIT</span>
+</footer>
+
+<script id="sectionsData" type="application/json">{{SECTIONS}}</script>
+<script id="pageData" type="application/json">{{DATA}}</script>
+<script>window.__ATLAS_PAGE = "{{PAGE}}"; window.__ATLAS_BASE = "{{BASE}}"; window.__ATLAS_LANG = "{{LANG}}";</script>
+<script src="{{BASE}}/web/page.js"></script>
+</body>
+</html>

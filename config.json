@@ -1,0 +1,8 @@
+{
+  "port": 48812,
+  "lan": true,
+  "atlas_dir": "atlas",
+  "print_dir": "Печать",
+  "theme": "qubit-11",
+  "language": "ru"
+}
