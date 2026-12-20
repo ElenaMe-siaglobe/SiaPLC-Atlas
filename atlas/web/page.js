@@ -97,7 +97,7 @@
           files: "файлов", templates: "Шаблоны кода", external: "Внешние библиотеки",
           parts: "Части стандарта", version: "версия", missing: "место под картинку",
           widget: "виджет", code: "код", parameter: "Параметр", type: "Тип", default: "По умолчанию",
-          snapshot: "СНИМОК", source: "источник", built: "собран", observed: "источник изменён",
+          snapshot: "СНИМОК", source: "источник", built: "собран", observed: "источник изменён", licenseLabel: "Лицензия MIT",
           noPreview: "нет актуального превью", translationRu: "перевод: RU",
           imageMissing: "изображение отсутствует · временный статус missing",
           translationOk: "перевод: полный", templateAvailable: "шаблон есть",
@@ -141,7 +141,7 @@
           files: "files", templates: "Code templates", external: "External libraries",
           parts: "Standard parts", version: "version", missing: "picture slot",
           widget: "widget", code: "code", parameter: "Parameter", type: "Type", default: "Default",
-          snapshot: "SNAPSHOT", source: "source", built: "built", observed: "source modified",
+          snapshot: "SNAPSHOT", source: "source", built: "built", observed: "source modified", licenseLabel: "MIT License",
           noPreview: "no current preview", translationRu: "translation: RU",
           imageMissing: "image unavailable · temporary missing status",
           translationOk: "translation: complete", templateAvailable: "template present",
@@ -185,7 +185,7 @@
           files: "个文件", templates: "代码模板", external: "外部库",
           parts: "标准部分", version: "版本", missing: "图片位置",
           widget: "组件", code: "代码", parameter: "参数", type: "类型", default: "默认",
-          snapshot: "快照", source: "来源", built: "构建", observed: "来源修改",
+          snapshot: "快照", source: "来源", built: "构建", observed: "来源修改", licenseLabel: "MIT 许可证",
           noPreview: "暂无当前预览", translationRu: "翻译：仅 RU",
           imageMissing: "图片缺失 · 临时 missing 状态",
           translationOk: "翻译：完整", templateAvailable: "模板存在",
@@ -1335,6 +1335,8 @@
     renderFooter();
     renderFreshness();
     document.documentElement.lang = lang;
+    var licenseEl = document.getElementById("atlasLicense");
+    if (licenseEl) licenseEl.textContent = "SiaPLC-AiStudio · SiaGlobe © 2026 · " + lt("licenseLabel");
 
     var brandTitle = document.querySelector(".brand-title");
     var brandSub = document.querySelector(".brand-sub");
@@ -1408,9 +1410,26 @@
   var saved = "";
   try { saved = localStorage.getItem("atlas-lang") || ""; } catch (e) {}
   var nativeLang = window.__ATLAS_LANG || "";
-  if (nativeLang && LANGUAGES.some(function (language) { return language.code === nativeLang; })) {
+  // На сайте язык выбирается флагом: ?lang=... и cookie sia_lang. Передаём
+  // этот выбор Атласу, иначе после перехода с китайской главной он откроется
+  // на своём прежнем языке. В настольной программе по-прежнему главнее native.
+  var siteLang = "";
+  try { siteLang = String(new URLSearchParams(location.search).get("lang") || "").toLowerCase(); } catch (e) {}
+  if (!siteLang) {
+    try {
+      var langCookie = document.cookie.match(/(?:^|;\s*)sia_lang=([^;]+)/);
+      if (langCookie) siteLang = decodeURIComponent(langCookie[1]).toLowerCase();
+    } catch (e) {}
+  }
+  var knownLang = function (code) {
+    return !!code && LANGUAGES.some(function (language) { return language.code === code; });
+  };
+  if (knownLang(siteLang)) {
+    lang = siteLang;
+    try { localStorage.setItem("atlas-lang", lang); } catch (e) {}
+  } else if (knownLang(nativeLang)) {
     lang = nativeLang;
-  } else if (saved && LANGUAGES.some(function (language) { return language.code === saved; })) {
+  } else if (knownLang(saved)) {
     lang = saved;
   }
 
