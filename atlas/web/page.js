@@ -23,6 +23,38 @@
   var layout = document.getElementById("layout");
   var searchBox = document.getElementById("search");
   var metaBox = document.getElementById("meta");
+  var themeBox = document.getElementById("themeSelect");
+  var serverTheme = window.__ATLAS_THEME || "";
+  var themeIds = themeBox ? Array.prototype.map.call(themeBox.options, function (option) { return option.value; }) : [];
+
+  /// Оформление страницы Atlas: четыре темы приходят из ThemeManager (web/themes/*.json).
+  /// Выбор хранится в браузере; смена темы в нативном окне сбрасывает старое веб-предпочтение.
+  function applyAtlasTheme(themeId, persist) {
+    if (themeIds.length && themeIds.indexOf(themeId) < 0) themeId = themeIds[0];
+    if (!themeId) return;
+    document.documentElement.setAttribute("data-atlas-theme", themeId);
+    document.documentElement.style.colorScheme = (themeId === "qubit-11" || themeId === "vectra-9") ? "dark" : "light";
+    if (themeBox) themeBox.value = themeId;
+    if (persist) {
+      try { localStorage.setItem("atlas-theme-web", themeId); } catch (e) {}
+    }
+  }
+  if (themeBox) {
+    var initialTheme = serverTheme;
+    try {
+      var lastServerTheme = localStorage.getItem("atlas-theme-server");
+      var savedTheme = localStorage.getItem("atlas-theme-web");
+      if (lastServerTheme !== serverTheme) {
+        // Настройка приложения изменилась — её выбор важнее старого сохранения страницы.
+        if (savedTheme) localStorage.removeItem("atlas-theme-web");
+        savedTheme = "";
+        localStorage.setItem("atlas-theme-server", serverTheme);
+      }
+      if (savedTheme && themeIds.indexOf(savedTheme) >= 0) initialTheme = savedTheme;
+    } catch (e) {}
+    applyAtlasTheme(initialTheme, false);
+    themeBox.addEventListener("change", function () { applyAtlasTheme(themeBox.value, true); });
+  }
 
   function chapterFromPath() {
     // На публичном сайте Атлас живёт под BASE="/atlas": прямой адрес /atlas/help/hmi-key
@@ -90,7 +122,8 @@
           deprecatedLead: "Устаревший монолитный блок. Не используйте его в новых схемах: он заменён системным веб-сервером и однозадачными веб-кубиками.",
           replacedBy: "Чем заменить", widgetsAll: "Все виджеты",
           helpSearch: "Поиск по руководству: Wi-Fi, key, прошивка…", sources: "источники",
-          helpSearchEmpty: "Ничего не найдено. Попробуйте другое слово или откройте главу слева." },
+          helpSearchEmpty: "Ничего не найдено. Попробуйте другое слово или откройте главу слева.",
+          themeChoice: "Тема оформления" },
     en: { all: "All", search: "Search: name, purpose, id…", inputs: "Inputs", outputs: "Outputs",
           terminals: "Terminals", passport: "passport", found: "Found", more: "Open →", chapters: "chapters",
           files: "files", templates: "Code templates", external: "External libraries",
@@ -123,7 +156,8 @@
           deprecatedLead: "Obsolete monolithic block. Do not use it in new schemes: replace it with the system web server and single-purpose web blocks.",
           replacedBy: "Replace with", widgetsAll: "All widgets",
           helpSearch: "Search the manual: Wi-Fi, key, flashing…", sources: "sources",
-          helpSearchEmpty: "Nothing found. Try another word or open a chapter on the left." },
+          helpSearchEmpty: "Nothing found. Try another word or open a chapter on the left.",
+          themeChoice: "Appearance theme" },
     zh: { all: "全部", search: "搜索：名称、用途、ID…", inputs: "输入", outputs: "输出",
           terminals: "端子", passport: "护照", found: "找到", more: "打开 →", chapters: "章",
           files: "个文件", templates: "代码模板", external: "外部库",
@@ -156,7 +190,8 @@
           deprecatedLead: "已过时的整体式模块。请勿在新的电路图中使用：应改用系统 Web 服务器和单一职责的 Web 模块。",
           replacedBy: "替代模块", widgetsAll: "全部组件",
           helpSearch: "搜索手册：Wi-Fi、key、烧录…", sources: "来源",
-          helpSearchEmpty: "没有找到。请尝试其他词，或在左侧打开章节。" }
+          helpSearchEmpty: "没有找到。请尝试其他词，或在左侧打开章节。",
+          themeChoice: "外观主题" }
   };
 
   function lt(key) {
@@ -1133,6 +1168,10 @@
   function render() {
     renderNav();
     renderLangs();
+    if (themeBox) {
+      themeBox.title = lt("themeChoice");
+      themeBox.setAttribute("aria-label", lt("themeChoice"));
+    }
     renderFooter();
     renderFreshness();
     document.documentElement.lang = lang;

@@ -129,6 +129,22 @@ html, body {
 }
 #search:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0, 80, 250, .12); }
 
+.theme-select {
+  font: inherit;
+  font-size: max(12px, calc(var(--fs) * .6));
+  font-weight: 700;
+  padding: 6px 28px 6px 12px;
+  max-width: 170px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong, var(--line));
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  outline: none;
+}
+.theme-select:hover, .theme-select:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0, 80, 250, .12); }
+.theme-select option { background: var(--surface); color: var(--ink); }
+
 .langs { display: flex; gap: 6px; }
 .langs button {
   font: inherit;

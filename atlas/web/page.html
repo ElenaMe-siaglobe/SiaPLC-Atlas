@@ -24,6 +24,7 @@
 
   <div class="tools">
     <input id="search" type="search" placeholder="Поиск…" autocomplete="off" hidden>
+    <select id="themeSelect" class="theme-select" autocomplete="off" aria-label="Тема оформления" title="Тема оформления">{{THEME_OPTIONS}}</select>
     <div class="langs" id="langs" role="group" aria-label="Язык"></div>
   </div>
 </header>
@@ -42,7 +43,7 @@
 
 <script id="sectionsData" type="application/json">{{SECTIONS}}</script>
 <script id="pageData" type="application/json">{{DATA}}</script>
-<script>window.__ATLAS_PAGE = "{{PAGE}}"; window.__ATLAS_BASE = "{{BASE}}"; window.__ATLAS_LANG = "{{LANG}}";</script>
+<script>window.__ATLAS_PAGE = "{{PAGE}}"; window.__ATLAS_BASE = "{{BASE}}"; window.__ATLAS_LANG = "{{LANG}}"; window.__ATLAS_THEME = "{{THEME_ID}}";</script>
 <script src="{{BASE}}/web/page.js"></script>
 </body>
 </html>

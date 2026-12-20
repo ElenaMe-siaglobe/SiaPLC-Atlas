@@ -607,6 +607,10 @@ public static class WebServer
         // База путей: пусто у себя, "/atlas" когда атлас открыт через сайт.
         var basePath = BaseOf(ctx);
         var themeCss = CurrentThemeCss();
+        var themeOptions = string.Join("", ThemeManager.Themes
+            .OrderBy(t => t.Order)
+            .Select(t => "<option value=\"" + System.Net.WebUtility.HtmlEncode(t.Id) + "\">" +
+                         System.Net.WebUtility.HtmlEncode(t.DisplayName) + "</option>"));
         var lang = Loc.Language is "en" or "zh" ? Loc.Language : "ru";
 
         return html
@@ -614,6 +618,8 @@ public static class WebServer
             .Replace("{{BASE}}", basePath)
             .Replace("{{PAGE}}", pageId)
             .Replace("{{LANG}}", lang)
+            .Replace("{{THEME_ID}}", ThemeManager.Current.Id)
+            .Replace("{{THEME_OPTIONS}}", themeOptions)
             .Replace("{{THEME_CSS}}", themeCss)
             .Replace("{{SECTIONS}}", sections)
             .Replace("{{DATA}}", data);
@@ -621,17 +627,26 @@ public static class WebServer
 
     private static string CurrentThemeCss()
     {
-        var t = ThemeManager.Current;
         static string Safe(string value) => (value ?? "").Replace("<", "").Replace(">", "").Replace(";", "");
         string V(string key, string fallback) => "--" + key + ":" + Safe(string.IsNullOrWhiteSpace(fallback) ? "" : fallback) + ";";
         var css = new StringBuilder();
-        css.Append(":root{");
-        css.Append(V("blue", t.Accent)).Append(V("ink", t.Text)).Append(V("muted", t.Muted));
-        css.Append(V("line", t.Line)).Append(V("soft", t.PanelAlt)).Append(V("surface", t.Panel));
-        css.Append(V("bg", t.Bg)).Append(V("header", t.Header)).Append(V("header-text", t.HeaderText));
-        css.Append(V("accent-text", t.AccentText)).Append(V("accent-soft", t.AccentSoft));
-        css.Append(V("input-bg", t.InputBg)).Append(V("ok", t.Green)).Append(V("warn", t.Warn)).Append(V("alarm", t.Alarm));
-        css.Append("}");
+        void AppendVars(string selector, SiaPLC.FbdMini.Models.ThemeSpec t)
+        {
+            css.Append(selector).Append('{');
+            css.Append(V("blue", t.Accent)).Append(V("ink", t.Text)).Append(V("muted", t.Muted));
+            css.Append(V("line", t.Line)).Append(V("line-strong", t.LineStrong));
+            css.Append(V("soft", t.PanelAlt)).Append(V("surface", t.Panel));
+            css.Append(V("bg", t.Bg)).Append(V("header", t.Header)).Append(V("header-text", t.HeaderText));
+            css.Append(V("accent-text", t.AccentText)).Append(V("accent-soft", t.AccentSoft));
+            css.Append(V("input-bg", t.InputBg)).Append(V("ok", t.Green)).Append(V("warn", t.Warn)).Append(V("alarm", t.Alarm));
+            css.Append("}");
+        }
+        AppendVars(":root", ThemeManager.Current);
+        // Все четыре темы доступны переключателю в HTML и на публичном сайте.
+        foreach (var theme in ThemeManager.Themes.OrderBy(t => t.Order))
+        {
+            AppendVars("html[data-atlas-theme=\"" + Safe(theme.Id) + "\"]", theme);
+        }
         css.Append("html,body{background:var(--bg)!important;color:var(--ink)!important}");
         css.Append(".head{background:var(--header)!important;border-bottom-color:var(--line)!important}");
         css.Append(".head,.head a,.head button{color:var(--header-text)}");
