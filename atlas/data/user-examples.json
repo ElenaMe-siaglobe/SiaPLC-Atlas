@@ -11,14 +11,14 @@
    "en": "Curated works by SiaPLC-FBD-Mini users. Scheme and screenshot come from the user's folder; the verification scope is stated explicitly.",
    "zh": "精选的 SiaPLC-FBD-Mini 用户作品。电路图和截图取自用户文件夹，并明确说明验证范围。"
   },
-  "built_at": "2026-12-20T19:29:17+10:00",
-  "updated_at": "2026-12-20T19:25:06+10:00",
+  "built_at": "2026-12-21T00:23:04+10:00",
+  "updated_at": "2026-12-20T23:18:10+10:00",
   "source_path": "SiaPLC-FBD-Mini/Projects",
   "source_program": "SiaPLC-FBD-Mini",
-  "source_version": "0.5.364",
+  "source_version": "0.5.366",
   "source_exists": true,
   "source_files": 26,
-  "source_fingerprint": "65084a4d17e233b6da73c1266f3ed85792a0954523f0608fe7e4939cd7070c09",
+  "source_fingerprint": "7c408bbeb2cb6622cf073e0c45191b5749a2807a9dedb559bdaf62afcfc890cb",
   "freshness": "snapshot",
   "count": 7,
   "authors": [
@@ -382,7 +382,7 @@
    },
    "source_mtime": "2026-12-20T19:24:07+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.364",
+   "source_version": "0.5.366",
    "has_settings": true,
    "has_panel": true,
    "verification": {
@@ -587,7 +587,7 @@
    },
    "source_mtime": "2026-12-20T19:24:17+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.364",
+   "source_version": "0.5.366",
    "has_settings": true,
    "has_panel": true,
    "verification": {
@@ -742,7 +742,7 @@
    },
    "source_mtime": "2026-12-20T19:24:27+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.364",
+   "source_version": "0.5.366",
    "has_settings": true,
    "has_panel": false,
    "verification": {
@@ -935,7 +935,7 @@
    },
    "source_mtime": "2026-12-20T19:24:37+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.364",
+   "source_version": "0.5.366",
    "has_settings": true,
    "has_panel": true,
    "verification": {
@@ -1168,13 +1168,13 @@
     "Projects/Сергей Коробейников/Б - Сергей Коробейников — Часы из обычных FBD-блоков/Скриншоты/Б---Сергей-Коробейников-—-Часы-из-обычных-FBD-блоков-20261220-192447.png"
    ],
    "source_sha256": {
-    "Projects/Сергей Коробейников/Б - Сергей Коробейников — Часы из обычных FBD-блоков/scheme.json": "02b4a2130c27656dd9cb0c723c182338dc650a7f3dc5f46d6b266c75f77f1e07",
+    "Projects/Сергей Коробейников/Б - Сергей Коробейников — Часы из обычных FBD-блоков/scheme.json": "4c7a2072e7b9fa23522e7fc0757b70b57c632b1294f36411f8cd88dfb2c18b90",
     "Projects/Сергей Коробейников/Б - Сергей Коробейников — Часы из обычных FBD-блоков/settings.json": "5e3da5c7bc1da82206f701284e9037c97723b73de6fa9424320d8523bdb98106",
     "Projects/Сергей Коробейников/Б - Сергей Коробейников — Часы из обычных FBD-блоков/Скриншоты/Б---Сергей-Коробейников-—-Часы-из-обычных-FBD-блоков-20261220-192447.png": "c7df9dfd88faac3f84ddd4f7af8d66e44ceb45af3a702f75c137152b243350ff"
    },
-   "source_mtime": "2026-12-20T19:24:47+10:00",
+   "source_mtime": "2026-12-20T23:18:10+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.364",
+   "source_version": "0.5.366",
    "has_settings": true,
    "has_panel": false,
    "verification": {
@@ -1415,7 +1415,7 @@
    },
    "source_mtime": "2026-12-20T19:24:57+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.364",
+   "source_version": "0.5.366",
    "has_settings": true,
    "has_panel": true,
    "verification": {
@@ -1584,7 +1584,7 @@
    },
    "source_mtime": "2026-12-20T19:25:06+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.364",
+   "source_version": "0.5.366",
    "has_settings": true,
    "has_panel": true,
    "verification": {

@@ -1,9 +1,9 @@
 {
  "schema": "siaplc/atlas/diagnostics/1",
- "built_at": "2026-12-20T19:29:17+10:00",
+ "built_at": "2026-12-21T00:23:04+10:00",
  "sources": {
   "SiaPLC-FBD-Mini": {
-   "version": "0.5.364",
+   "version": "0.5.366",
    "version_source": "SiaPLC-FBD-Mini.csproj",
    "root": "RELEASE/SiaPLC-FBD-Mini",
    "passports": 197,
@@ -50,11 +50,5 @@
   "duplicate_images": []
  },
  "errors": [],
- "warnings": [
-  "FBD: картинка logic.modbus_slave имеет ширину 570px (канон требует 600px; файл не подменяется)",
-  "FBD: картинка logic.program имеет ширину 570px (канон требует 600px; файл не подменяется)",
-  "FBD: картинка logic.seven_seg имеет ширину 570px (канон требует 600px; файл не подменяется)",
-  "FBD: картинка plc.siaplc_16mr_hmi имеет ширину 342px (канон требует 600px; файл не подменяется)",
-  "FBD: картинка sensor.rtc_ds3231 имеет ширину 570px (канон требует 600px; файл не подменяется)"
- ]
+ "warnings": []
 }
