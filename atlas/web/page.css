@@ -664,6 +664,28 @@ a.chip:hover { border-color: var(--blue); background: #e9f1ff; }
 }
 .home-showcase img { display: block; width: 100%; max-height: 70vh; object-fit: contain; border-radius: 12px; background: var(--surface); }
 .home-showcase figcaption { margin-top: 10px; color: var(--muted); font-size: max(13px, calc(var(--fs) * .64)); line-height: 1.5; }
+.example-search-help {
+  padding: 13px 14px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: max(13px, calc(var(--fs) * .63));
+  line-height: 1.48;
+}
+.example-search-help p { margin: 0 0 9px; }
+.example-search-help .example-found { color: var(--ink); font-weight: 700; }
+.example-search-help .example-found b { color: var(--blue); font-size: 1.08em; }
+.example-search-help button {
+  width: 100%;
+  margin-top: 3px;
+  display: block;
+  text-align: center;
+  border-color: var(--blue);
+  color: var(--blue);
+  font-weight: 700;
+}
+.examples-empty-state { padding: 24px 18px; border: 1px dashed var(--line); border-radius: 14px; text-align: center; }
 .examples-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
 .example-card {
   display: block;

@@ -106,6 +106,7 @@
           noExamples: "Опубликованных проверенных примеров для этого блока пока нет.",
           back: "← Все примеры", blocksTitle: "Блоки в схеме", difficulty: "Сложность",
           learn: "Чему учит", description: "Описание", examplesEmpty: "Опубликованных примеров пока нет: импортёр не выдумывает схемы.",
+          examplesSearch: "Поиск примеров: тема, блок, id…", examplesSearchHelp: "Ищем одновременно по названию, описанию, чему учит пример, сложности, id и названиям FBD-блоков. Несколько слов — все должны встретиться.", examplesReset: "Очистить поиск",
           sourceNote: "Источник примера — канонический каталог FBD; связи взяты из blocks[].passport.",
           related: "Связанные блоки", template: "Шаблон", translation: "Перевод",
           backToBlocks: "← Все блоки", blockNotFound: "Блок не найден", group: "Группа",
@@ -140,6 +141,7 @@
           noExamples: "No published verified examples for this block yet.",
           back: "← All examples", blocksTitle: "Blocks in the scheme", difficulty: "Difficulty",
           learn: "What it teaches", description: "Description", examplesEmpty: "No published examples yet; the importer does not invent schemes.",
+          examplesSearch: "Search examples: topic, block, id…", examplesSearchHelp: "Searches title, summary, what the example teaches, difficulty, id and FBD block names at once. With several words, all must match.", examplesReset: "Clear search",
           sourceNote: "Example source is the canonical FBD catalogue; links come from blocks[].passport.",
           related: "Related blocks", template: "Template", translation: "Translation",
           backToBlocks: "← All blocks", blockNotFound: "Block not found", group: "Group",
@@ -174,6 +176,7 @@
           noExamples: "该模块暂无已发布的已验证示例。",
           back: "← 全部示例", blocksTitle: "电路图中的模块", difficulty: "难度",
           learn: "学习要点", description: "描述", examplesEmpty: "暂无已发布示例；导入器不会虚构电路图。",
+          examplesSearch: "搜索示例：主题、模块、id…", examplesSearchHelp: "同时按标题、说明、学习要点、难度、id 和 FBD 模块名称搜索；多个词需全部匹配。", examplesReset: "清除搜索",
           sourceNote: "示例来自 FBD 标准目录；关联来自 blocks[].passport。",
           related: "相关模块", template: "模板", translation: "翻译",
           backToBlocks: "← 全部模块", blockNotFound: "未找到模块", group: "分组",
@@ -1132,6 +1135,21 @@
     return [];
   }
 
+  function exampleSearchHay(ex) {
+    var difficultyNames = {
+      basic: { ru: "Основы", en: "Basics", zh: "基础" },
+      practice: { ru: "Практика", en: "Practice", zh: "练习" },
+      project: { ru: "Проект", en: "Project", zh: "项目" }
+    };
+    var parts = [ex.id, ex.slug, ex.title ? t(ex.title) : "", ex.summary ? t(ex.summary) : "",
+                 ex.difficulty || "", ex.contentVersion || "",
+                 ex.difficulty && difficultyNames[ex.difficulty] ? t(difficultyNames[ex.difficulty]) : ""];
+    parts = parts.concat(exampleLearn(ex).map(String));
+    parts = parts.concat((ex.relatedBlocks || []).map(String));
+    (ex.blocks || []).forEach(function (block) { parts.push(block.id || "", block.name ? t(block.name) : ""); });
+    return parts.join(" ").toLowerCase().replace(/ё/g, "е");
+  }
+
   function renderExamples(data) {
     layout.classList.remove("wide");
     sideBox.hidden = true;
@@ -1176,21 +1194,64 @@
       return;
     }
 
-    var cards = items.map(function (ex) {
-      var count = (ex.blocks || []).length;
-      var thumb = ex.screenshot && ex.screenshot.exists && ex.screenshot.url
-        ? '<div class="example-thumb"><img loading="lazy" src="' + BASE + "/" + esc(ex.screenshot.url) + '" alt="' + esc(t(ex.title)) + '"></div>'
-        : "";
-      return '<a class="example-card" href="' + BASE + "/examples/" + encodeURIComponent(ex.slug) + '">' +
-        thumb + '<p class="eyebrow">' + esc(lt("difficulty")) + ": " + esc(ex.difficulty || "—") + "</p><h3>" +
-        esc(t(ex.title)) + "</h3><p>" + esc(t(ex.summary)) + "</p>" +
-        '<p class="badges"><span class="tag">' + count + " " + esc(lt("blocksTitle")) + "</span>" +
-        "</p></a>";
-    }).join("");
-    content.innerHTML = "<h1>" + esc(t(data.meta.title)) + "</h1>" +
-      '<p class="lead">' + esc(t(data.meta.desc)) + "</p>" +
-      '<p class="empty">' + items.length + " · " + esc(lt("sourceNote")) + "</p>" +
-      '<div class="examples-grid">' + cards + "</div>";
+    // Поиск примеров живёт прямо над левым списком; карточки остаются широкой сеткой справа.
+    restoreSearchToHeader();
+    sideBox.innerHTML = "";
+    sideBox.hidden = false;
+    setSearch(lt("examplesSearch"));
+    mountSearchInSide();
+    if (!searchBox.value) searchBox.value = readUrlSearch();
+    query = String(searchBox.value || "").trim().toLowerCase().replace(/ё/g, "е");
+    var tokens = query.split(/\s+/).filter(Boolean);
+    var haystacks = items.map(exampleSearchHay);
+
+    function draw() {
+      var shown = [];
+      items.forEach(function (ex, index) {
+        if (!tokens.length || tokens.every(function (token) { return haystacks[index].indexOf(token) >= 0; })) shown.push(ex);
+      });
+      var cards = shown.map(function (ex) {
+        var count = (ex.blocks || []).length;
+        var thumb = ex.screenshot && ex.screenshot.exists && ex.screenshot.url
+          ? '<div class="example-thumb"><img loading="lazy" src="' + BASE + "/" + esc(ex.screenshot.url) + '" alt="' + esc(t(ex.title)) + '"></div>'
+          : "";
+        return '<a class="example-card" href="' + BASE + "/examples/" + encodeURIComponent(ex.slug) + '">' +
+          thumb + '<p class="eyebrow">' + esc(lt("difficulty")) + ": " + esc(ex.difficulty || "—") + "</p><h3>" +
+          esc(t(ex.title)) + "</h3><p>" + esc(t(ex.summary)) + "</p>" +
+          '<p class="badges"><span class="tag">' + count + " " + esc(lt("blocksTitle")) + "</span>" +
+          "</p></a>";
+      }).join("");
+      var sideList = document.getElementById("sideList");
+      if (sideList) {
+        sideList.innerHTML = '<div class="example-search-help"><p class="example-found">' + esc(lt("found")) +
+          ': <b>' + shown.length + "</b> · " + items.length + "</p><p>" + esc(lt("examplesSearchHelp")) + "</p>" +
+          (query ? '<button type="button" id="examplesReset">' + esc(lt("examplesReset")) + "</button>" : "") + "</div>";
+        var reset = document.getElementById("examplesReset");
+        if (reset) reset.addEventListener("click", function () {
+          searchBox.value = "";
+          query = "";
+          tokens = [];
+          writeUrlSearch("");
+          searchBox.focus();
+          draw();
+        });
+      }
+      content.innerHTML = "<h1>" + esc(t(data.meta.title)) + "</h1>" +
+        '<p class="lead">' + esc(t(data.meta.desc)) + "</p>" +
+        '<p class="empty">' + (query ? esc(lt("found")) + ": " + shown.length + " · " + items.length :
+          items.length + " · " + esc(lt("sourceNote"))) + "</p>" +
+        (shown.length ? '<div class="examples-grid">' + cards + "</div>" :
+          '<p class="empty examples-empty-state">' + esc(lt("helpSearchEmpty")) + "</p>");
+    }
+
+    draw();
+    searchBox.oninput = function (event) {
+      searchBox.value = String(event.target.value || "");
+      query = searchBox.value.trim().toLowerCase().replace(/ё/g, "е");
+      tokens = query.split(/\s+/).filter(Boolean);
+      writeUrlSearch(searchBox.value);
+      draw();
+    };
   }
 
   /* ── Запуск ─────────────────────────────────────────────────────── */
@@ -1274,6 +1335,7 @@
     if (page.kind === "help") renderHelp(page);
     else if (page.kind === "blocks") renderBlocks(page);
     else if (page.kind === "widgets") renderWidgets(page);
+    else if (page.kind === "examples") renderExamples(page);
   });
 
   var saved = "";
