@@ -120,7 +120,7 @@ html, body {
 
 .search-wrap { position: relative; display: flex; align-items: center; }
 .search-wrap[hidden] { display: none; }
-.search-go {
+.search-wrap .search-go {
   position: absolute;
   left: 7px;
   top: 50%;
@@ -136,7 +136,7 @@ html, body {
   color: var(--blue);
   cursor: pointer;
 }
-.search-go:hover, .search-go:focus-visible { color: #fff; background: var(--blue); outline: none; }
+.search-wrap .search-go:hover, .search-wrap .search-go:focus-visible { color: #fff; background: var(--blue); outline: none; }
 
 #search {
   width: min(38vw, 360px);
