@@ -32,6 +32,13 @@ api.token
 *.partial
 *.new
 
+# Внутренний контракт сборки SiaGlobe не отдаётся в GitHub.
+build.json
+
+# Документация остаётся локально и в поставке.
+docs/
+**/docs/
+
 # Local UI session preferences (config.json is a safe runtime example and stays tracked)
 ui.json
 ui.json.bak
