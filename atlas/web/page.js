@@ -13,6 +13,42 @@
 
   var lang = "ru";
   lang = DEFAULT_LANG;
+  // Язык храним как тему, но надёжнее для телефонов: localStorage + две
+  // first-party cookie (atlas_lang и общая с сайтом sia_lang). Диагностика
+  // ниже остаётся в DOM/истории, чтобы с телефона можно было прислать лог.
+  var LANG_STORE_KEY = "atlas-lang";
+  var LANG_LOG_KEY = "atlas-lang-log";
+  var LANG_DIAG = { events: [] };
+  function langCookie(name) {
+    try {
+      var m = document.cookie.match(new RegExp("(?:^|;\\s*)" + name + "=([^;]+)"));
+      return m ? decodeURIComponent(m[1]) : "";
+    } catch (e) { return ""; }
+  }
+  function writeLangCookie(name, code) {
+    try {
+      document.cookie = name + "=" + encodeURIComponent(code) + "; Path=/; Max-Age=31536000; SameSite=Lax" +
+        (location.protocol === "https:" ? "; Secure" : "");
+      return langCookie(name) === code ? "ok" : "not-readback";
+    } catch (e) { return "ERR " + (e && e.name || e); }
+  }
+  function rememberLanguage(code, origin) {
+    var r = { at: new Date().toISOString(), event: origin, code: code, ls: "", cookieAtlas: "", cookieSite: "" };
+    try {
+      localStorage.setItem(LANG_STORE_KEY, code);
+      r.ls = localStorage.getItem(LANG_STORE_KEY) === code ? "ok" : "mismatch";
+    } catch (e) { r.ls = "ERR " + (e && e.name || e); }
+    r.cookieAtlas = writeLangCookie("atlas_lang", code);
+    r.cookieSite = writeLangCookie("sia_lang", code);
+    LANG_DIAG.events.push(r);
+    try {
+      var hist = JSON.parse(localStorage.getItem(LANG_LOG_KEY) || "[]");
+      if (!Array.isArray(hist)) hist = [];
+      hist.push(r);
+      localStorage.setItem(LANG_LOG_KEY, JSON.stringify(hist.slice(-12)));
+    } catch (e) {}
+    return r;
+  }
   var query = "";
   var activeGroup = "";
   var activeChapter = chapterFromPath();
@@ -284,7 +320,7 @@
         Array.prototype.forEach.call(LANGS_BOX.querySelectorAll("button"), function (other) {
           other.classList.toggle("on", other === button);
         });
-        try { localStorage.setItem("atlas-lang", lang); } catch (e) {}
+        rememberLanguage(lang, "button");
         try {
           if (window.chrome && window.chrome.webview && window.chrome.webview.postMessage) {
             window.chrome.webview.postMessage({ type: "atlas-language", lang: lang });
@@ -1407,36 +1443,67 @@
     else if (page.kind === "user-examples") renderExamples(page);
   });
 
-  var saved = "";
-  try { saved = localStorage.getItem("atlas-lang") || ""; } catch (e) {}
+  var saved = "", savedReadError = "";
+  try { saved = localStorage.getItem(LANG_STORE_KEY) || ""; } catch (e) { savedReadError = String(e && e.name || e); }
   var nativeLang = window.__ATLAS_LANG || "";
-  // На сайте язык выбирается флагом: ?lang=... и cookie sia_lang. Передаём
-  // этот выбор Атласу, иначе после перехода с китайской главной он откроется
-  // на своём прежнем языке. На сайте сохранённый выбор важнее __ATLAS_LANG:
-  // прокси всегда вкладывает серверный ru, хотя человек уже выбрал zh и
-  // перешёл на /atlas/user-examples обычной ссылкой без ?lang=. В настольной
-  // программе BASE пуст, поэтому там по-прежнему главнее native.
-  var siteLang = "";
-  try { siteLang = String(new URLSearchParams(location.search).get("lang") || "").toLowerCase(); } catch (e) {}
-  if (!siteLang && BASE) {
-    try {
-      var langCookie = document.cookie.match(/(?:^|;\s*)sia_lang=([^;]+)/);
-      if (langCookie) siteLang = decodeURIComponent(langCookie[1]).toLowerCase();
-    } catch (e) {}
-  }
+  var queryLang = "";
+  try { queryLang = String(new URLSearchParams(location.search).get("lang") || "").toLowerCase(); } catch (e) {}
+  var cookieAtlas = langCookie("atlas_lang").toLowerCase();
+  var cookieSite = langCookie("sia_lang").toLowerCase();
   var knownLang = function (code) {
     return !!code && LANGUAGES.some(function (language) { return language.code === code; });
   };
-  if (knownLang(siteLang)) {
-    lang = siteLang;
-    try { localStorage.setItem("atlas-lang", lang); } catch (e) {}
+  var chosenFrom = "native";
+  // Сначала явный ?lang. На сайте затем сохранённый выбор в браузере (как
+  // тема), потом наши cookie, потом __ATLAS_LANG. Прокси всегда вкладывает
+  // серверный ru, поэтому он не должен перебивать выбор пользователя.
+  if (BASE && knownLang(queryLang)) {
+    lang = queryLang; chosenFrom = "url ?lang";
+  } else if (BASE && knownLang(saved)) {
+    lang = saved; chosenFrom = "localStorage atlas-lang";
   } else if (!BASE && knownLang(nativeLang)) {
-    lang = nativeLang;
+    lang = nativeLang; chosenFrom = "native";
   } else if (knownLang(saved)) {
-    lang = saved;
+    lang = saved; chosenFrom = "localStorage atlas-lang";
+  } else if (BASE && knownLang(cookieAtlas)) {
+    lang = cookieAtlas; chosenFrom = "cookie atlas_lang";
+  } else if (BASE && knownLang(cookieSite)) {
+    lang = cookieSite; chosenFrom = "cookie sia_lang";
   } else if (knownLang(nativeLang)) {
-    lang = nativeLang;
+    lang = nativeLang; chosenFrom = "native fallback";
   }
+  if (BASE && knownLang(lang)) rememberLanguage(lang, "load: " + chosenFrom);
 
   render();
+  // Видимый журнал для телефона: открой «Диагностика языка» внизу страницы.
+  // Секретов здесь нет — только язык, URL, User-Agent и доступность хранилищ.
+  var probe = "not-run";
+  try {
+    localStorage.setItem("atlas-lang-probe", "1");
+    probe = localStorage.getItem("atlas-lang-probe") === "1" ? "OK" : "mismatch";
+    localStorage.removeItem("atlas-lang-probe");
+  } catch (e) { probe = "ERR " + String(e && e.name || e); }
+  var history = [];
+  try { history = JSON.parse(localStorage.getItem(LANG_LOG_KEY) || "[]"); } catch (e) { history = ["history ERR " + String(e && e.name || e)]; }
+  var det = document.getElementById("langDiagnostics");
+  var logEl = document.getElementById("langLog");
+  if (det && logEl) {
+    var labels = { ru: "Диагностика языка", en: "Language diagnostics", zh: "语言诊断" };
+    var sum = det.querySelector("summary");
+    if (sum) sum.textContent = labels[lang] || labels.ru;
+    logEl.textContent = [
+      "time: " + new Date().toISOString(),
+      "href: " + location.href,
+      "userAgent: " + navigator.userAgent,
+      "cookieEnabled: " + navigator.cookieEnabled + " | secure: " + (location.protocol === "https:"),
+      "BASE: " + JSON.stringify(BASE) + " | server __ATLAS_LANG: " + JSON.stringify(nativeLang),
+      "query ?lang: " + JSON.stringify(queryLang),
+      "localStorage atlas-lang: " + JSON.stringify(saved) + " | readError: " + JSON.stringify(savedReadError),
+      "cookie atlas_lang: " + JSON.stringify(cookieAtlas) + " | cookie sia_lang: " + JSON.stringify(cookieSite),
+      "localStorage probe: " + probe,
+      "chosen: " + JSON.stringify(lang) + " from " + chosenFrom + " | active button: " + ((document.querySelector("#langs button.on") || {}).textContent || ""),
+      "history (newest last): " + JSON.stringify(history)
+    ].join("\n");
+    det.hidden = false;
+  }
 })();

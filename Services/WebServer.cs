@@ -616,6 +616,14 @@ public static class WebServer
             .Select(t => "<option value=\"" + System.Net.WebUtility.HtmlEncode(t.Id) + "\">" +
                          System.Net.WebUtility.HtmlEncode(t.DisplayName) + "</option>"));
         var lang = Loc.Language is "en" or "zh" ? Loc.Language : "ru";
+        // Мобильные браузеры и промежуточные кэши иногда держат JS дольше
+        // no-store. Явная версия по mtime гарантирует загрузку исправления,
+        // которое помнит язык и показывает диагностику.
+        var webDir = Path.Combine(Config.AtlasDir, "web");
+        var pageJsVer = "1";
+        var pageCssVer = "1";
+        try { pageJsVer = new DateTimeOffset(File.GetLastWriteTimeUtc(Path.Combine(webDir, "page.js"))).ToUnixTimeSeconds().ToString(); } catch {}
+        try { pageCssVer = new DateTimeOffset(File.GetLastWriteTimeUtc(Path.Combine(webDir, "page.css"))).ToUnixTimeSeconds().ToString(); } catch {}
 
         return html
             .Replace("{{FS}}", ((int)fontSize).ToString())
@@ -625,6 +633,8 @@ public static class WebServer
             .Replace("{{THEME_ID}}", ThemeManager.Current.Id)
             .Replace("{{THEME_OPTIONS}}", themeOptions)
             .Replace("{{THEME_CSS}}", themeCss)
+            .Replace("{{PAGE_JS_V}}", pageJsVer)
+            .Replace("{{PAGE_CSS_V}}", pageCssVer)
             .Replace("{{SECTIONS}}", sections)
             .Replace("{{DATA}}", data);
     }

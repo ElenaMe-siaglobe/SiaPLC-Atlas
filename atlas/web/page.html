@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" href="https://siaplc.ru/assets/favicon-clear.png">
 <link rel="apple-touch-icon" href="https://siaplc.ru/assets/favicon-clear.png">
 <style>:root { --fs: {{FS}}px; }</style>
-<link rel="stylesheet" href="{{BASE}}/web/page.css">
+<link rel="stylesheet" href="{{BASE}}/web/page.css?v={{PAGE_CSS_V}}">
 <style id="atlas-theme">{{THEME_CSS}}</style>
 </head>
 <body>
@@ -49,10 +49,14 @@
   <span id="meta"></span>
   <span id="atlasLicense">SiaPLC-AiStudio · SiaGlobe © 2026 · Лицензия MIT</span>
 </footer>
+<details id="langDiagnostics" hidden style="margin:14px auto;max-width:1100px;padding:10px 16px;border:1px solid currentColor;border-radius:10px">
+  <summary style="cursor:pointer;font-weight:700">Диагностика языка</summary>
+  <pre id="langLog" style="white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.45 Consolas,monospace;margin:10px 0 0"></pre>
+</details>
 
 <script id="sectionsData" type="application/json">{{SECTIONS}}</script>
 <script id="pageData" type="application/json">{{DATA}}</script>
 <script>window.__ATLAS_PAGE = "{{PAGE}}"; window.__ATLAS_BASE = "{{BASE}}"; window.__ATLAS_LANG = "{{LANG}}"; window.__ATLAS_THEME = "{{THEME_ID}}";</script>
-<script src="{{BASE}}/web/page.js"></script>
+<script src="{{BASE}}/web/page.js?v={{PAGE_JS_V}}"></script>
 </body>
 </html>
