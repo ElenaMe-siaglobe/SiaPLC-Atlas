@@ -132,11 +132,11 @@ html, body {
   place-items: center;
   border: 0;
   border-radius: 50%;
-  background: transparent;
-  color: var(--muted);
+  background: var(--accent-soft);
+  color: var(--blue);
   cursor: pointer;
 }
-.search-go:hover, .search-go:focus-visible { color: var(--blue); background: var(--accent-soft); outline: none; }
+.search-go:hover, .search-go:focus-visible { color: #fff; background: var(--blue); outline: none; }
 
 #search {
   width: min(38vw, 360px);
@@ -220,6 +220,28 @@ html, body {
 .side .n { color: var(--muted); font-size: max(11px, calc(var(--fs) * .55)); }
 .side .lvl1 { font-weight: 700; margin-top: 6px; }
 .side .lvl2 { padding-left: 22px; }
+
+/* Поиск над левым деревом: тот же input, что и раньше, перенесён из шапки в панель. */
+.side .search-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  width: 100%;
+  margin-bottom: 8px;
+  padding-bottom: 2px;
+  background: var(--bg);
+  border-radius: 999px;
+}
+.side #search {
+  width: 100%;
+  min-width: 0;
+  height: 46px;
+  background: var(--surface);
+  color: var(--ink);
+}
+.side #search::placeholder { color: var(--muted); opacity: .9; }
+.side-list { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.side-list .wt-tree { min-width: 0; }
 
 .content { min-width: 0; }
 

@@ -327,6 +327,25 @@
     } catch (e) {}
   }
 
+  // На страницах с деревом слева поиск живёт прямо над списком: его невозможно не заметить.
+  // Перемещаем один и тот же реальный input (без дублей), сохраняя фокус, значение и обработчики.
+  function mountSearchInSide() {
+    if (!searchWrap || !sideBox) return null;
+    var list = document.getElementById("sideList");
+    if (!list || list.parentNode !== sideBox) {
+      sideBox.innerHTML = '<div class="side-search-host" id="sideSearchHost"></div><div class="side-list" id="sideList"></div>';
+      list = document.getElementById("sideList");
+    }
+    var host = document.getElementById("sideSearchHost");
+    if (host && searchWrap.parentNode !== host) host.appendChild(searchWrap);
+    return list;
+  }
+
+  function restoreSearchToHeader() {
+    var tools = document.querySelector(".tools");
+    if (searchWrap && tools && searchWrap.parentNode !== tools) tools.insertBefore(searchWrap, tools.firstChild);
+  }
+
   /* ── Главная ────────────────────────────────────────────────────── */
 
   function renderHome(data) {
@@ -445,8 +464,10 @@
           (activeGroup === group.slug ? "on" : "") + '">' + esc(t(group.title)) +
           '<span class="n">' + visibleByGroup[group.slug] + "</span></button>";
       });
-      sideBox.innerHTML = html;
-      Array.prototype.forEach.call(sideBox.querySelectorAll("button"), function (button) {
+      var sideList = mountSearchInSide();
+      if (!sideList) return;
+      sideList.innerHTML = html;
+      Array.prototype.forEach.call(sideList.querySelectorAll("button"), function (button) {
         button.addEventListener("click", function () {
           activeGroup = button.getAttribute("data-group");
           render();
@@ -687,6 +708,7 @@
     }
     layout.classList.remove("wide");
     sideBox.hidden = true;
+    restoreSearchToHeader();
     setSearch(lt("visualSearch"));
     var items = data.items || [];
     function draw() {
@@ -745,9 +767,10 @@
       return '<button type="button" data-chapter="' + esc(chapter.id) + '" class="' + cls + '">' +
         esc(chapterTitle(chapter)) + "</button>";
     }).join("");
-    sideBox.innerHTML = side;
+    var sideList = mountSearchInSide();
+    if (sideList) sideList.innerHTML = side;
 
-    Array.prototype.forEach.call(sideBox.querySelectorAll("button"), function (button) {
+    Array.prototype.forEach.call((sideList || sideBox).querySelectorAll("button"), function (button) {
       button.addEventListener("click", function () {
         activeChapter = button.getAttribute("data-chapter");
         searchBox.value = "";
@@ -905,14 +928,16 @@
         }
         html += "</div>";
       });
-      sideBox.innerHTML = '<nav class="wt-tree" aria-label="Иерархия виджетов">' + html + "</nav>";
-      var root = sideBox.querySelector("[data-wt-root]");
+      var sideList = mountSearchInSide();
+      if (!sideList) return;
+      sideList.innerHTML = '<nav class="wt-tree" aria-label="Иерархия виджетов">' + html + "</nav>";
+      var root = sideList.querySelector("[data-wt-root]");
       if (root) root.addEventListener("click", function () {
         activeCategory = ""; activeGroup = "";
         tree.forEach(function (cat) { collapsed[cat.name] = true; });
         draw();
       });
-      Array.prototype.forEach.call(sideBox.querySelectorAll("[data-wt-toggle]"), function (button) {
+      Array.prototype.forEach.call(sideList.querySelectorAll("[data-wt-toggle]"), function (button) {
         button.addEventListener("click", function () {
           var name = button.getAttribute("data-wt-toggle");
           if (query) queryCollapsed[name] = !queryCollapsed[name];
@@ -920,7 +945,7 @@
           renderTree();
         });
       });
-      Array.prototype.forEach.call(sideBox.querySelectorAll("[data-wt-cat]"), function (button) {
+      Array.prototype.forEach.call(sideList.querySelectorAll("[data-wt-cat]"), function (button) {
         button.addEventListener("click", function () {
           activeCategory = button.getAttribute("data-wt-cat");
           activeGroup = button.hasAttribute("data-wt-group") ? button.getAttribute("data-wt-group") : "";
@@ -1056,6 +1081,7 @@
   function renderLibraries(data) {
     layout.classList.remove("wide");
     sideBox.hidden = true;
+    restoreSearchToHeader();
     setSearch("Поиск шаблона…");
 
     function draw() {
