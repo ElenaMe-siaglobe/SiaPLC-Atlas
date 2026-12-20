@@ -629,6 +629,31 @@ public static class WebServer
     {
         static string Safe(string value) => (value ?? "").Replace("<", "").Replace(">", "").Replace(";", "");
         string V(string key, string fallback) => "--" + key + ":" + Safe(string.IsNullOrWhiteSpace(fallback) ? "" : fallback) + ";";
+        // Активная кнопка языка залита акцентом темы. Не все палитры задают для этого
+        // контрастный accent_text (VECTRA-9 раньше был cyan на cyan, QUBIT-11 — бледный).
+        // Выбираем тёмный или белый текст по фактической яркости акцента (WCAG luminance).
+        static string InkOn(string? hex)
+        {
+            var h = (hex ?? "").Trim().TrimStart('#');
+            if (h.Length < 6) return "#FFFFFF";
+            try
+            {
+                double Lin(int channel)
+                {
+                    double s = channel / 255.0;
+                    return s <= 0.04045 ? s / 12.92 : Math.Pow((s + 0.055) / 1.055, 2.4);
+                }
+                int r = Convert.ToInt32(h.Substring(0, 2), 16);
+                int g = Convert.ToInt32(h.Substring(2, 2), 16);
+                int b = Convert.ToInt32(h.Substring(4, 2), 16);
+                double lum = 0.2126 * Lin(r) + 0.7152 * Lin(g) + 0.0722 * Lin(b);
+                double whiteContrast = 1.05 / (lum + 0.05);
+                double darkLum = 0.0056; // #07111F
+                double darkContrast = (lum + 0.05) / (darkLum + 0.05);
+                return darkContrast >= whiteContrast ? "#07111F" : "#FFFFFF";
+            }
+            catch { return "#FFFFFF"; }
+        }
         var css = new StringBuilder();
         void AppendVars(string selector, SiaPLC.FbdMini.Models.ThemeSpec t)
         {
@@ -638,6 +663,7 @@ public static class WebServer
             css.Append(V("soft", t.PanelAlt)).Append(V("surface", t.Panel));
             css.Append(V("bg", t.Bg)).Append(V("header", t.Header)).Append(V("header-text", t.HeaderText));
             css.Append(V("accent-text", t.AccentText)).Append(V("accent-soft", t.AccentSoft));
+            css.Append(V("on-accent", InkOn(t.Accent)));
             css.Append(V("input-bg", t.InputBg)).Append(V("ok", t.Green)).Append(V("warn", t.Warn)).Append(V("alarm", t.Alarm));
             css.Append("}");
         }
@@ -653,7 +679,8 @@ public static class WebServer
         css.Append(".card,.widget,.row,.data-section,.example-card,.related-example,.block-detail-side,.std-num-item{background:var(--surface)!important;color:var(--ink)!important;border-color:var(--line)!important}");
         css.Append(".freshness,.home-showcase,.block-figure,.example-detail-shot{background:var(--soft)!important;border-color:var(--line)!important;color:var(--text,var(--ink))}");
         css.Append(".tag{background:var(--surface);color:var(--muted);border-color:var(--line)}");
-        css.Append(".tag.snapshot,.langs button.on{background:var(--blue);color:var(--accent-text)}");
+        css.Append(".tag.snapshot{background:var(--blue);color:var(--accent-text)}");
+        css.Append(".langs button.on{background:var(--blue)!important;color:var(--on-accent)!important;border-color:var(--blue)!important}");
         return css.ToString();
     }
 

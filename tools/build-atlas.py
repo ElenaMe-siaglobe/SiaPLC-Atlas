@@ -1345,6 +1345,35 @@ def main():
     block_items = [item for group in blocks.get("groups") or [] for item in group.get("items") or []]
     visual_items = blocks.get("visuals") or []
     widget_items = widgets.get("items") or []
+    # ── Контроль примеров: сколько проверенных схем использует каждый блок и виджет ──
+    # Для FBD-блока источник — его связи examples[] из опубликованного каталога.
+    # HMI-виджет не является FBD-блоком: считаем только явные связи passport.widget →
+    # блоки, которые реально стоят в опубликованных scheme.json. Ноль — честный ноль.
+    for item in block_items:
+        links = item.get("examples") or []
+        item["examples_count"] = len(links)
+        item["example_slugs"] = sorted({str(ex.get("slug") or "") for ex in links if ex.get("slug")})
+    widget_usage = {}
+    for item in block_items:
+        widget_id = str(item.get("widget") or "").strip()
+        if not widget_id:
+            continue
+        bucket = widget_usage.setdefault(widget_id, {"slugs": set(), "blocks": set()})
+        bucket["slugs"].update(str(ex.get("slug") or "") for ex in (item.get("examples") or []) if ex.get("slug"))
+        if item.get("examples"):
+            bucket["blocks"].add(item["id"])
+    for widget in widget_items:
+        bucket = widget_usage.get(widget.get("id"), {"slugs": set(), "blocks": set()})
+        widget["examples_count"] = len(bucket["slugs"])
+        widget["example_slugs"] = sorted(bucket["slugs"])
+        widget["example_source_blocks"] = sorted(bucket["blocks"])
+    blocks["meta"]["with_examples"] = sum(1 for item in block_items if item["examples_count"] > 0)
+    blocks["meta"]["without_examples"] = sum(1 for item in block_items if item["examples_count"] == 0)
+    blocks["meta"]["example_links"] = sum(item["examples_count"] for item in block_items)
+    widgets["meta"]["with_examples"] = sum(1 for item in widget_items if item["examples_count"] > 0)
+    widgets["meta"]["without_examples"] = sum(1 for item in widget_items if item["examples_count"] == 0)
+    widgets["meta"]["example_usage_rule"] = ("examples_count = число опубликованных примеров, где blocks[].id содержит FBD-блок, "
+                                               "в passport.json которого widget равен id этого HMI-виджета")
     # Both lists are real FBD blocks. "Блоки" is the functional working set, "Визуал" is the
     # poster-only set; image completeness is counted over their sum (196), not over only one tab.
     all_block_items = block_items + visual_items

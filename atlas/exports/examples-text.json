@@ -1,9 +1,9 @@
 {
  "schema": "siaplc/atlas/examples-text/1",
  "description": "Тексты опубликованных примеров SiaPLC-Atlas для анализа. Без изображений, скриншотов и медиа-URL.",
- "built_at": "2026-12-20T10:41:57+10:00",
+ "built_at": "2026-12-20T12:46:37+10:00",
  "source_program": "SiaPLC-FBD-Mini",
- "source_version": "0.5.354",
+ "source_version": "0.5.355",
  "count": 176,
  "difficulties": {
   "basic": 54,

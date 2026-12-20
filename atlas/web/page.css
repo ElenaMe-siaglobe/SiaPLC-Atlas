@@ -177,7 +177,7 @@ html, body {
   color: var(--blue);
   cursor: pointer;
 }
-.langs button.on { background: var(--blue); color: #fff; }
+.langs button.on { background: var(--blue); color: var(--on-accent, #07111f); border-color: var(--blue); }
 
 /* ── Раскладка ───────────────────────────────────────────────────────── */
 .layout {
@@ -626,6 +626,10 @@ h1 { margin: 0 0 8px; font-size: calc(var(--fs) * 1.6); letter-spacing: -.5px; l
 .tag.bad { border-color: #d86b6b; background: #fff1f1; color: #9c1c1c; }
 .tag.ok { border-color: #71b89a; background: #effaf5; color: #146146; }
 .tag.ex { border-color: #8ba8e8; background: #f0f5ff; color: #164a9c; }
+.tag.ex.example-count { white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 700; }
+.tag.ex.example-count b { font-weight: 900; }
+.tag.ex.example-count.zero { border-color: var(--warn); background: var(--soft); color: var(--warn); }
+.widget .widget-examples { margin: 10px 0 0; }
 .badges { margin: 7px 0 0; line-height: 1.4; }
 .shot-missing {
   display: flex;

@@ -103,6 +103,9 @@
           translationOk: "перевод: полный", templateAvailable: "шаблон есть",
           templateOverridden: "шаблон USER-STANDART", templateMissing: "шаблон отсутствует",
           templateNotRequired: "без кодогенерации", usedIn: "Где применяется",
+          exampleCount: "Примеров", withExamples: "С примерами", withoutExamples: "Без примеров",
+          blockExamplesHint: "Сколько опубликованных проверенных примеров используют этот блок.",
+          widgetExamplesHint: "Сколько опубликованных примеров используют FBD-блок, привязанный к этому виджету (поле widget в паспорте блока).",
           noExamples: "Опубликованных проверенных примеров для этого блока пока нет.",
           back: "← Все примеры", blocksTitle: "Блоки в схеме", difficulty: "Сложность",
           learn: "Чему учит", description: "Описание", examplesEmpty: "Опубликованных примеров пока нет: импортёр не выдумывает схемы.",
@@ -138,6 +141,9 @@
           translationOk: "translation: complete", templateAvailable: "template present",
           templateOverridden: "USER-STANDART template", templateMissing: "template missing",
           templateNotRequired: "no code generation", usedIn: "Used in",
+          exampleCount: "Examples", withExamples: "With examples", withoutExamples: "Without examples",
+          blockExamplesHint: "How many published, verified examples use this block.",
+          widgetExamplesHint: "How many published examples use an FBD block linked to this widget through the widget field of the block passport.",
           noExamples: "No published verified examples for this block yet.",
           back: "← All examples", blocksTitle: "Blocks in the scheme", difficulty: "Difficulty",
           learn: "What it teaches", description: "Description", examplesEmpty: "No published examples yet; the importer does not invent schemes.",
@@ -173,6 +179,9 @@
           translationOk: "翻译：完整", templateAvailable: "模板存在",
           templateOverridden: "USER-STANDART 模板", templateMissing: "模板缺失",
           templateNotRequired: "不生成代码", usedIn: "用于",
+          exampleCount: "示例", withExamples: "有示例", withoutExamples: "无示例",
+          blockExamplesHint: "有多少个已发布的已验证示例使用了该模块。",
+          widgetExamplesHint: "有多少个已发布示例使用了通过模块护照 widget 字段关联到该控件的 FBD 模块。",
           noExamples: "该模块暂无已发布的已验证示例。",
           back: "← 全部示例", blocksTitle: "电路图中的模块", difficulty: "难度",
           learn: "学习要点", description: "描述", examplesEmpty: "暂无已发布示例；导入器不会虚构电路图。",
@@ -505,7 +514,8 @@
         if (!(item.translation || {}).complete) badges.push('<span class="tag warn">' + esc(lt("translationRu")) + "</span>");
         var tplTag = templateTag(item.template);
         if (tplTag) badges.push(tplTag);
-        if ((item.examples || []).length) badges.push('<span class="tag ex">' + esc(lt("usedIn")) + ": " + item.examples.length + "</span>");
+        var exampleCount = item.examples_count !== undefined ? Number(item.examples_count) || 0 : (item.examples || []).length;
+        badges.push(exampleCountBadge(exampleCount, "blockExamplesHint"));
         return '<a class="card" href="' + BASE + "/blocks/" + encodeURIComponent(item.id) + '">' +
           shot(item) + "<h3>" + esc(t(item.name)) + "</h3>" +
           '<p class="desc">' + esc(t(item.desc)) + "</p>" +
@@ -535,8 +545,14 @@
           '<div class="grid">' + section.items.map(cardHtml).join("") + "</div></section>";
       }).join("");
 
+      var shownWithExamples = shown.filter(function (pair) {
+        var item = pair.item;
+        return (item.examples_count !== undefined ? Number(item.examples_count) || 0 : (item.examples || []).length) > 0;
+      }).length;
       content.innerHTML = head + '<div class="block-groups">' + cards + "</div>" +
-        '<p class="empty">' + lt("found") + ": " + shown.length + " · " + total + "</p>";
+        '<p class="empty">' + lt("found") + ": " + shown.length + " · " + total +
+        " · " + esc(lt("withExamples")) + ": " + shownWithExamples +
+        " · " + esc(lt("withoutExamples")) + ": " + (shown.length - shownWithExamples) + "</p>";
 
     }
 
@@ -547,6 +563,12 @@
   function plainValue(value) {
     if (value === null || value === undefined || value === "") return "—";
     return typeof value === "object" ? JSON.stringify(value) : String(value);
+  }
+
+  function exampleCountBadge(count, hintKey) {
+    var n = Number(count) || 0;
+    return '<span class="tag ex example-count' + (n === 0 ? " zero" : "") + '" title="' + esc(lt(hintKey)) +
+      '" data-examples-count="' + n + '">' + esc(lt("exampleCount")) + ": <b>" + n + "</b></span>";
   }
 
   function blockDetailPorts(list, title) {
@@ -969,10 +991,12 @@
       });
       function cardHtml(item) {
         var p = itemPath(item);
+        var exampleCount = item.examples_count !== undefined ? Number(item.examples_count) || 0 : 0;
         return '<div class="widget">' + shot(item) + "<h4>" + esc(item.name) + "</h4><p>" +
           esc(item.purpose) + '</p><p class="widget-meta">' + esc(p[0] || "") +
           (p[1] ? " / " + esc(p[1]) : "") +
-          (item.version ? " · v" + esc(item.version) : "") + " · id " + esc(item.id) + "</p></div>";
+          (item.version ? " · v" + esc(item.version) : "") + " · id " + esc(item.id) + "</p>" +
+          '<p class="badges widget-examples">' + exampleCountBadge(exampleCount, "widgetExamplesHint") + "</p></div>";
       }
       var sections = [];
       var sectionIndex = 0;
@@ -998,9 +1022,12 @@
           }).join("") + "</section>");
       });
 
+      var shownWithExamples = shown.filter(function (item) { return (Number(item.examples_count) || 0) > 0; }).length;
       content.innerHTML = "<h1>" + esc(t(data.meta.title)) + "</h1>" +
         '<p class="lead">' + esc(t(data.meta.desc)) + "</p>" +
-        '<p class="empty">' + lt("found") + ": " + shown.length + " · " + items.length + "</p>" +
+        '<p class="empty">' + lt("found") + ": " + shown.length + " · " + items.length +
+        " · " + esc(lt("withExamples")) + ": " + shownWithExamples +
+        " · " + esc(lt("withoutExamples")) + ": " + (shown.length - shownWithExamples) + "</p>" +
         (sections.length ? '<div class="widget-tree-content">' + sections.join("") + "</div>" :
           '<p class="empty">' + esc(lt("widgetsAll")) + ": 0</p>");
     }

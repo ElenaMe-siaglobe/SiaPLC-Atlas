@@ -2,8 +2,8 @@
  "format": "siaplc/atlas/3",
  "license": "MIT License · Copyright (c) 2026 Elena Me · SiaPLC-AiStudio (SiaGlobe, SiaPLC) · Source: https://siaplc.ru",
  "version": "3.0.0",
- "built_at": "2026-12-20T10:41:57+10:00",
- "updated": "2026-12-20T10:41:57+10:00",
+ "built_at": "2026-12-20T12:46:37+10:00",
+ "updated": "2026-12-20T12:46:37+10:00",
  "freshness": "snapshot",
  "counts": {
   "blocks": 186,
@@ -17,7 +17,7 @@
  },
  "sources": {
   "SiaPLC-FBD-Mini": {
-   "version": "0.5.354",
+   "version": "0.5.355",
    "version_source": "SiaPLC-FBD-Mini.csproj",
    "root": "RELEASE/SiaPLC-FBD-Mini",
    "passports": 196,
@@ -26,7 +26,7 @@
    "templates": 161
   },
   "SiaPLC-HMI-Mini": {
-   "version": "0.1.63",
+   "version": "0.1.64",
    "version_source": "SiaPLC-HMI-Mini.csproj",
    "root": "RELEASE/SiaPLC-HMI-Mini",
    "widgets": 110
@@ -47,58 +47,58 @@
  "files": [
   {
    "path": "data/blocks.json",
-   "bytes": 2712051,
-   "sha256": "c3d37d4899a5f8f542a9ecce0e81fa9159ad9ebdea9d4255ba739bafb21ba37b"
+   "bytes": 2758251,
+   "sha256": "57e2d78d508c28623aff153470a4dc998df837f9dc01cf45730faaa238abea1c"
   },
   {
    "path": "data/diagnostics.json",
    "bytes": 1919,
-   "sha256": "5ec3c83b0c3a23b4a1a88401365e3aee5a72849885802e69e591afdfb2f41985"
+   "sha256": "34d4f0abecf34d725e99efaad3e8125911918f6e82984a876655b4054371d630"
   },
   {
    "path": "data/examples.json",
    "bytes": 1032753,
-   "sha256": "935bcf60aca4349140850cd64a0daa15a9bc0824f97a57a0191fcfed260e69fd"
+   "sha256": "88e48f0aea3e2cc8b347f4f0cf3c111dbb5aa71f2b8ca651ad420ee947a01bc0"
   },
   {
    "path": "data/help.json",
    "bytes": 222697,
-   "sha256": "2eeb216dafd6a8ff353262e8312b946d88d0807d4a175f1cd78af4fb2895e207"
+   "sha256": "f34e3a85a7eb689d73b98f043c14f7e6ed176232f6e0e47f516d5694c98e1146"
   },
   {
    "path": "data/home.json",
    "bytes": 16353,
-   "sha256": "a469bb30c989cdfd760fbefa4d617bb5c2d1d61decaff8647b8dc0d10b637c3d"
+   "sha256": "c7a0f8c6d084826a2dd893673f1b444792d20ce102be908d082a9531fafd50bc"
   },
   {
    "path": "data/libraries.json",
    "bytes": 66108,
-   "sha256": "cc34f26e6f56511ef798c7454dd4587ad9b9d5584f63a322ac6295b26dcdf439"
+   "sha256": "31bd3d21e12bcdea2ae3fb0f5f347698888b74d24d977232709757ce3353b963"
   },
   {
    "path": "data/sections.json",
    "bytes": 3660,
-   "sha256": "31090d5dd435989e86a4275cfa41384826f6c890c439beb659958500a09ee0aa"
+   "sha256": "176a596dd4227b32a6987f2292f2dc4f83018b138b76b055f837c924e9b4fd2d"
   },
   {
    "path": "data/standards.json",
    "bytes": 2845,
-   "sha256": "feeb469bcd69a20dfab3720cd040cd401827f78c9f3bdbfe9eb1cc529dafa06f"
+   "sha256": "3c148c1466a808a9a2d44b089df0b58219b4820952362f376875c8a4cff9196a"
   },
   {
    "path": "data/visual.json",
    "bytes": 47848,
-   "sha256": "28e9125a5ca1243eb14ea54d3ada93266936340efa5cd73db32b4b94ae8e987f"
+   "sha256": "cc6d621e9dbbfc1eb5720d27a10bad4c9d537c2f0a2730051bd28ac0f05acf0b"
   },
   {
    "path": "data/widgets.json",
-   "bytes": 268286,
-   "sha256": "1e26e3d0c2a046814f8dddf2ab0368d8ec39206fd6066ff5a66bd430b495debe"
+   "bytes": 282887,
+   "sha256": "d899905f0f6aeb3e10a393f167a2bbe5be7a2588b29c11ea0dd73cf0eed215d3"
   },
   {
    "path": "exports/examples-text.json",
    "bytes": 683828,
-   "sha256": "efad2c11a2ab5f7a0735d3468a130ee58f5e146521855c32f3255967c9d5ccc2"
+   "sha256": "4ec3c1d99970b09ce06e4ba4f15bae6723d86c8c257ccbd056d015f60387aac1"
   },
   {
    "path": "images/blocks/actuators/actuator.relay.png",
@@ -2512,19 +2512,19 @@
   },
   {
    "path": "web/page.css",
-   "bytes": 28949,
-   "sha256": "e35327329ffa6e97cc6999abc0fb2232b32a09499fb5a98b135474ec7ade36da"
+   "bytes": 31647,
+   "sha256": "a2b559c55b4ece5a71c3b780a0b7687f36eb22155efed18c4f4bb9c11594a403"
   },
   {
    "path": "web/page.html",
-   "bytes": 1662,
-   "sha256": "9cbda209afb716dd5eee51e557b008869dd06fe870d185eb4d38b5ef659f320c"
+   "bytes": 3116,
+   "sha256": "c0b8cbf7833c84eee2f4d951d451b17a8eacdbb866ff4d566409d27a7ec0c372"
   },
   {
    "path": "web/page.js",
-   "bytes": 63285,
-   "sha256": "6208de6a835896af5fa88ba481b4e0349e37b313007d3aa0756796a6da16aa1e"
+   "bytes": 76139,
+   "sha256": "fcdad68c2a0767c029356e6b3760f9be145da55b1a104b5ee1a48c675af312ff"
   }
  ],
- "bytes_total": 101640589
+ "bytes_total": 101718396
 }
