@@ -4,7 +4,7 @@
   "items": [
     {
       "slug": "user-elena-intercom",
-      "user": "ElenaMe",
+    "user": "SiaPlc-ElenaMe",
       "project": "Проект Домофон",
       "title": {
         "ru": "Домофон с RFID и веб-панелью",
@@ -49,7 +49,7 @@
     },
     {
       "slug": "user-elena-max7219-clock",
-      "user": "ElenaMe",
+    "user": "SiaPlc-ElenaMe",
       "project": "Демо MAX7219",
       "title": {
         "ru": "MAX7219: часы на матрице 64×8",
@@ -94,7 +94,7 @@
     },
     {
       "slug": "user-elena-can-example",
-      "user": "ElenaMe",
+    "user": "SiaPlc-ElenaMe",
       "project": "CAN Пример — передатчик и приёмник",
       "title": {
         "ru": "CAN: передатчик и приёмник ID 256",
@@ -139,7 +139,7 @@
     },
     {
       "slug": "user-sergey-korobeinikov-ws2812-clock",
-      "user": "Сергей Коробейников",
+    "user": "SiaPlc-Сергей Коробейников",
       "project": "А - Сергей Коробейников — Часы с прокруткой цифр WS2812",
       "title": {
         "ru": "Часы с прокруткой цифр на WS2812B 48×8",
@@ -184,7 +184,7 @@
     },
     {
       "slug": "user-sergey-korobeinikov-fbd-clock",
-      "user": "Сергей Коробейников",
+    "user": "SiaPlc-Сергей Коробейников",
       "project": "Б - Сергей Коробейников — Часы из обычных FBD-блоков",
       "title": {
         "ru": "Часы из обычных FBD-блоков — учебный разрез",
@@ -229,7 +229,7 @@
     },
     {
       "slug": "user-sergey-plc-anatomy",
-      "user": "Sergey",
+    "user": "SiaPlc-Sergey",
       "project": "PLC-Hardware-Anatomy-Demo",
       "title": {
         "ru": "Анатомия ПЛК: клеммы, опторазвязка и каскады",
@@ -274,7 +274,7 @@
     },
     {
       "slug": "user-leon-bakery-panel",
-      "user": "Leon",
+    "user": "SiaPlc-Leon",
       "project": "Хлебозавод · линия 2 · температура и давление",
       "title": {
         "ru": "Хлебозавод · линия 2: панель-витрина HMI",

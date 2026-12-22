@@ -41,7 +41,7 @@ FBD_PICTURES = os.path.dirname(FBD_GALLERY)
 HELP = os.path.join(PROJECT, "content", "help.json")
 HELP_IMAGES = os.path.join(PROJECT, "content", "images")
 LIBS = os.path.join(FBD, "libs")
-EXAMPLES = os.path.join(FBD, "Projects", "USER-STANDART-Projects", "examples")
+EXAMPLES = os.path.join(FBD, "Projects", "SiaPlc-STANDART-Projects", "examples")
 # Примеры пользователей — только явно отобранные куратором реальные проекты.
 # Это не автоматическое сканирование всех папок: User_DEMO и тестовые дубли
 # никогда не попадают в публичный список.
@@ -975,13 +975,13 @@ def build_examples(blocks_doc):
     items = []
     source_files = []
     if not os.path.isdir(EXAMPLES):
-        DIAG["warnings"].append("FBD examples: каталог Projects/USER-STANDART-Projects/examples ещё отсутствует")
+        DIAG["warnings"].append("FBD examples: каталог Projects/SiaPlc-STANDART-Projects/examples ещё отсутствует")
         return {"meta": {"id": "examples", "title": t("Примеры схем", "Examples", "示例"),
                          "desc": t("Канонический каталог примеров FBD пока не найден.",
                                    "The canonical FBD examples catalogue is not present yet.",
                                    "尚未找到 FBD 标准示例目录。"),
                          "built_at": BUILT_AT, "updated_at": "", "freshness": "snapshot",
-                         "source_path": "SiaPLC-FBD-Mini/Projects/USER-STANDART-Projects/examples",
+                         "source_path": "SiaPLC-FBD-Mini/Projects/SiaPlc-STANDART-Projects/examples",
                          "source_program": "SiaPLC-FBD-Mini", "source_version": FBD_VERSION,
                          "source_exists": False, "count": 0, "status": "not_present"}, "kind": "examples",
                 "items": []}, known, []
@@ -1053,7 +1053,7 @@ def build_examples(blocks_doc):
         else:
             example_root = os.path.abspath(folder)
             screenshot_path = os.path.abspath(os.path.join(example_root, *screenshot_parts))
-            screenshot_source = f"Projects/USER-STANDART-Projects/examples/{slug}/{screenshot_src}"
+            screenshot_source = f"Projects/SiaPlc-STANDART-Projects/examples/{slug}/{screenshot_src}"
             if not screenshot_path.startswith(example_root + os.sep):
                 screenshot = {"exists": False, "url": "", "source_path": screenshot_source,
                               "reason": "путь скриншота выходит за папку примера"}
@@ -1105,7 +1105,7 @@ def build_examples(blocks_doc):
                         "visual_only": bool((known.get(bid) or {}).get("visual_only", False)) or (bid in VISUAL_ONLY and bid not in known)} for bid in block_ids],
             "unresolved_blocks": unknown,
             "blocks_source": "project/scheme.json blocks[].passport",
-            "source_path": "Projects/USER-STANDART-Projects/examples/" + slug + "/example.json",
+            "source_path": "Projects/SiaPlc-STANDART-Projects/examples/" + slug + "/example.json",
             "source_exists": True,
             "source_files": [rel(path, FBD) for path, _ in files],
             "source_sha256": {"example.json": sha256_of(example_path), "project/scheme.json": sha256_of(scheme_path)},
@@ -1137,7 +1137,7 @@ def build_examples(blocks_doc):
                   "已发布的 FBD 标准示例。模块链接来自 scheme.json 的 blocks[].passport。"),
         "built_at": BUILT_AT,
         "updated_at": datetime.fromtimestamp(latest_example_mtime).astimezone().isoformat(timespec="seconds") if latest_example_mtime else "",
-        "source_path": "SiaPLC-FBD-Mini/Projects/USER-STANDART-Projects/examples",
+        "source_path": "SiaPLC-FBD-Mini/Projects/SiaPlc-STANDART-Projects/examples",
         "source_program": "SiaPLC-FBD-Mini", "source_version": FBD_VERSION, "source_exists": True,
         "source_files": len(source_files), "source_fingerprint": fingerprint(source_files) if source_files else "",
         "freshness": "snapshot", "count": len(items), "block_ids_with_examples": len(by_block),

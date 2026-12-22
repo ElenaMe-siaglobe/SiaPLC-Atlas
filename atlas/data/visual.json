@@ -11,11 +11,11 @@
    "en": "These are not functional FBD blocks. They are decorative elements for a hardware poster or illustrative scheme: they perform no logic, control no hardware and generate no code. On the canvas they only pass a signal through for visual clarity.",
    "zh": "这些不是可工作的 FBD 模块，而是用于设备海报或示意图的装饰元素：不执行逻辑、不控制硬件、不生成代码；在画布上仅用于直观展示信号通过。"
   },
-  "built_at": "2026-12-21T01:09:01+10:00",
+  "built_at": "2026-12-21T11:43:21+10:00",
   "updated_at": "2026-12-20T19:28:25+10:00",
   "source_path": "SiaPLC-FBD-Mini/Standards/Passports",
   "source_program": "SiaPLC-FBD-Mini",
-  "source_version": "0.5.367",
+  "source_version": "0.5.373",
   "source_exists": true,
   "freshness": "snapshot",
   "count": 10,
@@ -130,7 +130,7 @@
    "source_sha256": "c23de209162806519e24cbd25bcec943865c014529da76641733243654f43aac",
    "source_mtime": "2026-12-02T12:54:20+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.367",
+   "source_version": "0.5.373",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -252,7 +252,7 @@
    "source_sha256": "d6f3cd17b6755523f020579cc1906c0aebf3d6babc44aca0461af8bc36ad7aad",
    "source_mtime": "2026-12-02T12:54:20+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.367",
+   "source_version": "0.5.373",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -404,7 +404,7 @@
    "source_sha256": "fe5945bd0501529eeb68e9e34a0243f9e5ab992208e8ed732f0a0e119aa164c4",
    "source_mtime": "2026-12-02T12:54:20+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.367",
+   "source_version": "0.5.373",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -539,7 +539,7 @@
    "source_sha256": "c7817ee8ce6a30ad68567c96d65e5a48ef43bb9e9985c63c47c155b0ef2ce0e0",
    "source_mtime": "2026-12-02T12:54:20+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.367",
+   "source_version": "0.5.373",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -661,7 +661,7 @@
    "source_sha256": "b750ca437e467fe3e23b435bb61d1559301c738269af6bd23293d49a28c3585f",
    "source_mtime": "2026-12-02T12:54:20+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.367",
+   "source_version": "0.5.373",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -796,7 +796,7 @@
    "source_sha256": "888c02ac8d2c116b29bb893926e0a1da279e482418c0100b1e5072774f0ff144",
    "source_mtime": "2026-12-02T12:54:20+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.367",
+   "source_version": "0.5.373",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -918,7 +918,7 @@
    "source_sha256": "b30804eb7ad3a2c5de8ede038b1720a33bc7f9adb2cd74440c62bccc19352a85",
    "source_mtime": "2026-12-02T12:54:20+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.367",
+   "source_version": "0.5.373",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -1059,7 +1059,7 @@
    "source_sha256": "9da609c5dc56f3746af45915b6cdb144bae5c790148abd3714fd94de5d7e0bd9",
    "source_mtime": "2026-12-10T16:40:51+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.367",
+   "source_version": "0.5.373",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -1194,7 +1194,7 @@
    "source_sha256": "89ec28e8806c019ab7d3a95eca9bd6603dd897647b88fd09c3e0f63e2695e327",
    "source_mtime": "2026-12-02T12:54:20+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.367",
+   "source_version": "0.5.373",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -1329,7 +1329,7 @@
    "source_sha256": "37f9a22141ec276e63364463a61c8b0629962d2b27cdb5aea247244373c3407f",
    "source_mtime": "2026-12-02T12:54:20+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.367",
+   "source_version": "0.5.373",
    "translation": {
     "complete": false,
     "fallback_to_ru": [

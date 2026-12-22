@@ -11,21 +11,21 @@
    "en": "Curated works by SiaPLC-FBD-Mini users. Scheme and screenshot come from the user's folder; the verification scope is stated explicitly.",
    "zh": "精选的 SiaPLC-FBD-Mini 用户作品。电路图和截图取自用户文件夹，并明确说明验证范围。"
   },
-  "built_at": "2026-12-21T01:09:01+10:00",
-  "updated_at": "2026-12-21T01:07:50+10:00",
+  "built_at": "2026-12-21T11:43:21+10:00",
+  "updated_at": "2026-12-21T06:54:01+10:00",
   "source_path": "SiaPLC-FBD-Mini/Projects",
   "source_program": "SiaPLC-FBD-Mini",
-  "source_version": "0.5.367",
+  "source_version": "0.5.373",
   "source_exists": true,
   "source_files": 26,
-  "source_fingerprint": "f8ca58bc41bfe61a19fe5062fcf5c90cb9f1031efaf68a02e8e9eecfeeffe9f3",
+  "source_fingerprint": "29a94dc44a974b440d1cceeab4da245f91863a00e7f3ab2daa28529eccb69283",
   "freshness": "snapshot",
   "count": 7,
   "authors": [
-   "ElenaMe",
-   "Leon",
-   "Sergey",
-   "Сергей Коробейников"
+   "SiaPlc-ElenaMe",
+   "SiaPlc-Leon",
+   "SiaPlc-Sergey",
+   "SiaPlc-Сергей Коробейников"
   ],
   "unresolved_block_links": 0,
   "excluded": [
@@ -96,13 +96,13 @@
     "logic.delay_bool"
    ],
    "publication": "user",
-   "author": "ElenaMe",
+   "author": "SiaPlc-ElenaMe",
    "project": "Проект Домофон",
    "blocks_count": 23,
    "screenshot": {
     "exists": true,
     "url": "images/user-examples/user-elena-intercom/media/scheme.png?v=7834b2992558",
-    "source_path": "Projects/ElenaMe/Проект Домофон/Скриншоты/Проект-Домофон-20261221-010740.png",
+    "source_path": "Projects/SiaPlc-ElenaMe/Проект Домофон/Скриншоты/Проект-Домофон-20261221-010740.png",
     "sha256": "7834b2992558af31ca58c0a92460f8e5c2858463c4802af4e39d491b0414b59f",
     "bytes": 1340312,
     "width": 1920,
@@ -366,23 +366,23 @@
    ],
    "unresolved_blocks": [],
    "blocks_source": "project/scheme.json blocks[].passport",
-   "source_path": "Projects/ElenaMe/Проект Домофон/scheme.json",
+   "source_path": "Projects/SiaPlc-ElenaMe/Проект Домофон/scheme.json",
    "source_exists": true,
    "source_files": [
-    "Projects/ElenaMe/Проект Домофон/scheme.json",
-    "Projects/ElenaMe/Проект Домофон/settings.json",
-    "Projects/ElenaMe/Проект Домофон/panel.json",
-    "Projects/ElenaMe/Проект Домофон/Скриншоты/Проект-Домофон-20261221-010740.png"
+    "Projects/SiaPlc-ElenaMe/Проект Домофон/scheme.json",
+    "Projects/SiaPlc-ElenaMe/Проект Домофон/settings.json",
+    "Projects/SiaPlc-ElenaMe/Проект Домофон/panel.json",
+    "Projects/SiaPlc-ElenaMe/Проект Домофон/Скриншоты/Проект-Домофон-20261221-010740.png"
    ],
    "source_sha256": {
-    "Projects/ElenaMe/Проект Домофон/scheme.json": "f97fc778626368445352d98cd564b4bcc72b17f0680c3b773d1bab6082837441",
-    "Projects/ElenaMe/Проект Домофон/settings.json": "625210691ba7c35a4f88835269892be115af1f30a6b3aa2a0dedc4243ad88c6b",
-    "Projects/ElenaMe/Проект Домофон/panel.json": "85e7f3bee1fbee4b202b0c3a5ed283bf86dd0e3f9b9304861013cedf50030384",
-    "Projects/ElenaMe/Проект Домофон/Скриншоты/Проект-Домофон-20261221-010740.png": "7834b2992558af31ca58c0a92460f8e5c2858463c4802af4e39d491b0414b59f"
+    "Projects/SiaPlc-ElenaMe/Проект Домофон/scheme.json": "f97fc778626368445352d98cd564b4bcc72b17f0680c3b773d1bab6082837441",
+    "Projects/SiaPlc-ElenaMe/Проект Домофон/settings.json": "625210691ba7c35a4f88835269892be115af1f30a6b3aa2a0dedc4243ad88c6b",
+    "Projects/SiaPlc-ElenaMe/Проект Домофон/panel.json": "85e7f3bee1fbee4b202b0c3a5ed283bf86dd0e3f9b9304861013cedf50030384",
+    "Projects/SiaPlc-ElenaMe/Проект Домофон/Скриншоты/Проект-Домофон-20261221-010740.png": "7834b2992558af31ca58c0a92460f8e5c2858463c4802af4e39d491b0414b59f"
    },
    "source_mtime": "2026-12-21T01:07:40+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.367",
+   "source_version": "0.5.373",
    "has_settings": true,
    "has_panel": true,
    "verification": {
@@ -444,13 +444,13 @@
     "time.split"
    ],
    "publication": "user",
-   "author": "ElenaMe",
+   "author": "SiaPlc-ElenaMe",
    "project": "Демо MAX7219",
    "blocks_count": 10,
    "screenshot": {
     "exists": true,
     "url": "images/user-examples/user-elena-max7219-clock/media/scheme.png?v=155302b10493",
-    "source_path": "Projects/ElenaMe/Демо MAX7219/Скриншоты/Демо-MAX7219-20261221-010741.png",
+    "source_path": "Projects/SiaPlc-ElenaMe/Демо MAX7219/Скриншоты/Демо-MAX7219-20261221-010741.png",
     "sha256": "155302b1049330e0da4ae936cbc766825e558591770897733120433b145501aa",
     "bytes": 899593,
     "width": 1920,
@@ -571,23 +571,23 @@
    ],
    "unresolved_blocks": [],
    "blocks_source": "project/scheme.json blocks[].passport",
-   "source_path": "Projects/ElenaMe/Демо MAX7219/scheme.json",
+   "source_path": "Projects/SiaPlc-ElenaMe/Демо MAX7219/scheme.json",
    "source_exists": true,
    "source_files": [
-    "Projects/ElenaMe/Демо MAX7219/scheme.json",
-    "Projects/ElenaMe/Демо MAX7219/settings.json",
-    "Projects/ElenaMe/Демо MAX7219/panel.json",
-    "Projects/ElenaMe/Демо MAX7219/Скриншоты/Демо-MAX7219-20261221-010741.png"
+    "Projects/SiaPlc-ElenaMe/Демо MAX7219/scheme.json",
+    "Projects/SiaPlc-ElenaMe/Демо MAX7219/settings.json",
+    "Projects/SiaPlc-ElenaMe/Демо MAX7219/panel.json",
+    "Projects/SiaPlc-ElenaMe/Демо MAX7219/Скриншоты/Демо-MAX7219-20261221-010741.png"
    ],
    "source_sha256": {
-    "Projects/ElenaMe/Демо MAX7219/scheme.json": "588272df68cf76aa639faff2c2aa2b107d674c746018cfd0b28b1c3b01c4c5be",
-    "Projects/ElenaMe/Демо MAX7219/settings.json": "1be2be1cc625143546ee9ce428c8a176e31e771fe4b6e9702f3d6e81df74b212",
-    "Projects/ElenaMe/Демо MAX7219/panel.json": "fd72df4cd261723a225e67f5bb2fe3ccaed06d0aabcc21da12fe9e8bb38b9d99",
-    "Projects/ElenaMe/Демо MAX7219/Скриншоты/Демо-MAX7219-20261221-010741.png": "155302b1049330e0da4ae936cbc766825e558591770897733120433b145501aa"
+    "Projects/SiaPlc-ElenaMe/Демо MAX7219/scheme.json": "588272df68cf76aa639faff2c2aa2b107d674c746018cfd0b28b1c3b01c4c5be",
+    "Projects/SiaPlc-ElenaMe/Демо MAX7219/settings.json": "1be2be1cc625143546ee9ce428c8a176e31e771fe4b6e9702f3d6e81df74b212",
+    "Projects/SiaPlc-ElenaMe/Демо MAX7219/panel.json": "fd72df4cd261723a225e67f5bb2fe3ccaed06d0aabcc21da12fe9e8bb38b9d99",
+    "Projects/SiaPlc-ElenaMe/Демо MAX7219/Скриншоты/Демо-MAX7219-20261221-010741.png": "155302b1049330e0da4ae936cbc766825e558591770897733120433b145501aa"
    },
-   "source_mtime": "2026-12-21T01:07:42+10:00",
+   "source_mtime": "2026-12-21T06:54:01+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.367",
+   "source_version": "0.5.373",
    "has_settings": true,
    "has_panel": true,
    "verification": {
@@ -645,13 +645,13 @@
     "logic.number_to_string"
    ],
    "publication": "user",
-   "author": "ElenaMe",
+   "author": "SiaPlc-ElenaMe",
    "project": "CAN Пример — передатчик и приёмник",
    "blocks_count": 6,
    "screenshot": {
     "exists": true,
     "url": "images/user-examples/user-elena-can-example/media/scheme.png?v=424e4e6d33ad",
-    "source_path": "Projects/ElenaMe/CAN Пример — передатчик и приёмник/Скриншоты/CAN-Пример-—-передатчик-и-приёмник-20261221-010743.png",
+    "source_path": "Projects/SiaPlc-ElenaMe/CAN Пример — передатчик и приёмник/Скриншоты/CAN-Пример-—-передатчик-и-приёмник-20261221-010743.png",
     "sha256": "424e4e6d33ad30dcf5f395a86390217958b2b33945eba3601fdd513dec60d442",
     "bytes": 745575,
     "width": 1920,
@@ -728,21 +728,21 @@
    ],
    "unresolved_blocks": [],
    "blocks_source": "project/scheme.json blocks[].passport",
-   "source_path": "Projects/ElenaMe/CAN Пример — передатчик и приёмник/scheme.json",
+   "source_path": "Projects/SiaPlc-ElenaMe/CAN Пример — передатчик и приёмник/scheme.json",
    "source_exists": true,
    "source_files": [
-    "Projects/ElenaMe/CAN Пример — передатчик и приёмник/scheme.json",
-    "Projects/ElenaMe/CAN Пример — передатчик и приёмник/settings.json",
-    "Projects/ElenaMe/CAN Пример — передатчик и приёмник/Скриншоты/CAN-Пример-—-передатчик-и-приёмник-20261221-010743.png"
+    "Projects/SiaPlc-ElenaMe/CAN Пример — передатчик и приёмник/scheme.json",
+    "Projects/SiaPlc-ElenaMe/CAN Пример — передатчик и приёмник/settings.json",
+    "Projects/SiaPlc-ElenaMe/CAN Пример — передатчик и приёмник/Скриншоты/CAN-Пример-—-передатчик-и-приёмник-20261221-010743.png"
    ],
    "source_sha256": {
-    "Projects/ElenaMe/CAN Пример — передатчик и приёмник/scheme.json": "79e5fac22bf819dccdcb82a360a548eb07754b6445e9da87c9f2c3f758762f75",
-    "Projects/ElenaMe/CAN Пример — передатчик и приёмник/settings.json": "6d23b44a17243c7747ec563f92a91a3f05477b93dbc236347eb17c8929b0577b",
-    "Projects/ElenaMe/CAN Пример — передатчик и приёмник/Скриншоты/CAN-Пример-—-передатчик-и-приёмник-20261221-010743.png": "424e4e6d33ad30dcf5f395a86390217958b2b33945eba3601fdd513dec60d442"
+    "Projects/SiaPlc-ElenaMe/CAN Пример — передатчик и приёмник/scheme.json": "79e5fac22bf819dccdcb82a360a548eb07754b6445e9da87c9f2c3f758762f75",
+    "Projects/SiaPlc-ElenaMe/CAN Пример — передатчик и приёмник/settings.json": "6d23b44a17243c7747ec563f92a91a3f05477b93dbc236347eb17c8929b0577b",
+    "Projects/SiaPlc-ElenaMe/CAN Пример — передатчик и приёмник/Скриншоты/CAN-Пример-—-передатчик-и-приёмник-20261221-010743.png": "424e4e6d33ad30dcf5f395a86390217958b2b33945eba3601fdd513dec60d442"
    },
    "source_mtime": "2026-12-21T01:07:43+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.367",
+   "source_version": "0.5.373",
    "has_settings": true,
    "has_panel": false,
    "verification": {
@@ -803,13 +803,13 @@
     "hmi.web_indicator"
    ],
    "publication": "user",
-   "author": "Сергей Коробейников",
+   "author": "SiaPlc-Сергей Коробейников",
    "project": "А - Сергей Коробейников — Часы с прокруткой цифр WS2812",
    "blocks_count": 9,
    "screenshot": {
     "exists": true,
     "url": "images/user-examples/user-sergey-korobeinikov-ws2812-clock/media/scheme.png?v=870d19fba25b",
-    "source_path": "Projects/Сергей Коробейников/А - Сергей Коробейников — Часы с прокруткой цифр WS2812/Скриншоты/А---Сергей-Коробейников-—-Часы-с-прокруткой-цифр-WS2812-20261221-010745.png",
+    "source_path": "Projects/SiaPlc-Сергей Коробейников/А - Сергей Коробейников — Часы с прокруткой цифр WS2812/Скриншоты/А---Сергей-Коробейников-—-Часы-с-прокруткой-цифр-WS2812-20261221-010745.png",
     "sha256": "870d19fba25bebaed6cd578abf4c5ff357c850c07acb7344f81eaa5d8607352b",
     "bytes": 816436,
     "width": 1920,
@@ -919,23 +919,23 @@
    ],
    "unresolved_blocks": [],
    "blocks_source": "project/scheme.json blocks[].passport",
-   "source_path": "Projects/Сергей Коробейников/А - Сергей Коробейников — Часы с прокруткой цифр WS2812/scheme.json",
+   "source_path": "Projects/SiaPlc-Сергей Коробейников/А - Сергей Коробейников — Часы с прокруткой цифр WS2812/scheme.json",
    "source_exists": true,
    "source_files": [
-    "Projects/Сергей Коробейников/А - Сергей Коробейников — Часы с прокруткой цифр WS2812/scheme.json",
-    "Projects/Сергей Коробейников/А - Сергей Коробейников — Часы с прокруткой цифр WS2812/settings.json",
-    "Projects/Сергей Коробейников/А - Сергей Коробейников — Часы с прокруткой цифр WS2812/panel.json",
-    "Projects/Сергей Коробейников/А - Сергей Коробейников — Часы с прокруткой цифр WS2812/Скриншоты/А---Сергей-Коробейников-—-Часы-с-прокруткой-цифр-WS2812-20261221-010745.png"
+    "Projects/SiaPlc-Сергей Коробейников/А - Сергей Коробейников — Часы с прокруткой цифр WS2812/scheme.json",
+    "Projects/SiaPlc-Сергей Коробейников/А - Сергей Коробейников — Часы с прокруткой цифр WS2812/settings.json",
+    "Projects/SiaPlc-Сергей Коробейников/А - Сергей Коробейников — Часы с прокруткой цифр WS2812/panel.json",
+    "Projects/SiaPlc-Сергей Коробейников/А - Сергей Коробейников — Часы с прокруткой цифр WS2812/Скриншоты/А---Сергей-Коробейников-—-Часы-с-прокруткой-цифр-WS2812-20261221-010745.png"
    ],
    "source_sha256": {
-    "Projects/Сергей Коробейников/А - Сергей Коробейников — Часы с прокруткой цифр WS2812/scheme.json": "628042128d99f630a6b02bc254987c821013c2b0e43a40d97cea847235202603",
-    "Projects/Сергей Коробейников/А - Сергей Коробейников — Часы с прокруткой цифр WS2812/settings.json": "4687fe4ac4521082df2c00dd70b144de4f952af16cc65257f4ca181fb385307a",
-    "Projects/Сергей Коробейников/А - Сергей Коробейников — Часы с прокруткой цифр WS2812/panel.json": "4f17e835f4fe17c1ddfef05eb5eae7642744c344add31abd95573724e25e1b84",
-    "Projects/Сергей Коробейников/А - Сергей Коробейников — Часы с прокруткой цифр WS2812/Скриншоты/А---Сергей-Коробейников-—-Часы-с-прокруткой-цифр-WS2812-20261221-010745.png": "870d19fba25bebaed6cd578abf4c5ff357c850c07acb7344f81eaa5d8607352b"
+    "Projects/SiaPlc-Сергей Коробейников/А - Сергей Коробейников — Часы с прокруткой цифр WS2812/scheme.json": "628042128d99f630a6b02bc254987c821013c2b0e43a40d97cea847235202603",
+    "Projects/SiaPlc-Сергей Коробейников/А - Сергей Коробейников — Часы с прокруткой цифр WS2812/settings.json": "4687fe4ac4521082df2c00dd70b144de4f952af16cc65257f4ca181fb385307a",
+    "Projects/SiaPlc-Сергей Коробейников/А - Сергей Коробейников — Часы с прокруткой цифр WS2812/panel.json": "4f17e835f4fe17c1ddfef05eb5eae7642744c344add31abd95573724e25e1b84",
+    "Projects/SiaPlc-Сергей Коробейников/А - Сергей Коробейников — Часы с прокруткой цифр WS2812/Скриншоты/А---Сергей-Коробейников-—-Часы-с-прокруткой-цифр-WS2812-20261221-010745.png": "870d19fba25bebaed6cd578abf4c5ff357c850c07acb7344f81eaa5d8607352b"
    },
    "source_mtime": "2026-12-21T01:07:45+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.367",
+   "source_version": "0.5.373",
    "has_settings": true,
    "has_panel": true,
    "verification": {
@@ -1000,13 +1000,13 @@
     "logic.sub"
    ],
    "publication": "user",
-   "author": "Сергей Коробейников",
+   "author": "SiaPlc-Сергей Коробейников",
    "project": "Б - Сергей Коробейников — Часы из обычных FBD-блоков",
    "blocks_count": 13,
    "screenshot": {
     "exists": true,
     "url": "images/user-examples/user-sergey-korobeinikov-fbd-clock/media/scheme.png?v=07f4e3081a89",
-    "source_path": "Projects/Сергей Коробейников/Б - Сергей Коробейников — Часы из обычных FBD-блоков/Скриншоты/Б---Сергей-Коробейников-—-Часы-из-обычных-FBD-блоков-20261221-010747.png",
+    "source_path": "Projects/SiaPlc-Сергей Коробейников/Б - Сергей Коробейников — Часы из обычных FBD-блоков/Скриншоты/Б---Сергей-Коробейников-—-Часы-из-обычных-FBD-блоков-20261221-010747.png",
     "sha256": "07f4e3081a89099df2130f3baedf32e8ac423714e4ab057aff2c0c3be6502abe",
     "bytes": 1178725,
     "width": 1920,
@@ -1160,21 +1160,21 @@
    ],
    "unresolved_blocks": [],
    "blocks_source": "project/scheme.json blocks[].passport",
-   "source_path": "Projects/Сергей Коробейников/Б - Сергей Коробейников — Часы из обычных FBD-блоков/scheme.json",
+   "source_path": "Projects/SiaPlc-Сергей Коробейников/Б - Сергей Коробейников — Часы из обычных FBD-блоков/scheme.json",
    "source_exists": true,
    "source_files": [
-    "Projects/Сергей Коробейников/Б - Сергей Коробейников — Часы из обычных FBD-блоков/scheme.json",
-    "Projects/Сергей Коробейников/Б - Сергей Коробейников — Часы из обычных FBD-блоков/settings.json",
-    "Projects/Сергей Коробейников/Б - Сергей Коробейников — Часы из обычных FBD-блоков/Скриншоты/Б---Сергей-Коробейников-—-Часы-из-обычных-FBD-блоков-20261221-010747.png"
+    "Projects/SiaPlc-Сергей Коробейников/Б - Сергей Коробейников — Часы из обычных FBD-блоков/scheme.json",
+    "Projects/SiaPlc-Сергей Коробейников/Б - Сергей Коробейников — Часы из обычных FBD-блоков/settings.json",
+    "Projects/SiaPlc-Сергей Коробейников/Б - Сергей Коробейников — Часы из обычных FBD-блоков/Скриншоты/Б---Сергей-Коробейников-—-Часы-из-обычных-FBD-блоков-20261221-010747.png"
    ],
    "source_sha256": {
-    "Projects/Сергей Коробейников/Б - Сергей Коробейников — Часы из обычных FBD-блоков/scheme.json": "4c7a2072e7b9fa23522e7fc0757b70b57c632b1294f36411f8cd88dfb2c18b90",
-    "Projects/Сергей Коробейников/Б - Сергей Коробейников — Часы из обычных FBD-блоков/settings.json": "5e3da5c7bc1da82206f701284e9037c97723b73de6fa9424320d8523bdb98106",
-    "Projects/Сергей Коробейников/Б - Сергей Коробейников — Часы из обычных FBD-блоков/Скриншоты/Б---Сергей-Коробейников-—-Часы-из-обычных-FBD-блоков-20261221-010747.png": "07f4e3081a89099df2130f3baedf32e8ac423714e4ab057aff2c0c3be6502abe"
+    "Projects/SiaPlc-Сергей Коробейников/Б - Сергей Коробейников — Часы из обычных FBD-блоков/scheme.json": "4c7a2072e7b9fa23522e7fc0757b70b57c632b1294f36411f8cd88dfb2c18b90",
+    "Projects/SiaPlc-Сергей Коробейников/Б - Сергей Коробейников — Часы из обычных FBD-блоков/settings.json": "5e3da5c7bc1da82206f701284e9037c97723b73de6fa9424320d8523bdb98106",
+    "Projects/SiaPlc-Сергей Коробейников/Б - Сергей Коробейников — Часы из обычных FBD-блоков/Скриншоты/Б---Сергей-Коробейников-—-Часы-из-обычных-FBD-блоков-20261221-010747.png": "07f4e3081a89099df2130f3baedf32e8ac423714e4ab057aff2c0c3be6502abe"
    },
    "source_mtime": "2026-12-21T01:07:47+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.367",
+   "source_version": "0.5.373",
    "has_settings": true,
    "has_panel": false,
    "verification": {
@@ -1239,13 +1239,13 @@
     "ui.note"
    ],
    "publication": "user",
-   "author": "Sergey",
+   "author": "SiaPlc-Sergey",
    "project": "PLC-Hardware-Anatomy-Demo",
    "blocks_count": 13,
    "screenshot": {
     "exists": true,
     "url": "images/user-examples/user-sergey-plc-anatomy/media/scheme.png?v=8f626545a5c2",
-    "source_path": "Projects/Sergey/PLC-Hardware-Anatomy-Demo/Скриншоты/PLC-Hardware-Anatomy-Demo-20261221-010748.png",
+    "source_path": "Projects/SiaPlc-Sergey/PLC-Hardware-Anatomy-Demo/Скриншоты/PLC-Hardware-Anatomy-Demo-20261221-010748.png",
     "sha256": "8f626545a5c2a13d96a263a9c55f00205ca457337375bf6f801e509aba11cba5",
     "bytes": 942588,
     "width": 1920,
@@ -1399,23 +1399,23 @@
    ],
    "unresolved_blocks": [],
    "blocks_source": "project/scheme.json blocks[].passport",
-   "source_path": "Projects/Sergey/PLC-Hardware-Anatomy-Demo/scheme.json",
+   "source_path": "Projects/SiaPlc-Sergey/PLC-Hardware-Anatomy-Demo/scheme.json",
    "source_exists": true,
    "source_files": [
-    "Projects/Sergey/PLC-Hardware-Anatomy-Demo/scheme.json",
-    "Projects/Sergey/PLC-Hardware-Anatomy-Demo/settings.json",
-    "Projects/Sergey/PLC-Hardware-Anatomy-Demo/panel.json",
-    "Projects/Sergey/PLC-Hardware-Anatomy-Demo/Скриншоты/PLC-Hardware-Anatomy-Demo-20261221-010748.png"
+    "Projects/SiaPlc-Sergey/PLC-Hardware-Anatomy-Demo/scheme.json",
+    "Projects/SiaPlc-Sergey/PLC-Hardware-Anatomy-Demo/settings.json",
+    "Projects/SiaPlc-Sergey/PLC-Hardware-Anatomy-Demo/panel.json",
+    "Projects/SiaPlc-Sergey/PLC-Hardware-Anatomy-Demo/Скриншоты/PLC-Hardware-Anatomy-Demo-20261221-010748.png"
    ],
    "source_sha256": {
-    "Projects/Sergey/PLC-Hardware-Anatomy-Demo/scheme.json": "9385f536bcb9ce98934b8f6a5f748cf012f182e5aedd0df3a630747dc534d92b",
-    "Projects/Sergey/PLC-Hardware-Anatomy-Demo/settings.json": "8d1298017cd50e254ba2dd68b7c9de050f34ae33c711222acb39e193f265cb95",
-    "Projects/Sergey/PLC-Hardware-Anatomy-Demo/panel.json": "203d811d75501e70edba572262941c8766f4f3daae016d934ceab132ab358d3b",
-    "Projects/Sergey/PLC-Hardware-Anatomy-Demo/Скриншоты/PLC-Hardware-Anatomy-Demo-20261221-010748.png": "8f626545a5c2a13d96a263a9c55f00205ca457337375bf6f801e509aba11cba5"
+    "Projects/SiaPlc-Sergey/PLC-Hardware-Anatomy-Demo/scheme.json": "9385f536bcb9ce98934b8f6a5f748cf012f182e5aedd0df3a630747dc534d92b",
+    "Projects/SiaPlc-Sergey/PLC-Hardware-Anatomy-Demo/settings.json": "8d1298017cd50e254ba2dd68b7c9de050f34ae33c711222acb39e193f265cb95",
+    "Projects/SiaPlc-Sergey/PLC-Hardware-Anatomy-Demo/panel.json": "203d811d75501e70edba572262941c8766f4f3daae016d934ceab132ab358d3b",
+    "Projects/SiaPlc-Sergey/PLC-Hardware-Anatomy-Demo/Скриншоты/PLC-Hardware-Anatomy-Demo-20261221-010748.png": "8f626545a5c2a13d96a263a9c55f00205ca457337375bf6f801e509aba11cba5"
    },
    "source_mtime": "2026-12-21T01:07:49+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.367",
+   "source_version": "0.5.373",
    "has_settings": true,
    "has_panel": true,
    "verification": {
@@ -1474,13 +1474,13 @@
     "hmi.web_header"
    ],
    "publication": "user",
-   "author": "Leon",
+   "author": "SiaPlc-Leon",
    "project": "Хлебозавод · линия 2 · температура и давление",
    "blocks_count": 7,
    "screenshot": {
     "exists": true,
     "url": "images/user-examples/user-leon-bakery-panel/media/scheme.png?v=1f4e818409fb",
-    "source_path": "Projects/Leon/Хлебозавод · линия 2 · температура и давление/Скриншоты/Хлебозавод-·-линия-2-·-температура-и-давление-20261221-010750.png",
+    "source_path": "Projects/SiaPlc-Leon/Хлебозавод · линия 2 · температура и давление/Скриншоты/Хлебозавод-·-линия-2-·-температура-и-давление-20261221-010750.png",
     "sha256": "1f4e818409fb706087f4680a2c6d5dd097dce8d16b7299f90ff9211607ed8b3d",
     "bytes": 656600,
     "width": 1920,
@@ -1568,23 +1568,23 @@
    ],
    "unresolved_blocks": [],
    "blocks_source": "project/scheme.json blocks[].passport",
-   "source_path": "Projects/Leon/Хлебозавод · линия 2 · температура и давление/scheme.json",
+   "source_path": "Projects/SiaPlc-Leon/Хлебозавод · линия 2 · температура и давление/scheme.json",
    "source_exists": true,
    "source_files": [
-    "Projects/Leon/Хлебозавод · линия 2 · температура и давление/scheme.json",
-    "Projects/Leon/Хлебозавод · линия 2 · температура и давление/settings.json",
-    "Projects/Leon/Хлебозавод · линия 2 · температура и давление/panel.json",
-    "Projects/Leon/Хлебозавод · линия 2 · температура и давление/Скриншоты/Хлебозавод-·-линия-2-·-температура-и-давление-20261221-010750.png"
+    "Projects/SiaPlc-Leon/Хлебозавод · линия 2 · температура и давление/scheme.json",
+    "Projects/SiaPlc-Leon/Хлебозавод · линия 2 · температура и давление/settings.json",
+    "Projects/SiaPlc-Leon/Хлебозавод · линия 2 · температура и давление/panel.json",
+    "Projects/SiaPlc-Leon/Хлебозавод · линия 2 · температура и давление/Скриншоты/Хлебозавод-·-линия-2-·-температура-и-давление-20261221-010750.png"
    ],
    "source_sha256": {
-    "Projects/Leon/Хлебозавод · линия 2 · температура и давление/scheme.json": "8e3884a5881bf73c2ddff6b69a0207dec3e130613f3d34af645804c2c1b76381",
-    "Projects/Leon/Хлебозавод · линия 2 · температура и давление/settings.json": "3e03cf3a560b8769ab3797c99f8ebfde0b1e60facb9c24b652e0d75f950a0810",
-    "Projects/Leon/Хлебозавод · линия 2 · температура и давление/panel.json": "ac452390e09d0d169327c84f172bd8329b1c8423a105e13af43a4c3cc193eb44",
-    "Projects/Leon/Хлебозавод · линия 2 · температура и давление/Скриншоты/Хлебозавод-·-линия-2-·-температура-и-давление-20261221-010750.png": "1f4e818409fb706087f4680a2c6d5dd097dce8d16b7299f90ff9211607ed8b3d"
+    "Projects/SiaPlc-Leon/Хлебозавод · линия 2 · температура и давление/scheme.json": "8e3884a5881bf73c2ddff6b69a0207dec3e130613f3d34af645804c2c1b76381",
+    "Projects/SiaPlc-Leon/Хлебозавод · линия 2 · температура и давление/settings.json": "3e03cf3a560b8769ab3797c99f8ebfde0b1e60facb9c24b652e0d75f950a0810",
+    "Projects/SiaPlc-Leon/Хлебозавод · линия 2 · температура и давление/panel.json": "ac452390e09d0d169327c84f172bd8329b1c8423a105e13af43a4c3cc193eb44",
+    "Projects/SiaPlc-Leon/Хлебозавод · линия 2 · температура и давление/Скриншоты/Хлебозавод-·-линия-2-·-температура-и-давление-20261221-010750.png": "1f4e818409fb706087f4680a2c6d5dd097dce8d16b7299f90ff9211607ed8b3d"
    },
    "source_mtime": "2026-12-21T01:07:50+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.367",
+   "source_version": "0.5.373",
    "has_settings": true,
    "has_panel": true,
    "verification": {
