@@ -20,9 +20,9 @@
     <SelfContained>false</SelfContained>
     <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
     <AvaloniaNameGeneratorIsEnabled>true</AvaloniaNameGeneratorIsEnabled>
-    <Version>0.1.57</Version>
-    <FileVersion>0.1.57</FileVersion>
-    <AssemblyVersion>0.1.57</AssemblyVersion>
+    <Version>0.1.58</Version>
+    <FileVersion>0.1.58</FileVersion>
+    <AssemblyVersion>0.1.58</AssemblyVersion>
   </PropertyGroup>
 
   <ItemGroup>
@@ -49,8 +49,9 @@
     <Compile Include="..\SiaPLC-FBD-Mini\Controls\IChromeInteractive.cs" Link="Linked\IChromeInteractive.cs" />
     <Compile Include="..\SiaPLC-FBD-Mini\Controls\ThemeCard.cs" Link="Linked\ThemeCard.cs" />
     <Compile Include="..\SiaPLC-FBD-Mini\Controls\WindowChrome.cs" Link="Linked\WindowChrome.cs" />
-    <Compile Include="..\SiaPLC-FBD-Mini\Services\UiSettings.cs" Link="Linked\UiSettings.cs" />
-    <Compile Include="..\SiaPLC-FBD-Mini\Views\SettingsWindow.cs" Link="Linked\SettingsWindow.cs" />
+<Compile Include="..\SiaPLC-FBD-Mini\Services\UiSettings.cs" Link="Linked\UiSettings.cs" />
+<Compile Include="..\SiaPLC-FBD-Mini\Services\BuildInfo.cs" Link="Linked\BuildInfo.cs" />
+<Compile Include="..\SiaPLC-FBD-Mini\Views\SettingsWindow.cs" Link="Linked\SettingsWindow.cs" />
     <Compile Include="..\SiaPLC-FBD-Mini\Services\UpdateCheck.cs" Link="Linked\UpdateCheck.cs" />
     <Compile Include="..\SiaPLC-FBD-Mini\Services\WindowPlacement.cs" Link="Linked\WindowPlacement.cs" />
     <Compile Include="..\SiaPLC-FBD-Mini\Controls\WebView2Panel.cs" Link="Linked\WebView2Panel.cs" />

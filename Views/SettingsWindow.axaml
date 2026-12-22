@@ -185,6 +185,7 @@
               <controls:ThemeCard Grid.Row="0" Classes="card" Padding="18,14,18,16">
                 <StackPanel Spacing="10">
                   <TextBlock Classes="cardTitle" Text="Общие параметры"/>
+                  <TextBlock x:Name="SettingsVersionText" Classes="small"/>
                   <StackPanel Spacing="6">
                     <TextBlock Classes="caption" Text="Язык интерфейса"/>
                     <StackPanel Orientation="Horizontal" Spacing="8">
@@ -207,6 +208,15 @@
                     <Button Grid.Column="1" Classes="tool" Content="Проверить обновление"
                             Click="OnUpdateClick" VerticalAlignment="Center"/>
                   </Grid>
+                  <!-- Эти поля общие для связанного кода FBD SettingsWindow.cs.
+                       В Атласе собственный тумблер локального Атласа не нужен. -->
+                  <StackPanel IsVisible="False" Spacing="6">
+                    <ToggleSwitch x:Name="LocalAtlasToggle" OnContent="" OffContent=""/>
+                    <TextBlock x:Name="AtlasModeText" Classes="small"/>
+                    <Slider x:Name="NoticeSlider" Classes="aged" Minimum="1" Maximum="30"
+                            TickFrequency="1" IsSnapToTickEnabled="True"/>
+                    <TextBlock x:Name="NoticeValueText" Classes="small"/>
+                  </StackPanel>
                 </StackPanel>
               </controls:ThemeCard>
 
