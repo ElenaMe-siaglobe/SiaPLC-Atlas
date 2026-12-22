@@ -1,9 +1,9 @@
 {
  "schema": "siaplc/atlas/diagnostics/1",
- "built_at": "2026-12-21T11:43:21+10:00",
+ "built_at": "2026-12-22T22:14:58+10:00",
  "sources": {
   "SiaPLC-FBD-Mini": {
-   "version": "0.5.373",
+   "version": "0.5.414",
    "version_source": "SiaPLC-FBD-Mini.csproj",
    "root": "RELEASE/SiaPLC-FBD-Mini",
    "passports": 197,
@@ -12,10 +12,10 @@
    "templates": 162
   },
   "SiaPLC-HMI-Mini": {
-   "version": "0.1.66",
+   "version": "0.1.78",
    "version_source": "SiaPLC-HMI-Mini.csproj",
    "root": "RELEASE/SiaPLC-HMI-Mini",
-   "widgets": 110
+   "widgets": 112
   }
  },
  "counts": {
@@ -23,9 +23,9 @@
   "visual": 10,
   "blocks_total": 197,
   "help": 9,
-  "widgets": 110,
+  "widgets": 112,
   "libraries": 176,
-  "standards": 1022,
+  "standards": 1032,
   "examples": 176,
   "user-examples": 7
  },
@@ -42,8 +42,8 @@
   "blocks_total": 197,
   "blocks_functional_ready": 187,
   "blocks_visual_ready": 10,
-  "widgets_ready": 110,
-  "widgets_total": 110,
+  "widgets_ready": 112,
+  "widgets_total": 112,
   "missing_blocks": [],
   "missing_widgets": [],
   "missing_images": [],

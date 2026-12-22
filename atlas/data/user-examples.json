@@ -11,14 +11,14 @@
    "en": "Curated works by SiaPLC-FBD-Mini users. Scheme and screenshot come from the user's folder; the verification scope is stated explicitly.",
    "zh": "精选的 SiaPLC-FBD-Mini 用户作品。电路图和截图取自用户文件夹，并明确说明验证范围。"
   },
-  "built_at": "2026-12-21T11:43:21+10:00",
-  "updated_at": "2026-12-21T06:54:01+10:00",
+  "built_at": "2026-12-22T22:14:58+10:00",
+  "updated_at": "2026-12-22T09:44:30+10:00",
   "source_path": "SiaPLC-FBD-Mini/Projects",
   "source_program": "SiaPLC-FBD-Mini",
-  "source_version": "0.5.373",
+  "source_version": "0.5.414",
   "source_exists": true,
   "source_files": 26,
-  "source_fingerprint": "29a94dc44a974b440d1cceeab4da245f91863a00e7f3ab2daa28529eccb69283",
+  "source_fingerprint": "c77a340ba710f6eef581fb66b9e44b555dd1dba6d171708e478e11580fa94d78",
   "freshness": "snapshot",
   "count": 7,
   "authors": [
@@ -382,7 +382,7 @@
    },
    "source_mtime": "2026-12-21T01:07:40+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.373",
+   "source_version": "0.5.414",
    "has_settings": true,
    "has_panel": true,
    "verification": {
@@ -585,9 +585,9 @@
     "Projects/SiaPlc-ElenaMe/Демо MAX7219/panel.json": "fd72df4cd261723a225e67f5bb2fe3ccaed06d0aabcc21da12fe9e8bb38b9d99",
     "Projects/SiaPlc-ElenaMe/Демо MAX7219/Скриншоты/Демо-MAX7219-20261221-010741.png": "155302b1049330e0da4ae936cbc766825e558591770897733120433b145501aa"
    },
-   "source_mtime": "2026-12-21T06:54:01+10:00",
+   "source_mtime": "2026-12-22T09:44:30+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.373",
+   "source_version": "0.5.414",
    "has_settings": true,
    "has_panel": true,
    "verification": {
@@ -645,13 +645,13 @@
     "logic.number_to_string"
    ],
    "publication": "user",
-   "author": "SiaPlc-ElenaMe",
+   "author": "SiaPlc-Сергей Коробейников",
    "project": "CAN Пример — передатчик и приёмник",
    "blocks_count": 6,
    "screenshot": {
     "exists": true,
     "url": "images/user-examples/user-elena-can-example/media/scheme.png?v=424e4e6d33ad",
-    "source_path": "Projects/SiaPlc-ElenaMe/CAN Пример — передатчик и приёмник/Скриншоты/CAN-Пример-—-передатчик-и-приёмник-20261221-010743.png",
+    "source_path": "Projects/SiaPlc-Сергей Коробейников/CAN Пример — передатчик и приёмник/Скриншоты/CAN-Пример-—-передатчик-и-приёмник-20261221-010743.png",
     "sha256": "424e4e6d33ad30dcf5f395a86390217958b2b33945eba3601fdd513dec60d442",
     "bytes": 745575,
     "width": 1920,
@@ -728,21 +728,21 @@
    ],
    "unresolved_blocks": [],
    "blocks_source": "project/scheme.json blocks[].passport",
-   "source_path": "Projects/SiaPlc-ElenaMe/CAN Пример — передатчик и приёмник/scheme.json",
+   "source_path": "Projects/SiaPlc-Сергей Коробейников/CAN Пример — передатчик и приёмник/scheme.json",
    "source_exists": true,
    "source_files": [
-    "Projects/SiaPlc-ElenaMe/CAN Пример — передатчик и приёмник/scheme.json",
-    "Projects/SiaPlc-ElenaMe/CAN Пример — передатчик и приёмник/settings.json",
-    "Projects/SiaPlc-ElenaMe/CAN Пример — передатчик и приёмник/Скриншоты/CAN-Пример-—-передатчик-и-приёмник-20261221-010743.png"
+    "Projects/SiaPlc-Сергей Коробейников/CAN Пример — передатчик и приёмник/scheme.json",
+    "Projects/SiaPlc-Сергей Коробейников/CAN Пример — передатчик и приёмник/settings.json",
+    "Projects/SiaPlc-Сергей Коробейников/CAN Пример — передатчик и приёмник/Скриншоты/CAN-Пример-—-передатчик-и-приёмник-20261221-010743.png"
    ],
    "source_sha256": {
-    "Projects/SiaPlc-ElenaMe/CAN Пример — передатчик и приёмник/scheme.json": "79e5fac22bf819dccdcb82a360a548eb07754b6445e9da87c9f2c3f758762f75",
-    "Projects/SiaPlc-ElenaMe/CAN Пример — передатчик и приёмник/settings.json": "6d23b44a17243c7747ec563f92a91a3f05477b93dbc236347eb17c8929b0577b",
-    "Projects/SiaPlc-ElenaMe/CAN Пример — передатчик и приёмник/Скриншоты/CAN-Пример-—-передатчик-и-приёмник-20261221-010743.png": "424e4e6d33ad30dcf5f395a86390217958b2b33945eba3601fdd513dec60d442"
+    "Projects/SiaPlc-Сергей Коробейников/CAN Пример — передатчик и приёмник/scheme.json": "37c58ab04d9dc35c6a936b565d1fd1bf5b9546d897ca8976d5cd014ff6744522",
+    "Projects/SiaPlc-Сергей Коробейников/CAN Пример — передатчик и приёмник/settings.json": "6d23b44a17243c7747ec563f92a91a3f05477b93dbc236347eb17c8929b0577b",
+    "Projects/SiaPlc-Сергей Коробейников/CAN Пример — передатчик и приёмник/Скриншоты/CAN-Пример-—-передатчик-и-приёмник-20261221-010743.png": "424e4e6d33ad30dcf5f395a86390217958b2b33945eba3601fdd513dec60d442"
    },
-   "source_mtime": "2026-12-21T01:07:43+10:00",
+   "source_mtime": "2026-12-22T01:42:35+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.373",
+   "source_version": "0.5.414",
    "has_settings": true,
    "has_panel": false,
    "verification": {
@@ -935,7 +935,7 @@
    },
    "source_mtime": "2026-12-21T01:07:45+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.373",
+   "source_version": "0.5.414",
    "has_settings": true,
    "has_panel": true,
    "verification": {
@@ -1174,7 +1174,7 @@
    },
    "source_mtime": "2026-12-21T01:07:47+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.373",
+   "source_version": "0.5.414",
    "has_settings": true,
    "has_panel": false,
    "verification": {
@@ -1415,7 +1415,7 @@
    },
    "source_mtime": "2026-12-21T01:07:49+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.373",
+   "source_version": "0.5.414",
    "has_settings": true,
    "has_panel": true,
    "verification": {
@@ -1584,7 +1584,7 @@
    },
    "source_mtime": "2026-12-21T01:07:50+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.373",
+   "source_version": "0.5.414",
    "has_settings": true,
    "has_panel": true,
    "verification": {

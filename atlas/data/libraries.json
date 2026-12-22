@@ -11,15 +11,15 @@
    "en": "Code templates from the live Codegen/Templates and external PlatformIO libraries.",
    "zh": "来自实时 Codegen/Templates 的代码模板和外部 PlatformIO 库。"
   },
-  "built_at": "2026-12-21T11:43:21+10:00",
-  "updated_at": "2026-12-20T16:40:47+10:00",
+  "built_at": "2026-12-22T22:14:58+10:00",
+  "updated_at": "2026-12-22T14:40:04+10:00",
   "source_path": "SiaPLC-FBD-Mini/Codegen/Templates + SiaPLC-FBD-Mini/libs",
   "source_program": "SiaPLC-FBD-Mini",
-  "source_version": "0.5.373",
+  "source_version": "0.5.414",
   "source_exists": true,
   "freshness": "snapshot",
   "source_files": 162,
-  "source_fingerprint": "a4b08f84942a1cffc5d794ad80ae7d8dca5238517d707f820cf422c18097902f",
+  "source_fingerprint": "80e35c7eb82820d01f808d4e4e2f2596439e8d5917f5aeeff09e0702b484fc6b",
   "count": 176,
   "templates": 162,
   "external": 14,
@@ -39,7 +39,7 @@
    "source_exists": true,
    "source_sha256": "e5bff162e210cf1fd177d873506ce2f6c6293b19ce83073f0a104221af76407d",
    "source_mtime": "2026-12-02T12:45:48+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/adc.cpp.tpl",
@@ -52,7 +52,7 @@
    "source_exists": true,
    "source_sha256": "2cfe9e572ebc9f1a6ee9abf2c14b151ecc3bf25aac583d4277d9c1566176bb9e",
    "source_mtime": "2026-12-02T12:45:48+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/add.cpp.tpl",
@@ -65,7 +65,7 @@
    "source_exists": true,
    "source_sha256": "a58f1815f7b86fdea6ca38fb2f34857c29328e82f1422f15056d93333baeb22f",
    "source_mtime": "2026-12-02T12:45:48+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/ads1115.cpp.tpl",
@@ -78,7 +78,7 @@
    "source_exists": true,
    "source_sha256": "8e90fedb2d0ba147857886f838a06da9ea815c295ce946a9a4e0c4564f00eb29",
    "source_mtime": "2026-12-02T12:45:48+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/and.cpp.tpl",
@@ -91,7 +91,7 @@
    "source_exists": true,
    "source_sha256": "bf9edf76d867e4a8bd0afb87bd4774066a67c9d2d179c7ea9b48a507016f4db6",
    "source_mtime": "2026-12-02T12:45:48+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/array_find.cpp.tpl",
@@ -104,7 +104,7 @@
    "source_exists": true,
    "source_sha256": "9db3f282d3775e1412056fabe62072cf61ecc1a9a9ea05b5d8626524c63ae53e",
    "source_mtime": "2026-12-02T12:45:48+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/array_get.cpp.tpl",
@@ -117,7 +117,7 @@
    "source_exists": true,
    "source_sha256": "6f93944167956f59a7d802c0ecc7cf096dc088994de4023a419935c87a57e32d",
    "source_mtime": "2026-12-02T12:45:48+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/array_push.cpp.tpl",
@@ -130,7 +130,7 @@
    "source_exists": true,
    "source_sha256": "c82708f797b650dd20c7a88327c0bbd107979e16d33617aacc83b1318fdc5d65",
    "source_mtime": "2026-12-02T12:45:48+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/array_sum.cpp.tpl",
@@ -143,7 +143,7 @@
    "source_exists": true,
    "source_sha256": "6537ee96398d62538f79d61b1d82929675d1ea7ddf2c39ae86f42a527df00be6",
    "source_mtime": "2026-12-02T12:45:48+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/array_values.cpp.tpl",
@@ -156,7 +156,7 @@
    "source_exists": true,
    "source_sha256": "1a844f27575fc195e3fd90d64fc2dab8f87bd98ad50a36c2f137dbf3a965983c",
    "source_mtime": "2026-12-02T12:45:48+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/bh1750.cpp.tpl",
@@ -169,7 +169,7 @@
    "source_exists": true,
    "source_sha256": "55dc7fd7943449e24352f201b5f6059a593622606bd0bf0914f4c7ab3ad24652",
    "source_mtime": "2026-12-02T12:45:48+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/blink.cpp.tpl",
@@ -182,7 +182,7 @@
    "source_exists": true,
    "source_sha256": "5d191222892f8648d0a620236c0e3b25c8558b6f39b372940b17702138c6c2d5",
    "source_mtime": "2026-12-02T12:45:48+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/bme280.cpp.tpl",
@@ -195,7 +195,7 @@
    "source_exists": true,
    "source_sha256": "4100fa5385a6b2d9292fdc402c2b10bfbe13806c15e04a709a5a8fe0f33af5ea",
    "source_mtime": "2026-12-02T12:45:48+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/bounce.cpp.tpl",
@@ -208,7 +208,7 @@
    "source_exists": true,
    "source_sha256": "6a758977b00d4660b4b336d15c84c4f916626ea880b9fe19bb61b7dd4a0c561e",
    "source_mtime": "2026-12-02T12:45:48+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/button.cpp.tpl",
@@ -222,7 +222,7 @@
    "source_exists": true,
    "source_sha256": "5f1c8f4796d6fb431a23b3ac271b6346a4a789a55b36f33c2bc0eeaac7a923f2",
    "source_mtime": "2026-12-02T12:45:48+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/buzzer.cpp.tpl",
@@ -235,7 +235,7 @@
    "source_exists": true,
    "source_sha256": "b4814e916622bc74e6b58f5f04147401dd9276868c4754b8ef16a0d806786c6a",
    "source_mtime": "2026-12-02T12:45:48+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/calibration.cpp.tpl",
@@ -243,12 +243,12 @@
    "used_by": [
     "logic.calibration"
    ],
-   "bytes": 493,
+   "bytes": 679,
    "source_path": "Codegen/Templates/blocks/calibration.cpp.tpl",
    "source_exists": true,
-   "source_sha256": "8f970bdc217063720d496e7e6a6f2357a9a32d135d99a1bbe3ae2f29aa08189a",
-   "source_mtime": "2026-12-02T12:45:48+10:00",
-   "source_version": "0.5.373"
+   "source_sha256": "7852e28215fea8eff5f76ec6ec894420b583478e714598843f68f687b44bbcc4",
+   "source_mtime": "2026-12-22T10:12:04+10:00",
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/call_matrix.cpp.tpl",
@@ -261,7 +261,7 @@
    "source_exists": true,
    "source_sha256": "891eb8bc702e3cd90399fb838eeecca37b31dda44d754f9e61fd318f48bcbdd0",
    "source_mtime": "2026-12-10T01:08:08+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/can_bool_to_byte.cpp.tpl",
@@ -274,7 +274,7 @@
    "source_exists": true,
    "source_sha256": "cf39fb46f50fb45066b8a8ea08b2a2fdcb170eb85ad6af7113116ca475d18242",
    "source_mtime": "2026-12-20T01:13:41+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/can_byte_to_bool.cpp.tpl",
@@ -287,7 +287,7 @@
    "source_exists": true,
    "source_sha256": "4b4c7b2c03e341d81669fdbad3483b215a56d6fb1885a891740bc183d1761e86",
    "source_mtime": "2026-12-20T01:13:42+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/can_bytes_to_float.cpp.tpl",
@@ -300,7 +300,7 @@
    "source_exists": true,
    "source_sha256": "8965d495c6fe65ccd418613c7c42e82be9ac5999a9b506487dc05bb9f0bba5b7",
    "source_mtime": "2026-12-20T01:13:41+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/can_bytes_to_string.cpp.tpl",
@@ -313,7 +313,7 @@
    "source_exists": true,
    "source_sha256": "c38bc2ed8ff50c32900cb001fdb8e39d13ef0d32698c343d448340bfe304c185",
    "source_mtime": "2026-12-20T01:13:49+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/can_data_rx.cpp.tpl",
@@ -326,7 +326,7 @@
    "source_exists": true,
    "source_sha256": "b6bd349ca24409aa73588350025afb9d6ee5fa45e8b22d3d99ac6e31bdf13bff",
    "source_mtime": "2026-12-20T01:13:36+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/can_data_tx.cpp.tpl",
@@ -339,7 +339,7 @@
    "source_exists": true,
    "source_sha256": "de6979e7224a69a31c0e189f90ebd043a2248a12988b83f75eab5ba5072d4056",
    "source_mtime": "2026-12-20T01:20:45+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/can_float_to_bytes.cpp.tpl",
@@ -352,7 +352,7 @@
    "source_exists": true,
    "source_sha256": "00a06a093022f6b7e417758fa1023504e5c40a54c10679748ef26c70fba625c3",
    "source_mtime": "2026-12-20T01:13:41+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/can_rx.cpp.tpl",
@@ -365,7 +365,7 @@
    "source_exists": true,
    "source_sha256": "947c0a0f5d1f324895e108eeade1c5ec0f013f9797db3323ef81dae48b5ac27d",
    "source_mtime": "2026-12-20T01:13:23+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/can_string_to_bytes.cpp.tpl",
@@ -378,7 +378,7 @@
    "source_exists": true,
    "source_sha256": "01a44eebab9a511c8cf27c07fec63f62da2128fd3c7b5b096595fca9c24d8e37",
    "source_mtime": "2026-12-20T01:13:49+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/can_text_collector.cpp.tpl",
@@ -391,7 +391,7 @@
    "source_exists": true,
    "source_sha256": "8a54c7a7582cf0f1bc54ea6b20c03e907ff58a31c07afbfcb8efa770898a79f6",
    "source_mtime": "2026-12-20T01:13:49+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/can_text_part.cpp.tpl",
@@ -404,7 +404,7 @@
    "source_exists": true,
    "source_sha256": "01371d7c329c95f0ab83c47d7f39bdb44fb26b85050c0eeaffa23a4235618120",
    "source_mtime": "2026-12-20T01:13:49+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/can_twai.cpp.tpl",
@@ -417,7 +417,7 @@
    "source_exists": true,
    "source_sha256": "1ee3b3ef8a0b3264e555a8cd74e6d656105bd432687206747361db2a042dbd8c",
    "source_mtime": "2026-12-20T01:13:11+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/can_tx.cpp.tpl",
@@ -430,7 +430,7 @@
    "source_exists": true,
    "source_sha256": "732b0de7f345449144941fcd741537badf23f530d05aad90e2a48e610b0f7287",
    "source_mtime": "2026-12-20T01:20:45+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/change_bool.cpp.tpl",
@@ -443,7 +443,7 @@
    "source_exists": true,
    "source_sha256": "69b03110c6db9137084cbd00b641026a9913883399db5d36dd351e7d7ef72f73",
    "source_mtime": "2026-12-02T12:45:48+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/change_number.cpp.tpl",
@@ -456,7 +456,7 @@
    "source_exists": true,
    "source_sha256": "692e19375e4fc609bce0a21a959f46719dc92d54d6fdf768ba3cfa46a9e2eb9b",
    "source_mtime": "2026-12-02T12:45:48+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/clock_display.cpp.tpl",
@@ -469,7 +469,7 @@
    "source_exists": true,
    "source_sha256": "d2b0cb4d5e880a53d2d9a083b50d98c6c77dac4b5ebb02c69f3cab4e2554c2a5",
    "source_mtime": "2026-12-02T12:45:48+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/clock_face.cpp.tpl",
@@ -482,7 +482,7 @@
    "source_exists": true,
    "source_sha256": "7b690263d2115004805a07751633167817a274bf6678886961070379cce03cb4",
    "source_mtime": "2026-12-16T18:57:33+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/constant.cpp.tpl",
@@ -495,7 +495,7 @@
    "source_exists": true,
    "source_sha256": "b309c40d9db39cb741c6474129d61ea940c1d4cb6773718ea21d60415140c4d6",
    "source_mtime": "2026-12-09T16:35:45+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/cos.cpp.tpl",
@@ -508,7 +508,7 @@
    "source_exists": true,
    "source_sha256": "cb6f0a6515ef31cbcc7177b00f1f13455b59920c3bf10d3b2b48b6e5e696bdce",
    "source_mtime": "2026-12-02T12:45:48+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/ctd.cpp.tpl",
@@ -521,7 +521,7 @@
    "source_exists": true,
    "source_sha256": "d17af998adf3854bebc3412d5526387c49d18d46138fefa2742d8447828a1869",
    "source_mtime": "2026-12-02T12:45:48+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/ctu.cpp.tpl",
@@ -534,7 +534,7 @@
    "source_exists": true,
    "source_sha256": "8b15f23b1c9f8caaee55ad8994d334ca7bcf3ad1c58e944b30e804347a940c64",
    "source_mtime": "2026-12-02T12:45:48+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/ctud.cpp.tpl",
@@ -547,7 +547,7 @@
    "source_exists": true,
    "source_sha256": "cc9f9a79116b4f2281f8431053d783f379ac83c55ff91ec4b0b853eb31366951",
    "source_mtime": "2026-12-02T12:45:48+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/dc_motor.cpp.tpl",
@@ -560,7 +560,7 @@
    "source_exists": true,
    "source_sha256": "bfa66ecc32140103d7e39ea9d071f7125a8bcec9147d0fb0d8db21887acb4c06",
    "source_mtime": "2026-12-02T12:45:48+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/delay_bool.cpp.tpl",
@@ -573,7 +573,7 @@
    "source_exists": true,
    "source_sha256": "bb00cbc19a51ca536084b4765d107dcd09fbd12ae7c964d16ff592a7610024de",
    "source_mtime": "2026-12-04T11:17:22+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/delay_float.cpp.tpl",
@@ -586,7 +586,7 @@
    "source_exists": true,
    "source_sha256": "87a4faacc0e2a0d7875330e4d9ce9bdef083dddb7aa4ab94d6ee5bd1050942c3",
    "source_mtime": "2026-12-04T11:17:36+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/demux.cpp.tpl",
@@ -599,7 +599,7 @@
    "source_exists": true,
    "source_sha256": "598eb1da058840c6efb1d3bea61dd9601382c228373ba143ca9142e1479c1cf1",
    "source_mtime": "2026-12-02T12:45:48+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/dht22.cpp.tpl",
@@ -612,7 +612,7 @@
    "source_exists": true,
    "source_sha256": "c87bdcd011f8975bf5dd09fc2248324dc95582d5c7656708f2cd1d3280d6ad9a",
    "source_mtime": "2026-12-02T12:45:48+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/digital_input.cpp.tpl",
@@ -625,7 +625,7 @@
    "source_exists": true,
    "source_sha256": "dfe84577df87cf4945472f7fb91a5fb4358ded43b38051707fdb766af658c246",
    "source_mtime": "2026-12-02T12:45:48+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/digital_output.cpp.tpl",
@@ -640,7 +640,7 @@
    "source_exists": true,
    "source_sha256": "ca3329b2033daf38f7a5894cd39bd000950ae13151b8959b8f3f4e08ef158d33",
    "source_mtime": "2026-12-02T12:45:48+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/div.cpp.tpl",
@@ -653,7 +653,7 @@
    "source_exists": true,
    "source_sha256": "754850a3eb55c17d975e7a74d8566d5f275c40fb494f410aefb6167f37d2fcd1",
    "source_mtime": "2026-12-02T12:45:48+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/ds18b20.cpp.tpl",
@@ -666,7 +666,7 @@
    "source_exists": true,
    "source_sha256": "9de3aa1899e8c0dc2e5a6ada78e5d89d5edea80ff65416243821cba21d73e0b6",
    "source_mtime": "2026-12-02T12:45:49+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/eeprom.cpp.tpl",
@@ -679,7 +679,7 @@
    "source_exists": true,
    "source_sha256": "c4055ebdbb733f7f98d8518198ebf09df21131841df9cf83ee130970a3cd2f43",
    "source_mtime": "2026-12-02T12:45:49+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/encoder.cpp.tpl",
@@ -692,7 +692,7 @@
    "source_exists": true,
    "source_sha256": "c2ac1fa2bf101ed00ab677ccd1ede7d0e6fb1880ee5414ffdbe07d6cca35bd8e",
    "source_mtime": "2026-12-02T12:45:49+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/eq.cpp.tpl",
@@ -705,7 +705,7 @@
    "source_exists": true,
    "source_sha256": "8fee9a17a18f4f932cc0a7323aae42e3b8dfefd7434f849e17caa2fbcd47febf",
    "source_mtime": "2026-12-02T12:45:49+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/event_log.cpp.tpl",
@@ -718,7 +718,7 @@
    "source_exists": true,
    "source_sha256": "0491ddbcdc7a6570c6d76b02639322b29f253fc5e251105527b4894982a51f8d",
    "source_mtime": "2026-12-09T22:43:56+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/f_trig.cpp.tpl",
@@ -731,7 +731,7 @@
    "source_exists": true,
    "source_sha256": "66375d8261201ffac18b56038248ba9ece54bb6924a7a2015b089f0d0ca80df9",
    "source_mtime": "2026-12-02T12:45:49+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/filter.cpp.tpl",
@@ -739,12 +739,12 @@
    "used_by": [
     "logic.filter"
    ],
-   "bytes": 534,
+   "bytes": 866,
    "source_path": "Codegen/Templates/blocks/filter.cpp.tpl",
    "source_exists": true,
-   "source_sha256": "6d3b998db3bcaa27343d1c94b205e2ef69da81254d430c51d14b08d74c229ba9",
-   "source_mtime": "2026-12-02T12:45:49+10:00",
-   "source_version": "0.5.373"
+   "source_sha256": "c4ea272d4f9c2d753beab4787e68a0ed23b0f31c06bad23338c5a7a57cc73848",
+   "source_mtime": "2026-12-22T10:12:04+10:00",
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/ge.cpp.tpl",
@@ -757,7 +757,7 @@
    "source_exists": true,
    "source_sha256": "71d5e49c751045666eb266fdd727252d959fbd98de630968cc186ee3a0b5f67f",
    "source_mtime": "2026-12-02T12:45:49+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/gt.cpp.tpl",
@@ -770,7 +770,7 @@
    "source_exists": true,
    "source_sha256": "f1d039bb9edd75fec48ae4ab96efdae8d9c8c9f96535169a8ab2f2658fea3aae",
    "source_mtime": "2026-12-02T12:45:49+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/hc595.cpp.tpl",
@@ -783,7 +783,7 @@
    "source_exists": true,
    "source_sha256": "3b0b107bc6d8379f18924e19340ca49d11fca8814d942862883d625f212da0be",
    "source_mtime": "2026-12-02T12:45:49+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/hcsr04.cpp.tpl",
@@ -796,7 +796,7 @@
    "source_exists": true,
    "source_sha256": "3403eb1341ee836c0ed27a0c323eea09ae178dd69ab6160757c6ea1584977224",
    "source_mtime": "2026-12-02T12:45:49+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/heater.cpp.tpl",
@@ -809,7 +809,7 @@
    "source_exists": true,
    "source_sha256": "b33be43c37322f194dd7fdc6d517504baebed9e44d437c743748b567268bedfa",
    "source_mtime": "2026-12-02T12:45:49+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/hysteresis.cpp.tpl",
@@ -817,12 +817,12 @@
    "used_by": [
     "logic.hysteresis"
    ],
-   "bytes": 1390,
+   "bytes": 1840,
    "source_path": "Codegen/Templates/blocks/hysteresis.cpp.tpl",
    "source_exists": true,
-   "source_sha256": "55d1d2c92aafd740fc254250fe58cfb1776d6869c180661a9c024c66b094459d",
-   "source_mtime": "2026-12-02T12:45:49+10:00",
-   "source_version": "0.5.373"
+   "source_sha256": "4fe363c8499604d2aed772a4ccb1e1e4aca1efa12f5f0e7f630757c2a814cddc",
+   "source_mtime": "2026-12-22T10:12:04+10:00",
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/in_range.cpp.tpl",
@@ -835,7 +835,7 @@
    "source_exists": true,
    "source_sha256": "55f25f8dc1d9803695d05e458666166193d104d763c503d571420b23f01f2a9c",
    "source_mtime": "2026-12-02T12:45:49+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/keybase.cpp.tpl",
@@ -848,7 +848,7 @@
    "source_exists": true,
    "source_sha256": "ab4862c78e3471841be31be1210d3945cc7dba88e9364df695a1321b09cf00bc",
    "source_mtime": "2026-12-09T20:02:43+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/keypad.cpp.tpl",
@@ -861,7 +861,7 @@
    "source_exists": true,
    "source_sha256": "77aabdb25362d8e6f85c8c7b82a2e6aa50d8c0def5313934787b6684d4f9113f",
    "source_mtime": "2026-12-02T12:45:49+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/lcd1602.cpp.tpl",
@@ -874,7 +874,7 @@
    "source_exists": true,
    "source_sha256": "b3cc987209aa90f5ee604044b051229968cd4d38fd90bf8e2e46c89e978898b0",
    "source_mtime": "2026-12-02T12:45:49+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/lcd_format.cpp.tpl",
@@ -887,7 +887,7 @@
    "source_exists": true,
    "source_sha256": "316b93b1baa94ded97770a2c587f5ec12fd3eb1146dcd2f5c16677d987a43284",
    "source_mtime": "2026-12-02T12:45:49+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/le.cpp.tpl",
@@ -900,7 +900,7 @@
    "source_exists": true,
    "source_sha256": "b8fc1896991971f17c64aea038fdad4266edb4cf4a9b977aa7e67f1cc9b27424",
    "source_mtime": "2026-12-02T12:45:49+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/limit.cpp.tpl",
@@ -913,7 +913,7 @@
    "source_exists": true,
    "source_sha256": "81dbc4364ead0fcc5b97e86189a9beda53db721aff9716bb2271cc663e7a897e",
    "source_mtime": "2026-12-02T12:45:49+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/line_sense.cpp.tpl",
@@ -926,7 +926,7 @@
    "source_exists": true,
    "source_sha256": "98b41dbeecb3241677178e19fcd7733bcae04ef5aec2f02465d6f78906d43fb9",
    "source_mtime": "2026-12-10T00:59:29+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/line_sim.cpp.tpl",
@@ -939,7 +939,7 @@
    "source_exists": true,
    "source_sha256": "130dbfcd45791cddb24d9bed3bb165fd838af21fb2ce5a9b945b84631e9c75c7",
    "source_mtime": "2026-12-09T22:43:07+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/line_switch.cpp.tpl",
@@ -952,7 +952,7 @@
    "source_exists": true,
    "source_sha256": "d8e1ba566b57ba4c0fd2d61e9b47a43f4b0449c015964dc8a38fcd16718766c0",
    "source_mtime": "2026-12-09T22:42:59+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/load_device.cpp.tpl",
@@ -967,7 +967,7 @@
    "source_exists": true,
    "source_sha256": "be80173e4b2fa09065f64153e9c2e03d625d75c0f7c6bdae998c360be82e498c",
    "source_mtime": "2026-12-02T12:45:49+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/lt.cpp.tpl",
@@ -980,7 +980,7 @@
    "source_exists": true,
    "source_sha256": "33abd568b799c92a5be727435a09ea57b3ff50b7873f912af36e52b7d2e842ff",
    "source_mtime": "2026-12-02T12:45:49+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/max.cpp.tpl",
@@ -993,7 +993,7 @@
    "source_exists": true,
    "source_sha256": "24f01a15919bead9f5c9a55e317afb1b34a0cf8324694fd5cc2576a5fbd828e5",
    "source_mtime": "2026-12-02T12:45:49+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/max7219.cpp.tpl",
@@ -1006,7 +1006,7 @@
    "source_exists": true,
    "source_sha256": "c391b722d89632f8f6cb6ab3e2afc9354a45d08cdc266ada3204a5e23da2aaa9",
    "source_mtime": "2026-12-02T12:45:49+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/max7219_matrix.cpp.tpl",
@@ -1019,7 +1019,7 @@
    "source_exists": true,
    "source_sha256": "ca69327e7d269fae5a2d4ccf2f2fbb988da6993331a3c97636ce2942f883aece",
    "source_mtime": "2026-12-19T12:33:42+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/max7219_matrix_probe.cpp.tpl",
@@ -1032,7 +1032,7 @@
    "source_exists": true,
    "source_sha256": "aff0e41618df02b3b12f2318c5a81dbfeb09c51f9a88ca0c5d8eb4e31444af87",
    "source_mtime": "2026-12-19T12:33:42+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/mcp23017.cpp.tpl",
@@ -1045,7 +1045,7 @@
    "source_exists": true,
    "source_sha256": "a7305c8d8a09341cba1474b526dfbc7a6fe67a3384af037bceb69049c0c00c61",
    "source_mtime": "2026-12-02T12:45:49+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/mcp4725.cpp.tpl",
@@ -1058,7 +1058,7 @@
    "source_exists": true,
    "source_sha256": "fb89c3b5c9caebb40de41bc736c4bc49ab9d9ce1c6f456c085b30338d38188b3",
    "source_mtime": "2026-12-02T12:45:49+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/menu.cpp.tpl",
@@ -1071,7 +1071,7 @@
    "source_exists": true,
    "source_sha256": "3d204815b47d85f5e8d563ca05029a9a064fdf85c0ab3e8932b289c56c93cb79",
    "source_mtime": "2026-12-08T02:00:31+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/min.cpp.tpl",
@@ -1084,7 +1084,7 @@
    "source_exists": true,
    "source_sha256": "08c73a801da564373d219c6928e7647b56d23d9f514ac3acf27634a4b73cd8e3",
    "source_mtime": "2026-12-02T12:45:49+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/mini_web.cpp.tpl",
@@ -1092,12 +1092,12 @@
    "used_by": [
     "web.dashboard"
    ],
-   "bytes": 25564,
+   "bytes": 25940,
    "source_path": "Codegen/Templates/blocks/mini_web.cpp.tpl",
    "source_exists": true,
-   "source_sha256": "de38ca622382e9e0a67139f46df07c98515624e3e3725da553e2f95aa1156e3c",
-   "source_mtime": "2026-12-09T19:04:56+10:00",
-   "source_version": "0.5.373"
+   "source_sha256": "a1ac30870cb8c8f73e71fc4aced8f93b6de1b6683de00e640acafe42877eb9a8",
+   "source_mtime": "2026-12-22T14:40:04+10:00",
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/mod.cpp.tpl",
@@ -1110,7 +1110,7 @@
    "source_exists": true,
    "source_sha256": "52f654350ac256370884a2877e6cfdd660a1ba02ea6c5f1721522c03b39b8071",
    "source_mtime": "2026-12-02T12:45:49+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/modbus_master.cpp.tpl",
@@ -1123,7 +1123,7 @@
    "source_exists": true,
    "source_sha256": "107218c06f4b8a0678cb3b24f83446f23c6933e6fc5f016389e71feb826192c7",
    "source_mtime": "2026-12-02T12:45:49+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/modbus_slave.cpp.tpl",
@@ -1136,7 +1136,7 @@
    "source_exists": true,
    "source_sha256": "da02456714cd39f129f715b418d53237e43c0bbb8c09ec600c86486c062bcc2d",
    "source_mtime": "2026-12-02T12:45:49+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/mul.cpp.tpl",
@@ -1149,7 +1149,7 @@
    "source_exists": true,
    "source_sha256": "1738f4e29ddbc514244cb217ad3430e1ec1de83f27829a0fba845619d28e6c24",
    "source_mtime": "2026-12-02T12:45:49+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/mux.cpp.tpl",
@@ -1162,7 +1162,7 @@
    "source_exists": true,
    "source_sha256": "3a64ecb311c56d2f1cf20afae160dc77e07087a283be919e3b0abcf89427898c",
    "source_mtime": "2026-12-02T12:45:49+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/mux_bool.cpp.tpl",
@@ -1175,7 +1175,7 @@
    "source_exists": true,
    "source_sha256": "b11d198473016e000ef75319cd00f1beb86e4f8489d09c1f1f68e49ff72d8afe",
    "source_mtime": "2026-12-02T12:45:49+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/mux_float.cpp.tpl",
@@ -1188,7 +1188,7 @@
    "source_exists": true,
    "source_sha256": "f633a36cf376bcf9382f57d246a72bd2ba418e54d2bd919ea623e5e12747e16e",
    "source_mtime": "2026-12-02T12:45:49+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/ne.cpp.tpl",
@@ -1201,7 +1201,7 @@
    "source_exists": true,
    "source_sha256": "ab1970ee3742d18d0f5ffd2d03e74f4fef3877263251fe8a66c596cc199719f9",
    "source_mtime": "2026-12-02T12:45:49+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/not.cpp.tpl",
@@ -1214,7 +1214,7 @@
    "source_exists": true,
    "source_sha256": "d642a2726007e17f7f57180acbb6ac9242e3d899b80228c7c6433fb627e18257",
    "source_mtime": "2026-12-02T12:45:49+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/ntc.cpp.tpl",
@@ -1222,12 +1222,12 @@
    "used_by": [
     "sensor.ntc"
    ],
-   "bytes": 1658,
+   "bytes": 3194,
    "source_path": "Codegen/Templates/blocks/ntc.cpp.tpl",
    "source_exists": true,
-   "source_sha256": "ff9c1334a713855de0a8a5b7e2bfa4a1a631e083b1ec9c192a6d5786aa15d885",
-   "source_mtime": "2026-12-02T12:45:49+10:00",
-   "source_version": "0.5.373"
+   "source_sha256": "3f4430bafa5cd0d8191985737a98f81ec58a30498d4b948a63d3c43ebfdb858d",
+   "source_mtime": "2026-12-21T18:26:31+10:00",
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/ntp_clock.cpp.tpl",
@@ -1240,7 +1240,7 @@
    "source_exists": true,
    "source_sha256": "3524b4f01146057b0dfbd1bf92f533efc174c948e66a8516cb39fad497aa5b10",
    "source_mtime": "2026-12-18T11:20:52+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/ntp_schedule.cpp.tpl",
@@ -1253,7 +1253,7 @@
    "source_exists": true,
    "source_sha256": "6d52ec23ca684129e69ece6f99aee0c6a675426a09691a41f869f26d81728ced",
    "source_mtime": "2026-12-20T08:44:41+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/number_to_string.cpp.tpl",
@@ -1266,7 +1266,7 @@
    "source_exists": true,
    "source_sha256": "a4a2d8acbf911ffb66d0ea5e3ad48ccf46f42c65d7cec7c403488c5f920f8e2e",
    "source_mtime": "2026-12-02T12:45:49+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/nvs_value.cpp.tpl",
@@ -1279,7 +1279,7 @@
    "source_exists": true,
    "source_sha256": "47dcc67bd228cb4b5739f0c83e331f4c44168a80d4f9c09f67a87c34101608b8",
    "source_mtime": "2026-12-02T12:45:49+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/oled_ssd1306.cpp.tpl",
@@ -1292,7 +1292,7 @@
    "source_exists": true,
    "source_sha256": "94cc645f17f6bbf20ac707fb4d5aaaf76704b7a043d6591ab2e2cbcd1e4e38e8",
    "source_mtime": "2026-12-02T12:45:49+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/or.cpp.tpl",
@@ -1305,7 +1305,7 @@
    "source_exists": true,
    "source_sha256": "637e947ee14c895a8fbb6bcc97655588af780ffe522101f48cc88d06c7bcdef3",
    "source_mtime": "2026-12-02T12:45:49+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/pca9685.cpp.tpl",
@@ -1318,7 +1318,7 @@
    "source_exists": true,
    "source_sha256": "5e5cf213c60e2f06d61637a6daa42155940d73ff36c51da1462330a71edc3ce5",
    "source_mtime": "2026-12-02T12:45:49+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/pid.cpp.tpl",
@@ -1331,7 +1331,7 @@
    "source_exists": true,
    "source_sha256": "824378f1e409b7b068eaaf0ca36c4adb6835acc30a2848c663a70ae29b2dc112",
    "source_mtime": "2026-12-02T12:45:49+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/piezo.cpp.tpl",
@@ -1344,7 +1344,7 @@
    "source_exists": true,
    "source_sha256": "2b6f452f192586ebb387dfbf2aa21799e6d8203242c61059346f1ba45c52281c",
    "source_mtime": "2026-12-02T12:45:49+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/plc_16mr_hmi.cpp.tpl",
@@ -1357,7 +1357,7 @@
    "source_exists": true,
    "source_sha256": "799134637f9ae11da35f4d507b67337ab68424b99245b2394edd49b3eeffeec9",
    "source_mtime": "2026-12-02T12:45:49+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/program.cpp.tpl",
@@ -1365,12 +1365,12 @@
    "used_by": [
     "logic.program"
    ],
-   "bytes": 6537,
+   "bytes": 29114,
    "source_path": "Codegen/Templates/blocks/program.cpp.tpl",
    "source_exists": true,
-   "source_sha256": "3e9ec9b44c3a495561bd50d8c437f53666d2c1f1d19c0584a3f3a36fb1f0a337",
-   "source_mtime": "2026-12-02T12:45:49+10:00",
-   "source_version": "0.5.373"
+   "source_sha256": "e4a561941956cf1487055d796a7e773a3646afb6a2434bbc61cf13863d6efe71",
+   "source_mtime": "2026-12-22T12:42:15+10:00",
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/pulse.cpp.tpl",
@@ -1378,12 +1378,12 @@
    "used_by": [
     "logic.pulse"
    ],
-   "bytes": 832,
+   "bytes": 1128,
    "source_path": "Codegen/Templates/blocks/pulse.cpp.tpl",
    "source_exists": true,
-   "source_sha256": "1f8f55d5fbfdeb305d926e865e3c6cfdf14cc6a2241cc5ed1116cefcad4a2c3d",
-   "source_mtime": "2026-12-02T12:45:49+10:00",
-   "source_version": "0.5.373"
+   "source_sha256": "d818e9f51ccfd7a6f70a1629d1e3e038cd16475061d90275ad67ca9aaa74852e",
+   "source_mtime": "2026-12-22T10:12:04+10:00",
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/purge.cpp.tpl",
@@ -1391,12 +1391,12 @@
    "used_by": [
     "logic.purge"
    ],
-   "bytes": 1259,
+   "bytes": 1471,
    "source_path": "Codegen/Templates/blocks/purge.cpp.tpl",
    "source_exists": true,
-   "source_sha256": "68ce751a2847aefd3928acb23326d9443450b8bffc4a96a2dbd34a2fd77a33b3",
-   "source_mtime": "2026-12-02T12:45:49+10:00",
-   "source_version": "0.5.373"
+   "source_sha256": "522f9d1fc00109770a3eda8d2b7af4457d8cfc57f5ffad8026d6b9fe988913e6",
+   "source_mtime": "2026-12-22T10:12:04+10:00",
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/pwm.cpp.tpl",
@@ -1409,7 +1409,7 @@
    "source_exists": true,
    "source_sha256": "1558d1b3f460abf852ef1aabe9ee8ce35cb0926676109072f449c956a42f8cb7",
    "source_mtime": "2026-12-02T12:45:49+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/r_trig.cpp.tpl",
@@ -1422,7 +1422,7 @@
    "source_exists": true,
    "source_sha256": "68919dc4f962001249a4b77821456069362b30e475185f03fe79fcfe6f79f861",
    "source_mtime": "2026-12-02T12:45:49+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/random.cpp.tpl",
@@ -1435,7 +1435,7 @@
    "source_exists": true,
    "source_sha256": "810df873d267bb6362c55fae007a449a786dc06f2c3cb8179f287648db9135f2",
    "source_mtime": "2026-12-02T12:45:49+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/record_make.cpp.tpl",
@@ -1448,7 +1448,7 @@
    "source_exists": true,
    "source_sha256": "d46e7b977c1ac132d9618353b750092ecde9cac9caa40b3dfdf3587208804141",
    "source_mtime": "2026-12-02T12:45:49+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/record_split.cpp.tpl",
@@ -1461,7 +1461,7 @@
    "source_exists": true,
    "source_sha256": "60a6a9a9e0c92a35fc5430c6bf1e76a5e42b76e116445480faa51dcc793e417e",
    "source_mtime": "2026-12-02T12:45:49+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/relay.cpp.tpl",
@@ -1474,7 +1474,7 @@
    "source_exists": true,
    "source_sha256": "027eed9eace2238328f8e849a7540b07574c7a68048e08e5a263ef9e0a704ca4",
    "source_mtime": "2026-12-02T12:45:49+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/rfid_rc522.cpp.tpl",
@@ -1487,7 +1487,7 @@
    "source_exists": true,
    "source_sha256": "a94b45830ff0974f851c2169fb551181b020f20fa1169473eac66fda0228d662",
    "source_mtime": "2026-12-02T12:45:49+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/rgb_led.cpp.tpl",
@@ -1500,7 +1500,7 @@
    "source_exists": true,
    "source_sha256": "6f2c19aa32d8b30e19f345c939232e7d330717caaf10faa308a66e0c7326e90b",
    "source_mtime": "2026-12-02T12:45:50+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/ring_buffer.cpp.tpl",
@@ -1513,7 +1513,7 @@
    "source_exists": true,
    "source_sha256": "e5e75ca2d9d293b56c2fad0ca1417a6958c23c82579cdd930c45cb0bcfa58a6d",
    "source_mtime": "2026-12-02T12:45:50+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/rs.cpp.tpl",
@@ -1526,7 +1526,7 @@
    "source_exists": true,
    "source_sha256": "f293bdf9b19003e13047bfa6f01f46878d23783fa0dc2a2ec53e3d3f20897305",
    "source_mtime": "2026-12-02T12:45:50+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/rtc_ds3231.cpp.tpl",
@@ -1539,7 +1539,7 @@
    "source_exists": true,
    "source_sha256": "9e857e6b4f27abe9ca327cb811a37c132581d731dcd2a7113cb0c54c7bde3c62",
    "source_mtime": "2026-12-02T12:45:50+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/safety.cpp.tpl",
@@ -1547,12 +1547,12 @@
    "used_by": [
     "logic.safety"
    ],
-   "bytes": 743,
+   "bytes": 945,
    "source_path": "Codegen/Templates/blocks/safety.cpp.tpl",
    "source_exists": true,
-   "source_sha256": "305e6313452ab427ca01701a53375296917747fff3487b4ec9f1e70f6c6227e5",
-   "source_mtime": "2026-12-02T12:45:50+10:00",
-   "source_version": "0.5.373"
+   "source_sha256": "7c7de3265b274c6e317f2aa264f9f878b7f4a408534357d3cb5ecf364a159195",
+   "source_mtime": "2026-12-22T10:12:04+10:00",
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/scale.cpp.tpl",
@@ -1565,7 +1565,7 @@
    "source_exists": true,
    "source_sha256": "74b788f7cff8a890666d63f65eefce0509858a6db2b3229a60c89de6d1e996b1",
    "source_mtime": "2026-12-02T12:45:50+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/sd_logger.cpp.tpl",
@@ -1578,7 +1578,7 @@
    "source_exists": true,
    "source_sha256": "ee4b343de9e5309551b99aabe317e5dc529752afcb9df4636ca30a02a8232718",
    "source_mtime": "2026-12-02T12:45:50+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/seg_595.cpp.tpl",
@@ -1591,7 +1591,7 @@
    "source_exists": true,
    "source_sha256": "89255182964db805ea2859f59b71d6f71bbd2e1cbd41c981c792abe7bdac5fe0",
    "source_mtime": "2026-12-02T12:45:50+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/seg_gpio.cpp.tpl",
@@ -1604,7 +1604,7 @@
    "source_exists": true,
    "source_sha256": "82dddf1310f350fa85b1a3f9513ffcc392324f55d00540033a2d02f251df050a",
    "source_mtime": "2026-12-02T12:45:50+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/select.cpp.tpl",
@@ -1617,7 +1617,7 @@
    "source_exists": true,
    "source_sha256": "cb47f2eab3902ec4df6e003d31add5bc9694b9395e1aa3b4618fc579b36c7dc2",
    "source_mtime": "2026-12-02T12:45:50+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/servo.cpp.tpl",
@@ -1630,7 +1630,7 @@
    "source_exists": true,
    "source_sha256": "dbd942f88925967c0d46e61193946464055fef012f277f895559b9f1c8d2c8c2",
    "source_mtime": "2026-12-02T12:45:50+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/seven_seg.cpp.tpl",
@@ -1643,7 +1643,7 @@
    "source_exists": true,
    "source_sha256": "d17846642856447fd72d62a706956c249f9351da4431772dca2f90ca2402a275",
    "source_mtime": "2026-12-02T12:45:50+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/sin.cpp.tpl",
@@ -1656,7 +1656,7 @@
    "source_exists": true,
    "source_sha256": "9b9ed6b226bdc3e1b0cf409ac87a84860ce10313df0999521504146a7ab2900e",
    "source_mtime": "2026-12-02T12:45:50+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/soft_start.cpp.tpl",
@@ -1669,7 +1669,7 @@
    "source_exists": true,
    "source_sha256": "9585c792092c1fa150818e98aa4b9a64410295baf2eed98c3c8f7d688e591a61",
    "source_mtime": "2026-12-02T12:45:50+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/speed_counter.cpp.tpl",
@@ -1682,7 +1682,7 @@
    "source_exists": true,
    "source_sha256": "fb88002187d71c96f3a2e90ac80804f167e4aae23289af6f33c7daceffd3acef",
    "source_mtime": "2026-12-02T12:45:50+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/sr.cpp.tpl",
@@ -1695,7 +1695,7 @@
    "source_exists": true,
    "source_sha256": "998d0226a3156649c10f253aefd0749e2b6498423cebaef99d0a9e9139d142f6",
    "source_mtime": "2026-12-02T12:45:50+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/ssr.cpp.tpl",
@@ -1708,7 +1708,7 @@
    "source_exists": true,
    "source_sha256": "c9eb17817d28ddc7ea8ff1eaffc0b2c9385da686336569bf42934adb2b1fa058",
    "source_mtime": "2026-12-02T12:45:50+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/status_rgb.cpp.tpl",
@@ -1721,7 +1721,7 @@
    "source_exists": true,
    "source_sha256": "d77b4d1816682a3c10afe0f139462b8171467d12d69bc16818549382719bae63",
    "source_mtime": "2026-12-02T12:45:50+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/stepper.cpp.tpl",
@@ -1734,7 +1734,7 @@
    "source_exists": true,
    "source_sha256": "776e88be5a1d055a8b7268f1bbc7d4ca2cacb8c76d0cdaa12a589ec415d7b501",
    "source_mtime": "2026-12-02T12:45:50+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/string_array_find.cpp.tpl",
@@ -1747,7 +1747,7 @@
    "source_exists": true,
    "source_sha256": "3393bc0fb795556b61e24c4aa7b77d78a7957f919fbce32ac525bcb051bd2135",
    "source_mtime": "2026-12-02T12:45:50+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/string_at.cpp.tpl",
@@ -1760,7 +1760,7 @@
    "source_exists": true,
    "source_sha256": "ba3118016475cb87b737252cf2661a863786fb1fede45e58d232865f278064f4",
    "source_mtime": "2026-12-02T12:45:50+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/string_case.cpp.tpl",
@@ -1773,7 +1773,7 @@
    "source_exists": true,
    "source_sha256": "7f2aeffd59c8e4ef88e69fd1118a8f6888f85d3466123d68d050e415d15204f1",
    "source_mtime": "2026-12-02T12:45:50+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/string_char_at.cpp.tpl",
@@ -1786,7 +1786,7 @@
    "source_exists": true,
    "source_sha256": "e8a3953a40e1c5729ea77ed3361e547fa0d8e45e0067ef6bc64bdef9671777dc",
    "source_mtime": "2026-12-02T12:45:50+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/string_compare.cpp.tpl",
@@ -1799,7 +1799,7 @@
    "source_exists": true,
    "source_sha256": "44f95e0d6e01f5cc369ba33f484830faf6a8de7cc89d3c7a2284da2d0e69bb0f",
    "source_mtime": "2026-12-02T12:45:50+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/string_concat.cpp.tpl",
@@ -1812,7 +1812,7 @@
    "source_exists": true,
    "source_sha256": "00da1ec765d903fdf327fbe92ee7baef2c442d62ed4224794a981ad8f67da8da",
    "source_mtime": "2026-12-02T12:45:50+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/string_find.cpp.tpl",
@@ -1825,7 +1825,7 @@
    "source_exists": true,
    "source_sha256": "811577d3ec1a05ebbd60b50dcb918acb40d2f589f9f73a78f3f1add2653b48e3",
    "source_mtime": "2026-12-02T12:45:50+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/string_length.cpp.tpl",
@@ -1838,7 +1838,7 @@
    "source_exists": true,
    "source_sha256": "b8cd27cfe2aaa83c859f13c965d050bcf1c106fc9aa99fc4c97c85a0e0688125",
    "source_mtime": "2026-12-02T12:45:50+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/string_list.cpp.tpl",
@@ -1851,7 +1851,7 @@
    "source_exists": true,
    "source_sha256": "5b3bfa72e58db85e65225d82e46500898ffa19b9a54bf4bfc8834f790fd226e8",
    "source_mtime": "2026-12-02T12:45:50+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/string_substring.cpp.tpl",
@@ -1864,7 +1864,7 @@
    "source_exists": true,
    "source_sha256": "68af58b342b0234f61e7a6ecc9c3986077a693150726ed749dfcb8790077f3dd",
    "source_mtime": "2026-12-02T12:45:50+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/string_to_number.cpp.tpl",
@@ -1877,7 +1877,7 @@
    "source_exists": true,
    "source_sha256": "317aefb79e11b6dde9a6f4edfc893757e4bc5239de69bf14ce0ba5a28b970013",
    "source_mtime": "2026-12-02T12:45:50+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/string_trim.cpp.tpl",
@@ -1890,7 +1890,7 @@
    "source_exists": true,
    "source_sha256": "540ca1ad5dc172e3530353fcb9e50e6fd3d4c042f1cdcc1c52e328d177b2feec",
    "source_mtime": "2026-12-02T12:45:50+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/sub.cpp.tpl",
@@ -1903,7 +1903,7 @@
    "source_exists": true,
    "source_sha256": "b5457c79ca44a88d2f187bd457ba66f96c4b4d8da640577bd1d5cb5b93dcfa70",
    "source_mtime": "2026-12-02T12:45:50+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/switch_case.cpp.tpl",
@@ -1916,7 +1916,7 @@
    "source_exists": true,
    "source_sha256": "ef40f37a7caab75d014ea15bad3406399612855e5a308f52d77f9fce7ec42155",
    "source_mtime": "2026-12-02T12:45:50+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/thermal.cpp.tpl",
@@ -1929,7 +1929,7 @@
    "source_exists": true,
    "source_sha256": "d11dffac54831003bff2f752198d271ac72b6ef0391cb25acda92d0423688c1f",
    "source_mtime": "2026-12-02T12:45:50+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/time_split.cpp.tpl",
@@ -1942,7 +1942,7 @@
    "source_exists": true,
    "source_sha256": "ac7b6bb27addcb1e3a1f784085ece2237bcc7c494c7c514212ade803ab67e8d2",
    "source_mtime": "2026-12-18T11:20:52+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/tm1637.cpp.tpl",
@@ -1955,7 +1955,7 @@
    "source_exists": true,
    "source_sha256": "9083b727c33b723b7d8481f556e714b3c41fc7ce8b218876cc90f3de4285cb88",
    "source_mtime": "2026-12-02T12:45:50+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/tof.cpp.tpl",
@@ -1968,7 +1968,7 @@
    "source_exists": true,
    "source_sha256": "b3f473daf21ba96df3794054547f2876048db63335e5a7b059eb07e75d2620e8",
    "source_mtime": "2026-12-02T12:45:50+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/ton.cpp.tpl",
@@ -1981,7 +1981,7 @@
    "source_exists": true,
    "source_sha256": "c46a5347f2bbf7460b4ef403ec1b4082d68d9aed01f9faca5d56265d33476778",
    "source_mtime": "2026-12-02T12:45:50+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/tone.cpp.tpl",
@@ -1994,7 +1994,7 @@
    "source_exists": true,
    "source_sha256": "49797a3cd8cdc35be62e32e79d8930659084d827a98fc725a4c3eda2464f608b",
    "source_mtime": "2026-12-02T12:45:50+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/touch_input.cpp.tpl",
@@ -2007,7 +2007,7 @@
    "source_exists": true,
    "source_sha256": "09994bc2a385b67aba89bfa262af1f2a52c315558db83e89976d6ac5d0379b56",
    "source_mtime": "2026-12-02T12:45:50+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/tp.cpp.tpl",
@@ -2020,7 +2020,7 @@
    "source_exists": true,
    "source_sha256": "bf0e1eee9eba2314cd40bcf9e255ef2db03f893ddc0425972a6279b225f6878b",
    "source_mtime": "2026-12-02T12:45:50+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/uart.cpp.tpl",
@@ -2033,7 +2033,7 @@
    "source_exists": true,
    "source_sha256": "0afe795cfd0606639b8f713cc56632759fe02ec765eeb7a00f6ada731e32378e",
    "source_mtime": "2026-12-02T12:45:50+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/web_client.cpp.tpl",
@@ -2046,7 +2046,7 @@
    "source_exists": true,
    "source_sha256": "e8218555c3abc8856c99a5dc6be645928182d373f207582482d76446a6efc0de",
    "source_mtime": "2026-12-02T12:45:50+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/web_control.cpp.tpl",
@@ -2058,12 +2058,12 @@
     "hmi.web_slider",
     "hmi.web_switch"
    ],
-   "bytes": 2575,
+   "bytes": 2894,
    "source_path": "Codegen/Templates/blocks/web_control.cpp.tpl",
    "source_exists": true,
-   "source_sha256": "cd27d219ef4943128223c2af03a00f689d2333d1749c968d0532bdaf94cbfa52",
-   "source_mtime": "2026-12-09T20:53:26+10:00",
-   "source_version": "0.5.373"
+   "source_sha256": "763d3018e5b532a7e7fa9e4372c8f88a7d37bced052f9323bb4a9a300ad7753b",
+   "source_mtime": "2026-12-21T17:54:10+10:00",
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/web_header.cpp.tpl",
@@ -2076,7 +2076,7 @@
    "source_exists": true,
    "source_sha256": "94027ac38d05ab6e094b0c7f9f3c6a290eb133b8c685cb747f8352d3ea7b00fc",
    "source_mtime": "2026-12-08T20:59:42+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/web_page.cpp.tpl",
@@ -2088,12 +2088,12 @@
     "hmi.web_power",
     "web.server"
    ],
-   "bytes": 22808,
+   "bytes": 29112,
    "source_path": "Codegen/Templates/blocks/web_page.cpp.tpl",
    "source_exists": true,
-   "source_sha256": "104f3fc136652409199f0578a42e907962d8777e04302f4d7b899637a3a9399f",
-   "source_mtime": "2026-12-16T18:41:04+10:00",
-   "source_version": "0.5.373"
+   "source_sha256": "72726993d1e5d8e85ae51881d7c139e8b79329cc3c4cb85a86574a24b018fa6f",
+   "source_mtime": "2026-12-22T14:39:59+10:00",
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/wifi_link.cpp.tpl",
@@ -2101,12 +2101,12 @@
    "used_by": [
     "net.wifi"
    ],
-   "bytes": 6890,
+   "bytes": 7110,
    "source_path": "Codegen/Templates/blocks/wifi_link.cpp.tpl",
    "source_exists": true,
-   "source_sha256": "8cafe2fb97926a1f842213ccfedb7f0da1b9d2f574d523cd23838e9b2ba4ca2c",
-   "source_mtime": "2026-12-16T17:37:47+10:00",
-   "source_version": "0.5.373"
+   "source_sha256": "df6e9e70a4269474492aad04ee1acab8372b0af32a94555b28db9d435962b09f",
+   "source_mtime": "2026-12-22T10:12:04+10:00",
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/ws2812b_clock_matrix.cpp.tpl",
@@ -2119,7 +2119,7 @@
    "source_exists": true,
    "source_sha256": "461ed3a591032b537505e2e71a5f0375ecb71c431092d1c673900653991c4814",
    "source_mtime": "2026-12-20T16:40:47+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/ws2812b_strip.cpp.tpl",
@@ -2132,7 +2132,7 @@
    "source_exists": true,
    "source_sha256": "7c0e7f5eddc3814cf68c95b15369962132c240d4726d8596da63c7632e7a88f0",
    "source_mtime": "2026-12-02T12:45:50+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   },
   {
    "file": "blocks/xor.cpp.tpl",
@@ -2145,7 +2145,7 @@
    "source_exists": true,
    "source_sha256": "6d72391770442a4346769c297a6b1b8c9b384f4944514f42a490745624a7e55b",
    "source_mtime": "2026-12-02T12:45:50+10:00",
-   "source_version": "0.5.373"
+   "source_version": "0.5.414"
   }
  ],
  "external": [
