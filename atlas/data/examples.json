@@ -11,7 +11,7 @@
    "en": "Published canonical FBD examples. Block links come from blocks[].passport in scheme.json.",
    "zh": "已发布的 FBD 标准示例。模块链接来自 scheme.json 的 blocks[].passport。"
   },
-  "built_at": "2026-12-22T22:14:58+10:00",
+  "built_at": "2026-12-23T00:05:22+10:00",
   "updated_at": "2026-12-20T08:48:31+10:00",
   "source_path": "Projects/SiaPlc-STANDART-Projects/examples",
   "source_program": "SiaPLC-Atlas",
