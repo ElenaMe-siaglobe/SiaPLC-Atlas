@@ -1,0 +1,62 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "home-workshop-fan-interlock",
+  "slug": "home-workshop-fan-interlock",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Мастерская: самоблокировка вытяжки с тепловой защитой",
+    "en": "Workshop: latched extraction with thermal interlock",
+    "zh": "车间：带热保护的排风自锁控制"
+  },
+  "summary": {
+    "ru": "Кнопки «Пуск» и «Стоп» управляют RS-защёлкой; вентилятор работает через реле с выбегом две минуты, только пока NTC исправен и нет перегрева выше 70 °C, иначе включается аварийная сирена.",
+    "en": "Start and Stop buttons control an RS latch; the fan runs through a relay with a two-minute run-on only while the NTC is valid and below 70 °C, otherwise the fault alarm sounds.",
+    "zh": "启动和停止按钮控制 RS 锁存；仅当 NTC 有效且未超过 70 °C 时风扇经继电器运行并延时两分钟，否则故障警报响起。"
+  },
+  "learn": {
+    "ru": [
+      "Завести RS-защёлку кнопками GPIO 5 и GPIO 6; помнить, что «Стоп» имеет приоритет.",
+      "Пропустить NTC через фильтр в safety(maxTemperatureC=70) и объединить heaterEnable с q защёлки через И.",
+      "Подать результат на TOF с delayMs=120000 и реле GPIO 7; состояние реле передать на load.fan, а fault — на load.alarm."
+    ],
+    "en": [
+      "Latch Start with GPIO 5 and Stop with GPIO 6 through RS; remember that Stop has priority.",
+      "Filter the NTC into safety(maxTemperatureC=70) and AND heaterEnable with q of the latch.",
+      "Feed the result to TOF with delayMs=120000 and the GPIO 7 relay; mirror relay state to load.fan and route fault to load.alarm."
+    ],
+    "zh": [
+      "用 GPIO 5 启动、GPIO 6 停止 RS 锁存；注意停止优先。",
+      "将 NTC 滤波后送入 safety(maxTemperatureC=70)，并把 heaterEnable 与锁存 q 相与。",
+      "把结果送入 delayMs=120000 的 TOF 和 GPIO 7 继电器；将继电器状态传给 load.fan，把 fault 接到 load.alarm。"
+    ]
+  },
+  "difficulty": "project",
+  "relatedBlocks": [
+    "sensor.ntc",
+    "logic.filter",
+    "logic.safety",
+    "input.button",
+    "logic.rs",
+    "logic.and",
+    "logic.tof",
+    "logic.relay",
+    "load.fan",
+    "load.alarm"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Скриншот отрисованной FBD-схемы «Мастерская: самоблокировка вытяжки с тепловой защитой»: все исполнимые блоки, провода и поясняющая заметка на тёмном холсте.",
+        "en": "Screenshot of the rendered FBD diagram “Workshop: latched extraction with thermal interlock”: all executable blocks, wires and an explanatory note on the dark canvas.",
+        "zh": "渲染后的 FBD 电路图“车间：带热保护的排风自锁控制”截图：深色画布上的全部可执行模块、连线和说明。"
+      },
+      "caption": {
+        "ru": "Схема «Мастерская: самоблокировка вытяжки с тепловой защитой»: 11 исполнимых блоков и поясняющая заметка.",
+        "en": "Diagram “Workshop: latched extraction with thermal interlock”: 11 executable blocks and an explanatory note.",
+        "zh": "“车间：带热保护的排风自锁控制”电路图：11 个可执行模块及说明。"
+      }
+    }
+  ]
+}

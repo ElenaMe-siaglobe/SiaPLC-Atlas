@@ -1,0 +1,83 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 40,
+      "y": 20,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 132,
+        "text": "Условная температура 0…100 приходит с АЦП GPIO 10, уставка задана числом 40. Гистерезис включает нагрев при 39 и ниже и выключает при 41 и выше; между порогами состояние сохраняется. Это защищает реле GPIO 2 от дребезга у уставки.",
+        "textHidden": false,
+        "title": "Логика · Гистерезис: термостат с коридором",
+        "width": 1320
+      }
+    },
+    {
+      "id": "adc",
+      "passport": "io.adc",
+      "x": 40,
+      "y": 208,
+      "view": "text",
+      "params": {
+        "pin": 10,
+        "outMin": 0,
+        "outMax": 100
+      }
+    },
+    {
+      "id": "target",
+      "passport": "logic.constant",
+      "x": 40,
+      "y": 379,
+      "view": "text",
+      "params": {
+        "value": 40
+      }
+    },
+    {
+      "id": "hyst",
+      "passport": "logic.hysteresis",
+      "x": 332,
+      "y": 180,
+      "view": "text",
+      "params": {
+        "targetC": 40,
+        "lowerOffsetC": -1,
+        "upperOffsetC": 1,
+        "minTemperatureC": 0,
+        "maxTemperatureC": 100
+      }
+    },
+    {
+      "id": "relay",
+      "passport": "logic.relay",
+      "x": 624,
+      "y": 220,
+      "view": "text",
+      "params": {
+        "pin": 2,
+        "activeLow": false
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "adc.value",
+      "to": "hyst.temperature"
+    },
+    {
+      "from": "target.value",
+      "to": "hyst.target"
+    },
+    {
+      "from": "hyst.heat",
+      "to": "relay.in"
+    }
+  ]
+}

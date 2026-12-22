@@ -1,0 +1,5 @@
+{
+  "format": "siaplc/fbd-mini/settings/1",
+  "project": "net-web-client-poll",
+  "title": "HTTP-клиент: GET по таймеру и три выхода ответа"
+}

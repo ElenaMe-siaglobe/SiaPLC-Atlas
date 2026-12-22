@@ -1,0 +1,57 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "logic-down-counter-load",
+  "slug": "logic-down-counter-load",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Счётчики · CTD: обратный отсчёт с загрузкой",
+    "en": "Counters · CTD: countdown with load",
+    "zh": "计数 · CTD：加载预设值的倒计数"
+  },
+  "summary": {
+    "ru": "Кратковременное нажатие кнопки GPIO 7 через R-триггер загружает в CTD предустановку 5. Каждое нажатие кнопки GPIO 8 уменьшает счётчик на единицу; текущее значение показывает TM1637 на GPIO 4/5. Когда счётчик дошёл до нуля, выход q включает реле готовности GPIO 2.",
+    "en": "A short press of the GPIO 7 button loads preset 5 into CTD through an R trigger. Each press of the GPIO 8 button decrements it; TM1637 on GPIO 4/5 shows the current value. At zero the q output turns the ready relay on GPIO 2 on.",
+    "zh": "短按 GPIO 7 的按钮，经 R 触发器把 CTD 预设值加载为 5；每按一次 GPIO 8 的按钮计数减一，GPIO 4/5 的 TM1637 显示当前值；减到零时 q 输出让 GPIO 2 的“就绪”继电器吸合。"
+  },
+  "learn": {
+    "ru": [
+      "Нажмите Load — на индикаторе снова появится 5.",
+      "Пять раз нажмите Down и проследите 5→4→3→2→1→0.",
+      "Убедитесь, что при нуле реле включается, а дальнейшие нажатия Down не уводят счётчик ниже."
+    ],
+    "en": [
+      "Press Load: the display should return to 5.",
+      "Press Down five times and follow 5→4→3→2→1→0.",
+      "Check that the relay turns on at zero and further Down presses do not go below zero."
+    ],
+    "zh": [
+      "按 Load，显示应重新变为 5。",
+      "按五次 Down，观察 5→4→3→2→1→0。",
+      "确认到零时继电器吸合，之后再按 Down 计数也不会低于零。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "display.tm1637",
+    "input.button",
+    "logic.ctd",
+    "logic.r_trig",
+    "logic.relay"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD «Счётчики · CTD: обратный отсчёт с загрузкой»: блоки, заметка и соединения",
+        "en": "FBD diagram “Counters · CTD: countdown with load”: blocks, note and connections",
+        "zh": "FBD 图“计数 · CTD：加载预设值的倒计数”：模块、说明与连线"
+      },
+      "caption": {
+        "ru": "Учебная схема «Счётчики · CTD: обратный отсчёт с загрузкой» на холсте SiaPLC-FBD-Mini.",
+        "en": "Learning diagram “Counters · CTD: countdown with load” on the SiaPLC-FBD-Mini canvas.",
+        "zh": "在 SiaPLC-FBD-Mini 画布上的学习示意图“计数 · CTD：加载预设值的倒计数”。"
+      }
+    }
+  ]
+}

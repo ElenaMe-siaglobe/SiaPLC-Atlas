@@ -1,0 +1,5 @@
+{
+  "format": "siaplc/fbd-mini/settings/1",
+  "project": "meter-pid-thermoregulator-pwm",
+  "title": "Терморегулятор: DS18B20 → фильтр → PID → ШИМ, уставка со слайдера и защита от перегрева"
+}

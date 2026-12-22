@@ -1,0 +1,5 @@
+{
+  "format": "siaplc/fbd-mini/settings/1",
+  "project": "meter-pressure-ton-alarm",
+  "title": "Давление выше 1050 гПа дольше 10 секунд — тревога"
+}

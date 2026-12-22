@@ -1,0 +1,59 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "drive-shift-register-count",
+  "slug": "drive-shift-register-count",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Практика: счётчик нажатий и 8 выходов 74HC595",
+    "en": "Practice: a press counter driving eight 74HC595 outputs",
+    "zh": "实践：按键计数器驱动 74HC595 的八路输出"
+  },
+  "summary": {
+    "ru": "Счётчик CTU (до 8) выводит двоичный код на 74HC595, лампа и веб-индикатор «Полный» загораются при достижении восьми, «Сброс» обнуляет.",
+    "en": "A CTU counter (up to 8) outputs its binary code to a 74HC595; a lamp and the web indicator go on at eight, Reset clears the count.",
+    "zh": "CTU 计数器（到 8）把二进制码输出到 74HC595；计满 8 时点亮灯与网页指示，Reset 清零。"
+  },
+  "learn": {
+    "ru": [
+      "Инкрементировать CTU кнопкой «+1», сбрасывать второй кнопкой.",
+      "Подать cv на вход value расширителя 74HC595 (data 6, clock 7, latch 15).",
+      "При cv ≥ 8 зажечь лампу и веб-индикатор; проверить двоичный код на выходах."
+    ],
+    "en": [
+      "Increment CTU with the “+1” button and reset it with the second button.",
+      "Feed cv to the value input of the 74HC595 expander (data 6, clock 7, latch 15).",
+      "At cv ≥ 8 switch on the lamp and web indicator; check the binary code on the outputs."
+    ],
+    "zh": [
+      "用“+1”按钮使 CTU 递增，用第二个按钮复位。",
+      "把 cv 送到 74HC595 扩展器的 value 输入（data 6、clock 7、latch 15）。",
+      "cv ≥ 8 时点亮灯与网页指示；检查输出上的二进制码。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "input.button",
+    "logic.ctu",
+    "io.expander_74hc595",
+    "load.lamp",
+    "web.server",
+    "hmi.web_indicator",
+    "hmi.web_header"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «Практика: счётчик нажатий и 8 выходов 74HC595»: две кнопки, CTU, расширитель 74HC595, лампа, веб-сервер и веб-индикатор.",
+        "en": "FBD scheme “Practice: a press counter driving eight 74HC595 outputs”: two buttons, CTU, 74HC595 expander, lamp, web server and indicator.",
+        "zh": "FBD 电路图“实践：按键计数器驱动 74HC595 的八路输出”：两个按钮、CTU、74HC595 扩展器、灯、网页服务器与指示器。"
+      },
+      "caption": {
+        "ru": "Кнопки «+1»/«Сброс», CTU до 8, 74HC595, лампа и веб-индикатор «Полный».",
+        "en": "“+1”/“Reset” buttons, CTU up to 8, 74HC595, lamp and the web indicator.",
+        "zh": "“+1”/“Reset”按钮、CTU 计数到 8、74HC595、灯与网页指示器。"
+      }
+    }
+  ]
+}

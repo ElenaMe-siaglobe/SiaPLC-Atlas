@@ -1,0 +1,108 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "noteTop",
+      "passport": "ui.note",
+      "x": 0,
+      "y": -177,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 130,
+        "text": "Оптический датчик с открытым коллектором подтягивает GPIO 6 к высокому уровню и замыкает его на землю при каждой метке (activeLow = true, подтяжка включена, антидребезг 5 мс). logic.speed_counter считает импульсы в окне 1000 мс при ppr = 20 импульсов на оборот: выходы hz и rpm. rpm идёт на веб-шкалу (об/мин), hz — на веб-табло. Для другого числа меток измените ppr.",
+        "textHidden": false,
+        "title": "Тахометр · импульсы GPIO 6 → об/мин",
+        "width": 942
+      }
+    },
+    {
+      "id": "pulseIn",
+      "passport": "io.digital_input",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "pin": 6,
+        "activeLow": true,
+        "pullup": true,
+        "debounceMs": 5
+      }
+    },
+    {
+      "id": "speed",
+      "passport": "logic.speed_counter",
+      "x": 346,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "windowMs": 1000,
+        "ppr": 20
+      }
+    },
+    {
+      "id": "server",
+      "passport": "web.server",
+      "x": 692,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "port": 80,
+        "host": "example.local",
+        "refreshMs": 2000,
+        "simPin": ""
+      }
+    },
+    {
+      "id": "rpmGauge",
+      "passport": "hmi.web_gauge",
+      "x": 692,
+      "y": 155,
+      "view": "text",
+      "params": {
+        "title": "Обороты, об/мин",
+        "key": "rpm",
+        "unit": "об/мин"
+      }
+    },
+    {
+      "id": "hzReadout",
+      "passport": "hmi.web_display",
+      "x": 692,
+      "y": 318,
+      "view": "text",
+      "params": {
+        "title": "Частота импульсов, Гц",
+        "key": "hz",
+        "default": "—"
+      }
+    },
+    {
+      "id": "webHeader",
+      "passport": "hmi.web_header",
+      "x": 346,
+      "y": 186,
+      "view": "text",
+      "params": {
+        "title": "Тахометр: скоростной счётчик импульсов, веб-шкала об/мин и табло Гц",
+        "key": "header"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "pulseIn.value",
+      "to": "speed.pulse"
+    },
+    {
+      "from": "speed.rpm",
+      "to": "rpmGauge.value"
+    },
+    {
+      "from": "speed.hz",
+      "to": "hzReadout.value"
+    }
+  ]
+}

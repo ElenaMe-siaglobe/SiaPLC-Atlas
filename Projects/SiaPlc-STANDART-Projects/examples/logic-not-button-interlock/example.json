@@ -1,0 +1,55 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "logic-not-button-interlock",
+  "slug": "logic-not-button-interlock",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Логика · НЕ: инверсия сигнала кнопки",
+    "en": "Logic · NOT: inverting a button signal",
+    "zh": "逻辑 · 非：按钮信号反相"
+  },
+  "summary": {
+    "ru": "Кнопка на GPIO 7 подаёт true, пока нажата. Блок НЕ инвертирует сигнал, поэтому реле на GPIO 2 включено в покое и выключается при нажатии. Это упражнение на инверсию, а не схема аварийной защиты.",
+    "en": "A button on GPIO 7 is true while pressed. The NOT block inverts it, so the relay on GPIO 2 is on at rest and turns off when the button is pressed. This is an inversion exercise, not a safety circuit.",
+    "zh": "GPIO 7 上的按钮按下时输出 true；非门将其反相，因此静息时 GPIO 2 上的继电器吸合，按下按钮后断开。这是反相练习，不是安全回路。"
+  },
+  "learn": {
+    "ru": [
+      "Проследите оба состояния: кнопка отпущена и нажата.",
+      "Объясните, почему реле включено без нажатия.",
+      "Решите, как добавить вторую кнопку, чтобы получить И."
+    ],
+    "en": [
+      "Trace both states: button released and button pressed.",
+      "Explain why the relay is on when nothing is pressed.",
+      "Decide how to add a second button to obtain an AND function."
+    ],
+    "zh": [
+      "分别跟踪按钮松开和按下两种状态。",
+      "解释为什么没有按下时继电器仍然吸合。",
+      "思考如何增加第二个按钮来得到与逻辑。"
+    ]
+  },
+  "difficulty": "basic",
+  "relatedBlocks": [
+    "input.button",
+    "logic.not",
+    "logic.relay"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD «Логика · НЕ: инверсия сигнала кнопки»: блоки, заметка и соединения",
+        "en": "FBD diagram “Logic · NOT: inverting a button signal”: blocks, note and connections",
+        "zh": "FBD 图“逻辑 · 非：按钮信号反相”：模块、说明与连线"
+      },
+      "caption": {
+        "ru": "Учебная схема «Логика · НЕ: инверсия сигнала кнопки» на холсте SiaPLC-FBD-Mini.",
+        "en": "Learning diagram “Logic · NOT: inverting a button signal” on the SiaPLC-FBD-Mini canvas.",
+        "zh": "在 SiaPLC-FBD-Mini 画布上的学习示意图“逻辑 · 非：按钮信号反相”。"
+      }
+    }
+  ]
+}

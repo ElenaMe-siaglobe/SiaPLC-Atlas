@@ -1,0 +1,67 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "net-can-telemetry-panel-rx",
+  "slug": "net-can-telemetry-panel-rx",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "CAN-приёмник: температура, флаг и аварийное реле на веб-панели",
+    "en": "CAN receiver: temperature, flag and an alarm relay on the web panel",
+    "zh": "CAN 接收端：网页面板上的温度、标志与报警继电器"
+  },
+  "summary": {
+    "ru": "io.can_rx_data (payload=value, filterId=256) принимает float32 и bool. Число выводится на шкалу и через number_to_string с одним знаком — на табло; флаг — на индикатор. Если значение больше 30 и флаг снят, логическое И включает реле GPIO 2 и индикатор аварии.",
+    "en": "io.can_rx_data (payload=value, filterId=256) accepts float32 and bool. The value goes to a gauge and, via number_to_string with one decimal, to a display; the flag to an indicator. If value > 30 and the flag is cleared, AND turns on the GPIO 2 relay and an alarm indicator.",
+    "zh": "io.can_rx_data（payload=value，filterId=256）接收 float32 与布尔值；数值送到仪表并经一位小数的 number_to_string 到显示牌，标志送到指示灯。当值大于 30 且标志为假时，与门驱动 GPIO 2 继电器与报警指示灯。"
+  },
+  "learn": {
+    "ru": [
+      "Принимать типизированный кадр payload=value с filterId=256 и выводить floatValue на шкалу и в number_to_string.",
+      "Форматировать число для текстового табло через number_to_string.decimals=1, а на шкалу отдавать исходный floatValue.",
+      "Строить условие аварии: GT(значение > 30) И НЕ flag; результат — на реле GPIO 2 и индикатор.",
+      "Разделять ключи публикации: tempText, tempGauge, flagRx, alarmRx."
+    ],
+    "en": [
+      "Receive the typed payload=value frame with filterId=256 and route floatValue to the gauge and number_to_string.",
+      "Format the number for a text display with number_to_string.decimals=1; feed the raw floatValue to the gauge.",
+      "Build the alarm condition GT(value > 30) AND NOT flag; drive the GPIO 2 relay and an indicator.",
+      "Keep feed keys separate: tempText, tempGauge, flagRx, alarmRx."
+    ],
+    "zh": [
+      "用 filterId=256 接收 payload=value 类型化帧，将 floatValue 送到仪表与 number_to_string。",
+      "用 decimals=1 的 number_to_string 格式化显示文本；仪表接收原始 floatValue。",
+      "报警条件为 GT(值 > 30) 与 非 flag；结果驱动 GPIO 2 继电器与指示灯。",
+      "分开发布键：tempText、tempGauge、flagRx、alarmRx。"
+    ]
+  },
+  "difficulty": "project",
+  "relatedBlocks": [
+    "web.server",
+    "hmi.web_header",
+    "io.can_rx_data",
+    "logic.number_to_string",
+    "logic.constant",
+    "logic.gt",
+    "logic.not",
+    "logic.and",
+    "logic.relay",
+    "hmi.web_display",
+    "hmi.web_gauge",
+    "hmi.web_indicator"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «CAN-приёмник: температура, флаг и аварийное реле на веб-панели»: все блоки и провода на холсте редактора SiaPLC-FBD-Mini.",
+        "en": "FBD scheme “CAN receiver: temperature, flag and an alarm relay on the web panel”: all blocks and wires on the SiaPLC-FBD-Mini editor canvas.",
+        "zh": "FBD 电路图“CAN 接收端：网页面板上的温度、标志与报警继电器”：SiaPLC-FBD-Mini 编辑器画布上的全部模块与导线。"
+      },
+      "caption": {
+        "ru": "Схема «CAN-приёмник: температура, флаг и аварийное реле на веб-панели» в редакторе SiaPLC-FBD-Mini: видны вся схема, блоки и провода.",
+        "en": "The scheme “CAN receiver: temperature, flag and an alarm relay on the web panel” in SiaPLC-FBD-Mini: the whole scheme, blocks and wires are visible.",
+        "zh": "SiaPLC-FBD-Mini 中的电路图“CAN 接收端：网页面板上的温度、标志与报警继电器”：完整显示电路、模块与导线。"
+      }
+    }
+  ]
+}

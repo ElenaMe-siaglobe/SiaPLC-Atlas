@@ -1,0 +1,61 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "meter-filter-web-readout",
+  "slug": "meter-filter-web-readout",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Фильтр температуры: сырое и сглаженное значение на веб-панели",
+    "en": "Temperature filter: raw and smoothed values on a web panel",
+    "zh": "温度滤波：网页面板同时显示原始值与平滑值"
+  },
+  "summary": {
+    "ru": "DHT22 измеряет температуру; цифровой фильтр с alpha 0,2 сглаживает дрожание показаний, а веб-табло и шкала показывают исходное и отфильтрованное значения рядом.",
+    "en": "A DHT22 measures temperature; a digital filter with alpha 0.2 smooths reading jitter, while a web readout and a gauge show the raw and the filtered value side by side.",
+    "zh": "DHT22 测量温度；alpha 0.2 的数字滤波器平滑读数抖动，网页数值牌和仪表并排显示原始值与滤波值。"
+  },
+  "learn": {
+    "ru": [
+      "Прочитать temperature DHT22 (GPIO 13).",
+      "Пропустить измерение через filter с alpha = 0,2 и сравнить с сырым значением.",
+      "Подключить filter.out к шкале, а исходное temperature — к табло.",
+      "Уменьшение alpha сильнее сглаживает, но замедляет реакцию на реальный нагрев."
+    ],
+    "en": [
+      "Read the DHT22 temperature (GPIO 13).",
+      "Pass the reading through filter with alpha = 0.2 and compare it with the raw value.",
+      "Wire filter.out to the gauge and the raw temperature to the readout.",
+      "Smaller alpha means smoother output but slower response to real temperature changes."
+    ],
+    "zh": [
+      "读取 DHT22 的温度（GPIO 13）。",
+      "让读数通过 alpha = 0.2 的 filter，并与原始值比较。",
+      "将 filter.out 接到仪表，原始 temperature 接到网页数值牌。",
+      "alpha 越小越平滑，但对真实温度变化的响应越慢。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "sensor.dht22",
+    "logic.filter",
+    "hmi.web_display",
+    "hmi.web_gauge",
+    "web.server",
+    "hmi.web_header"
+  ],
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD: Фильтр температуры: сырое и сглаженное значение на веб-панели",
+        "en": "FBD scheme: Temperature filter: raw and smoothed values on a web panel",
+        "zh": "FBD 梯形图：温度滤波：网页面板同时显示原始值与平滑值"
+      },
+      "caption": {
+        "ru": "DHT22 измеряет температуру; цифровой фильтр с alpha 0,2 сглаживает дрожание показаний, а веб-табло и шкала показывают исходное и отфильтрованное значения рядом.",
+        "en": "A DHT22 measures temperature; a digital filter with alpha 0.2 smooths reading jitter, while a web readout and a gauge show the raw and the filtered value side by side.",
+        "zh": "DHT22 测量温度；alpha 0.2 的数字滤波器平滑读数抖动，网页数值牌和仪表并排显示原始值与滤波值。"
+      }
+    }
+  ],
+  "publication": "published"
+}

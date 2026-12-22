@@ -1,0 +1,112 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "noteTop",
+      "passport": "ui.note",
+      "x": 117,
+      "y": -177,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 130,
+        "text": "io.digital_input (GPIO 6, подтяжка включена, активный низкий уровень, антидребезг 10 мс) → r_trig.in. Импульс r_trig.q идёт на ctu.cu и на eeprom.write; ctu.cv (integer) идёт на eeprom.value. CTU с pv = 10 считает события, EEPROM с address 0 и size 64 сохраняет целое по фронту write. eeprom.stored широко преобразуется в real и через number_to_string выводится на OLED. EEPROM — эмуляция flash на ESP32; не пишите на каждом скане.",
+        "textHidden": false,
+        "title": "EEPROM · счётчик событий с энергонезависимой записью",
+        "width": 1400
+      }
+    },
+    {
+      "id": "reed",
+      "passport": "io.digital_input",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "pin": 6,
+        "activeLow": true,
+        "pullup": true,
+        "debounceMs": 10
+      }
+    },
+    {
+      "id": "edge",
+      "passport": "logic.r_trig",
+      "x": 346,
+      "y": 0,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "count",
+      "passport": "logic.ctu",
+      "x": 346,
+      "y": 136,
+      "view": "text",
+      "params": {
+        "pv": 10
+      }
+    },
+    {
+      "id": "eeprom",
+      "passport": "storage.eeprom",
+      "x": 692,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "address": 0,
+        "size": 64
+      }
+    },
+    {
+      "id": "fmtStored",
+      "passport": "logic.number_to_string",
+      "x": 1038,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "decimals": 0
+      }
+    },
+    {
+      "id": "oled",
+      "passport": "display.oled_ssd1306",
+      "x": 1384,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "address": 60,
+        "width": 128,
+        "height": 64
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "reed.value",
+      "to": "edge.in"
+    },
+    {
+      "from": "edge.q",
+      "to": "count.cu"
+    },
+    {
+      "from": "edge.q",
+      "to": "eeprom.write"
+    },
+    {
+      "from": "count.cv",
+      "to": "eeprom.value"
+    },
+    {
+      "from": "eeprom.stored",
+      "to": "fmtStored.number"
+    },
+    {
+      "from": "fmtStored.text",
+      "to": "oled.line1"
+    }
+  ]
+}

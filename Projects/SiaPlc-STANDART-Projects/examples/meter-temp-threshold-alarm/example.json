@@ -1,0 +1,59 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "meter-temp-threshold-alarm",
+  "slug": "meter-temp-threshold-alarm",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Порог температуры: авария при перегреве",
+    "en": "Temperature threshold: overheat alarm",
+    "zh": "温度阈值：过热报警"
+  },
+  "summary": {
+    "ru": "DS18B20 измеряет температуру; компаратор GT сравнивает её с уставкой 30 °C и включает аварийную лампу при перегреве.",
+    "en": "A DS18B20 measures temperature; a GT comparator checks it against the 30 °C setpoint and turns on the alarm lamp on overheat.",
+    "zh": "DS18B20 测量温度，GT 比较器将测量值与 30 °C 设定值比较，过热时点亮报警灯。"
+  },
+  "learn": {
+    "ru": [
+      "Подключить DS18B20 к GPIO 12 и прочитать выход temperature.",
+      "Задать уставку 30 °C блоком «Уставка (число)».",
+      "Соединить temperature → GT.a и уставку → GT.b: выход q истинен при a > b.",
+      "Проверить: выше 30 °C загорается авария; это простой порог без гистерезиса."
+    ],
+    "en": [
+      "Connect the DS18B20 to GPIO 12 and read its temperature output.",
+      "Set the 30 °C limit with the numeric Constant block.",
+      "Wire temperature → GT.a and the setpoint → GT.b: q is true when a > b.",
+      "Verify that the alarm turns on above 30 °C; this simple threshold has no hysteresis."
+    ],
+    "zh": [
+      "将 DS18B20 接到 GPIO 12，读取 temperature 输出。",
+      "用“数字常数”块设定 30 °C 阈值。",
+      "将 temperature 接到 GT.a、设定值接到 GT.b：a > b 时 q 为真。",
+      "验证：温度高于 30 °C 时报警灯亮；此阈值没有回差。"
+    ]
+  },
+  "difficulty": "basic",
+  "relatedBlocks": [
+    "sensor.ds18b20",
+    "logic.constant",
+    "logic.gt",
+    "load.alarm"
+  ],
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD: Порог температуры: авария при перегреве",
+        "en": "FBD scheme: Temperature threshold: overheat alarm",
+        "zh": "FBD 梯形图：温度阈值：过热报警"
+      },
+      "caption": {
+        "ru": "DS18B20 измеряет температуру; компаратор GT сравнивает её с уставкой 30 °C и включает аварийную лампу при перегреве.",
+        "en": "A DS18B20 measures temperature; a GT comparator checks it against the 30 °C setpoint and turns on the alarm lamp on overheat.",
+        "zh": "DS18B20 测量温度，GT 比较器将测量值与 30 °C 设定值比较，过热时点亮报警灯。"
+      }
+    }
+  ],
+  "publication": "published"
+}

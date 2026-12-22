@@ -1,0 +1,121 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 60,
+        "text": "net.wifi (ключ wifi) публикует четыре выхода. Строка ip идёт на вход text табло ipText, строка apSsid — на табло apText. Булев staConnected зажигает индикатор staOn («STA подключена»), apActive — индикатор apOn («AP активна»). SSID и пароль домашней сети задаются в секретах проекта и NVS, а не в схеме; при отсутствии STA примерно через 15 секунд поднимается резервная точка доступа с именем по умолчанию. На панели panel.json: шапка, wifi_setup с bind=wifi, два info_value и две status_lamp.",
+        "textHidden": false,
+        "title": "Wi-Fi · адреса и состояния",
+        "width": 1200
+      }
+    },
+    {
+      "id": "srv",
+      "passport": "web.server",
+      "x": 320,
+      "y": 220,
+      "view": "text",
+      "params": {
+        "host": "example.local",
+        "port": 80,
+        "refreshMs": 2000
+      }
+    },
+    {
+      "id": "hdr",
+      "passport": "hmi.web_header",
+      "x": 634,
+      "y": 184,
+      "view": "text",
+      "params": {
+        "title": "Wi-Fi статус",
+        "key": "header"
+      }
+    },
+    {
+      "id": "wifi",
+      "passport": "net.wifi",
+      "x": 160,
+      "y": 368,
+      "view": "text",
+      "params": {
+        "title": "Домашняя сеть",
+        "key": "wifi",
+        "hostname": "siaplc-demo"
+      }
+    },
+    {
+      "id": "dIp",
+      "passport": "hmi.web_display",
+      "x": 474,
+      "y": 396,
+      "view": "text",
+      "params": {
+        "title": "IP-адрес",
+        "key": "ipText",
+        "default": "—"
+      }
+    },
+    {
+      "id": "dAp",
+      "passport": "hmi.web_display",
+      "x": 788,
+      "y": 396,
+      "view": "text",
+      "params": {
+        "title": "Имя точки доступа",
+        "key": "apText",
+        "default": "—"
+      }
+    },
+    {
+      "id": "iSta",
+      "passport": "hmi.web_indicator",
+      "x": 320,
+      "y": 580,
+      "view": "text",
+      "params": {
+        "title": "STA подключена",
+        "key": "staOn"
+      }
+    },
+    {
+      "id": "iAp",
+      "passport": "hmi.web_indicator",
+      "x": 634,
+      "y": 580,
+      "view": "text",
+      "params": {
+        "title": "AP активна",
+        "key": "apOn"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "wifi.ip",
+      "to": "dIp.text"
+    },
+    {
+      "from": "wifi.apSsid",
+      "to": "dAp.text"
+    },
+    {
+      "from": "wifi.staConnected",
+      "to": "iSta.active"
+    },
+    {
+      "from": "wifi.apActive",
+      "to": "iAp.active"
+    }
+  ]
+}

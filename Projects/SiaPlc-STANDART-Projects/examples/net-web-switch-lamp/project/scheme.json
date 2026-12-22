@@ -1,0 +1,73 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 60,
+        "text": "Тумблер «Пуск» на веб-странице (ключ run) даёт true/false на выходе value. Индикатор (ключ lamp) загорается, когда на его входе active истина. Веб-сервер поднимает страницу на порту 80, hmi.web_header — обязательная шапка страницы. В panel.json тумблер и лампа привязаны к своим ключам; схема и панель передаются вместе.",
+        "textHidden": false,
+        "title": "Веб-кубики · тумблер и лампа",
+        "width": 1200
+      }
+    },
+    {
+      "id": "srv",
+      "passport": "web.server",
+      "x": 320,
+      "y": 200,
+      "view": "text",
+      "params": {
+        "host": "example.local",
+        "port": 80,
+        "refreshMs": 2000
+      }
+    },
+    {
+      "id": "hdr",
+      "passport": "hmi.web_header",
+      "x": 634,
+      "y": 164,
+      "view": "text",
+      "params": {
+        "title": "Тумблер и лампа",
+        "key": "header"
+      }
+    },
+    {
+      "id": "sw",
+      "passport": "hmi.web_switch",
+      "x": 320,
+      "y": 348,
+      "view": "text",
+      "params": {
+        "title": "Пуск",
+        "key": "run"
+      }
+    },
+    {
+      "id": "ind",
+      "passport": "hmi.web_indicator",
+      "x": 634,
+      "y": 348,
+      "view": "text",
+      "params": {
+        "title": "Реле пуска",
+        "key": "lamp"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "sw.value",
+      "to": "ind.active"
+    }
+  ]
+}

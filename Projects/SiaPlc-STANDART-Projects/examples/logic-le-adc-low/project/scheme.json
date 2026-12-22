@@ -1,0 +1,77 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 40,
+      "y": 20,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 132,
+        "text": "Реле на GPIO 2 работает как предупреждающая лампа: оно включается, когда условное показание АЦП GPIO 10 меньше или равно 20. Сравнение LE срабатывает и на самой границе, поэтому 20 — уже тревога, а 21 — ещё нет.",
+        "textHidden": false,
+        "title": "Логика · Порог LE: предупреждение о низком уровне",
+        "width": 1320
+      }
+    },
+    {
+      "id": "adc",
+      "passport": "io.adc",
+      "x": 40,
+      "y": 180,
+      "view": "text",
+      "params": {
+        "pin": 10,
+        "outMin": 0,
+        "outMax": 100
+      }
+    },
+    {
+      "id": "limit",
+      "passport": "logic.constant",
+      "x": 40,
+      "y": 323,
+      "view": "text",
+      "params": {
+        "value": 20
+      }
+    },
+    {
+      "id": "cmp",
+      "passport": "logic.le",
+      "x": 332,
+      "y": 180,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "relay",
+      "passport": "logic.relay",
+      "x": 624,
+      "y": 192,
+      "view": "text",
+      "params": {
+        "pin": 2,
+        "activeLow": false
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "adc.value",
+      "to": "cmp.a"
+    },
+    {
+      "from": "limit.value",
+      "to": "cmp.b"
+    },
+    {
+      "from": "cmp.q",
+      "to": "relay.in"
+    }
+  ]
+}

@@ -1,0 +1,220 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 280,
+      "y": -712,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 174,
+        "text": "DS3231 по I2C (адрес 104=0x68) обновляет hour и minute. EQ сравнивает hour с 7:00 для утреннего контура и с 20:00 для вечернего; общий LT проверяет minute<10. Каждое окно длится с 00 до 09 минут включительно: 07:00:00–07:09:59 и 20:00:00–20:09:59 по локальному времени RTC. Тумблер на GPIO 7 (pullup, activeLow=true, замыкание на GND) разрешает оба контура; два последовательных И на каждый контур управляют реле GPIO 2 и GPIO 6. Для реальных насосов добавьте контакторы, защиту от сухого хода, обратный клапан и ручной режим; проверьте, что RTC идёт и время задано.",
+        "textHidden": false,
+        "title": "Дом и ферма · Теплица: утренний и вечерний полив по RTC",
+        "width": 1280
+      }
+    },
+    {
+      "id": "irrigationClock",
+      "passport": "sensor.rtc_ds3231",
+      "x": 0,
+      "y": -456,
+      "view": "text",
+      "params": {
+        "address": 104,
+        "pollMs": 1000
+      }
+    },
+    {
+      "id": "mornHour",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": -120,
+      "view": "text",
+      "params": {
+        "value": 7
+      }
+    },
+    {
+      "id": "mornHourHit",
+      "passport": "logic.eq",
+      "x": 394,
+      "y": -248,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "evenHour",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": 40,
+      "view": "text",
+      "params": {
+        "value": 20
+      }
+    },
+    {
+      "id": "evenHourHit",
+      "passport": "logic.eq",
+      "x": 394,
+      "y": -56,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "windowMinute",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": 208,
+      "view": "text",
+      "params": {
+        "value": 10
+      }
+    },
+    {
+      "id": "minuteWithin",
+      "passport": "logic.lt",
+      "x": 394,
+      "y": 128,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "irrigationMaster",
+      "passport": "io.digital_input",
+      "x": 0,
+      "y": 368,
+      "view": "text",
+      "params": {
+        "pin": 7,
+        "activeLow": true,
+        "pullup": true,
+        "debounceMs": 30
+      }
+    },
+    {
+      "id": "mornWindow",
+      "passport": "logic.and",
+      "x": 788,
+      "y": -152,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "mornRun",
+      "passport": "logic.and",
+      "x": 1182,
+      "y": -152,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "mornValve",
+      "passport": "logic.relay",
+      "x": 1576,
+      "y": -128,
+      "view": "text",
+      "params": {
+        "pin": 2,
+        "activeLow": true
+      }
+    },
+    {
+      "id": "evenWindow",
+      "passport": "logic.and",
+      "x": 788,
+      "y": 32,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "evenRun",
+      "passport": "logic.and",
+      "x": 1182,
+      "y": 32,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "evenValve",
+      "passport": "logic.relay",
+      "x": 1576,
+      "y": 32,
+      "view": "text",
+      "params": {
+        "pin": 6,
+        "activeLow": true
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "irrigationClock.hour",
+      "to": "mornHourHit.a"
+    },
+    {
+      "from": "mornHour.value",
+      "to": "mornHourHit.b"
+    },
+    {
+      "from": "irrigationClock.hour",
+      "to": "evenHourHit.a"
+    },
+    {
+      "from": "evenHour.value",
+      "to": "evenHourHit.b"
+    },
+    {
+      "from": "irrigationClock.minute",
+      "to": "minuteWithin.a"
+    },
+    {
+      "from": "windowMinute.value",
+      "to": "minuteWithin.b"
+    },
+    {
+      "from": "mornHourHit.q",
+      "to": "mornWindow.in1"
+    },
+    {
+      "from": "minuteWithin.q",
+      "to": "mornWindow.in2"
+    },
+    {
+      "from": "mornWindow.q",
+      "to": "mornRun.in1"
+    },
+    {
+      "from": "irrigationMaster.value",
+      "to": "mornRun.in2"
+    },
+    {
+      "from": "mornRun.q",
+      "to": "mornValve.in"
+    },
+    {
+      "from": "evenHourHit.q",
+      "to": "evenWindow.in1"
+    },
+    {
+      "from": "minuteWithin.q",
+      "to": "evenWindow.in2"
+    },
+    {
+      "from": "evenWindow.q",
+      "to": "evenRun.in1"
+    },
+    {
+      "from": "irrigationMaster.value",
+      "to": "evenRun.in2"
+    },
+    {
+      "from": "evenRun.q",
+      "to": "evenValve.in"
+    }
+  ]
+}

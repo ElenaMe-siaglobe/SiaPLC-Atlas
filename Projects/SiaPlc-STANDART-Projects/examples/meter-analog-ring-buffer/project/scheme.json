@@ -1,0 +1,135 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "noteTop",
+      "passport": "ui.note",
+      "x": 0,
+      "y": -170,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 130,
+        "text": "io.adc (GPIO 10, 0…4095) даёт целый выход raw. Кольцевой буфер ёмкостью 8: blink 250 мс даёт фронты push (запись раз в 500 мс), blink 500 мс — фронты pop (чтение раз в 1 с). out — самый старый целый отсчёт; SCALE переводит 0…4095 в 0…100 % для веб-шкалы. Буфер создаёт задержку и хранит только 8 значений; при переполнении новые записи отбрасываются.",
+        "textHidden": false,
+        "title": "Кольцевой буфер · отсчёты АЦП → веб-шкала",
+        "width": 1288
+      }
+    },
+    {
+      "id": "adc",
+      "passport": "io.adc",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "pin": 10,
+        "outMin": 0,
+        "outMax": 100
+      }
+    },
+    {
+      "id": "pushClk",
+      "passport": "logic.blink",
+      "x": 0,
+      "y": 161,
+      "view": "text",
+      "params": {
+        "periodMs": 250
+      }
+    },
+    {
+      "id": "popClk",
+      "passport": "logic.blink",
+      "x": 0,
+      "y": 297,
+      "view": "text",
+      "params": {
+        "periodMs": 500
+      }
+    },
+    {
+      "id": "ring",
+      "passport": "logic.ring_buffer",
+      "x": 346,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "capacity": 8
+      }
+    },
+    {
+      "id": "scalePct",
+      "passport": "logic.scale",
+      "x": 692,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "inMin": 0,
+        "inMax": 4095,
+        "outMin": 0,
+        "outMax": 100
+      }
+    },
+    {
+      "id": "server",
+      "passport": "web.server",
+      "x": 1038,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "port": 80,
+        "host": "example.local",
+        "refreshMs": 2000,
+        "simPin": ""
+      }
+    },
+    {
+      "id": "ringGauge",
+      "passport": "hmi.web_gauge",
+      "x": 1038,
+      "y": 155,
+      "view": "text",
+      "params": {
+        "title": "Отсчёт из буфера, %",
+        "key": "ring_out",
+        "unit": "%"
+      }
+    },
+    {
+      "id": "webHeader",
+      "passport": "hmi.web_header",
+      "x": 692,
+      "y": 136,
+      "view": "text",
+      "params": {
+        "title": "Кольцевой буфер отсчётов АЦП: выборка, хранение, вывод на веб-шкалу",
+        "key": "header"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "adc.raw",
+      "to": "ring.value"
+    },
+    {
+      "from": "pushClk.q",
+      "to": "ring.push"
+    },
+    {
+      "from": "popClk.q",
+      "to": "ring.pop"
+    },
+    {
+      "from": "ring.out",
+      "to": "scalePct.in"
+    },
+    {
+      "from": "scalePct.out",
+      "to": "ringGauge.value"
+    }
+  ]
+}

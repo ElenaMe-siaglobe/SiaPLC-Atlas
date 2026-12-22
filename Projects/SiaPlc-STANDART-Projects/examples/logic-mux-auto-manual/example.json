@@ -1,0 +1,57 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "logic-mux-auto-manual",
+  "slug": "logic-mux-auto-manual",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Логические операции · MUX: ручной сигнал или уставка 50 %",
+    "en": "Logic · MUX: manual signal or fixed 50%",
+    "zh": "逻辑 · MUX：手动信号或固定 50%"
+  },
+  "summary": {
+    "ru": "Мультиплексор выбирает источник для ШИМ GPIO 9. Пока кнопка GPIO 7 отпущена (Sel=false), на выход идёт условное показание АЦП GPIO 10. При нажатой кнопке (Sel=true) выбирается постоянные 50 % — режим ручной уставки.",
+    "en": "A multiplexer selects the source for PWM on GPIO 9. While the GPIO 7 button is released (Sel=false), the conventional ADC reading from GPIO 10 drives the output. With the button pressed (Sel=true), a fixed 50% is selected as manual setpoint.",
+    "zh": "多路选择器为 GPIO 9 的 PWM 选择信号源：GPIO 7 按钮松开（Sel=false）时，GPIO 10 的约定 ADC 读数送到输出；按下按钮（Sel=true）时选用固定 50%，即手动设定模式。"
+  },
+  "learn": {
+    "ru": [
+      "Сравните выход ШИМ при отпущенной и нажатой кнопке.",
+      "Изменяйте аналоговый вход в ручном режиме — 50 % должно оставаться.",
+      "Поменяйте уставку B и опишите новый режим."
+    ],
+    "en": [
+      "Compare PWM output with the button released and pressed.",
+      "Vary the analog input in manual mode: 50% should stay fixed.",
+      "Change setpoint B and describe the new mode."
+    ],
+    "zh": [
+      "比较松开和按下按钮时的 PWM 输出。",
+      "在手动模式下改变模拟输入，50% 应保持不变。",
+      "修改 B 的设定值并描述新的模式。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "input.button",
+    "io.adc",
+    "io.pwm",
+    "logic.constant",
+    "logic.mux"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD «Логические операции · MUX: ручной сигнал или уставка 50 %»: блоки, заметка и соединения",
+        "en": "FBD diagram “Logic · MUX: manual signal or fixed 50%”: blocks, note and connections",
+        "zh": "FBD 图“逻辑 · MUX：手动信号或固定 50%”：模块、说明与连线"
+      },
+      "caption": {
+        "ru": "Учебная схема «Логические операции · MUX: ручной сигнал или уставка 50 %» на холсте SiaPLC-FBD-Mini.",
+        "en": "Learning diagram “Logic · MUX: manual signal or fixed 50%” on the SiaPLC-FBD-Mini canvas.",
+        "zh": "在 SiaPLC-FBD-Mini 画布上的学习示意图“逻辑 · MUX：手动信号或固定 50%”。"
+      }
+    }
+  ]
+}

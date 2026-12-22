@@ -1,0 +1,64 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "noteTop",
+      "passport": "ui.note",
+      "x": 0,
+      "y": -177,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 130,
+        "text": "io.digital_input: GPIO 6, активный высокий уровень (activeLow = false), без подтяжки, антидребезг 50 мс. logic.tof с delayMs = 30000: выход q становится true сразу при движении и снимается через 30 с после его окончания → load.lamp. Для PIR-модуля достаточно питания и общего провода; значение задержки задано в миллисекундах.",
+        "textHidden": false,
+        "title": "Датчик движения · TOF держит свет 30 секунд",
+        "width": 942
+      }
+    },
+    {
+      "id": "pir",
+      "passport": "io.digital_input",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "pin": 6,
+        "activeLow": false,
+        "pullup": false,
+        "debounceMs": 50
+      }
+    },
+    {
+      "id": "hold",
+      "passport": "logic.tof",
+      "x": 346,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "delayMs": 30000,
+        "pt": 30000
+      }
+    },
+    {
+      "id": "lamp",
+      "passport": "load.lamp",
+      "x": 692,
+      "y": 0,
+      "view": "text",
+      "params": {}
+    }
+  ],
+  "wires": [
+    {
+      "from": "pir.value",
+      "to": "hold.in"
+    },
+    {
+      "from": "hold.q",
+      "to": "lamp.on"
+    }
+  ]
+}

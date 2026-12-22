@@ -1,0 +1,248 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 0,
+      "y": -238,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 158,
+        "text": "ПЛК SiaPLC-16MR-HMI: внутренний термостат (уставка 60 °C, гистерезис 1 °C) управляет Y0 — вентилятор, Y1 — лампа «Нагрев», Y2 — авария, Y6 — ШИМ нагрева. Y6 через SCALE (0…1 → 0…100 %) идёт в load.heater и обратно в имитатор теплового контура; температура возвращается на AD0. Веб-переключатели подают X0 (пуск), X1 (стоп/авария) и benchMode; веб-шкала показывает температуру, веб-шапка получает alarm от Y2. AO0 через второй SCALE даёт 0–5 В на MCP4725. Это стендовая модель: реальный шкаф — только с защитой и электриком.",
+        "textHidden": false,
+        "title": "Проект · ПЛК-термошкаф с имитатором",
+        "width": 1240
+      }
+    },
+    {
+      "id": "plc",
+      "passport": "plc.siaplc_16mr_hmi",
+      "x": 330,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "benchSpeed": 20,
+        "startInBench": true,
+        "targetC": 60,
+        "hysteresisC": 1
+      }
+    },
+    {
+      "id": "sim",
+      "passport": "logic.sim_thermal",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "roomC": 25,
+        "heatRateCPerSec": 2,
+        "coolTauSec": 300,
+        "minC": -40,
+        "maxC": 200,
+        "timeScale": 60
+      }
+    },
+    {
+      "id": "scale",
+      "passport": "logic.scale",
+      "x": 660,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "inMin": 0,
+        "inMax": 1,
+        "outMin": 0,
+        "outMax": 100
+      }
+    },
+    {
+      "id": "heater",
+      "passport": "load.heater",
+      "x": 990,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "voltage": 230,
+        "powerW": 1200
+      }
+    },
+    {
+      "id": "fan",
+      "passport": "load.fan",
+      "x": 660,
+      "y": 123,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "lamp",
+      "passport": "load.lamp",
+      "x": 660,
+      "y": 246,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "alarm",
+      "passport": "load.alarm",
+      "x": 660,
+      "y": 369,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "web",
+      "passport": "web.server",
+      "x": 330,
+      "y": 523,
+      "view": "text",
+      "params": {
+        "port": 80,
+        "host": "example.local",
+        "refreshMs": 2000,
+        "simPin": ""
+      }
+    },
+    {
+      "id": "swStart",
+      "passport": "hmi.web_switch",
+      "x": 0,
+      "y": 173,
+      "view": "text",
+      "params": {
+        "title": "ПЛК: Пуск X0",
+        "key": "plc_x0"
+      }
+    },
+    {
+      "id": "swStop",
+      "passport": "hmi.web_switch",
+      "x": 0,
+      "y": 296,
+      "view": "text",
+      "params": {
+        "title": "ПЛК: Стоп / авария X1",
+        "key": "plc_x1"
+      }
+    },
+    {
+      "id": "swBench",
+      "passport": "hmi.web_switch",
+      "x": 0,
+      "y": 419,
+      "view": "text",
+      "params": {
+        "title": "ПЛК: режим стенда",
+        "key": "plc_bench"
+      }
+    },
+    {
+      "id": "gauge",
+      "passport": "hmi.web_gauge",
+      "x": 990,
+      "y": 123,
+      "view": "text",
+      "params": {
+        "title": "Температура AD0 (стенд), °C",
+        "key": "plc_ad0",
+        "unit": "°C"
+      }
+    },
+    {
+      "id": "scale2",
+      "passport": "logic.scale",
+      "x": 660,
+      "y": 492,
+      "view": "text",
+      "params": {
+        "inMin": 0,
+        "inMax": 1,
+        "outMin": 0,
+        "outMax": 5
+      }
+    },
+    {
+      "id": "dac",
+      "passport": "dac.mcp4725",
+      "x": 990,
+      "y": 246,
+      "view": "text",
+      "params": {
+        "address": 96
+      }
+    },
+    {
+      "id": "header",
+      "passport": "hmi.web_header",
+      "x": 990,
+      "y": 369,
+      "view": "text",
+      "params": {
+        "title": "ПЛК-термошкаф с имитатором",
+        "key": "header"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "plc.y6",
+      "to": "scale.in"
+    },
+    {
+      "from": "scale.out",
+      "to": "heater.power"
+    },
+    {
+      "from": "scale.out",
+      "to": "sim.power"
+    },
+    {
+      "from": "sim.temperature",
+      "to": "plc.ad0"
+    },
+    {
+      "from": "plc.y0",
+      "to": "fan.on"
+    },
+    {
+      "from": "plc.y1",
+      "to": "lamp.on"
+    },
+    {
+      "from": "plc.y2",
+      "to": "alarm.on"
+    },
+    {
+      "from": "swStart.value",
+      "to": "plc.x0"
+    },
+    {
+      "from": "swStop.value",
+      "to": "plc.x1"
+    },
+    {
+      "from": "swBench.value",
+      "to": "plc.benchMode"
+    },
+    {
+      "from": "sim.temperature",
+      "to": "gauge.value"
+    },
+    {
+      "from": "plc.y2",
+      "to": "header.alarm"
+    },
+    {
+      "from": "plc.ao0",
+      "to": "scale2.in"
+    },
+    {
+      "from": "scale2.out",
+      "to": "dac.value"
+    }
+  ]
+}

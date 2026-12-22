@@ -1,0 +1,62 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "meter-analog-ring-buffer",
+  "slug": "meter-analog-ring-buffer",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Кольцевой буфер отсчётов АЦП: выборка, хранение, вывод на веб-шкалу",
+    "en": "ADC sample ring buffer: capture, store, show on a web gauge",
+    "zh": "ADC 采样环形缓冲：采集、存储并显示在网页仪表上"
+  },
+  "summary": {
+    "ru": "Две мигалки задают ритм: одна кладёт сырой код АЦП в кольцевой буфер ёмкостью 8, вторая извлекает старейший отсчёт; масштабированный результат показан на веб-шкале.",
+    "en": "Two blinkers set the rhythm: one pushes the raw ADC code into an 8-slot ring buffer, the other pops the oldest sample; the scaled result is shown on a web gauge.",
+    "zh": "两个闪烁块设定节奏：一个把原始 ADC 码值压入容量为 8 的环形缓冲，另一个取出最旧的采样；缩放后的结果显示在网页仪表上。"
+  },
+  "learn": {
+    "ru": [
+      "Подать io.adc.raw (целое 0…4095) на вход value буфера.",
+      "Задать push от мигалки 250 мс, pop от мигалки 500 мс: фронты дают запись и чтение.",
+      "Выход out — целое; SCALE переводит 0…4095 в 0…100 %.",
+      "Понять задержку: извлекается самый старый отсчёт, поэтому шкала отстаёт от входа."
+    ],
+    "en": [
+      "Feed io.adc.raw (integer 0…4095) into the buffer value input.",
+      "Drive push from a 250 ms blinker and pop from a 500 ms blinker: edges enqueue and dequeue.",
+      "The out value is an integer; SCALE maps 0…4095 to 0…100 %.",
+      "Understand the delay: the oldest sample is popped, so the gauge lags behind the input."
+    ],
+    "zh": [
+      "将 io.adc.raw（整数 0…4095）送入缓冲区 value。",
+      "由 250 ms 闪烁块驱动 push，500 ms 闪烁块驱动 pop：边沿分别入队和出队。",
+      "out 是整数；SCALE 将 0…4095 映射为 0…100 %。",
+      "理解延迟：取出的是最旧的采样，因此仪表落后于输入。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "io.adc",
+    "logic.blink",
+    "logic.ring_buffer",
+    "logic.scale",
+    "web.server",
+    "hmi.web_gauge",
+    "hmi.web_header"
+  ],
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD: Кольцевой буфер отсчётов АЦП: выборка, хранение, вывод на веб-шкалу",
+        "en": "FBD scheme: ADC sample ring buffer: capture, store, show on a web gauge",
+        "zh": "FBD 梯形图：ADC 采样环形缓冲：采集、存储并显示在网页仪表上"
+      },
+      "caption": {
+        "ru": "Две мигалки задают ритм: одна кладёт сырой код АЦП в кольцевой буфер ёмкостью 8, вторая извлекает старейший отсчёт; масштабированный результат показан на веб-шкале.",
+        "en": "Two blinkers set the rhythm: one pushes the raw ADC code into an 8-slot ring buffer, the other pops the oldest sample; the scaled result is shown on a web gauge.",
+        "zh": "两个闪烁块设定节奏：一个把原始 ADC 码值压入容量为 8 的环形缓冲，另一个取出最旧的采样；缩放后的结果显示在网页仪表上。"
+      }
+    }
+  ],
+  "publication": "published"
+}

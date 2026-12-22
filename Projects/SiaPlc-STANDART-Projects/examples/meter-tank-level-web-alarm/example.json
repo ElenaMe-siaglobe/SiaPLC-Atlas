@@ -1,0 +1,62 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "meter-tank-level-web-alarm",
+  "slug": "meter-tank-level-web-alarm",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Уровень в баке: 200 − расстояние и сигнал низкого уровня",
+    "en": "Tank level: 200 − distance and low-level alarm",
+    "zh": "水箱液位：200 − 距离与低液位报警"
+  },
+  "summary": {
+    "ru": "Дальномер HC-SR04 закреплён над баком; вычитание даёт расчётный уровень 200 − расстояние, а ниже 30 см срабатывает веб-индикатор.",
+    "en": "An HC-SR04 is mounted above the tank; subtraction gives the calculated level 200 − distance, and below 30 cm a web indicator fires.",
+    "zh": "HC-SR04 安装在罐体上方；减法得到计算液位 200 − 距离，低于 30 厘米时网页指示器报警。"
+  },
+  "learn": {
+    "ru": [
+      "Закрепить датчик сверху: distanceCm — расстояние до поверхности.",
+      "Вычислить level = 200 − distanceCm блоком SUB.",
+      "Сравнить level с порогом 30 см компаратором LT.",
+      "Зажечь веб-индикатор low_level и помнить: уровень расчётный, а не измеренный отдельным датчиком уровня."
+    ],
+    "en": [
+      "Mount the sensor on top: distanceCm is the distance to the surface.",
+      "Compute level = 200 − distanceCm with a SUB block.",
+      "Compare level with the 30 cm threshold using an LT comparator.",
+      "Light the web indicator low_level and remember: the level is calculated, not measured by a dedicated level sensor."
+    ],
+    "zh": [
+      "将传感器安装在顶部：distanceCm 是到液面的距离。",
+      "用 SUB 块计算 level = 200 − distanceCm。",
+      "用 LT 比较器将 level 与 30 厘米阈值比较。",
+      "点亮网页指示器 low_level；注意：液位是计算值，不是由专用液位传感器直接测量。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "sensor.hcsr04",
+    "logic.constant",
+    "logic.sub",
+    "logic.lt",
+    "web.server",
+    "hmi.web_indicator",
+    "hmi.web_header"
+  ],
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD: Уровень в баке: 200 − расстояние и сигнал низкого уровня",
+        "en": "FBD scheme: Tank level: 200 − distance and low-level alarm",
+        "zh": "FBD 梯形图：水箱液位：200 − 距离与低液位报警"
+      },
+      "caption": {
+        "ru": "Дальномер HC-SR04 закреплён над баком; вычитание даёт расчётный уровень 200 − расстояние, а ниже 30 см срабатывает веб-индикатор.",
+        "en": "An HC-SR04 is mounted above the tank; subtraction gives the calculated level 200 − distance, and below 30 cm a web indicator fires.",
+        "zh": "HC-SR04 安装在罐体上方；减法得到计算液位 200 − 距离，低于 30 厘米时网页指示器报警。"
+      }
+    }
+  ],
+  "publication": "published"
+}

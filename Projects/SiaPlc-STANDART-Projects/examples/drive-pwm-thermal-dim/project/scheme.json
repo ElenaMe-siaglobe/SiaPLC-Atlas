@@ -1,0 +1,117 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 0,
+      "y": -196,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 116,
+        "text": "Константа 70 задаёт скважность ШИМ (GPIO 9, 1 кГц, 10 бит). При температуре DHT22 (GPIO 13) выше 45 °C компаратор GT переключает мультиплексор на константу 0 — выход ШИМ гаснет. Это программное ограничение, а не замена тепловому предохранителю: силовой ключ, предохранитель и охлаждение считайте отдельно.",
+        "textHidden": false,
+        "title": "Практика · ШИМ и тепловая защита",
+        "width": 1240
+      }
+    },
+    {
+      "id": "dht",
+      "passport": "sensor.dht22",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "pin": 13
+      }
+    },
+    {
+      "id": "hot",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": 148,
+      "view": "text",
+      "params": {
+        "value": 45
+      }
+    },
+    {
+      "id": "zero",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": 271,
+      "view": "text",
+      "params": {
+        "value": 0
+      }
+    },
+    {
+      "id": "base",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": 394,
+      "view": "text",
+      "params": {
+        "value": 70
+      }
+    },
+    {
+      "id": "cmp",
+      "passport": "logic.gt",
+      "x": 330,
+      "y": 0,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "mux",
+      "passport": "logic.mux",
+      "x": 660,
+      "y": 0,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "pwm",
+      "passport": "io.pwm",
+      "x": 990,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "pin": 9,
+        "channel": 0,
+        "frequency": 1000,
+        "resolution": 10
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "base.value",
+      "to": "mux.a"
+    },
+    {
+      "from": "zero.value",
+      "to": "mux.b"
+    },
+    {
+      "from": "dht.temperature",
+      "to": "cmp.a"
+    },
+    {
+      "from": "hot.value",
+      "to": "cmp.b"
+    },
+    {
+      "from": "cmp.q",
+      "to": "mux.sel"
+    },
+    {
+      "from": "mux.out",
+      "to": "pwm.duty"
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "noteTop",
+      "passport": "ui.note",
+      "x": 0,
+      "y": -177,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 130,
+        "text": "Две кнопки на GPIO 4 и GPIO 5 (активный низкий уровень, подтяжка включена) подают pressed на up и down блока menu. Меню из 4 шагов с циклическим переходом выдаёт индекс 0…3. Массив array_values хранит уставки 18, 20, 22, 24; array_get выбирает элемент по индексу меню. Выбранное целое значение широко преобразуется в real для веб-табло. Это пример хранения и выбора уставок, а не измерение.",
+        "textHidden": false,
+        "title": "Массив уставок · выбор кнопками через меню",
+        "width": 1288
+      }
+    },
+    {
+      "id": "btnUp",
+      "passport": "input.button",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "pin": 4,
+        "activeLow": true,
+        "pullup": true,
+        "debounceMs": 30,
+        "longMs": 1000
+      }
+    },
+    {
+      "id": "btnDown",
+      "passport": "input.button",
+      "x": 0,
+      "y": 186,
+      "view": "text",
+      "params": {
+        "pin": 5,
+        "activeLow": true,
+        "pullup": true,
+        "debounceMs": 30,
+        "longMs": 1000
+      }
+    },
+    {
+      "id": "menu",
+      "passport": "logic.menu",
+      "x": 346,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "count": 4,
+        "wrap": true
+      }
+    },
+    {
+      "id": "values",
+      "passport": "logic.array_values",
+      "x": 346,
+      "y": 186,
+      "view": "text",
+      "params": {
+        "count": 4,
+        "v0": 18,
+        "v1": 20,
+        "v2": 22,
+        "v3": 24,
+        "v4": 50,
+        "v5": 60,
+        "v6": 70,
+        "v7": 80
+      }
+    },
+    {
+      "id": "pick",
+      "passport": "logic.array_get",
+      "x": 692,
+      "y": 0,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "server",
+      "passport": "web.server",
+      "x": 1038,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "port": 80,
+        "host": "example.local",
+        "refreshMs": 2000,
+        "simPin": ""
+      }
+    },
+    {
+      "id": "spReadout",
+      "passport": "hmi.web_display",
+      "x": 1038,
+      "y": 155,
+      "view": "text",
+      "params": {
+        "title": "Выбранная уставка, °C",
+        "key": "sp_from_array",
+        "default": "—"
+      }
+    },
+    {
+      "id": "webHeader",
+      "passport": "hmi.web_header",
+      "x": 692,
+      "y": 161,
+      "view": "text",
+      "params": {
+        "title": "Выбор уставки из массива кнопками: меню и веб-табло",
+        "key": "header"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "btnUp.pressed",
+      "to": "menu.up"
+    },
+    {
+      "from": "btnDown.pressed",
+      "to": "menu.down"
+    },
+    {
+      "from": "menu.index",
+      "to": "pick.index"
+    },
+    {
+      "from": "values.items",
+      "to": "pick.items"
+    },
+    {
+      "from": "pick.value",
+      "to": "spReadout.value"
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 80,
+      "y": -528,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 152,
+        "text": "DS3231 по I2C (адрес 104 = 0x68) раз в секунду обновляет поля времени. Выход hour — целое число от 0 до 23. Компараторы GE и LT проверяют hour≥7 и hour<9; AND выдаёт true в окне [07:00, 09:00), то есть до 08:59:59 включительно по минутам. Реле насоса стоит на GPIO 12. Убедитесь, что RTC инициализирован, время задано и резервная батарея установлена; для реального полива добавьте защиту от сухого хода и ручной режим.",
+        "textHidden": false,
+        "title": "Дом и ферма · Полив по часам: окно с 7:00 до 9:00",
+        "width": 1280
+      }
+    },
+    {
+      "id": "scheduleClock",
+      "passport": "sensor.rtc_ds3231",
+      "x": 0,
+      "y": -296,
+      "view": "text",
+      "params": {
+        "address": 104,
+        "pollMs": 1000
+      }
+    },
+    {
+      "id": "startHour",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": 40,
+      "view": "text",
+      "params": {
+        "value": 7
+      }
+    },
+    {
+      "id": "endHour",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": 208,
+      "view": "text",
+      "params": {
+        "value": 9
+      }
+    },
+    {
+      "id": "afterStart",
+      "passport": "logic.ge",
+      "x": 394,
+      "y": -152,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "beforeEnd",
+      "passport": "logic.lt",
+      "x": 394,
+      "y": 32,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "inWateringWindow",
+      "passport": "logic.and",
+      "x": 788,
+      "y": -56,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "pumpRelay",
+      "passport": "logic.relay",
+      "x": 1182,
+      "y": -48,
+      "view": "text",
+      "params": {
+        "pin": 12,
+        "activeLow": true
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "scheduleClock.hour",
+      "to": "afterStart.a"
+    },
+    {
+      "from": "startHour.value",
+      "to": "afterStart.b"
+    },
+    {
+      "from": "scheduleClock.hour",
+      "to": "beforeEnd.a"
+    },
+    {
+      "from": "endHour.value",
+      "to": "beforeEnd.b"
+    },
+    {
+      "from": "afterStart.q",
+      "to": "inWateringWindow.in1"
+    },
+    {
+      "from": "beforeEnd.q",
+      "to": "inWateringWindow.in2"
+    },
+    {
+      "from": "inWateringWindow.q",
+      "to": "pumpRelay.in"
+    }
+  ]
+}

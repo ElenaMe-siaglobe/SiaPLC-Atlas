@@ -1,0 +1,62 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "meter-pid-humidity-loop",
+  "slug": "meter-pid-humidity-loop",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "ПИД-регулятор влажности: DHT22, задание со слайдера и расчётный выход 0–100 %",
+    "en": "Humidity PID loop: DHT22, slider setpoint and computed 0–100 % output",
+    "zh": "湿度 PID 回路：DHT22、滑块设定与 0–100 % 计算输出"
+  },
+  "summary": {
+    "ru": "DHT22 даёт влажность на вход pv ПИД-регулятора; веб-слайдер задаёт уставку sp, веб-переключатель разрешает работу, а веб-шкала показывает расчётный управляющий выход 0–100 %.",
+    "en": "A DHT22 supplies humidity to the PID pv input; a web slider sets sp, a web switch enables the loop, and a web gauge shows the computed 0–100 % control output.",
+    "zh": "DHT22 将湿度送往 PID 的 pv；网页滑块设定 sp，网页开关使能回路，网页仪表显示计算得到的 0–100 % 控制输出。"
+  },
+  "learn": {
+    "ru": [
+      "Взять dht.humidity → pid.pv, hmi.web_slider.number → pid.sp.",
+      "Разрешить регулятор через hmi.web_switch.value → pid.enable.",
+      "Задать kp = 2, ki = 0,05, kd = 0,1 и выход 0…100 %.",
+      "Подписать шкалу как расчётный выход PID, а не измерение."
+    ],
+    "en": [
+      "Wire dht.humidity → pid.pv and hmi.web_slider.number → pid.sp.",
+      "Enable the controller via hmi.web_switch.value → pid.enable.",
+      "Set kp = 2, ki = 0.05, kd = 0.1 and output limits 0…100 %.",
+      "Label the gauge as a computed PID output, not a measurement."
+    ],
+    "zh": [
+      "将 dht.humidity 接到 pid.pv，hmi.web_slider.number 接到 pid.sp。",
+      "通过 hmi.web_switch.value → pid.enable 使能调节器。",
+      "设置 kp = 2、ki = 0.05、kd = 0.1，输出限幅 0…100 %。",
+      "仪表标题须注明这是 PID 计算输出，而非测量值。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "sensor.dht22",
+    "hmi.web_slider",
+    "hmi.web_switch",
+    "logic.pid",
+    "web.server",
+    "hmi.web_gauge",
+    "hmi.web_header"
+  ],
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD: ПИД-регулятор влажности: DHT22, задание со слайдера и расчётный выход 0–100 %",
+        "en": "FBD scheme: Humidity PID loop: DHT22, slider setpoint and computed 0–100 % output",
+        "zh": "FBD 梯形图：湿度 PID 回路：DHT22、滑块设定与 0–100 % 计算输出"
+      },
+      "caption": {
+        "ru": "DHT22 даёт влажность на вход pv ПИД-регулятора; веб-слайдер задаёт уставку sp, веб-переключатель разрешает работу, а веб-шкала показывает расчётный управляющий выход 0–100 %.",
+        "en": "A DHT22 supplies humidity to the PID pv input; a web slider sets sp, a web switch enables the loop, and a web gauge shows the computed 0–100 % control output.",
+        "zh": "DHT22 将湿度送往 PID 的 pv；网页滑块设定 sp，网页开关使能回路，网页仪表显示计算得到的 0–100 % 控制输出。"
+      }
+    }
+  ],
+  "publication": "published"
+}

@@ -1,0 +1,132 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "noteTop",
+      "passport": "ui.note",
+      "x": 117,
+      "y": -177,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 130,
+        "text": "Аналоговый выход газового модуля подаётся на GPIO 10; io.adc с outMin = 0, outMax = 100 переводит код 0…4095 в условные единицы полной шкалы (не ppm!). GT сравнивает value > 25. Пока порог превышен, logic.pulse (onMs 200, offMs 300) прерывисто включает активный зуммер GPIO 17 и веб-индикатор gas_warning. Модуль нужно питать по его паспорту и прогреть; для реальной безопасности нужен калиброванный газоанализатор и независимая защита.",
+        "textHidden": false,
+        "title": "Газовая тревога · порог 25 условных единиц и импульсный зуммер",
+        "width": 1400
+      }
+    },
+    {
+      "id": "gasAdc",
+      "passport": "io.adc",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "pin": 10,
+        "outMin": 0,
+        "outMax": 100
+      }
+    },
+    {
+      "id": "limit",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": 161,
+      "view": "text",
+      "params": {
+        "value": 25
+      }
+    },
+    {
+      "id": "gtGas",
+      "passport": "logic.gt",
+      "x": 346,
+      "y": 0,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "pulseOut",
+      "passport": "logic.pulse",
+      "x": 692,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "onMs": 200,
+        "offMs": 300
+      }
+    },
+    {
+      "id": "buzzer",
+      "passport": "output.buzzer",
+      "x": 1038,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "type": "active",
+        "activeHigh": true,
+        "pin": 17
+      }
+    },
+    {
+      "id": "server",
+      "passport": "web.server",
+      "x": 1384,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "port": 80,
+        "host": "example.local",
+        "refreshMs": 2000,
+        "simPin": ""
+      }
+    },
+    {
+      "id": "gasInd",
+      "passport": "hmi.web_indicator",
+      "x": 1384,
+      "y": 155,
+      "view": "text",
+      "params": {
+        "title": "Газ: превышение порога",
+        "key": "gas_warning"
+      }
+    },
+    {
+      "id": "webHeader",
+      "passport": "hmi.web_header",
+      "x": 1038,
+      "y": 136,
+      "view": "text",
+      "params": {
+        "title": "Газовая тревога: прерывистый зуммер по порогу аналогового датчика",
+        "key": "header"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "gasAdc.value",
+      "to": "gtGas.a"
+    },
+    {
+      "from": "limit.value",
+      "to": "gtGas.b"
+    },
+    {
+      "from": "gtGas.q",
+      "to": "pulseOut.enable"
+    },
+    {
+      "from": "pulseOut.output",
+      "to": "buzzer.on"
+    },
+    {
+      "from": "gtGas.q",
+      "to": "gasInd.active"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "logic-string-concat-report",
+  "slug": "logic-string-concat-report",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Данные · Сборка строки отчёта из частей",
+    "en": "Data · Building a report string from parts",
+    "zh": "数据 · 用多段字符串拼出报告"
+  },
+  "summary": {
+    "ru": "Список задаёт префикс «Температура: ». Число 23.6 превращается в строку с одним знаком после запятой и склеивается с префиксом. Готовая фраза «Температура: 23.6» выводится на OLED-дисплей.",
+    "en": "The list supplies the prefix Temperature: . The number 23.6 is formatted with one decimal and concatenated with the prefix. The completed phrase Temperature: 23.6 is shown on the OLED.",
+    "zh": "列表提供前缀“温度: ”。数字 23.6 被格式化为一位小数，再与前缀拼接，完整文本显示在 OLED 上。"
+  },
+  "learn": {
+    "ru": [
+      "Проследите, как число превращается в текст.",
+      "Определите, какой вход string_concat получает префикс, а какой — число.",
+      "Поменяйте decimals или текст префикса и проверьте строку на дисплее."
+    ],
+    "en": [
+      "Trace how the number becomes text.",
+      "Identify which string_concat input receives the prefix and which receives the number.",
+      "Change decimals or the prefix text and check the string on the display."
+    ],
+    "zh": [
+      "跟踪数字如何变为文本。",
+      "判断 string_concat 的哪个输入接前缀、哪个接数字。",
+      "修改 decimals 或前缀文本，观察显示字符串的变化。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "display.oled_ssd1306",
+    "logic.constant",
+    "logic.number_to_string",
+    "logic.string_at",
+    "logic.string_concat",
+    "logic.string_list"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD «Данные · Сборка строки отчёта из частей»: блоки, заметка и соединения",
+        "en": "FBD diagram “Data · Building a report string from parts”: blocks, note and connections",
+        "zh": "FBD 图“数据 · 用多段字符串拼出报告”：模块、说明与连线"
+      },
+      "caption": {
+        "ru": "Учебная схема «Данные · Сборка строки отчёта из частей» на холсте SiaPLC-FBD-Mini.",
+        "en": "Learning diagram “Data · Building a report string from parts” on the SiaPLC-FBD-Mini canvas.",
+        "zh": "在 SiaPLC-FBD-Mini 画布上的学习示意图“数据 · 用多段字符串拼出报告”。"
+      }
+    }
+  ]
+}

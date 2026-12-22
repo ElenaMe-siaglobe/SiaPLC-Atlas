@@ -1,0 +1,59 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "net-web-power-toggle",
+  "slug": "net-web-power-toggle",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Веб-мощность: тумблер показывает 100 % или 0 %",
+    "en": "Web power: a switch shows 100 % or 0 %",
+    "zh": "网页功率：开关显示 100% 或 0%"
+  },
+  "summary": {
+    "ru": "Веб-переключатель подаёт bool на вход active блока hmi.web_power: включённое состояние публикуется как 100 %, выключенное — как 0 %.",
+    "en": "A web switch feeds a boolean into the active input of hmi.web_power: on publishes 100 %, off publishes 0 %.",
+    "zh": "网页开关向 hmi.web_power 的 active 输入端提供布尔值：开启发布 100%，关闭发布 0%。"
+  },
+  "learn": {
+    "ru": [
+      "Связывать value переключателя с входом active блока веб-мощности.",
+      "Воспринимать 100 % как признак включённого нагрева, а не как измеренную мощность.",
+      "Привязывать полосу progress_bar к ключу публикации heatPower.",
+      "Не путать этот кубик с физическим выходом ШИМ."
+    ],
+    "en": [
+      "Connect the switch value to the active input of the web power block.",
+      "Treat 100 % as an “heating on” indication, not as measured power.",
+      "Bind the progress_bar widget to the feed key heatPower.",
+      "Do not confuse this cube with a physical PWM output."
+    ],
+    "zh": [
+      "将开关 value 连接到网页功率块的 active 输入。",
+      "把 100% 理解为“加热开启”的标志，而不是测量功率。",
+      "将 progress_bar 控件绑定到发布键 heatPower。",
+      "不要把这个组件与物理 PWM 输出混淆。"
+    ]
+  },
+  "difficulty": "basic",
+  "relatedBlocks": [
+    "web.server",
+    "hmi.web_header",
+    "hmi.web_switch",
+    "hmi.web_power"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «Веб-мощность: тумблер показывает 100 % или 0 %»: все блоки и провода на холсте редактора SiaPLC-FBD-Mini.",
+        "en": "FBD scheme “Web power: a switch shows 100 % or 0 %”: all blocks and wires on the SiaPLC-FBD-Mini editor canvas.",
+        "zh": "FBD 电路图“网页功率：开关显示 100% 或 0%”：SiaPLC-FBD-Mini 编辑器画布上的全部模块与导线。"
+      },
+      "caption": {
+        "ru": "Схема «Веб-мощность: тумблер показывает 100 % или 0 %» в редакторе SiaPLC-FBD-Mini: видны вся схема, блоки и провода.",
+        "en": "The scheme “Web power: a switch shows 100 % or 0 %” in SiaPLC-FBD-Mini: the whole scheme, blocks and wires are visible.",
+        "zh": "SiaPLC-FBD-Mini 中的电路图“网页功率：开关显示 100% 或 0%”：完整显示电路、模块与导线。"
+      }
+    }
+  ]
+}

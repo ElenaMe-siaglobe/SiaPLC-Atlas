@@ -1,0 +1,55 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "logic-sr-start-priority",
+  "slug": "logic-sr-start-priority",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Логика · SR-триггер: пуск имеет приоритет",
+    "en": "Logic · SR latch: set has priority",
+    "zh": "逻辑 · SR 触发器：置位优先"
+  },
+  "summary": {
+    "ru": "Та же защёлка, но теперь при одновременном нажатии «Пуск» и «Стоп» побеждает установка. Пуск — GPIO 7, Стоп — GPIO 8, реле — GPIO 2. Сравните с RS-триггером: выбор приоритета меняет поведение при конфликте команд.",
+    "en": "The same latch, but now Set wins when Start and Stop are pressed together. Start is on GPIO 7, Stop on GPIO 8, relay on GPIO 2. Compare with RS: choosing the priority changes how conflicting commands are resolved.",
+    "zh": "同样的锁存器，但“启动”和“停止”同时按下时置位优先。启动接 GPIO 7，停止接 GPIO 8，继电器接 GPIO 2；与 RS 对比可见冲突时的行为差异。"
+  },
+  "learn": {
+    "ru": [
+      "Повторите опыт с запоминанием после краткого «Пуск».",
+      "Одновременно нажмите обе кнопки: у SR выход остаётся включённым.",
+      "Сравните таблицу SR и RS и выберите подходящий приоритет для задачи."
+    ],
+    "en": [
+      "Repeat the latch test with a short press of Start.",
+      "Press both buttons together: SR keeps the output set.",
+      "Compare SR and RS truth tables and pick a priority for a task."
+    ],
+    "zh": [
+      "短按“启动”，验证输出保持。",
+      "同时按下两个按钮：SR 输出保持置位。",
+      "比较 SR 与 RS 真值表，为任务选择合适的优先级。"
+    ]
+  },
+  "difficulty": "basic",
+  "relatedBlocks": [
+    "input.button",
+    "logic.relay",
+    "logic.sr"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD «Логика · SR-триггер: пуск имеет приоритет»: блоки, заметка и соединения",
+        "en": "FBD diagram “Logic · SR latch: set has priority”: blocks, note and connections",
+        "zh": "FBD 图“逻辑 · SR 触发器：置位优先”：模块、说明与连线"
+      },
+      "caption": {
+        "ru": "Учебная схема «Логика · SR-триггер: пуск имеет приоритет» на холсте SiaPLC-FBD-Mini.",
+        "en": "Learning diagram “Logic · SR latch: set has priority” on the SiaPLC-FBD-Mini canvas.",
+        "zh": "在 SiaPLC-FBD-Mini 画布上的学习示意图“逻辑 · SR 触发器：置位优先”。"
+      }
+    }
+  ]
+}

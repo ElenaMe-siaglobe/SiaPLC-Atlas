@@ -1,0 +1,129 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 40,
+      "y": 20,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 132,
+        "text": "MAX и MIN зажимают условное показание АЦП GPIO 10 в коридор 20…80: всё ниже становится 20, всё выше — 80. Затем GT сравнивает ограниченное значение с 50 и включает реле GPIO 2 в верхней половине разрешённого окна.",
+        "textHidden": false,
+        "title": "Расчёты · Ограничение сигнала окном 20…80",
+        "width": 1320
+      }
+    },
+    {
+      "id": "adc",
+      "passport": "io.adc",
+      "x": 40,
+      "y": 180,
+      "view": "text",
+      "params": {
+        "pin": 10,
+        "outMin": 0,
+        "outMax": 100
+      }
+    },
+    {
+      "id": "low",
+      "passport": "logic.constant",
+      "x": 40,
+      "y": 336,
+      "view": "text",
+      "params": {
+        "value": 20
+      }
+    },
+    {
+      "id": "high",
+      "passport": "logic.constant",
+      "x": 332,
+      "y": 336,
+      "view": "text",
+      "params": {
+        "value": 80
+      }
+    },
+    {
+      "id": "level",
+      "passport": "logic.constant",
+      "x": 624,
+      "y": 336,
+      "view": "text",
+      "params": {
+        "value": 50
+      }
+    },
+    {
+      "id": "max",
+      "passport": "logic.max",
+      "x": 332,
+      "y": 180,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "min",
+      "passport": "logic.min",
+      "x": 624,
+      "y": 180,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "gt",
+      "passport": "logic.gt",
+      "x": 916,
+      "y": 323,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "relay",
+      "passport": "logic.relay",
+      "x": 1208,
+      "y": 336,
+      "view": "text",
+      "params": {
+        "pin": 2,
+        "activeLow": false
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "adc.value",
+      "to": "max.a"
+    },
+    {
+      "from": "low.value",
+      "to": "max.b"
+    },
+    {
+      "from": "max.out",
+      "to": "min.a"
+    },
+    {
+      "from": "high.value",
+      "to": "min.b"
+    },
+    {
+      "from": "min.out",
+      "to": "gt.a"
+    },
+    {
+      "from": "level.value",
+      "to": "gt.b"
+    },
+    {
+      "from": "gt.q",
+      "to": "relay.in"
+    }
+  ]
+}

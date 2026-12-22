@@ -1,0 +1,64 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "home-bedroom-scene-dimmer",
+  "slug": "home-bedroom-scene-dimmer",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Спальня: четыре сцены яркости с энкодером",
+    "en": "Bedroom: four brightness scenes with a rotary encoder",
+    "zh": "卧室：用旋转编码器选择四种亮度场景"
+  },
+  "summary": {
+    "ru": "Поворот энкодера выбирает одну из четырёх сцен яркости — 0, 15, 55 или 100 %, кнопка включает плавный розжиг, а ШИМ управляет светодиодной подсветкой.",
+    "en": "Turning the encoder selects one of four brightness scenes — 0, 15, 55 or 100 %; a button enables the soft ramp and PWM drives the LED lighting.",
+    "zh": "旋转编码器选择四种亮度场景（0、15、55、100 %）；按钮启动缓启，PWM 驱动 LED 照明。"
+  },
+  "learn": {
+    "ru": [
+      "Взять position энкодера, взять модуль ABS и остаток по модулю 4, чтобы вращение в обе стороны зацикливало сцены 0…3.",
+      "Через switch_case выбрать 0, 0.15, 0.55 или 1.0; учесть, что soft_start принимает target в долях 0…1.",
+      "Кнопкой GPIO 7 разрешить rampMs=2500, перевести 0…1 в 0…100 блоком scale и подать на io.pwm GPIO 9.",
+      "Проверить, что при отпущенной кнопке выход равен нулю, а поворот меняет уставку до следующего запуска."
+    ],
+    "en": [
+      "Take encoder position, apply ABS and modulo 4 so turning in either direction cycles scenes 0…3.",
+      "Use switch_case to select 0, 0.15, 0.55 or 1.0, remembering that soft_start target is a 0…1 fraction.",
+      "Enable rampMs=2500 from GPIO 7, scale 0…1 to 0…100, and drive io.pwm on GPIO 9.",
+      "Check that releasing the button gives zero output, while turning changes the target for the next start."
+    ],
+    "zh": [
+      "取编码器 position，经 ABS 和模 4，使向任一方向旋转都能在场景 0…3 间循环。",
+      "用 switch_case 选择 0、0.15、0.55 或 1.0；注意 soft_start 的 target 取 0…1 比例。",
+      "用 GPIO 7 按钮启用 rampMs=2500，经 scale 把 0…1 换为 0…100，并驱动 GPIO 9 的 io.pwm。",
+      "确认松开按钮时输出为零，而旋转会改变下一次启动的目标值。"
+    ]
+  },
+  "difficulty": "project",
+  "relatedBlocks": [
+    "input.encoder",
+    "logic.abs",
+    "logic.constant",
+    "logic.mod",
+    "logic.switch_case",
+    "input.button",
+    "logic.soft_start",
+    "logic.scale",
+    "io.pwm"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Скриншот отрисованной FBD-схемы «Спальня: четыре сцены яркости с энкодером»: все исполнимые блоки, провода и поясняющая заметка на тёмном холсте.",
+        "en": "Screenshot of the rendered FBD diagram “Bedroom: four brightness scenes with a rotary encoder”: all executable blocks, wires and an explanatory note on the dark canvas.",
+        "zh": "渲染后的 FBD 电路图“卧室：用旋转编码器选择四种亮度场景”截图：深色画布上的全部可执行模块、连线和说明。"
+      },
+      "caption": {
+        "ru": "Схема «Спальня: четыре сцены яркости с энкодером»: 13 исполнимых блоков и поясняющая заметка.",
+        "en": "Diagram “Bedroom: four brightness scenes with a rotary encoder”: 13 executable blocks and an explanatory note.",
+        "zh": "“卧室：用旋转编码器选择四种亮度场景”电路图：13 个可执行模块及说明。"
+      }
+    }
+  ]
+}

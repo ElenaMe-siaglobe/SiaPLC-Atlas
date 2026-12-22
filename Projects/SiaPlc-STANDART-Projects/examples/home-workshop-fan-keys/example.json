@@ -1,0 +1,56 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "home-workshop-fan-keys",
+  "slug": "home-workshop-fan-keys",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Мастерская: четыре скорости вентилятора с клавиатуры",
+    "en": "Workshop: four fan speeds selected from a keypad",
+    "zh": "车间：用键盘选择四档风扇转速"
+  },
+  "summary": {
+    "ru": "Верхний ряд матричной клавиатуры 4×4 выбирает 0, 25, 55 или 100 % ШИМ вытяжного вентилятора.",
+    "en": "The top row of a 4×4 matrix keypad selects 0, 25, 55 or 100 % PWM for the exhaust fan.",
+    "zh": "4×4 矩阵键盘的第一行选择排风扇的 0、25、55 或 100 % PWM。"
+  },
+  "learn": {
+    "ru": [
+      "Использовать key клавиатуры как целочисленный селектор 0…15 для switch_case.",
+      "Подать четыре константы 0, 25, 55 и 100 на входы in0…in3 и проверить выбор верхнего ряда.",
+      "Подключить выход switch_case к скважности io.pwm на GPIO 9 и убедиться, что прочие клавиши дают безопасный ноль."
+    ],
+    "en": [
+      "Use the keypad key integer 0…15 as the selector of switch_case.",
+      "Feed constants 0, 25, 55 and 100 into in0…in3 and check the top-row selection.",
+      "Connect switch_case output to io.pwm duty on GPIO 9 and confirm that other keys safely select zero."
+    ],
+    "zh": [
+      "把键盘的整数 key（0…15）接到 switch_case 的选择端。",
+      "将常量 0、25、55、100 送入 in0…in3，并测试第一行按键。",
+      "把 switch_case 输出接到 GPIO 9 的 io.pwm 占空比，并确认其他按键安全返回零。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "input.keypad",
+    "logic.constant",
+    "logic.switch_case",
+    "io.pwm"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Скриншот отрисованной FBD-схемы «Мастерская: четыре скорости вентилятора с клавиатуры»: все исполнимые блоки, провода и поясняющая заметка на тёмном холсте.",
+        "en": "Screenshot of the rendered FBD diagram “Workshop: four fan speeds selected from a keypad”: all executable blocks, wires and an explanatory note on the dark canvas.",
+        "zh": "渲染后的 FBD 电路图“车间：用键盘选择四档风扇转速”截图：深色画布上的全部可执行模块、连线和说明。"
+      },
+      "caption": {
+        "ru": "Схема «Мастерская: четыре скорости вентилятора с клавиатуры»: 7 исполнимых блоков и поясняющая заметка.",
+        "en": "Diagram “Workshop: four fan speeds selected from a keypad”: 7 executable blocks and an explanatory note.",
+        "zh": "“车间：用键盘选择四档风扇转速”电路图：7 个可执行模块及说明。"
+      }
+    }
+  ]
+}

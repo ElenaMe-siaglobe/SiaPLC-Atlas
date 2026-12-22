@@ -1,0 +1,61 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "meter-two-sensor-mux",
+  "slug": "meter-two-sensor-mux",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Выбор датчика: основной и резервный DS18B20 через мультиплексор",
+    "en": "Sensor selection: main and backup DS18B20 through a multiplexer",
+    "zh": "传感器选择：通过多路复用器切换主用与备用 DS18B20"
+  },
+  "summary": {
+    "ru": "Два DS18B20 на GPIO 12 и 13 измеряют температуру в разных точках; веб-переключатель выбирает, какой из двух сигналов попадёт через мультиплексор на веб-шкалу.",
+    "en": "Two DS18B20 sensors on GPIO 12 and 13 measure temperature at different points; a web switch selects which signal reaches the web gauge through a multiplexer.",
+    "zh": "GPIO 12 和 13 上的两个 DS18B20 测量不同位置的温度；网页开关选择哪一路信号经多路复用器送往网页仪表。"
+  },
+  "learn": {
+    "ru": [
+      "Подключить два DS18B20: GPIO 12 и GPIO 13 (index 0 у каждого).",
+      "Подать температуры на a и b блока mux_float.",
+      "Веб-переключатель value → mux_float.sel: false — канал a, true — канал b.",
+      "Вывести out на веб-шкалу; подпишите, какой датчик основной, а какой резервный."
+    ],
+    "en": [
+      "Connect two DS18B20 sensors: GPIO 12 and GPIO 13 (index 0 each).",
+      "Feed their temperatures into mux_float inputs a and b.",
+      "Wire web switch value → mux_float.sel: false selects a, true selects b.",
+      "Show out on a web gauge; label which sensor is the main one and which is backup."
+    ],
+    "zh": [
+      "连接两个 DS18B20：GPIO 12 和 GPIO 13（各用 index 0）。",
+      "将两路温度送到 mux_float 的 a 和 b。",
+      "网页开关 value 接到 mux_float.sel：false 选 a，true 选 b。",
+      "将 out 送到网页仪表；注明哪一个是主传感器、哪一个是备用。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "sensor.ds18b20",
+    "logic.mux_float",
+    "hmi.web_switch",
+    "web.server",
+    "hmi.web_gauge",
+    "hmi.web_header"
+  ],
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD: Выбор датчика: основной и резервный DS18B20 через мультиплексор",
+        "en": "FBD scheme: Sensor selection: main and backup DS18B20 through a multiplexer",
+        "zh": "FBD 梯形图：传感器选择：通过多路复用器切换主用与备用 DS18B20"
+      },
+      "caption": {
+        "ru": "Два DS18B20 на GPIO 12 и 13 измеряют температуру в разных точках; веб-переключатель выбирает, какой из двух сигналов попадёт через мультиплексор на веб-шкалу.",
+        "en": "Two DS18B20 sensors on GPIO 12 and 13 measure temperature at different points; a web switch selects which signal reaches the web gauge through a multiplexer.",
+        "zh": "GPIO 12 和 13 上的两个 DS18B20 测量不同位置的温度；网页开关选择哪一路信号经多路复用器送往网页仪表。"
+      }
+    }
+  ],
+  "publication": "published"
+}

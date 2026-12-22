@@ -1,0 +1,58 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "meter-rtc-clock-tm1637",
+  "slug": "meter-rtc-clock-tm1637",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Часы DS3231 на TM1637",
+    "en": "DS3231 clock on TM1637",
+    "zh": "DS3231 实时时钟显示在 TM1637 上"
+  },
+  "summary": {
+    "ru": "RTC DS3231 по I2C отдаёт часы, минуты и секунды; блок «Часы для индикатора» упаковывает их в число и сигнал двоеточия для TM1637.",
+    "en": "The DS3231 RTC gives hours, minutes and seconds over I2C; the clock-display block packs them into a value and a colon flag for the TM1637.",
+    "zh": "DS3231 实时时钟通过 I2C 提供时、分、秒，“时钟指示器”块将其打包为数值和冒号标志送往 TM1637。"
+  },
+  "learn": {
+    "ru": [
+      "Подключить DS3231 по I2C (адрес 0x68 = 104).",
+      "Передать hour, minute и second в logic.clock_display.",
+      "Соединить value и colon с одноимёнными входами TM1637 (CLK 4, DIO 5).",
+      "Убедиться, что двоеточие мигает, а часы идут от RTC."
+    ],
+    "en": [
+      "Connect the DS3231 over I2C (address 0x68 = 104).",
+      "Feed hour, minute and second into logic.clock_display.",
+      "Wire value and colon to the TM1637 inputs of the same name (CLK 4, DIO 5).",
+      "Check that the colon blinks and time advances from the RTC."
+    ],
+    "zh": [
+      "通过 I2C 连接 DS3231（地址 0x68 = 104）。",
+      "将 hour、minute、second 送入 logic.clock_display。",
+      "把 value 和 colon 接到 TM1637 的同名输入（CLK 4、DIO 5）。",
+      "确认冒号闪烁，时间由 RTC 走时。"
+    ]
+  },
+  "difficulty": "basic",
+  "relatedBlocks": [
+    "sensor.rtc_ds3231",
+    "logic.clock_display",
+    "display.tm1637"
+  ],
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD: Часы DS3231 на TM1637",
+        "en": "FBD scheme: DS3231 clock on TM1637",
+        "zh": "FBD 梯形图：DS3231 实时时钟显示在 TM1637 上"
+      },
+      "caption": {
+        "ru": "RTC DS3231 по I2C отдаёт часы, минуты и секунды; блок «Часы для индикатора» упаковывает их в число и сигнал двоеточия для TM1637.",
+        "en": "The DS3231 RTC gives hours, minutes and seconds over I2C; the clock-display block packs them into a value and a colon flag for the TM1637.",
+        "zh": "DS3231 实时时钟通过 I2C 提供时、分、秒，“时钟指示器”块将其打包为数值和冒号标志送往 TM1637。"
+      }
+    }
+  ],
+  "publication": "published"
+}

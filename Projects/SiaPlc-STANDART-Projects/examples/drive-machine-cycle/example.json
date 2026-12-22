@@ -1,0 +1,68 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "drive-machine-cycle",
+  "slug": "drive-machine-cycle",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Проект: станок — цикл по таймеру, заслонка-серво, реле и сигнализация",
+    "en": "Project: machine cycle — timer, servo flap, relay and signalling",
+    "zh": "项目：机床周期——定时器、舵机挡板、继电器与信号"
+  },
+  "summary": {
+    "ru": "«Пуск» взводит RS-триггер; TP на 5 с переводит серво-заслонку 0°→90°, зажигает лампу, включает реле с зуммером и digital-выход. «Стоп» сбрасывает цикл.",
+    "en": "Start sets an RS latch; a 5 s TP moves the servo flap 0°→90°, lights the lamp, drives a relay with buzzer and a digital output. Stop resets the cycle.",
+    "zh": "启动置位 RS 触发器；5 s TP 使舵机挡板 0°→90°，点亮灯、驱动带蜂鸣器的继电器与数字输出。停止复位周期。"
+  },
+  "learn": {
+    "ru": [
+      "Пуск и стоп собрать на RS-триггере, его q подать на вход in формирователя TP (5000 мс).",
+      "SELECT по tp.q переключает угол сервопривода между 0° и 90°.",
+      "tp.q вывести на лампу, digital GPIO 8 и command реле (on → зуммер); rs.q — на output.gpio 18 «Готов».",
+      "Проверить длительность цикла и то, что «Стоп» сразу его обрывает."
+    ],
+    "en": [
+      "Build start/stop with an RS latch and feed its q to the TP in input (5000 ms).",
+      "SELECT on tp.q switches the servo angle between 0° and 90°.",
+      "Output tp.q to the lamp, digital GPIO 8 and relay command (on → buzzer); rs.q to output.gpio 18 “Ready”.",
+      "Check the cycle duration and that Stop interrupts it immediately."
+    ],
+    "zh": [
+      "用 RS 触发器搭建启停，把 q 接到 TP 的 in 输入（5000 ms）。",
+      "SELECT 依据 tp.q 在 0° 与 90° 之间切换舵机角度。",
+      "tp.q 接灯、digital GPIO 8 与继电器 command（on → 蜂鸣器）；rs.q 接 output.gpio 18 “就绪”。",
+      "检查周期时长，以及“停止”是否立即中断。"
+    ]
+  },
+  "difficulty": "project",
+  "relatedBlocks": [
+    "input.button",
+    "logic.rs",
+    "logic.tp",
+    "logic.constant",
+    "logic.select",
+    "io.servo",
+    "load.lamp",
+    "io.digital_output",
+    "output.gpio",
+    "actuator.relay",
+    "output.buzzer",
+    "web.server",
+    "hmi.web_header"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «Проект: станок — цикл по таймеру, заслонка-серво, реле и сигнализация»: две кнопки, RS, TP, две константы, SELECT, сервопривод, лампа, digital-выход, output.gpio, реле, зуммер и веб-сервер.",
+        "en": "FBD scheme “Project: machine cycle — timer, servo flap, relay and signalling”: two buttons, RS, TP, two constants, SELECT, servo, lamp, digital output, output.gpio, relay, buzzer and web server.",
+        "zh": "FBD 电路图“项目：机床周期——定时器、舵机挡板、继电器与信号”：两个按钮、RS、TP、两个常量、SELECT、舵机、灯、数字输出、output.gpio、继电器、蜂鸣器与网页服务器。"
+      },
+      "caption": {
+        "ru": "RS-пуск → TP 5 с → SELECT 0°/90° → серво, лампа, digital GPIO 8, реле → зуммер; rs.q → «Готов» GPIO 18.",
+        "en": "RS start → TP 5 s → SELECT 0°/90° → servo, lamp, digital GPIO 8, relay → buzzer; rs.q → “Ready” GPIO 18.",
+        "zh": "RS 启动 → TP 5 s → SELECT 0°/90° → 舵机、灯、digital GPIO 8、继电器 → 蜂鸣器；rs.q → “就绪” GPIO 18。"
+      }
+    }
+  ]
+}

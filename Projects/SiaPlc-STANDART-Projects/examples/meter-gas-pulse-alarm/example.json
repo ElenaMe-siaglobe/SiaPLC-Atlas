@@ -1,0 +1,63 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "meter-gas-pulse-alarm",
+  "slug": "meter-gas-pulse-alarm",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Газовая тревога: прерывистый зуммер по порогу аналогового датчика",
+    "en": "Gas alarm: intermittent buzzer from an analog sensor threshold",
+    "zh": "气体报警：模拟传感器阈值触发间歇蜂鸣"
+  },
+  "summary": {
+    "ru": "Аналоговый выход газового модуля на GPIO 10 переводится в 0–100 условных единиц; выше порога 25 включается импульсный выход, который прерывисто звучит зуммером и зажигает веб-индикатор.",
+    "en": "An analog gas module output on GPIO 10 is mapped to 0–100 arbitrary full-scale units; above the 25 threshold a pulse generator beeps the buzzer intermittently and lights a web indicator.",
+    "zh": "GPIO 10 上的模拟气体模块输出映射为 0–100 任意满量程单位；超过 25 阈值时，脉冲发生器使蜂鸣器间歇鸣叫并点亮网页指示器。"
+  },
+  "learn": {
+    "ru": [
+      "Настроить io.adc: GPIO 10, outMin 0, outMax 100 (условные единицы полной шкалы).",
+      "Сравнить value > 25 компаратором GT.",
+      "Подать GT.q на enable импульсного выхода pulse (onMs 200, offMs 300).",
+      "Выход pulse.output → зуммер GPIO 17 и веб-индикатор; помнить: это не калиброванные ppm."
+    ],
+    "en": [
+      "Configure io.adc: GPIO 10, outMin 0, outMax 100 arbitrary full-scale units.",
+      "Compare value > 25 with a GT comparator.",
+      "Feed GT.q to the enable of pulse (onMs 200, offMs 300).",
+      "Wire pulse.output → buzzer GPIO 17 and a web indicator; remember these are not calibrated ppm."
+    ],
+    "zh": [
+      "配置 io.adc：GPIO 10，outMin 0、outMax 100（任意满量程单位）。",
+      "用 GT 比较 value > 25。",
+      "将 GT.q 接到脉冲块 pulse 的 enable（onMs 200，offMs 300）。",
+      "将 pulse.output 接到 GPIO 17 的蜂鸣器和网页指示器；注意这不是校准过的 ppm。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "io.adc",
+    "logic.constant",
+    "logic.gt",
+    "logic.pulse",
+    "output.buzzer",
+    "web.server",
+    "hmi.web_indicator",
+    "hmi.web_header"
+  ],
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD: Газовая тревога: прерывистый зуммер по порогу аналогового датчика",
+        "en": "FBD scheme: Gas alarm: intermittent buzzer from an analog sensor threshold",
+        "zh": "FBD 梯形图：气体报警：模拟传感器阈值触发间歇蜂鸣"
+      },
+      "caption": {
+        "ru": "Аналоговый выход газового модуля на GPIO 10 переводится в 0–100 условных единиц; выше порога 25 включается импульсный выход, который прерывисто звучит зуммером и зажигает веб-индикатор.",
+        "en": "An analog gas module output on GPIO 10 is mapped to 0–100 arbitrary full-scale units; above the 25 threshold a pulse generator beeps the buzzer intermittently and lights a web indicator.",
+        "zh": "GPIO 10 上的模拟气体模块输出映射为 0–100 任意满量程单位；超过 25 阈值时，脉冲发生器使蜂鸣器间歇鸣叫并点亮网页指示器。"
+      }
+    }
+  ],
+  "publication": "published"
+}

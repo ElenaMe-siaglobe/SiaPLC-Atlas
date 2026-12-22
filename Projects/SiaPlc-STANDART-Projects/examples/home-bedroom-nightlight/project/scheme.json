@@ -1,0 +1,126 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 280,
+      "y": -384,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 174,
+        "text": "BH1750 по I2C (0x23) измеряет освещённость 0…100 лк в рабочем диапазоне схемы. Scale имеет обратную характеристику: 0 лк → 0.9, 100 лк → 0.1; Limit удерживает уровень в пределах 0.1…0.9. Тумблер на GPIO 7 с подтяжкой и activeLow=true разрешает работу: пока value=true, soft_start за 3000 мс доводит выход к цели; при выключении выход сбрасывается в 0. Один выход soft_start подключён к r, g и b блока RGB-светодиода (пины 4,5,6; каналы 0,1,2; 8 бит, 5 кГц), поэтому три канала светятся одинаково белым светом. Модуль RGB рассчитан на слабый светодиод; для мощной ленты нужен отдельный драйвер.",
+        "textHidden": false,
+        "title": "Дом и ферма · Спальня: ночник с плавным розжигом по темноте",
+        "width": 1280
+      }
+    },
+    {
+      "id": "bedroomLux",
+      "passport": "sensor.bh1750",
+      "x": 0,
+      "y": -128,
+      "view": "text",
+      "params": {
+        "address": "0x23"
+      }
+    },
+    {
+      "id": "inverseLux",
+      "passport": "logic.scale",
+      "x": 394,
+      "y": -48,
+      "view": "text",
+      "params": {
+        "inMin": 0,
+        "inMax": 100,
+        "outMin": 0.9,
+        "outMax": 0.1
+      }
+    },
+    {
+      "id": "nightBand",
+      "passport": "logic.limit",
+      "x": 788,
+      "y": -48,
+      "view": "text",
+      "params": {
+        "min": 0.1,
+        "max": 0.9
+      }
+    },
+    {
+      "id": "nightEnable",
+      "passport": "io.digital_input",
+      "x": 0,
+      "y": 32,
+      "view": "text",
+      "params": {
+        "pin": 7,
+        "activeLow": true,
+        "pullup": true,
+        "debounceMs": 30
+      }
+    },
+    {
+      "id": "nightSoftRamp",
+      "passport": "logic.soft_start",
+      "x": 1182,
+      "y": -72,
+      "view": "text",
+      "params": {
+        "rampMs": 3000
+      }
+    },
+    {
+      "id": "nightRgb",
+      "passport": "output.rgb_led",
+      "x": 1576,
+      "y": -72,
+      "view": "text",
+      "params": {
+        "rPin": 4,
+        "gPin": 5,
+        "bPin": 6,
+        "rChannel": 0,
+        "gChannel": 1,
+        "bChannel": 2,
+        "frequency": 5000,
+        "resolution": 8
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "bedroomLux.lux",
+      "to": "inverseLux.in"
+    },
+    {
+      "from": "inverseLux.out",
+      "to": "nightBand.in"
+    },
+    {
+      "from": "nightBand.out",
+      "to": "nightSoftRamp.target"
+    },
+    {
+      "from": "nightEnable.value",
+      "to": "nightSoftRamp.enable"
+    },
+    {
+      "from": "nightSoftRamp.out",
+      "to": "nightRgb.r"
+    },
+    {
+      "from": "nightSoftRamp.out",
+      "to": "nightRgb.g"
+    },
+    {
+      "from": "nightSoftRamp.out",
+      "to": "nightRgb.b"
+    }
+  ]
+}

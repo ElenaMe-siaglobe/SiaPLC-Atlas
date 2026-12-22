@@ -1,0 +1,60 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "meter-matrix-lcd-line",
+  "slug": "meter-matrix-lcd-line",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Строка LCD-формирователя на матричном табло 64×8",
+    "en": "LCD formatter line on a 64×8 matrix display",
+    "zh": "LCD 格式化行显示在 64×8 点阵屏上"
+  },
+  "summary": {
+    "ru": "BME280 даёт температуру; логический формирователь LCD собирает строку «T: 23.4C HEAT», а матрица MAX7219 64×8 показывает её бегущей строкой.",
+    "en": "A BME280 provides temperature; the logic LCD formatter builds the line 'T: 23.4C HEAT', and a MAX7219 64×8 matrix scrolls it as a ticker.",
+    "zh": "BME280 提供温度；逻辑 LCD 格式化器生成“T: 23.4C HEAT”行，MAX7219 64×8 点阵将其滚动显示。"
+  },
+  "learn": {
+    "ru": [
+      "Подать bme.temperature на temperature формирователя LCD.",
+      "Задать timer = 90 и сравнить температуру с 25 °C компаратором GT для признака heating.",
+      "Подключить formatter.line1 (строка) к text матрицы MAX7219.",
+      "Убедиться, что на матрице читается строка формата «T: ..C HEAT»."
+    ],
+    "en": [
+      "Feed bme.temperature into the LCD formatter temperature input.",
+      "Set timer = 90 and compare temperature with 25 °C via GT for the heating flag.",
+      "Connect formatter.line1 (a string) to the MAX7219 matrix text input.",
+      "Check that the matrix shows the formatted 'T: ..C HEAT' line."
+    ],
+    "zh": [
+      "将 bme.temperature 送入 LCD 格式化器的 temperature。",
+      "设定 timer = 90，并用 GT 将温度与 25 °C 比较以得到 heating 标志。",
+      "将 formatter.line1（字符串）接到 MAX7219 点阵的 text。",
+      "确认点阵上可读到“T: ..C HEAT”格式的行。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "sensor.bme280",
+    "logic.constant",
+    "logic.gt",
+    "logic.lcd",
+    "display.max7219_matrix"
+  ],
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD: Строка LCD-формирователя на матричном табло 64×8",
+        "en": "FBD scheme: LCD formatter line on a 64×8 matrix display",
+        "zh": "FBD 梯形图：LCD 格式化行显示在 64×8 点阵屏上"
+      },
+      "caption": {
+        "ru": "BME280 даёт температуру; логический формирователь LCD собирает строку «T: 23.4C HEAT», а матрица MAX7219 64×8 показывает её бегущей строкой.",
+        "en": "A BME280 provides temperature; the logic LCD formatter builds the line 'T: 23.4C HEAT', and a MAX7219 64×8 matrix scrolls it as a ticker.",
+        "zh": "BME280 提供温度；逻辑 LCD 格式化器生成“T: 23.4C HEAT”行，MAX7219 64×8 点阵将其滚动显示。"
+      }
+    }
+  ],
+  "publication": "published"
+}

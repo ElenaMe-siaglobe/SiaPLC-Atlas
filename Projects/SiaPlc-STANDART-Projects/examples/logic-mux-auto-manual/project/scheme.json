@@ -1,0 +1,92 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 40,
+      "y": 20,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 132,
+        "text": "Мультиплексор выбирает источник для ШИМ GPIO 9. Пока кнопка GPIO 7 отпущена (Sel=false), на выход идёт условное показание АЦП GPIO 10. При нажатой кнопке (Sel=true) выбирается постоянные 50 % — режим ручной уставки.",
+        "textHidden": false,
+        "title": "Логические операции · MUX: ручной сигнал или уставка 50 %",
+        "width": 1320
+      }
+    },
+    {
+      "id": "adc",
+      "passport": "io.adc",
+      "x": 40,
+      "y": 192,
+      "view": "text",
+      "params": {
+        "pin": 10,
+        "outMin": 0,
+        "outMax": 100
+      }
+    },
+    {
+      "id": "mux",
+      "passport": "logic.mux",
+      "x": 332,
+      "y": 180,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "pwm",
+      "passport": "io.pwm",
+      "x": 624,
+      "y": 205,
+      "view": "text",
+      "params": {
+        "pin": 9
+      }
+    },
+    {
+      "id": "btn",
+      "passport": "input.button",
+      "x": 40,
+      "y": 348,
+      "view": "text",
+      "params": {
+        "pin": 7,
+        "activeLow": true,
+        "pullup": true
+      }
+    },
+    {
+      "id": "manual",
+      "passport": "logic.constant",
+      "x": 332,
+      "y": 373,
+      "view": "text",
+      "params": {
+        "value": 50
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "adc.value",
+      "to": "mux.a"
+    },
+    {
+      "from": "manual.value",
+      "to": "mux.b"
+    },
+    {
+      "from": "btn.pressed",
+      "to": "mux.sel"
+    },
+    {
+      "from": "mux.out",
+      "to": "pwm.duty"
+    }
+  ]
+}

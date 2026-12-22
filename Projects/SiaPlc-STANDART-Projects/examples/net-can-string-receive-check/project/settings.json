@@ -1,0 +1,5 @@
+{
+  "format": "siaplc/fbd-mini/settings/1",
+  "project": "net-can-string-receive-check",
+  "title": "CAN: строка «42.0» из сырого кадра — проверка и реле"
+}

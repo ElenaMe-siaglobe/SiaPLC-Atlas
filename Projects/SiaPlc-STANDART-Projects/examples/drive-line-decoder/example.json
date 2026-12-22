@@ -1,0 +1,58 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "drive-line-decoder",
+  "slug": "drive-line-decoder",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Практика: дешифратор линий — два энкодера и 74HC595",
+    "en": "Practice: a line decoder with two encoders and a 74HC595",
+    "zh": "实践：两个编码器经线路译码器驱动 74HC595"
+  },
+  "summary": {
+    "ru": "Старшие и младшие линии задаются двумя энкодерами, logic.decode собирает из них маску, а кнопка первого энкодера разрешает вывод на 74HC595.",
+    "en": "Two encoders set the high and low line groups, logic.decode builds a mask from them, and the first encoder button enables the 74HC595 output.",
+    "zh": "两个编码器设定高位与低位线路，logic.decode 生成掩码，第一个编码器的按钮允许 74HC595 输出。"
+  },
+  "learn": {
+    "ru": [
+      "Подать position первого энкодера на tens, второго — на units.",
+      "Разрешить вывод кнопкой первого энкодера (enable).",
+      "Передать mask на value расширителя и веб-индикатор разрешения."
+    ],
+    "en": [
+      "Feed the first encoder position to tens, the second to units.",
+      "Enable the output with the first encoder button (enable).",
+      "Pass mask to the expander value and show the enable state on a web indicator."
+    ],
+    "zh": [
+      "把第一个编码器的 position 接到 tens，第二个接到 units。",
+      "用第一个编码器的按钮允许输出（enable）。",
+      "把 mask 送到扩展器 value，并在网页指示器显示允许状态。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "input.encoder",
+    "logic.decode",
+    "io.expander_74hc595",
+    "web.server",
+    "hmi.web_indicator",
+    "hmi.web_header"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «Практика: дешифратор линий — два энкодера и 74HC595»: два энкодера, logic.decode, расширитель 74HC595, веб-сервер и индикатор.",
+        "en": "FBD scheme “Practice: a line decoder with two encoders and a 74HC595”: two encoders, logic.decode, 74HC595 expander, web server and indicator.",
+        "zh": "FBD 电路图“实践：两个编码器经线路译码器驱动 74HC595”：两个编码器、logic.decode、74HC595 扩展器、网页服务器与指示器。"
+      },
+      "caption": {
+        "ru": "Два энкодера → logic.decode → маска на 74HC595; кнопка энкодера — enable.",
+        "en": "Two encoders → logic.decode → mask to 74HC595; encoder button = enable.",
+        "zh": "两个编码器 → logic.decode → 掩码送 74HC595；编码器按钮作 enable。"
+      }
+    }
+  ]
+}

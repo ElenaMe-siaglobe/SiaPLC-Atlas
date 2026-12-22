@@ -1,0 +1,63 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "logic-record-telemetry",
+  "slug": "logic-record-telemetry",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Данные · Запись телеметрии: собрать и разобрать структуру",
+    "en": "Data · Telemetry record: packing and unpacking a structure",
+    "zh": "数据 · 遥测记录：封装并拆分结构体"
+  },
+  "summary": {
+    "ru": "record_make собирает запись из пяти полей: показание АЦП GPIO 10, уставка 25.5, счётчик нажатий CTU, флаг кнопки GPIO 7 и метка TEMP. record_split распаковывает её обратно. Три числа и метка выводятся на OLED, а восстановленный флаг включает реле GPIO 2 — так проверяется целостность упаковки.",
+    "en": "record_make packs five fields into a record: the GPIO 10 ADC reading, setpoint 25.5, the CTU press count, the GPIO 7 button flag and label TEMP. record_split unpacks it again. Three numbers and the label appear on the OLED, while the restored flag turns the relay on GPIO 2 on, demonstrating a round trip.",
+    "zh": "record_make 将五个字段打包成记录：GPIO 10 的 ADC 读数、设定值 25.5、CTU 计数值、GPIO 7 按钮标志和标签 TEMP；record_split 再解包。OLED 显示三个数与标签，解包后的标志让 GPIO 2 的继电器吸合，验证往返完整性。"
+  },
+  "learn": {
+    "ru": [
+      "Сравните значение valueA на OLED с текущим показанием АЦП.",
+      "Нажмите кнопку: счётчик и флаг должны измениться после распаковки.",
+      "Замените метку TEMP и убедитесь, что строка прошла через запись."
+    ],
+    "en": [
+      "Compare valueA on the OLED with the current ADC reading.",
+      "Press the button: the count and flag should change after unpacking.",
+      "Replace the TEMP label and check that the string survives the record."
+    ],
+    "zh": [
+      "把 OLED 上的 valueA 与当前 ADC 读数比较。",
+      "按按钮：解包后的计数与标志应变化。",
+      "替换 TEMP 标签，确认字符串经记录往返后保持不变。"
+    ]
+  },
+  "difficulty": "project",
+  "relatedBlocks": [
+    "display.oled_ssd1306",
+    "input.button",
+    "io.adc",
+    "logic.constant",
+    "logic.ctu",
+    "logic.number_to_string",
+    "logic.record_make",
+    "logic.record_split",
+    "logic.relay",
+    "logic.string_at",
+    "logic.string_list"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD «Данные · Запись телеметрии: собрать и разобрать структуру»: блоки, заметка и соединения",
+        "en": "FBD diagram “Data · Telemetry record: packing and unpacking a structure”: blocks, note and connections",
+        "zh": "FBD 图“数据 · 遥测记录：封装并拆分结构体”：模块、说明与连线"
+      },
+      "caption": {
+        "ru": "Учебная схема «Данные · Запись телеметрии: собрать и разобрать структуру» на холсте SiaPLC-FBD-Mini.",
+        "en": "Learning diagram “Data · Telemetry record: packing and unpacking a structure” on the SiaPLC-FBD-Mini canvas.",
+        "zh": "在 SiaPLC-FBD-Mini 画布上的学习示意图“数据 · 遥测记录：封装并拆分结构体”。"
+      }
+    }
+  ]
+}

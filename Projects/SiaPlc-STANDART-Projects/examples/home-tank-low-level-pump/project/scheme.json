@@ -1,0 +1,76 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": -112,
+      "y": -360,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 152,
+        "text": "HC-SR04 подключён к GPIO 14 (trig) и GPIO 15 (echo); питание модуля обычно 5 В, поэтому при питании от 3,3 В проверьте допустимость уровня на echo. Датчик измеряет расстояние до воды: чем ниже вода, тем больше distanceCm. При расстоянии больше 80 см компаратор GT запускает реле на GPIO 2. У одного порога без гистерезиса возможен дребезг около 80 см; для реального бака добавьте двухпороговое управление или задержку.",
+        "textHidden": false,
+        "title": "Дом и ферма · Бак: насос включается при низком уровне",
+        "width": 1280
+      }
+    },
+    {
+      "id": "tankSensor",
+      "passport": "sensor.hcsr04",
+      "x": 0,
+      "y": -128,
+      "view": "text",
+      "params": {
+        "trigPin": 14,
+        "echoPin": 15
+      }
+    },
+    {
+      "id": "lowLevelSetpoint",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": 32,
+      "view": "text",
+      "params": {
+        "value": 80
+      }
+    },
+    {
+      "id": "tankIsLow",
+      "passport": "logic.gt",
+      "x": 394,
+      "y": -56,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "pumpRelay",
+      "passport": "logic.relay",
+      "x": 788,
+      "y": -48,
+      "view": "text",
+      "params": {
+        "pin": 2,
+        "activeLow": true
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "tankSensor.distanceCm",
+      "to": "tankIsLow.a"
+    },
+    {
+      "from": "lowLevelSetpoint.value",
+      "to": "tankIsLow.b"
+    },
+    {
+      "from": "tankIsLow.q",
+      "to": "pumpRelay.in"
+    }
+  ]
+}

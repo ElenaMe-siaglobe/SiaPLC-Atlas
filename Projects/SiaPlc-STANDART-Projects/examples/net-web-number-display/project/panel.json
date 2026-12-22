@@ -1,0 +1,229 @@
+{
+  "format": "sia-panel/2",
+  "name": "net-web-number-display",
+  "mode": "phone",
+  "settings": {
+    "grid": true,
+    "snap": true,
+    "gridSize": 10,
+    "editMode": true,
+    "autoSave": false
+  },
+  "activePageId": "main",
+  "pageOrder": [
+    "main"
+  ],
+  "pages": {
+    "main": {
+      "id": "main",
+      "name": "Пульт",
+      "widgets": [
+        {
+          "id": "w_num",
+          "type": "number_field",
+          "props": {
+            "title": "УСТАВКА, °C",
+            "value": 0,
+            "min": 0,
+            "max": 500,
+            "step": 1,
+            "unit": "",
+            "bind": "setpointIn",
+            "targetKey": "setpointIn",
+            "action": "setNumber"
+          },
+          "layout": {
+            "tablet": {
+              "x": 20,
+              "y": 96,
+              "w": 480,
+              "h": 88
+            },
+            "phone": {
+              "x": 10,
+              "y": 76,
+              "w": 358,
+              "h": 80
+            },
+            "square": {
+              "x": 8,
+              "y": 64,
+              "w": 224,
+              "h": 88
+            }
+          }
+        },
+        {
+          "id": "w_disp",
+          "type": "info_value",
+          "props": {
+            "label": "УСТАВКА, °C",
+            "value": "—",
+            "unit": "",
+            "hint": "",
+            "tone": "normal",
+            "bind": "setpointOut"
+          },
+          "layout": {
+            "tablet": {
+              "x": 520,
+              "y": 96,
+              "w": 480,
+              "h": 88
+            },
+            "phone": {
+              "x": 10,
+              "y": 164,
+              "w": 358,
+              "h": 80
+            },
+            "square": {
+              "x": 240,
+              "y": 64,
+              "w": 224,
+              "h": 88
+            }
+          }
+        }
+      ]
+    }
+  },
+  "sharedWidgets": [
+    {
+      "id": "header",
+      "type": "web_header",
+      "props": {
+        "title": "Число и табло",
+        "status": "",
+        "alarm": false,
+        "showClock": false,
+        "showModes": false,
+        "showSim": false,
+        "bind": "header"
+      },
+      "layout": {
+        "tablet": {
+          "x": 20,
+          "y": 20,
+          "w": 980,
+          "h": 56
+        },
+        "phone": {
+          "x": 10,
+          "y": 10,
+          "w": 358,
+          "h": 52
+        },
+        "square": {
+          "x": 8,
+          "y": 8,
+          "w": 464,
+          "h": 40
+        }
+      }
+    }
+  ],
+  "selectedId": null,
+  "widgets": [
+    {
+      "id": "header",
+      "type": "web_header",
+      "props": {
+        "title": "Число и табло",
+        "status": "",
+        "alarm": false,
+        "showClock": false,
+        "showModes": false,
+        "showSim": false,
+        "bind": "header"
+      },
+      "layout": {
+        "tablet": {
+          "x": 20,
+          "y": 20,
+          "w": 980,
+          "h": 56
+        },
+        "phone": {
+          "x": 10,
+          "y": 10,
+          "w": 358,
+          "h": 52
+        },
+        "square": {
+          "x": 8,
+          "y": 8,
+          "w": 464,
+          "h": 40
+        }
+      }
+    },
+    {
+      "id": "w_num",
+      "type": "number_field",
+      "props": {
+        "title": "УСТАВКА, °C",
+        "value": 0,
+        "min": 0,
+        "max": 500,
+        "step": 1,
+        "unit": "",
+        "bind": "setpointIn",
+        "targetKey": "setpointIn",
+        "action": "setNumber"
+      },
+      "layout": {
+        "tablet": {
+          "x": 20,
+          "y": 96,
+          "w": 480,
+          "h": 88
+        },
+        "phone": {
+          "x": 10,
+          "y": 76,
+          "w": 358,
+          "h": 80
+        },
+        "square": {
+          "x": 8,
+          "y": 64,
+          "w": 224,
+          "h": 88
+        }
+      }
+    },
+    {
+      "id": "w_disp",
+      "type": "info_value",
+      "props": {
+        "label": "УСТАВКА, °C",
+        "value": "—",
+        "unit": "",
+        "hint": "",
+        "tone": "normal",
+        "bind": "setpointOut"
+      },
+      "layout": {
+        "tablet": {
+          "x": 520,
+          "y": 96,
+          "w": 480,
+          "h": 88
+        },
+        "phone": {
+          "x": 10,
+          "y": 164,
+          "w": 358,
+          "h": 80
+        },
+        "square": {
+          "x": 240,
+          "y": 64,
+          "w": 224,
+          "h": 88
+        }
+      }
+    }
+  ]
+}

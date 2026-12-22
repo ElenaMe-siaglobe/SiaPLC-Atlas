@@ -1,0 +1,55 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "drive-relay-start-stop",
+  "slug": "drive-relay-start-stop",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Основы: пуск и стоп реле через RS-триггер",
+    "en": "Basics: relay start/stop with an RS latch",
+    "zh": "基础：RS 触发器控制继电器启停"
+  },
+  "summary": {
+    "ru": "Две кнопки управляют RS-триггером: «Пуск» включает реле, «Стоп» выключает. Триггер запоминает состояние между нажатиями.",
+    "en": "Two buttons drive an RS latch: Start turns the relay on, Stop turns it off. The latch remembers the state between presses.",
+    "zh": "两个按钮驱动 RS 触发器：启动使继电器吸合，停止使其释放；触发器在两次按压之间保持状态。"
+  },
+  "learn": {
+    "ru": [
+      "Собрать RS-триггер: set от кнопки «Пуск», reset от кнопки «Стоп».",
+      "Проверить приоритет сброса: при обеих нажатых кнопках выход выключен.",
+      "Подать q на logic.relay и убедиться, что реле повторяет состояние триггера."
+    ],
+    "en": [
+      "Wire an RS latch: set from the Start button, reset from the Stop button.",
+      "Check the reset priority: with both buttons pressed the output is off.",
+      "Feed q to logic.relay and confirm that the relay follows the latch state."
+    ],
+    "zh": [
+      "连接 RS 触发器：启动按钮接 set，停止按钮接 reset。",
+      "检查复位优先：两个按钮同时按下时输出为断开。",
+      "把 q 接到 logic.relay，确认继电器跟随触发器状态。"
+    ]
+  },
+  "difficulty": "basic",
+  "relatedBlocks": [
+    "input.button",
+    "logic.rs",
+    "logic.relay"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «Основы: пуск и стоп реле через RS-триггер»: две кнопки, RS-триггер и блок реле с проводами.",
+        "en": "FBD scheme “Basics: relay start/stop with an RS latch”: two buttons, an RS latch and a relay block with wires.",
+        "zh": "FBD 电路图“基础：RS 触发器控制继电器启停”：两个按钮、RS 触发器与继电器模块及连线。"
+      },
+      "caption": {
+        "ru": "Две кнопки, RS-триггер и реле: пуск и стоп с запоминанием.",
+        "en": "Two buttons, an RS latch and a relay: start and stop with memory.",
+        "zh": "两个按钮、RS 触发器与继电器：带记忆的启停控制。"
+      }
+    }
+  ]
+}

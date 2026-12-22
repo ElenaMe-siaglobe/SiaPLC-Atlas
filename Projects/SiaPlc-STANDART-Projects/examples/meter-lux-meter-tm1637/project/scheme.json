@@ -1,0 +1,68 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "noteTop",
+      "passport": "ui.note",
+      "x": 0,
+      "y": -177,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 130,
+        "text": "BH1750 (I2C 0x23) выдаёт освещённость 0…65535 лк. Блок SCALE линейно переводит её в 0…100 % (inMin 0, inMax 65535, outMin 0, outMax 100). TM1637 (CLK GPIO 4, DIO GPIO 5) показывает масштабированное значение. Это не прямое показание в люксах: 100 % соответствует 65535 лк; вне диапазона SCALE не ограничивает результат.",
+        "textHidden": false,
+        "title": "Люксметр · BH1750 → SCALE → TM1637",
+        "width": 942
+      }
+    },
+    {
+      "id": "lux",
+      "passport": "sensor.bh1750",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "address": "0x23"
+      }
+    },
+    {
+      "id": "scalePct",
+      "passport": "logic.scale",
+      "x": 346,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "inMin": 0,
+        "inMax": 65535,
+        "outMin": 0,
+        "outMax": 100
+      }
+    },
+    {
+      "id": "tm",
+      "passport": "display.tm1637",
+      "x": 692,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "clk": 4,
+        "dio": 5,
+        "brightness": 3,
+        "leadingZeros": false
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "lux.lux",
+      "to": "scalePct.in"
+    },
+    {
+      "from": "scalePct.out",
+      "to": "tm.value"
+    }
+  ]
+}

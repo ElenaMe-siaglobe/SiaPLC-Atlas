@@ -1,0 +1,127 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": -112,
+      "y": -640,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 174,
+        "text": "Клавиатура 4×4 подключена строками к GPIO 7,15,16,17 и столбцами к GPIO 18,21,38,39. key — индекс 0…15; верхний ряд даёт значения 0,1,2,3 и выбирает соответственно 0,25,55 или 100 % скважности. Любая другая клавиша даёт код вне 0…3, для которого switch_case выдаёт 0 — вентилятор останавливается. Выход out идёт на duty io.pwm (GPIO 9, канал 0, 1 кГц, 10 бит). Управляйте через драйвер/MOSFET, рассчитанный на ток вентилятора, и не подавайте ШИМ прямо на обмотку мощного двигателя.",
+        "textHidden": false,
+        "title": "Дом и ферма · Мастерская: четыре скорости вентилятора с клавиатуры",
+        "width": 1280
+      }
+    },
+    {
+      "id": "speedKeys",
+      "passport": "input.keypad",
+      "x": 0,
+      "y": -384,
+      "view": "text",
+      "params": {
+        "row1": 7,
+        "row2": 15,
+        "row3": 16,
+        "row4": 17,
+        "col1": 18,
+        "col2": 21,
+        "col3": 38,
+        "col4": 39,
+        "scanMs": 10
+      }
+    },
+    {
+      "id": "speed0",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": -192,
+      "view": "text",
+      "params": {
+        "value": 0
+      }
+    },
+    {
+      "id": "speed1",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": -32,
+      "view": "text",
+      "params": {
+        "value": 25
+      }
+    },
+    {
+      "id": "speed2",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": 128,
+      "view": "text",
+      "params": {
+        "value": 55
+      }
+    },
+    {
+      "id": "speed3",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": 288,
+      "view": "text",
+      "params": {
+        "value": 100
+      }
+    },
+    {
+      "id": "fanSpeedPick",
+      "passport": "logic.switch_case",
+      "x": 394,
+      "y": -96,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "fanPwm",
+      "passport": "io.pwm",
+      "x": 788,
+      "y": -48,
+      "view": "text",
+      "params": {
+        "pin": 9,
+        "channel": 0,
+        "frequency": 1000,
+        "resolution": 10
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "speedKeys.key",
+      "to": "fanSpeedPick.sel"
+    },
+    {
+      "from": "speed0.value",
+      "to": "fanSpeedPick.in0"
+    },
+    {
+      "from": "speed1.value",
+      "to": "fanSpeedPick.in1"
+    },
+    {
+      "from": "speed2.value",
+      "to": "fanSpeedPick.in2"
+    },
+    {
+      "from": "speed3.value",
+      "to": "fanSpeedPick.in3"
+    },
+    {
+      "from": "fanSpeedPick.out",
+      "to": "fanPwm.duty"
+    }
+  ]
+}

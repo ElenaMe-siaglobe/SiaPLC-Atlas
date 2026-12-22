@@ -1,0 +1,11 @@
+{
+  "schema": "siaplc/fbd-mini/examples-library/1",
+  "name": "SiaPlc-STANDART-Projects",
+  "title": {
+    "ru": "Стандартные проекты SiaPLC",
+    "en": "SiaPLC standard projects",
+    "zh": "SiaPLC 标准项目"
+  },
+  "examplesFolder": "examples",
+  "exampleSchema": "siaplc/fbd-mini/example/1"
+}

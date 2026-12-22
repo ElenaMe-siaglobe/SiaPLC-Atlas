@@ -1,0 +1,61 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "home-garden-evening-light",
+  "slug": "home-garden-evening-light",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Сад: вечерняя подсветка с плавным розжигом",
+    "en": "Garden: evening lighting with a soft start",
+    "zh": "花园：傍晚柔启动照明"
+  },
+  "summary": {
+    "ru": "Расписание NTP задаёт окно с 20:00 до 06:00; когда стемнеет и включён мастер-тумблер, ШИМ плавно разжигает светильник до 72 %.",
+    "en": "An NTP schedule defines the 20:00–06:00 window; once it is dark and the master toggle is on, PWM softly ramps the lamp to 72 %.",
+    "zh": "NTP 定时设置 20:00–06:00 时段；环境变暗且总开关打开时，PWM 将灯平滑提升至 72 %。"
+  },
+  "learn": {
+    "ru": [
+      "Настроить system.ntp_schedule на окно 20:00–06:00 и понять, что до синхронизации часов q=false.",
+      "Объединить расписание, темноту BH1750 (<30 лк) и мастер-тумблер GPIO 7 двумя последовательными И.",
+      "Задать цель 0.72 в долях, пропустить soft_start через scale 0…1 → 0…100 и подключить к io.pwm GPIO 9."
+    ],
+    "en": [
+      "Set system.ntp_schedule to 20:00–06:00 and note that q stays false until the clock is synchronized.",
+      "Combine the schedule, BH1750 darkness (<30 lx) and the GPIO 7 master toggle with two AND stages.",
+      "Set a 0.72 fractional target, scale soft_start from 0…1 to 0…100, and drive io.pwm on GPIO 9."
+    ],
+    "zh": [
+      "将 system.ntp_schedule 设为 20:00–06:00，并注意时钟同步前 q=false。",
+      "用两级与门合并定时窗口、BH1750 的黑暗条件（<30 lx）和 GPIO 7 总开关。",
+      "把目标设为 0.72，将 soft_start 的 0…1 输出映射到 0…100，并驱动 GPIO 9 的 io.pwm。"
+    ]
+  },
+  "difficulty": "project",
+  "relatedBlocks": [
+    "system.ntp_schedule",
+    "sensor.bh1750",
+    "logic.constant",
+    "logic.lt",
+    "io.digital_input",
+    "logic.and",
+    "logic.soft_start",
+    "logic.scale",
+    "io.pwm"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Скриншот отрисованной FBD-схемы «Сад: вечерняя подсветка с плавным розжигом»: все исполнимые блоки, провода и поясняющая заметка на тёмном холсте.",
+        "en": "Screenshot of the rendered FBD diagram “Garden: evening lighting with a soft start”: all executable blocks, wires and an explanatory note on the dark canvas.",
+        "zh": "渲染后的 FBD 电路图“花园：傍晚柔启动照明”截图：深色画布上的全部可执行模块、连线和说明。"
+      },
+      "caption": {
+        "ru": "Схема «Сад: вечерняя подсветка с плавным розжигом»: 11 исполнимых блоков и поясняющая заметка.",
+        "en": "Diagram “Garden: evening lighting with a soft start”: 11 executable blocks and an explanatory note.",
+        "zh": "“花园：傍晚柔启动照明”电路图：11 个可执行模块及说明。"
+      }
+    }
+  ]
+}

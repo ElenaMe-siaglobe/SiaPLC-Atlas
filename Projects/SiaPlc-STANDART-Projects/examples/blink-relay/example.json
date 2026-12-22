@@ -1,0 +1,57 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "blink-relay",
+  "slug": "blink-relay",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Основы: мигалка управляет реле",
+    "en": "Basics: a blink block drives a relay",
+    "zh": "基础：闪烁模块控制继电器"
+  },
+  "summary": {
+    "ru": "Мигалка периодически меняет логический выход, а реле повторяет её состояние: минимальный пример генератора и исполнительного выхода.",
+    "en": "A blink block periodically toggles its logical output and a relay follows it: a minimal generator-to-output example.",
+    "zh": "闪烁模块周期性改变逻辑输出，继电器跟随其状态：最小化的信号发生与执行输出示例。"
+  },
+  "learn": {
+    "ru": [
+      "Задавать период logic.blink и наблюдать чередование true и false.",
+      "Передавать логический сигнал на вход реле без промежуточной логики.",
+      "Сверять период мигания с ожидаемым поведением выхода.",
+      "Изменить период в своей копии и сравнить результат."
+    ],
+    "en": [
+      "Set the logic.blink period and observe alternating true and false values.",
+      "Pass the logical signal to the relay input without intermediate logic.",
+      "Compare the blink period with the expected output behavior.",
+      "Change the period in your copy and compare the result."
+    ],
+    "zh": [
+      "设置 logic.blink 的周期并观察 true 和 false 交替变化。",
+      "无需中间逻辑，直接将布尔信号送入继电器输入。",
+      "将闪烁周期与预期的输出行为进行核对。",
+      "在自己的副本中修改周期并比较结果。"
+    ]
+  },
+  "difficulty": "basic",
+  "relatedBlocks": [
+    "logic.blink",
+    "logic.relay"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «Основы: мигалка управляет реле»: мигалка с периодом 500 мс, реле на GPIO 2 и пояснительная заметка.",
+        "en": "FBD scheme “Basics: a blink block drives a relay”: a 500 ms blink block, a relay on GPIO 2 and an explanatory note.",
+        "zh": "FBD 电路图“基础：闪烁模块控制继电器”：500 ms 闪烁模块、GPIO 2 继电器和说明便签。"
+      },
+      "caption": {
+        "ru": "Мигалка 500 мс, реле на GPIO 2 и синий провод от выхода q к входу in.",
+        "en": "A 500 ms blink block, a relay on GPIO 2 and a blue wire from output q to input in.",
+        "zh": "500 ms 闪烁模块、GPIO 2 继电器，以及从输出 q 到输入 in 的蓝色导线。"
+      }
+    }
+  ]
+}

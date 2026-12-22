@@ -1,0 +1,60 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "home-gate-keypad-latch",
+  "slug": "home-gate-keypad-latch",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Калитка: электрозамок по служебной клавише 4×4",
+    "en": "Garden gate: electric lock opened by a 4×4 service key",
+    "zh": "院门：4×4 键盘的专用按键控制电锁"
+  },
+  "summary": {
+    "ru": "Нажатие клавиши с индексом 14 включает электрозамок; RS-триггер удерживает его, пока не нажата кнопка «Выход».",
+    "en": "Pressing key index 14 engages the electric lock; an RS latch holds it until the Exit button is pressed.",
+    "zh": "按下索引 14 的按键后电锁吸合；RS 触发器保持开锁，直到按下“退出”按钮。"
+  },
+  "learn": {
+    "ru": [
+      "Понять, что key матричной клавиатуры — индекс 0…15, а не ASCII-цифра.",
+      "Сравнить key с константой 14 и объединить равенство с pressed через И.",
+      "Передним фронтом взвести RS-защёлку, кнопкой GPIO 4 сбросить её и управлять реле замка GPIO 2."
+    ],
+    "en": [
+      "Understand that a matrix keypad's key is an index from 0 to 15, not an ASCII digit.",
+      "Compare key with constant 14 and combine equality with pressed through AND.",
+      "Set an RS latch on the rising edge, clear it with the GPIO 4 button, and drive the lock relay on GPIO 2."
+    ],
+    "zh": [
+      "矩阵键盘的 key 是 0…15 的索引，不是 ASCII 数字。",
+      "把 key 与常量 14 比较，并用与门结合 pressed。",
+      "用上升沿置位 RS，GPIO 4 按钮复位，并驱动 GPIO 2 的锁继电器。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "input.keypad",
+    "logic.constant",
+    "logic.eq",
+    "logic.and",
+    "logic.r_trig",
+    "logic.rs",
+    "input.button",
+    "logic.relay"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Скриншот отрисованной FBD-схемы «Калитка: электрозамок по служебной клавише 4×4»: все исполнимые блоки, провода и поясняющая заметка на тёмном холсте.",
+        "en": "Screenshot of the rendered FBD diagram “Garden gate: electric lock opened by a 4×4 service key”: all executable blocks, wires and an explanatory note on the dark canvas.",
+        "zh": "渲染后的 FBD 电路图“院门：4×4 键盘的专用按键控制电锁”截图：深色画布上的全部可执行模块、连线和说明。"
+      },
+      "caption": {
+        "ru": "Схема «Калитка: электрозамок по служебной клавише 4×4»: 8 исполнимых блоков и поясняющая заметка.",
+        "en": "Diagram “Garden gate: electric lock opened by a 4×4 service key”: 8 executable blocks and an explanatory note.",
+        "zh": "“院门：4×4 键盘的专用按键控制电锁”电路图：8 个可执行模块及说明。"
+      }
+    }
+  ]
+}

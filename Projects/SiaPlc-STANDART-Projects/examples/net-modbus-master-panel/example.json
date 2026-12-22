@@ -1,0 +1,63 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "net-modbus-master-panel",
+  "slug": "net-modbus-master-panel",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Modbus RTU master: шкала регистра, ошибки и запись по кнопке",
+    "en": "Modbus RTU master: register gauge, errors and a write button",
+    "zh": "Modbus RTU 主站：寄存器仪表、错误计数与按钮写入"
+  },
+  "summary": {
+    "ru": "Мастер опрашивает input-регистры slaveId=1 каждые 1000 мс (9600 бод, UART1, TX17/RX16); in0 выводится на веб-шкалу, valid — на индикатор, errors — на табло. Кнопка на веб-странице запускает запись holding-регистра 0 значением 500.",
+    "en": "The master polls input registers of slaveId=1 every 1000 ms (9600 baud, UART1, TX17/RX16); in0 feeds a web gauge, valid an indicator, errors a display. A web button triggers writing 500 to holding register 0.",
+    "zh": "主站每 1000 毫秒轮询 slaveId=1 的输入寄存器（9600 波特，UART1，TX17/RX16）；in0 接网页仪表，valid 接指示灯，errors 接显示牌。网页按钮触发向保持寄存器 0 写入 500。"
+  },
+  "learn": {
+    "ru": [
+      "Настраивать порт, скорость, пины и slaveId мастера одинаково с ведомым устройством.",
+      "Помнить, что входы in0…in3 — это input-регистры, делённые на 10.",
+      "Использовать импульс web_button на входе write: фронт запускает запись holding-регистра 0.",
+      "Считать valid признаком успешного опроса, а errors — счётчиком ошибок обмена."
+    ],
+    "en": [
+      "Match port, baud, pins and slaveId with the slave device.",
+      "Inputs in0…in3 are input registers divided by 10.",
+      "Use a web_button pulse on write: its edge starts writing holding register 0.",
+      "valid signals a successful poll; errors counts exchange failures."
+    ],
+    "zh": [
+      "主站的端口、波特率、引脚和 slaveId 必须与从站一致。",
+      "输入 in0…in3 是除以 10 后的输入寄存器值。",
+      "用 web_button 脉冲驱动 write：上升沿写入保持寄存器 0。",
+      "valid 表示轮询成功，errors 是通信错误计数。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "web.server",
+    "hmi.web_header",
+    "logic.modbus_master",
+    "hmi.web_gauge",
+    "hmi.web_indicator",
+    "hmi.web_display",
+    "hmi.web_button",
+    "logic.constant"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «Modbus RTU master: шкала регистра, ошибки и запись по кнопке»: все блоки и провода на холсте редактора SiaPLC-FBD-Mini.",
+        "en": "FBD scheme “Modbus RTU master: register gauge, errors and a write button”: all blocks and wires on the SiaPLC-FBD-Mini editor canvas.",
+        "zh": "FBD 电路图“Modbus RTU 主站：寄存器仪表、错误计数与按钮写入”：SiaPLC-FBD-Mini 编辑器画布上的全部模块与导线。"
+      },
+      "caption": {
+        "ru": "Схема «Modbus RTU master: шкала регистра, ошибки и запись по кнопке» в редакторе SiaPLC-FBD-Mini: видны вся схема, блоки и провода.",
+        "en": "The scheme “Modbus RTU master: register gauge, errors and a write button” in SiaPLC-FBD-Mini: the whole scheme, blocks and wires are visible.",
+        "zh": "SiaPLC-FBD-Mini 中的电路图“Modbus RTU 主站：寄存器仪表、错误计数与按钮写入”：完整显示电路、模块与导线。"
+      }
+    }
+  ]
+}

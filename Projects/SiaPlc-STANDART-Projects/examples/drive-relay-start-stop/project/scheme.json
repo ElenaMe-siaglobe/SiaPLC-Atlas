@@ -1,0 +1,83 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 0,
+      "y": -217,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 137,
+        "text": "Две кнопки с подтяжкой: «Пуск» (GPIO 4) подаёт set на RS-триггер, «Стоп» (GPIO 5) — reset. Выход q запоминается и управляет реле на GPIO 2 (активный низкий уровень). Сброс имеет приоритет. Учебная логика: выберите модуль реле под нагрузку, проверьте activeLow и добавьте защиту реальной цепи.",
+        "textHidden": false,
+        "title": "Основы · Пуск и стоп реле",
+        "width": 910
+      }
+    },
+    {
+      "id": "btnStart",
+      "passport": "input.button",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "pin": 4,
+        "activeLow": true,
+        "pullup": true,
+        "debounceMs": 30,
+        "longMs": 1000
+      }
+    },
+    {
+      "id": "btnStop",
+      "passport": "input.button",
+      "x": 0,
+      "y": 173,
+      "view": "text",
+      "params": {
+        "pin": 5,
+        "activeLow": true,
+        "pullup": true,
+        "debounceMs": 30,
+        "longMs": 1000
+      }
+    },
+    {
+      "id": "latch",
+      "passport": "logic.rs",
+      "x": 330,
+      "y": 0,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "relay",
+      "passport": "logic.relay",
+      "x": 660,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "pin": 2,
+        "activeLow": true
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "btnStart.pressed",
+      "to": "latch.set"
+    },
+    {
+      "from": "btnStop.pressed",
+      "to": "latch.reset"
+    },
+    {
+      "from": "latch.q",
+      "to": "relay.in"
+    }
+  ]
+}

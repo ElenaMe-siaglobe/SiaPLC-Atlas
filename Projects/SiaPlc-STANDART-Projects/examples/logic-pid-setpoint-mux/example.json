@@ -1,0 +1,60 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "logic-pid-setpoint-mux",
+  "slug": "logic-pid-setpoint-mux",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Автоматы · PID-регулятор с переключением уставки 45/65 °C",
+    "en": "Automata · PID controller with selectable 45/65 °C setpoint",
+    "zh": "自动机 · 可切换 45/65 °C 设定值的 PID 控制器"
+  },
+  "summary": {
+    "ru": "Условное показание АЦП GPIO 10 сглаживается фильтром α=0,2 и поступает на вход pv PID-регулятора. Кнопка GPIO 7 переключает mux_float между уставками 45 и 65; PID с коэффициентами 0,8 / 0,02 / 0 выдаёт управление 0…100 %, ограничитель и ШИМ GPIO 9 замыкают учебный контур регулирования.",
+    "en": "The conventional ADC reading on GPIO 10 is smoothed by a filter with α=0.2 and fed to the PID process value. The GPIO 7 button switches mux_float between setpoints 45 and 65; PID with gains 0.8 / 0.02 / 0 produces a 0–100% control signal, limited and sent to PWM on GPIO 9.",
+    "zh": "GPIO 10 的约定 ADC 读数经 α=0.2 滤波后送入 PID 的过程值；GPIO 7 的按钮通过 mux_float 在 45 与 65 两个设定值之间切换。PID 使用 0.8 / 0.02 / 0 参数输出 0～100% 控制量，经限幅后送往 GPIO 9 的 PWM。"
+  },
+  "learn": {
+    "ru": [
+      "Проследите путь: АЦП → фильтр → PV, кнопка и константы → mux → SP.",
+      "Переключите уставку и объясните, как меняется ошибка и выход PID.",
+      "Увеличьте kp или добавьте ki и обсудите устойчивость и перерегулирование."
+    ],
+    "en": [
+      "Trace the paths: ADC → filter → PV, button and constants → MUX → SP.",
+      "Switch the setpoint and explain how the error and PID output change.",
+      "Increase kp or add ki and discuss stability and overshoot."
+    ],
+    "zh": [
+      "跟踪路径：ADC → 滤波 → PV；按钮和常量 → MUX → SP。",
+      "切换设定值，解释偏差与 PID 输出如何变化。",
+      "增大 kp 或加入 ki，讨论稳定性与超调。"
+    ]
+  },
+  "difficulty": "project",
+  "relatedBlocks": [
+    "input.button",
+    "io.adc",
+    "io.pwm",
+    "logic.constant",
+    "logic.filter",
+    "logic.limit",
+    "logic.mux_float",
+    "logic.pid"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD «Автоматы · PID-регулятор с переключением уставки 45/65 °C»: блоки, заметка и соединения",
+        "en": "FBD diagram “Automata · PID controller with selectable 45/65 °C setpoint”: blocks, note and connections",
+        "zh": "FBD 图“自动机 · 可切换 45/65 °C 设定值的 PID 控制器”：模块、说明与连线"
+      },
+      "caption": {
+        "ru": "Учебная схема «Автоматы · PID-регулятор с переключением уставки 45/65 °C» на холсте SiaPLC-FBD-Mini.",
+        "en": "Learning diagram “Automata · PID controller with selectable 45/65 °C setpoint” on the SiaPLC-FBD-Mini canvas.",
+        "zh": "在 SiaPLC-FBD-Mini 画布上的学习示意图“自动机 · 可切换 45/65 °C 设定值的 PID 控制器”。"
+      }
+    }
+  ]
+}

@@ -1,0 +1,217 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 0,
+      "y": -238,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 158,
+        "text": "Полный учебный контур: имитатор тепла (timeScale 60) получает мощность 70 %, его температура идёт в гистерезис (уставка 80 °C, ±2 °C) и супервизор (порог 110 °C). AND пропускает heat только при разрешении супервизора; мультиплексор выбирает 70 % или 0; выход mux через delay_float (задержка на такт, разрыв цикла) возвращается в sim.power. SSR передаёт мощность нагревателю 230 В / 1500 Вт. Fault супервизора включает лампу «Авария» и зуммер. Это модель: реальная камера требует независимого термопредохранителя, датчика с контролем целостности и силовой защиты.",
+        "textHidden": false,
+        "title": "Проект · Термокамера: замкнутый контур",
+        "width": 1240
+      }
+    },
+    {
+      "id": "sim",
+      "passport": "logic.sim_thermal",
+      "x": 330,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "roomC": 25,
+        "heatRateCPerSec": 2,
+        "coolTauSec": 300,
+        "minC": -40,
+        "maxC": 200,
+        "timeScale": 60
+      }
+    },
+    {
+      "id": "setpoint",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "value": 80
+      }
+    },
+    {
+      "id": "hyst",
+      "passport": "logic.hysteresis",
+      "x": 330,
+      "y": 173,
+      "view": "text",
+      "params": {
+        "targetC": 80,
+        "lowerOffsetC": -2,
+        "upperOffsetC": 2,
+        "minTemperatureC": -5,
+        "maxTemperatureC": 150
+      }
+    },
+    {
+      "id": "safety",
+      "passport": "logic.safety",
+      "x": 330,
+      "y": 321,
+      "view": "text",
+      "params": {
+        "maxTemperatureC": 110,
+        "maxMilliamps": 9000
+      }
+    },
+    {
+      "id": "gate",
+      "passport": "logic.and",
+      "x": 660,
+      "y": 0,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "zero",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": 123,
+      "view": "text",
+      "params": {
+        "value": 0
+      }
+    },
+    {
+      "id": "power",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": 246,
+      "view": "text",
+      "params": {
+        "value": 70
+      }
+    },
+    {
+      "id": "mux",
+      "passport": "logic.mux",
+      "x": 990,
+      "y": 0,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "feedback",
+      "passport": "logic.delay_float",
+      "x": 330,
+      "y": 469,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "ssr",
+      "passport": "actuator.ssr",
+      "x": 990,
+      "y": 173,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "heater",
+      "passport": "load.heater",
+      "x": 990,
+      "y": 296,
+      "view": "text",
+      "params": {
+        "voltage": 230,
+        "powerW": 1500
+      }
+    },
+    {
+      "id": "alarm",
+      "passport": "load.alarm",
+      "x": 660,
+      "y": 148,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "buzzer",
+      "passport": "output.buzzer",
+      "x": 660,
+      "y": 271,
+      "view": "text",
+      "params": {
+        "type": "active",
+        "activeHigh": true,
+        "pin": 17
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "mux.out",
+      "to": "feedback.in"
+    },
+    {
+      "from": "feedback.out",
+      "to": "sim.power"
+    },
+    {
+      "from": "sim.temperature",
+      "to": "hyst.temperature"
+    },
+    {
+      "from": "setpoint.value",
+      "to": "hyst.target"
+    },
+    {
+      "from": "sim.temperature",
+      "to": "safety.temperature"
+    },
+    {
+      "from": "sim.valid",
+      "to": "safety.sensorValid"
+    },
+    {
+      "from": "hyst.heat",
+      "to": "gate.in1"
+    },
+    {
+      "from": "safety.heaterEnable",
+      "to": "gate.in2"
+    },
+    {
+      "from": "gate.q",
+      "to": "mux.sel"
+    },
+    {
+      "from": "zero.value",
+      "to": "mux.a"
+    },
+    {
+      "from": "power.value",
+      "to": "mux.b"
+    },
+    {
+      "from": "mux.out",
+      "to": "ssr.control"
+    },
+    {
+      "from": "ssr.load",
+      "to": "heater.power"
+    },
+    {
+      "from": "safety.fault",
+      "to": "alarm.on"
+    },
+    {
+      "from": "safety.fault",
+      "to": "buzzer.on"
+    }
+  ]
+}

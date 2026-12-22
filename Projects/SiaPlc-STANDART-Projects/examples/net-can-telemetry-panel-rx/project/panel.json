@@ -1,0 +1,353 @@
+{
+  "format": "sia-panel/2",
+  "name": "net-can-telemetry-panel-rx",
+  "mode": "phone",
+  "settings": {
+    "grid": true,
+    "snap": true,
+    "gridSize": 10,
+    "editMode": true,
+    "autoSave": false
+  },
+  "activePageId": "main",
+  "pageOrder": [
+    "main"
+  ],
+  "pages": {
+    "main": {
+      "id": "main",
+      "name": "Пульт",
+      "widgets": [
+        {
+          "id": "w_dispTemp",
+          "type": "info_value",
+          "props": {
+            "label": "ПРИНЯТАЯ ТЕМПЕРАТУРА, °C",
+            "value": "—",
+            "unit": "",
+            "hint": "",
+            "tone": "normal",
+            "bind": "tempText"
+          },
+          "layout": {
+            "tablet": {
+              "x": 20,
+              "y": 96,
+              "w": 480,
+              "h": 88
+            },
+            "phone": {
+              "x": 10,
+              "y": 76,
+              "w": 358,
+              "h": 80
+            },
+            "square": {
+              "x": 8,
+              "y": 64,
+              "w": 224,
+              "h": 88
+            }
+          }
+        },
+        {
+          "id": "w_gaTemp",
+          "type": "gauge_bar",
+          "props": {
+            "title": "Принятая температура, °C",
+            "value": 0,
+            "unit": "°C",
+            "min": -40,
+            "max": 125,
+            "decimals": 1,
+            "warn": 70,
+            "alarm": 90,
+            "bind": "tempGauge"
+          },
+          "layout": {
+            "tablet": {
+              "x": 520,
+              "y": 96,
+              "w": 480,
+              "h": 88
+            },
+            "phone": {
+              "x": 10,
+              "y": 164,
+              "w": 358,
+              "h": 80
+            },
+            "square": {
+              "x": 240,
+              "y": 64,
+              "w": 224,
+              "h": 88
+            }
+          }
+        },
+        {
+          "id": "w_indFlag",
+          "type": "status_lamp",
+          "props": {
+            "title": "ФЛАГ ИЗ КАДРА",
+            "on": false,
+            "colorOn": "#34d399",
+            "colorOff": "#334155",
+            "bind": "flagRx"
+          },
+          "layout": {
+            "tablet": {
+              "x": 20,
+              "y": 196,
+              "w": 480,
+              "h": 88
+            },
+            "phone": {
+              "x": 10,
+              "y": 252,
+              "w": 358,
+              "h": 80
+            },
+            "square": {
+              "x": 8,
+              "y": 160,
+              "w": 224,
+              "h": 88
+            }
+          }
+        },
+        {
+          "id": "w_indAlarm",
+          "type": "status_lamp",
+          "props": {
+            "title": "АВАРИЯ: >30 °C И FLAG=FALSE",
+            "on": false,
+            "colorOn": "#34d399",
+            "colorOff": "#334155",
+            "bind": "alarmRx"
+          },
+          "layout": {
+            "tablet": {
+              "x": 520,
+              "y": 196,
+              "w": 480,
+              "h": 88
+            },
+            "phone": {
+              "x": 10,
+              "y": 340,
+              "w": 358,
+              "h": 80
+            },
+            "square": {
+              "x": 240,
+              "y": 160,
+              "w": 224,
+              "h": 88
+            }
+          }
+        }
+      ]
+    }
+  },
+  "sharedWidgets": [
+    {
+      "id": "header",
+      "type": "web_header",
+      "props": {
+        "title": "CAN-телеметрия RX",
+        "status": "",
+        "alarm": false,
+        "showClock": false,
+        "showModes": false,
+        "showSim": false,
+        "bind": "header"
+      },
+      "layout": {
+        "tablet": {
+          "x": 20,
+          "y": 20,
+          "w": 980,
+          "h": 56
+        },
+        "phone": {
+          "x": 10,
+          "y": 10,
+          "w": 358,
+          "h": 52
+        },
+        "square": {
+          "x": 8,
+          "y": 8,
+          "w": 464,
+          "h": 40
+        }
+      }
+    }
+  ],
+  "selectedId": null,
+  "widgets": [
+    {
+      "id": "header",
+      "type": "web_header",
+      "props": {
+        "title": "CAN-телеметрия RX",
+        "status": "",
+        "alarm": false,
+        "showClock": false,
+        "showModes": false,
+        "showSim": false,
+        "bind": "header"
+      },
+      "layout": {
+        "tablet": {
+          "x": 20,
+          "y": 20,
+          "w": 980,
+          "h": 56
+        },
+        "phone": {
+          "x": 10,
+          "y": 10,
+          "w": 358,
+          "h": 52
+        },
+        "square": {
+          "x": 8,
+          "y": 8,
+          "w": 464,
+          "h": 40
+        }
+      }
+    },
+    {
+      "id": "w_dispTemp",
+      "type": "info_value",
+      "props": {
+        "label": "ПРИНЯТАЯ ТЕМПЕРАТУРА, °C",
+        "value": "—",
+        "unit": "",
+        "hint": "",
+        "tone": "normal",
+        "bind": "tempText"
+      },
+      "layout": {
+        "tablet": {
+          "x": 20,
+          "y": 96,
+          "w": 480,
+          "h": 88
+        },
+        "phone": {
+          "x": 10,
+          "y": 76,
+          "w": 358,
+          "h": 80
+        },
+        "square": {
+          "x": 8,
+          "y": 64,
+          "w": 224,
+          "h": 88
+        }
+      }
+    },
+    {
+      "id": "w_gaTemp",
+      "type": "gauge_bar",
+      "props": {
+        "title": "Принятая температура, °C",
+        "value": 0,
+        "unit": "°C",
+        "min": -40,
+        "max": 125,
+        "decimals": 1,
+        "warn": 70,
+        "alarm": 90,
+        "bind": "tempGauge"
+      },
+      "layout": {
+        "tablet": {
+          "x": 520,
+          "y": 96,
+          "w": 480,
+          "h": 88
+        },
+        "phone": {
+          "x": 10,
+          "y": 164,
+          "w": 358,
+          "h": 80
+        },
+        "square": {
+          "x": 240,
+          "y": 64,
+          "w": 224,
+          "h": 88
+        }
+      }
+    },
+    {
+      "id": "w_indFlag",
+      "type": "status_lamp",
+      "props": {
+        "title": "ФЛАГ ИЗ КАДРА",
+        "on": false,
+        "colorOn": "#34d399",
+        "colorOff": "#334155",
+        "bind": "flagRx"
+      },
+      "layout": {
+        "tablet": {
+          "x": 20,
+          "y": 196,
+          "w": 480,
+          "h": 88
+        },
+        "phone": {
+          "x": 10,
+          "y": 252,
+          "w": 358,
+          "h": 80
+        },
+        "square": {
+          "x": 8,
+          "y": 160,
+          "w": 224,
+          "h": 88
+        }
+      }
+    },
+    {
+      "id": "w_indAlarm",
+      "type": "status_lamp",
+      "props": {
+        "title": "АВАРИЯ: >30 °C И FLAG=FALSE",
+        "on": false,
+        "colorOn": "#34d399",
+        "colorOff": "#334155",
+        "bind": "alarmRx"
+      },
+      "layout": {
+        "tablet": {
+          "x": 520,
+          "y": 196,
+          "w": 480,
+          "h": 88
+        },
+        "phone": {
+          "x": 10,
+          "y": 340,
+          "w": 358,
+          "h": 80
+        },
+        "square": {
+          "x": 240,
+          "y": 160,
+          "w": 224,
+          "h": 88
+        }
+      }
+    }
+  ]
+}

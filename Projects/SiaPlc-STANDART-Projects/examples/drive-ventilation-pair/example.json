@@ -1,0 +1,67 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "drive-ventilation-pair",
+  "slug": "drive-ventilation-pair",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Проект: вентиляция — пуск/стоп, задержки и два вентилятора",
+    "en": "Project: ventilation — start/stop, delays and two fans",
+    "zh": "项目：通风——启停、延时与两台风机"
+  },
+  "summary": {
+    "ru": "RS-триггер запускает приточный вентилятор через реле и таймер TON на 4 с для вытяжного; TOF на 10 с держит лампу после остановки, веб-индикаторы показывают работу и выбег.",
+    "en": "An RS latch starts the supply fan via a relay and a 4 s TON for the exhaust fan; a 10 s TOF holds the lamp after stop, web indicators show run and overrun.",
+    "zh": "RS 触发器经继电器启动送风机，并用 4 s TON 启动排风机；10 s TOF 在停止后保持灯，网页指示器显示运行与后吹。"
+  },
+  "learn": {
+    "ru": [
+      "Собрать пуск/стоп на RS-триггере и подать q на реле приточного вентилятора.",
+      "TON с delayMs 4000 задержать вытяжной вентилятор и выход digital GPIO 8; выход подать на fan.on.",
+      "TOF с delayMs 10000 удерживать лампу после снятия пуска, а rs.q — индикатор «Работа».",
+      "Проверить последовательность в симуляторе: пуск → 4 с → вытяжка; стоп → ещё 10 с лампа."
+    ],
+    "en": [
+      "Build start/stop with an RS latch and feed q to the supply fan relay.",
+      "Delay the exhaust fan and digital GPIO 8 output with TON, delayMs 4000; feed the output to fan.on.",
+      "Hold the lamp after stop with TOF, delayMs 10000, and show rs.q as “Running”.",
+      "Check the sequence in a simulator: start → 4 s → exhaust; stop → lamp for 10 s more."
+    ],
+    "zh": [
+      "用 RS 触发器搭建启停，并把 q 接到送风机继电器。",
+      "用 TON（delayMs 4000）延时启动排风机与 digital GPIO 8 输出；输出接 fan.on。",
+      "停止后用 TOF（delayMs 10000）保持灯，并把 rs.q 显示为“运行”。",
+      "在仿真器里检查顺序：启动 → 4 s → 排风；停止 → 灯再保持 10 s。"
+    ]
+  },
+  "difficulty": "project",
+  "relatedBlocks": [
+    "input.button",
+    "logic.rs",
+    "logic.ton",
+    "load.fan",
+    "logic.tof",
+    "io.digital_output",
+    "actuator.relay",
+    "load.lamp",
+    "web.server",
+    "hmi.web_indicator",
+    "output.gpio",
+    "hmi.web_header"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «Проект: вентиляция — пуск/стоп, задержки и два вентилятора»: две кнопки, RS, TON, TOF, два вентилятора, digital-выход, реле, лампа, веб-сервер, два индикатора и output.gpio.",
+        "en": "FBD scheme “Project: ventilation — start/stop, delays and two fans”: two buttons, RS, TON, TOF, two fans, digital output, relay, lamp, web server, two indicators and output.gpio.",
+        "zh": "FBD 电路图“项目：通风——启停、延时与两台风机”：两个按钮、RS、TON、TOF、两台风机、数字输出、继电器、灯、网页服务器、两个指示器与 output.gpio。"
+      },
+      "caption": {
+        "ru": "RS-пуск → реле → приточный вентилятор; TON 4 с → вытяжной; TOF 10 с → лампа; индикаторы «Работа»/«Выбег».",
+        "en": "RS start → relay → supply fan; TON 4 s → exhaust; TOF 10 s → lamp; “Run”/“Overrun” indicators.",
+        "zh": "RS 启动 → 继电器 → 送风机；TON 4 s → 排风；TOF 10 s → 灯；“运行”/“后吹”指示器。"
+      }
+    }
+  ]
+}

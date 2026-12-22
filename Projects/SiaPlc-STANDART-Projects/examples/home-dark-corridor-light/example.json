@@ -1,0 +1,56 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "home-dark-corridor-light",
+  "slug": "home-dark-corridor-light",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Коридор: свет при недостатке освещённости",
+    "en": "Corridor: light when daylight is low",
+    "zh": "走廊：光照不足时自动开灯"
+  },
+  "summary": {
+    "ru": "BH1750 измеряет освещённость; при уровне ниже 30 лк реле включает лампу.",
+    "en": "A BH1750 measures illuminance; below 30 lx the relay turns the lamp on.",
+    "zh": "BH1750 测量照度；低于 30 lx 时继电器开启照明。"
+  },
+  "learn": {
+    "ru": [
+      "Передать lux датчика BH1750 на вход a компаратора LT.",
+      "Сравнить освещённость с уставкой 30 лк из числового блока «Уставка».",
+      "Подключить результат LT к реле света и обсудить, зачем у порога нужен гистерезис."
+    ],
+    "en": [
+      "Feed the BH1750 lux output into input a of an LT comparator.",
+      "Compare illuminance with the 30 lx setpoint supplied by a numeric constant.",
+      "Drive the light relay from LT and explain why a real installation needs hysteresis at the threshold."
+    ],
+    "zh": [
+      "将 BH1750 的 lux 输出接到 LT 比较器的 a 输入。",
+      "用数值常量提供 30 lx 设定值，并与测量照度比较。",
+      "用 LT 输出控制照明继电器，并思考实际应用为何需要在阈值附近加滞回。"
+    ]
+  },
+  "difficulty": "basic",
+  "relatedBlocks": [
+    "sensor.bh1750",
+    "logic.constant",
+    "logic.lt",
+    "logic.relay"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Скриншот отрисованной FBD-схемы «Коридор: свет при недостатке освещённости»: все исполнимые блоки, провода и поясняющая заметка на тёмном холсте.",
+        "en": "Screenshot of the rendered FBD diagram “Corridor: light when daylight is low”: all executable blocks, wires and an explanatory note on the dark canvas.",
+        "zh": "渲染后的 FBD 电路图“走廊：光照不足时自动开灯”截图：深色画布上的全部可执行模块、连线和说明。"
+      },
+      "caption": {
+        "ru": "Схема «Коридор: свет при недостатке освещённости»: 4 исполнимых блоков и поясняющая заметка.",
+        "en": "Diagram “Corridor: light when daylight is low”: 4 executable blocks and an explanatory note.",
+        "zh": "“走廊：光照不足时自动开灯”电路图：4 个可执行模块及说明。"
+      }
+    }
+  ]
+}

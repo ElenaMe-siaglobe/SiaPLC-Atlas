@@ -1,0 +1,121 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "noteTop",
+      "passport": "ui.note",
+      "x": 0,
+      "y": -177,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 130,
+        "text": "DS18B20 (GPIO 12) измеряет температуру; уставка 24 °C задаётся константой и подаётся на вход target. Гистерезис с lowerOffsetC = −0,5 и upperOffsetC = +0,5 включает heat при температуре ≤ 23,5 °C и снимает при ≥ 24,5 °C. Выход heat идёт на GPIO 8 (сигнал управления внешним модулем реле нагревателя) и на веб-индикатор. Границы −55…125 °C — границы правдоподобия DS18B20: вне них нагрев запрещён. GPIO не коммутирует нагреватель напрямую.",
+        "textHidden": false,
+        "title": "Термостат · гистерезис 23,5 / 24,5 °C",
+        "width": 1288
+      }
+    },
+    {
+      "id": "dsTemp",
+      "passport": "sensor.ds18b20",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "pin": 12,
+        "index": 0
+      }
+    },
+    {
+      "id": "setpoint",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": 136,
+      "view": "text",
+      "params": {
+        "value": 24
+      }
+    },
+    {
+      "id": "hyst",
+      "passport": "logic.hysteresis",
+      "x": 346,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "targetC": 24,
+        "lowerOffsetC": -0.5,
+        "upperOffsetC": 0.5,
+        "minTemperatureC": -55,
+        "maxTemperatureC": 125
+      }
+    },
+    {
+      "id": "heatOut",
+      "passport": "output.gpio",
+      "x": 692,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "pin": 8,
+        "activeLow": false
+      }
+    },
+    {
+      "id": "heatInd",
+      "passport": "hmi.web_indicator",
+      "x": 692,
+      "y": 136,
+      "view": "text",
+      "params": {
+        "title": "Нагрев включён",
+        "key": "heating"
+      }
+    },
+    {
+      "id": "server",
+      "passport": "web.server",
+      "x": 1038,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "port": 80,
+        "host": "example.local",
+        "refreshMs": 2000,
+        "simPin": ""
+      }
+    },
+    {
+      "id": "webHeader",
+      "passport": "hmi.web_header",
+      "x": 1038,
+      "y": 155,
+      "view": "text",
+      "params": {
+        "title": "Термостат с гистерезисом: уставка 24 °C",
+        "key": "header"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "dsTemp.temperature",
+      "to": "hyst.temperature"
+    },
+    {
+      "from": "setpoint.value",
+      "to": "hyst.target"
+    },
+    {
+      "from": "hyst.heat",
+      "to": "heatOut.value"
+    },
+    {
+      "from": "hyst.heat",
+      "to": "heatInd.active"
+    }
+  ]
+}

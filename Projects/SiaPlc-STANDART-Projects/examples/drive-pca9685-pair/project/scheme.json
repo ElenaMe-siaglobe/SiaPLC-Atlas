@@ -1,0 +1,63 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 0,
+      "y": -217,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 137,
+        "text": "PCA9685 (I²C 0x40, 50 Гц) получает два угла: 45° в канал 0 и 135° в канал 1. Драйвер питается отдельно от платы, общий GND обязателен. Убедитесь, что адрес не конфликтует на шине I²C и что ток сервоприводов покрывает ваш блок питания.",
+        "textHidden": false,
+        "title": "Основы · PCA9685: два канала",
+        "width": 650
+      }
+    },
+    {
+      "id": "angle0",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "value": 45
+      }
+    },
+    {
+      "id": "angle1",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": 123,
+      "view": "text",
+      "params": {
+        "value": 135
+      }
+    },
+    {
+      "id": "pca",
+      "passport": "pwm.pca9685",
+      "x": 330,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "address": 64,
+        "frequency": 50
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "angle0.value",
+      "to": "pca.ch0"
+    },
+    {
+      "from": "angle1.value",
+      "to": "pca.ch1"
+    }
+  ]
+}

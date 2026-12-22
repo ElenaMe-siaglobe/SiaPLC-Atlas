@@ -1,0 +1,153 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 40,
+      "y": 20,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 132,
+        "text": "Условное показание АЦП GPIO 10 сглаживается фильтром α=0,2 и поступает на вход pv PID-регулятора. Кнопка GPIO 7 переключает mux_float между уставками 45 и 65; PID с коэффициентами 0,8 / 0,02 / 0 выдаёт управление 0…100 %, ограничитель и ШИМ GPIO 9 замыкают учебный контур регулирования.",
+        "textHidden": false,
+        "title": "Автоматы · PID-регулятор с переключением уставки 45/65 °C",
+        "width": 1320
+      }
+    },
+    {
+      "id": "adc",
+      "passport": "io.adc",
+      "x": 40,
+      "y": 192,
+      "view": "text",
+      "params": {
+        "pin": 10,
+        "outMin": 0,
+        "outMax": 100
+      }
+    },
+    {
+      "id": "filt",
+      "passport": "logic.filter",
+      "x": 332,
+      "y": 205,
+      "view": "text",
+      "params": {
+        "alpha": 0.2
+      }
+    },
+    {
+      "id": "pid",
+      "passport": "logic.pid",
+      "x": 624,
+      "y": 180,
+      "view": "text",
+      "params": {
+        "kp": 0.8,
+        "ki": 0.02,
+        "kd": 0,
+        "outMin": 0,
+        "outMax": 100
+      }
+    },
+    {
+      "id": "limit",
+      "passport": "logic.limit",
+      "x": 916,
+      "y": 205,
+      "view": "text",
+      "params": {
+        "min": 0,
+        "max": 100
+      }
+    },
+    {
+      "id": "pwm",
+      "passport": "io.pwm",
+      "x": 1208,
+      "y": 205,
+      "view": "text",
+      "params": {
+        "pin": 9
+      }
+    },
+    {
+      "id": "btn",
+      "passport": "input.button",
+      "x": 40,
+      "y": 348,
+      "view": "text",
+      "params": {
+        "pin": 7,
+        "activeLow": true,
+        "pullup": true
+      }
+    },
+    {
+      "id": "setA",
+      "passport": "logic.constant",
+      "x": 332,
+      "y": 373,
+      "view": "text",
+      "params": {
+        "value": 45
+      }
+    },
+    {
+      "id": "setB",
+      "passport": "logic.constant",
+      "x": 624,
+      "y": 373,
+      "view": "text",
+      "params": {
+        "value": 65
+      }
+    },
+    {
+      "id": "choose",
+      "passport": "logic.mux_float",
+      "x": 916,
+      "y": 348,
+      "view": "text",
+      "params": {}
+    }
+  ],
+  "wires": [
+    {
+      "from": "adc.value",
+      "to": "filt.in"
+    },
+    {
+      "from": "filt.out",
+      "to": "pid.pv"
+    },
+    {
+      "from": "btn.pressed",
+      "to": "choose.sel"
+    },
+    {
+      "from": "setA.value",
+      "to": "choose.a"
+    },
+    {
+      "from": "setB.value",
+      "to": "choose.b"
+    },
+    {
+      "from": "choose.out",
+      "to": "pid.sp"
+    },
+    {
+      "from": "pid.out",
+      "to": "limit.in"
+    },
+    {
+      "from": "limit.out",
+      "to": "pwm.duty"
+    }
+  ]
+}

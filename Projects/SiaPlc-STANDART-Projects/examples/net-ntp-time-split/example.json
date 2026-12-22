@@ -1,0 +1,57 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "net-ntp-time-split",
+  "slug": "net-ntp-time-split",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "NTP → Разбор времени: локальные часы без сети в разборе",
+    "en": "NTP → Time split: local clock fields without network in the parser",
+    "zh": "NTP → 时间解析：在解析块中得到本地时钟字段"
+  },
+  "summary": {
+    "ru": "Часы NTP отдают UTC epoch; блок time.split прибавляет смещение gmtOffset (по умолчанию +10:00) и раскладывает время на часы, минуты, секунды, дату и строку ЧЧ:ММ:СС.",
+    "en": "The NTP clock outputs UTC epoch; time.split adds gmtOffset (default +10:00) and yields hours, minutes, seconds, date and an HH:MM:SS string.",
+    "zh": "NTP 时钟输出 UTC epoch；time.split 加上 gmtOffset（默认 +10:00），得到时分秒、日期和 HH:MM:SS 字符串。"
+  },
+  "learn": {
+    "ru": [
+      "Соединять ntp.epoch с split.epoch.",
+      "Задавать смещение часового пояса в секундах: +10 ч = 36000 с.",
+      "Брать готовую строку времени с выхода time или отдельные поля hour…weekday.",
+      "Знать, что при epoch ≤ 0 разбор безопасно отдаёт нули и 00:00:00."
+    ],
+    "en": [
+      "Connect ntp.epoch to split.epoch.",
+      "Set the timezone offset in seconds: +10 h = 36000 s.",
+      "Take the ready HH:MM:SS string from the time output or separate hour…weekday fields.",
+      "For epoch ≤ 0 the parser safely returns zeros and 00:00:00."
+    ],
+    "zh": [
+      "将 ntp.epoch 接到 split.epoch。",
+      "以秒设置时区偏移：+10 小时 = 36000 秒。",
+      "从 time 输出取 HH:MM:SS 字符串，或取各 hour…weekday 字段。",
+      "epoch ≤ 0 时解析块安全地返回零和 00:00:00。"
+    ]
+  },
+  "difficulty": "basic",
+  "relatedBlocks": [
+    "net.ntp",
+    "time.split"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «NTP → Разбор времени: локальные часы без сети в разборе»: все блоки и провода на холсте редактора SiaPLC-FBD-Mini.",
+        "en": "FBD scheme “NTP → Time split: local clock fields without network in the parser”: all blocks and wires on the SiaPLC-FBD-Mini editor canvas.",
+        "zh": "FBD 电路图“NTP → 时间解析：在解析块中得到本地时钟字段”：SiaPLC-FBD-Mini 编辑器画布上的全部模块与导线。"
+      },
+      "caption": {
+        "ru": "Схема «NTP → Разбор времени: локальные часы без сети в разборе» в редакторе SiaPLC-FBD-Mini: видны вся схема, блоки и провода.",
+        "en": "The scheme “NTP → Time split: local clock fields without network in the parser” in SiaPLC-FBD-Mini: the whole scheme, blocks and wires are visible.",
+        "zh": "SiaPLC-FBD-Mini 中的电路图“NTP → 时间解析：在解析块中得到本地时钟字段”：完整显示电路、模块与导线。"
+      }
+    }
+  ]
+}

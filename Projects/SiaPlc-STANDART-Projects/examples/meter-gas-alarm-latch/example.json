@@ -1,0 +1,71 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "meter-gas-alarm-latch",
+  "slug": "meter-gas-alarm-latch",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Газовая тревога с задержкой 3 с и защёлкой SR: фильтр, порог 40 %, квитирование и сирена",
+    "en": "Gas alarm with a 3 s delay and SR latch: filter, 40 % threshold, acknowledgement and siren",
+    "zh": "带 3 s 延时与 SR 锁存的气体报警：滤波、40 % 阈值、确认与警报"
+  },
+  "summary": {
+    "ru": "Аналоговый газовый модуль на GPIO 10 после фильтра alpha = 0,3 сравнивается с порогом 40 условных единиц. Превышение должно продержаться 3 с (TON), после чего SR-защёлка включает зуммер, аварийную лампу и веб-индикатор. Кнопка на веб-странице сбрасывает тревогу только после исчезновения газа. Веб-шкала показывает отфильтрованный уровень.",
+    "en": "An analog gas module on GPIO 10 is filtered with alpha 0.3 and compared with a 40-unit threshold. The excess must last 3 s (TON), after which an SR latch turns on the buzzer, alarm lamp and web indicator. A web button resets the alarm only after the gas is gone. A web gauge shows the filtered level.",
+    "zh": "GPIO 10 上的模拟气体模块经 alpha 0.3 滤波后与 40 单位阈值比较。超限须持续 3 s（TON），随后 SR 锁存器打开蜂鸣器、报警灯和网页指示器。气体消失后，网页按钮才能复位报警。网页仪表显示滤波后的水平。"
+  },
+  "learn": {
+    "ru": [
+      "Отмасштабировать аналоговый вход: io.adc GPIO 10, outMin 0, outMax 100 — условные единицы, не ppm.",
+      "Отфильтровать значение (alpha = 0,3) и сравнить с уставкой 40 (GT).",
+      "Подтвердить превышение таймером TON (3000 мс) и защёлкнуть SR-триггером с приоритетом set.",
+      "Квитировать веб-кнопкой: при сохраняющемся газе тревога не снимается.",
+      "Вывести тревогу на зуммер, лампу и веб-индикатор, а уровень — на веб-шкалу."
+    ],
+    "en": [
+      "Scale the analog input: io.adc GPIO 10, outMin 0, outMax 100 — arbitrary units, not ppm.",
+      "Filter the value (alpha 0.3) and compare it with the 40 setpoint (GT).",
+      "Confirm the excess with TON (3000 ms) and latch it with a set-priority SR flip-flop.",
+      "Acknowledge with a web button: the alarm cannot clear while gas remains.",
+      "Drive the buzzer, lamp and web indicator from the latch; show the level on a web gauge."
+    ],
+    "zh": [
+      "缩放模拟输入：io.adc GPIO 10，outMin 0、outMax 100——任意单位，不是 ppm。",
+      "对数值滤波（alpha 0.3）并与 40 设定值比较（GT）。",
+      "用 TON（3000 ms）确认超限，并用置位优先的 SR 触发器锁存。",
+      "用网页按钮确认：气体仍存在时报警无法清除。",
+      "由锁存器驱动蜂鸣器、报警灯和网页指示器，网页仪表显示水平。"
+    ]
+  },
+  "difficulty": "project",
+  "relatedBlocks": [
+    "io.adc",
+    "logic.constant",
+    "web.server",
+    "logic.filter",
+    "logic.gt",
+    "hmi.web_gauge",
+    "logic.ton",
+    "hmi.web_button",
+    "logic.sr",
+    "output.buzzer",
+    "load.alarm",
+    "hmi.web_indicator",
+    "hmi.web_header"
+  ],
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD: Газовая тревога с задержкой 3 с и защёлкой SR: фильтр, порог 40 %, квитирование и сирена",
+        "en": "FBD scheme: Gas alarm with a 3 s delay and SR latch: filter, 40 % threshold, acknowledgement and siren",
+        "zh": "FBD 梯形图：带 3 s 延时与 SR 锁存的气体报警：滤波、40 % 阈值、确认与警报"
+      },
+      "caption": {
+        "ru": "Аналоговый газовый модуль на GPIO 10 после фильтра alpha = 0,3 сравнивается с порогом 40 условных единиц. Превышение должно продержаться 3 с (TON), после чего SR-защёлка включает зуммер, аварийную лампу и веб-индикатор. Кнопка на веб-странице сбрасывает тревогу только после исчезновения газа. Веб-шкала показывает отфильтрованный уровень.",
+        "en": "An analog gas module on GPIO 10 is filtered with alpha 0.3 and compared with a 40-unit threshold. The excess must last 3 s (TON), after which an SR latch turns on the buzzer, alarm lamp and web indicator. A web button resets the alarm only after the gas is gone. A web gauge shows the filtered level.",
+        "zh": "GPIO 10 上的模拟气体模块经 alpha 0.3 滤波后与 40 单位阈值比较。超限须持续 3 s（TON），随后 SR 锁存器打开蜂鸣器、报警灯和网页指示器。气体消失后，网页按钮才能复位报警。网页仪表显示滤波后的水平。"
+      }
+    }
+  ],
+  "publication": "published"
+}

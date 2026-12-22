@@ -1,0 +1,60 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "drive-piezo-guard",
+  "slug": "drive-piezo-guard",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Практика: ограждение — пьезо-сигнал и аварийная лампа",
+    "en": "Practice: a guard zone — piezo tone and alarm lamp",
+    "zh": "实践：防护区——压电蜂鸣与报警灯"
+  },
+  "summary": {
+    "ru": "Дальномер HC-SR04 сравнивается с порогом 15 см; при приближении зажигается лампа «Авария» и звучит тон с частотой из случайного генератора 200–2000 Гц.",
+    "en": "An HC-SR04 rangefinder is compared with a 15 cm threshold; on approach the alarm lamp lights and a tone sounds at a random 200–2000 Hz frequency.",
+    "zh": "HC-SR04 测距与 15 cm 阈值比较；有人靠近时报警灯点亮，并以 200–2000 Hz 的随机频率发出提示音。"
+  },
+  "learn": {
+    "ru": [
+      "Сравнить distanceCm с 15 см компаратором LT.",
+      "Разрешить logic.tone этим сравнением, частоту взять у logic.random (next — от мигалки).",
+      "Передать on, freq и durationMs сигнала на пьезоизлучатель и продублировать тревогу лампой."
+    ],
+    "en": [
+      "Compare distanceCm with 15 cm using LT.",
+      "Enable logic.tone with this comparison; take frequency from logic.random (next from the blink).",
+      "Pass on, freq and durationMs to the piezo emitter and duplicate the alarm with a lamp."
+    ],
+    "zh": [
+      "用 LT 把 distanceCm 与 15 cm 比较。",
+      "用该比较允许 logic.tone；频率取自 logic.random（next 来自闪烁模块）。",
+      "把 on、freq、durationMs 送到压电发声器，并用灯复现报警。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "sensor.hcsr04",
+    "logic.constant",
+    "logic.lt",
+    "logic.blink",
+    "logic.random",
+    "logic.tone",
+    "output.piezo",
+    "load.alarm"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «Практика: ограждение — пьезо-сигнал и аварийная лампа»: HC-SR04, константа 15, LT, мигалка, random, tone, пьезо и лампа «Авария».",
+        "en": "FBD scheme “Practice: a guard zone — piezo tone and alarm lamp”: HC-SR04, constant 15, LT, blink, random, tone, piezo and alarm lamp.",
+        "zh": "FBD 电路图“实践：防护区——压电蜂鸣与报警灯”：HC-SR04、常量 15、LT、闪烁、random、tone、压电片与报警灯。"
+      },
+      "caption": {
+        "ru": "HC-SR04 → LT 15 см → tone (частота от random) → пьезо и лампа «Авария».",
+        "en": "HC-SR04 → LT 15 cm → tone (frequency from random) → piezo and alarm lamp.",
+        "zh": "HC-SR04 → LT 15 cm → tone（频率来自 random）→ 压电片与报警灯。"
+      }
+    }
+  ]
+}

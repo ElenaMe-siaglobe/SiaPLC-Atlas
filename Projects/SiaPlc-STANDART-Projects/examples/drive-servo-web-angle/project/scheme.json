@@ -1,0 +1,75 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 0,
+      "y": -217,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 137,
+        "text": "Веб-ввод «Угол серво» (0–180°) поступает на io.servo: GPIO 11, импульсы 500–2500 мкс. Ограничивайте угол механически и в логике; запитайте сервопривод от 5 В с запасом тока, общий GND обязателен. Не питайте серво от GPIO.",
+        "textHidden": false,
+        "title": "Основы · Сервопривод и веб-ввод",
+        "width": 650
+      }
+    },
+    {
+      "id": "web",
+      "passport": "web.server",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "port": 80,
+        "host": "example.local",
+        "refreshMs": 2000,
+        "simPin": ""
+      }
+    },
+    {
+      "id": "num",
+      "passport": "hmi.web_number",
+      "x": 0,
+      "y": 101,
+      "view": "text",
+      "params": {
+        "title": "Угол серво, °",
+        "key": "servo_angle"
+      }
+    },
+    {
+      "id": "servo",
+      "passport": "io.servo",
+      "x": 330,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "pin": 11,
+        "minUs": 500,
+        "maxUs": 2500
+      }
+    },
+    {
+      "id": "header",
+      "passport": "hmi.web_header",
+      "x": 0,
+      "y": 224,
+      "view": "text",
+      "params": {
+        "title": "Сервопривод и веб-ввод",
+        "key": "header"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "num.value",
+      "to": "servo.angle"
+    }
+  ]
+}

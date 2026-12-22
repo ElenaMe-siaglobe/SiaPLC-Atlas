@@ -1,0 +1,112 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 0,
+      "y": -217,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 137,
+        "text": "Пуск реле разрешён, только пока замкнут концевик двери (GPIO 10, активный низкий, подтяжка). AND пропускает нажатие «Пуск» (GPIO 4) к set RS-триггера; «Стоп» (GPIO 5) сбрасывает всегда. Реле — GPIO 2, активный низкий. Открытая после пуска дверь реле не выключит: для настоящей блокировки добавьте контроль двери в цепь сброса и безопасное реле.",
+        "textHidden": false,
+        "title": "Практика · Реле и концевик двери",
+        "width": 1240
+      }
+    },
+    {
+      "id": "start",
+      "passport": "input.button",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "pin": 4,
+        "activeLow": true,
+        "pullup": true,
+        "debounceMs": 30,
+        "longMs": 1000
+      }
+    },
+    {
+      "id": "stop",
+      "passport": "input.button",
+      "x": 0,
+      "y": 173,
+      "view": "text",
+      "params": {
+        "pin": 5,
+        "activeLow": true,
+        "pullup": true,
+        "debounceMs": 30,
+        "longMs": 1000
+      }
+    },
+    {
+      "id": "door",
+      "passport": "io.digital_input",
+      "x": 0,
+      "y": 346,
+      "view": "text",
+      "params": {
+        "pin": 10,
+        "activeLow": true,
+        "pullup": true,
+        "debounceMs": 30
+      }
+    },
+    {
+      "id": "gate",
+      "passport": "logic.and",
+      "x": 330,
+      "y": 0,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "latch",
+      "passport": "logic.rs",
+      "x": 660,
+      "y": 0,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "relay",
+      "passport": "logic.relay",
+      "x": 990,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "pin": 2,
+        "activeLow": true
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "start.pressed",
+      "to": "gate.in1"
+    },
+    {
+      "from": "door.value",
+      "to": "gate.in2"
+    },
+    {
+      "from": "gate.q",
+      "to": "latch.set"
+    },
+    {
+      "from": "stop.pressed",
+      "to": "latch.reset"
+    },
+    {
+      "from": "latch.q",
+      "to": "relay.in"
+    }
+  ]
+}

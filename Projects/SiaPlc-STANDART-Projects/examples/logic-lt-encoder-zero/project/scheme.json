@@ -1,0 +1,78 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 40,
+      "y": 20,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 132,
+        "text": "Реле на GPIO 2 сигнализирует, что позиция энкодера строго меньше нуля. При положении 0 сравнение уже ложно: это помогает увидеть разницу между «строго меньше» и «меньше или равно».",
+        "textHidden": false,
+        "title": "Логика · LT: энкодер ушёл ниже нуля",
+        "width": 1320
+      }
+    },
+    {
+      "id": "enc",
+      "passport": "input.encoder",
+      "x": 40,
+      "y": 180,
+      "view": "text",
+      "params": {
+        "pinA": 4,
+        "pinB": 5,
+        "buttonPin": 6,
+        "debounceMs": 20
+      }
+    },
+    {
+      "id": "zero",
+      "passport": "logic.constant",
+      "x": 40,
+      "y": 348,
+      "view": "text",
+      "params": {
+        "value": 0
+      }
+    },
+    {
+      "id": "cmp",
+      "passport": "logic.lt",
+      "x": 332,
+      "y": 192,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "relay",
+      "passport": "logic.relay",
+      "x": 624,
+      "y": 205,
+      "view": "text",
+      "params": {
+        "pin": 2,
+        "activeLow": false
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "enc.position",
+      "to": "cmp.a"
+    },
+    {
+      "from": "zero.value",
+      "to": "cmp.b"
+    },
+    {
+      "from": "cmp.q",
+      "to": "relay.in"
+    }
+  ]
+}

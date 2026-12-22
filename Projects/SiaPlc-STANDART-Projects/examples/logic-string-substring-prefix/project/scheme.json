@@ -1,0 +1,102 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 40,
+      "y": 20,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 132,
+        "text": "Из списка выбирается строка «ЗАКАЗ-2026». Массив значений задаёт длину 6, array_get с индексом 0 возвращает это число, а string_substring берёт первые 6 символов, начиная с нуля. В первой строке OLED появляется «ЗАКАЗ».",
+        "textHidden": false,
+        "title": "Данные · Подстрока: выделение префикса заказа",
+        "width": 1320
+      }
+    },
+    {
+      "id": "texts",
+      "passport": "logic.string_list",
+      "x": 40,
+      "y": 205,
+      "view": "text",
+      "params": {
+        "count": 1,
+        "item0": "ЗАКАЗ-2026"
+      }
+    },
+    {
+      "id": "pick",
+      "passport": "logic.string_at",
+      "x": 332,
+      "y": 205,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "nums",
+      "passport": "logic.array_values",
+      "x": 332,
+      "y": 373,
+      "view": "text",
+      "params": {
+        "count": 1,
+        "v0": 6
+      }
+    },
+    {
+      "id": "len",
+      "passport": "logic.array_get",
+      "x": 624,
+      "y": 373,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "sub",
+      "passport": "logic.string_substring",
+      "x": 916,
+      "y": 192,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "oled",
+      "passport": "display.oled_ssd1306",
+      "x": 1208,
+      "y": 180,
+      "view": "text",
+      "params": {
+        "address": 60,
+        "width": 128,
+        "height": 64
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "texts.items",
+      "to": "pick.items"
+    },
+    {
+      "from": "pick.text",
+      "to": "sub.text"
+    },
+    {
+      "from": "nums.items",
+      "to": "len.items"
+    },
+    {
+      "from": "len.value",
+      "to": "sub.length"
+    },
+    {
+      "from": "sub.part",
+      "to": "oled.line1"
+    }
+  ]
+}

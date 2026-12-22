@@ -1,0 +1,221 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "noteTop",
+      "passport": "ui.note",
+      "x": 0,
+      "y": -198,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 130,
+        "text": "BH1750 (I2C 0x23) → filter alpha = 0,25. Сглаженная освещённость идёт на storage.sd.value (файл light.csv, CS GPIO 10) и на веб-шкалу lux_live (лк). blink с periodMs = 500 даёт фронт примерно раз в секунду → sd.log; sd.count показывает число записей, а number_to_string выводит его на OLED. Цепочка MAX + delay_float: прошлое значение выхода задержки приходит на b, поэтому max.out хранит максимум за сеанс (в памяти, сбрасывается при перезагрузке); он показан на шкале lux_max. На OLED выводится только сглаженная освещённость (line1) и число записей через text веб-табло lux_records.",
+        "textHidden": false,
+        "title": "Архив освещённости · фильтр, SD, максимум за сеанс",
+        "width": 1288
+      }
+    },
+    {
+      "id": "lux",
+      "passport": "sensor.bh1750",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "address": "0x23"
+      }
+    },
+    {
+      "id": "tick",
+      "passport": "logic.blink",
+      "x": 0,
+      "y": 136,
+      "view": "text",
+      "params": {
+        "periodMs": 500
+      }
+    },
+    {
+      "id": "lp",
+      "passport": "logic.filter",
+      "x": 346,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "alpha": 0.25
+      }
+    },
+    {
+      "id": "sd",
+      "passport": "storage.sd",
+      "x": 346,
+      "y": 136,
+      "view": "text",
+      "params": {
+        "csPin": 10,
+        "filename": "light.csv"
+      }
+    },
+    {
+      "id": "peak",
+      "passport": "logic.max",
+      "x": 692,
+      "y": 0,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "prev",
+      "passport": "logic.delay_float",
+      "x": 692,
+      "y": 161,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "fmtLux",
+      "passport": "logic.number_to_string",
+      "x": 692,
+      "y": 324,
+      "view": "text",
+      "params": {
+        "decimals": 1
+      }
+    },
+    {
+      "id": "fmtCnt",
+      "passport": "logic.number_to_string",
+      "x": 692,
+      "y": 460,
+      "view": "text",
+      "params": {
+        "decimals": 0
+      }
+    },
+    {
+      "id": "oled",
+      "passport": "display.oled_ssd1306",
+      "x": 1038,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "address": 60,
+        "width": 128,
+        "height": 64
+      }
+    },
+    {
+      "id": "gaugeLux",
+      "passport": "hmi.web_gauge",
+      "x": 1038,
+      "y": 211,
+      "view": "text",
+      "params": {
+        "title": "Освещённость (фильтр), лк",
+        "key": "lux_live",
+        "unit": "лк"
+      }
+    },
+    {
+      "id": "gaugeMax",
+      "passport": "hmi.web_gauge",
+      "x": 1038,
+      "y": 374,
+      "view": "text",
+      "params": {
+        "title": "Максимум за сеанс, лк",
+        "key": "lux_max",
+        "unit": "лк"
+      }
+    },
+    {
+      "id": "countOut",
+      "passport": "hmi.web_display",
+      "x": 1038,
+      "y": 537,
+      "view": "text",
+      "params": {
+        "title": "Записей в архиве",
+        "key": "lux_records",
+        "default": "—"
+      }
+    },
+    {
+      "id": "server",
+      "passport": "web.server",
+      "x": 1038,
+      "y": 725,
+      "view": "text",
+      "params": {
+        "port": 80,
+        "host": "example.local",
+        "refreshMs": 2000,
+        "simPin": ""
+      }
+    },
+    {
+      "id": "webHeader",
+      "passport": "hmi.web_header",
+      "x": 346,
+      "y": 297,
+      "view": "text",
+      "params": {
+        "title": "Архив освещённости: BH1750, фильтр, SD-логгер, максимум за сеанс и OLED",
+        "key": "header"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "lux.lux",
+      "to": "lp.in"
+    },
+    {
+      "from": "lp.out",
+      "to": "sd.value"
+    },
+    {
+      "from": "tick.q",
+      "to": "sd.log"
+    },
+    {
+      "from": "lp.out",
+      "to": "peak.a"
+    },
+    {
+      "from": "peak.out",
+      "to": "prev.in"
+    },
+    {
+      "from": "prev.out",
+      "to": "peak.b"
+    },
+    {
+      "from": "lp.out",
+      "to": "fmtLux.number"
+    },
+    {
+      "from": "fmtLux.text",
+      "to": "oled.line1"
+    },
+    {
+      "from": "sd.count",
+      "to": "fmtCnt.number"
+    },
+    {
+      "from": "fmtCnt.text",
+      "to": "countOut.text"
+    },
+    {
+      "from": "lp.out",
+      "to": "gaugeLux.value"
+    },
+    {
+      "from": "peak.out",
+      "to": "gaugeMax.value"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "meter-tachometer-web",
+  "slug": "meter-tachometer-web",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Тахометр: скоростной счётчик импульсов, веб-шкала об/мин и табло Гц",
+    "en": "Tachometer: speed counter, web gauge in rpm and a Hz readout",
+    "zh": "转速表：速度计数器、网页仪表（转/分）与频率数值牌"
+  },
+  "summary": {
+    "ru": "Оптический датчик на GPIO 6 даёт импульсы оборотов; скоростной счётчик при 20 импульсах на оборот вычисляет частоту и обороты в минуту, которые видны на веб-панели.",
+    "en": "An optical sensor on GPIO 6 produces rotation pulses; a speed counter with 20 pulses per revolution computes frequency and rpm, shown on a web panel.",
+    "zh": "GPIO 6 上的光电传感器产生转动脉冲；速度计数器按每转 20 个脉冲计算频率和每分钟转速，并显示在网页面板上。"
+  },
+  "learn": {
+    "ru": [
+      "Настроить io.digital_input: GPIO 6, подтяжка, activeLow = true, антидребезг 5 мс.",
+      "Задать logic.speed_counter: окно 1000 мс, ppr = 20 импульсов на оборот.",
+      "Вывести rpm на веб-шкалу, hz — на веб-табло.",
+      "Понять: ppr должно соответствовать реальному числу меток на валу."
+    ],
+    "en": [
+      "Configure io.digital_input: GPIO 6, pull-up, activeLow = true, 5 ms debounce.",
+      "Set logic.speed_counter: window 1000 ms, ppr = 20 pulses per revolution.",
+      "Show rpm on a web gauge and hz on a web readout.",
+      "Know that ppr must match the real number of marks on the shaft."
+    ],
+    "zh": [
+      "配置 io.digital_input：GPIO 6，上拉，activeLow = true，5 ms 消抖。",
+      "设置 logic.speed_counter：窗口 1000 ms，ppr = 每转 20 个脉冲。",
+      "将 rpm 显示在网页仪表上，hz 显示在网页数值牌上。",
+      "注意：ppr 必须与实际转轴上的标记数一致。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "io.digital_input",
+    "logic.speed_counter",
+    "web.server",
+    "hmi.web_gauge",
+    "hmi.web_display",
+    "hmi.web_header"
+  ],
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD: Тахометр: скоростной счётчик импульсов, веб-шкала об/мин и табло Гц",
+        "en": "FBD scheme: Tachometer: speed counter, web gauge in rpm and a Hz readout",
+        "zh": "FBD 梯形图：转速表：速度计数器、网页仪表（转/分）与频率数值牌"
+      },
+      "caption": {
+        "ru": "Оптический датчик на GPIO 6 даёт импульсы оборотов; скоростной счётчик при 20 импульсах на оборот вычисляет частоту и обороты в минуту, которые видны на веб-панели.",
+        "en": "An optical sensor on GPIO 6 produces rotation pulses; a speed counter with 20 pulses per revolution computes frequency and rpm, shown on a web panel.",
+        "zh": "GPIO 6 上的光电传感器产生转动脉冲；速度计数器按每转 20 个脉冲计算频率和每分钟转速，并显示在网页面板上。"
+      }
+    }
+  ],
+  "publication": "published"
+}

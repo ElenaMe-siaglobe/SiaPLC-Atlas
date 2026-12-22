@@ -1,0 +1,58 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "logic-ne-deviation",
+  "slug": "logic-ne-deviation",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Расчёты · NE: контроль отличия после усиления и фильтра",
+    "en": "Computing · NE: detecting a difference after gain and filtering",
+    "zh": "计算 · NE：放大滤波后检查是否偏离设定值"
+  },
+  "summary": {
+    "ru": "Условное показание АЦП GPIO 10 умножается на 0.8, сглаживается фильтром α=0.3 и сравнивается с уставкой 50. Компаратор NE включает реле GPIO 2, пока значение не равно 50. Схема показывает совместную работу MUL, FILTER и сравнения «не равно».",
+    "en": "The conventional ADC reading on GPIO 10 is multiplied by 0.8, smoothed by a filter with α=0.3 and compared with setpoint 50. The NE comparator turns the relay on GPIO 2 on while the value is not equal to 50. It combines MUL, FILTER and not-equal.",
+    "zh": "GPIO 10 的约定 ADC 读数乘以 0.8，经 α=0.3 的滤波后与设定值 50 比较；NE 比较器在数值不等于 50 时让 GPIO 2 的继电器吸合。该图结合 MUL、FILTER 与“不等于”比较。"
+  },
+  "learn": {
+    "ru": [
+      "Проследите порядок: усиление, затем фильтрация, затем NE.",
+      "Подберите вход, при котором выход фильтра максимально близок к 50.",
+      "Объясните, почему из-за фильтра равенство может не наступить точно."
+    ],
+    "en": [
+      "Follow the order: gain, filtering, then NE.",
+      "Find an input that brings the filter output as close to 50 as possible.",
+      "Explain why filtering can prevent exact equality."
+    ],
+    "zh": [
+      "跟踪顺序：先增益、再滤波、最后 NE。",
+      "寻找使滤波器输出最接近 50 的输入。",
+      "解释为什么滤波后可能无法恰好等于 50。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "io.adc",
+    "logic.constant",
+    "logic.filter",
+    "logic.mul",
+    "logic.ne",
+    "logic.relay"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD «Расчёты · NE: контроль отличия после усиления и фильтра»: блоки, заметка и соединения",
+        "en": "FBD diagram “Computing · NE: detecting a difference after gain and filtering”: blocks, note and connections",
+        "zh": "FBD 图“计算 · NE：放大滤波后检查是否偏离设定值”：模块、说明与连线"
+      },
+      "caption": {
+        "ru": "Учебная схема «Расчёты · NE: контроль отличия после усиления и фильтра» на холсте SiaPLC-FBD-Mini.",
+        "en": "Learning diagram “Computing · NE: detecting a difference after gain and filtering” on the SiaPLC-FBD-Mini canvas.",
+        "zh": "在 SiaPLC-FBD-Mini 画布上的学习示意图“计算 · NE：放大滤波后检查是否偏离设定值”。"
+      }
+    }
+  ]
+}

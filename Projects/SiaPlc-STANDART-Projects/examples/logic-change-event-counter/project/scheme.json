@@ -1,0 +1,135 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 40,
+      "y": 20,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 132,
+        "text": "Детектор change_number замечает изменение показания АЦП GPIO 10 больше чем на 0,5 и считает такие события счётчиком CTU1. change_bool считает каждое изменение кнопки GPIO 7 счётчиком CTU2. Сумматор складывает оба счётчика, TM1637 на GPIO 4/5 показывает общее число событий.",
+        "textHidden": false,
+        "title": "Счётчики · Подсчёт изменений аналогового и дискретного сигнала",
+        "width": 1320
+      }
+    },
+    {
+      "id": "adc",
+      "passport": "io.adc",
+      "x": 40,
+      "y": 180,
+      "view": "text",
+      "params": {
+        "pin": 10,
+        "outMin": 0,
+        "outMax": 100
+      }
+    },
+    {
+      "id": "chgNum",
+      "passport": "logic.change_number",
+      "x": 332,
+      "y": 192,
+      "view": "text",
+      "params": {
+        "epsilon": 0.5
+      }
+    },
+    {
+      "id": "cntNum",
+      "passport": "logic.ctu",
+      "x": 624,
+      "y": 180,
+      "view": "text",
+      "params": {
+        "pv": 100000
+      }
+    },
+    {
+      "id": "add",
+      "passport": "logic.add",
+      "x": 916,
+      "y": 180,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "tm",
+      "passport": "display.tm1637",
+      "x": 1208,
+      "y": 180,
+      "view": "text",
+      "params": {
+        "clk": 4,
+        "dio": 5,
+        "brightness": 3,
+        "leadingZeros": false
+      }
+    },
+    {
+      "id": "btn",
+      "passport": "input.button",
+      "x": 40,
+      "y": 323,
+      "view": "text",
+      "params": {
+        "pin": 7,
+        "activeLow": true,
+        "pullup": true
+      }
+    },
+    {
+      "id": "chgBit",
+      "passport": "logic.change_bool",
+      "x": 332,
+      "y": 348,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "cntBit",
+      "passport": "logic.ctu",
+      "x": 624,
+      "y": 336,
+      "view": "text",
+      "params": {
+        "pv": 100000
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "adc.value",
+      "to": "chgNum.in"
+    },
+    {
+      "from": "chgNum.pulse",
+      "to": "cntNum.cu"
+    },
+    {
+      "from": "cntNum.cv",
+      "to": "add.a"
+    },
+    {
+      "from": "btn.pressed",
+      "to": "chgBit.in"
+    },
+    {
+      "from": "chgBit.pulse",
+      "to": "cntBit.cu"
+    },
+    {
+      "from": "cntBit.cv",
+      "to": "add.b"
+    },
+    {
+      "from": "add.out",
+      "to": "tm.value"
+    }
+  ]
+}

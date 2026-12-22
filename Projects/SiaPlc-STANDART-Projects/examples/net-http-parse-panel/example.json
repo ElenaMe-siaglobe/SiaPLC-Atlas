@@ -1,0 +1,67 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "net-http-parse-panel",
+  "slug": "net-http-parse-panel",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "HTTP-ответ: очистка, срез, регистр и поиск «200» на веб-панели",
+    "en": "HTTP response: trim, slice, case and a “200” search on the web panel",
+    "zh": "HTTP 响应：网页面板上的清理、截取、大小写转换与“200”查找"
+  },
+  "summary": {
+    "ru": "WebClient раз в 5 секунд (blink 2500) получает body. string_trim убирает пробелы по краям, string_substring с start=0 и length=12 берёт начало, string_case переводит его в верхний регистр для табло. string_find ищет «200» (из number_to_string числа 200) в очищенном теле и зажигает индикатор совпадения.",
+    "en": "Every 5 seconds (blink 2500) WebClient fetches a body. string_trim strips surrounding whitespace, string_substring with start=0 and length=12 takes the head, string_case uppercases it for a display. string_find looks for “200” (number_to_string of 200) in the trimmed body and lights a match indicator.",
+    "zh": "WebClient 每 5 秒（blink 2500）获取 body。string_trim 去除首尾空白，string_substring（start=0，length=12）取开头，string_case 转为大写后送显示牌。string_find 在清理后的 body 中查找“200”（由数值 200 经 number_to_string 生成），命中时点亮指示灯。"
+  },
+  "learn": {
+    "ru": [
+      "Запускать WebClient по фронту мигалки periodMs=2500 и учитывать блокировку до timeoutMs=1500.",
+      "Очищать body через string_trim до разбора, а start и length подготавливать числовыми константами.",
+      "Преобразовывать начало строки в верхний регистр string_case с параметром upper=true.",
+      "Искать подстроку «200» через string_find и показывать found на веб-индикаторе; помнить про лимит body 256 символов и Wi-Fi."
+    ],
+    "en": [
+      "Trigger WebClient on the 2500 ms blink edge and allow for a blocking call up to timeoutMs=1500.",
+      "Trim body before parsing and supply start and length from numeric constants.",
+      "Uppercase the string head with string_case (upper=true).",
+      "Find “200” with string_find and show found on a web indicator; remember the 256-character body limit and Wi-Fi."
+    ],
+    "zh": [
+      "用 2500 毫秒闪烁上升沿触发 WebClient，注意最多 timeoutMs=1500 的阻塞。",
+      "解析前先用 string_trim 清理 body，并用数值常数提供 start 与 length。",
+      "用 string_case（upper=true）将字符串开头转为大写。",
+      "用 string_find 查找“200”，在网页指示灯显示 found；记住 body 最多 256 字符并需 Wi-Fi。"
+    ]
+  },
+  "difficulty": "project",
+  "relatedBlocks": [
+    "web.server",
+    "hmi.web_header",
+    "logic.blink",
+    "net.web_client",
+    "logic.string_trim",
+    "logic.string_substring",
+    "logic.constant",
+    "logic.string_case",
+    "logic.number_to_string",
+    "logic.string_find",
+    "hmi.web_display",
+    "hmi.web_indicator"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «HTTP-ответ: очистка, срез, регистр и поиск «200» на веб-панели»: все блоки и провода на холсте редактора SiaPLC-FBD-Mini.",
+        "en": "FBD scheme “HTTP response: trim, slice, case and a “200” search on the web panel”: all blocks and wires on the SiaPLC-FBD-Mini editor canvas.",
+        "zh": "FBD 电路图“HTTP 响应：网页面板上的清理、截取、大小写转换与“200”查找”：SiaPLC-FBD-Mini 编辑器画布上的全部模块与导线。"
+      },
+      "caption": {
+        "ru": "Схема «HTTP-ответ: очистка, срез, регистр и поиск «200» на веб-панели» в редакторе SiaPLC-FBD-Mini: видны вся схема, блоки и провода.",
+        "en": "The scheme “HTTP response: trim, slice, case and a “200” search on the web panel” in SiaPLC-FBD-Mini: the whole scheme, blocks and wires are visible.",
+        "zh": "SiaPLC-FBD-Mini 中的电路图“HTTP 响应：网页面板上的清理、截取、大小写转换与“200”查找”：完整显示电路、模块与导线。"
+      }
+    }
+  ]
+}

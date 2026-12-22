@@ -1,0 +1,66 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": -112,
+      "y": -288,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 152,
+        "text": "Ёмкостная площадка ESP32-S3 подключена к GPIO 4; порог 40 и период опроса 30 мс подходят для сухой сенсорной кнопки, но при необходимости порог подбирается в стенде. Одновибратор TP по переднему фронту in включает q на 1500 мс; повторное нажатие во время импульса его не продлевает. Выход q управляет активным зуммером на GPIO 17. Для уличной калитки защитите электронику от влаги.",
+        "textHidden": false,
+        "title": "Дом и ферма · Калитка: импульсный звонок на 1,5 секунды",
+        "width": 1280
+      }
+    },
+    {
+      "id": "gateTouch",
+      "passport": "input.touch",
+      "x": 0,
+      "y": -56,
+      "view": "text",
+      "params": {
+        "pin": 4,
+        "threshold": 40,
+        "pollMs": 30
+      }
+    },
+    {
+      "id": "chimeOneShot",
+      "passport": "logic.tp",
+      "x": 394,
+      "y": -56,
+      "view": "text",
+      "params": {
+        "delayMs": 1500
+      }
+    },
+    {
+      "id": "chimeBuzzer",
+      "passport": "output.buzzer",
+      "x": 788,
+      "y": -48,
+      "view": "text",
+      "params": {
+        "pin": 17,
+        "activeHigh": true,
+        "type": "active"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "gateTouch.pressed",
+      "to": "chimeOneShot.in"
+    },
+    {
+      "from": "chimeOneShot.q",
+      "to": "chimeBuzzer.on"
+    }
+  ]
+}

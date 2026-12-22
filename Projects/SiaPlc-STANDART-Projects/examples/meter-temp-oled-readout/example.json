@@ -1,0 +1,58 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "meter-temp-oled-readout",
+  "slug": "meter-temp-oled-readout",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Температура на OLED: DS18B20 и число-строка",
+    "en": "Temperature on OLED: DS18B20 and number-to-string",
+    "zh": "OLED 温度显示：DS18B20 与数字转字符串"
+  },
+  "summary": {
+    "ru": "DS18B20 отдаёт температуру, блок «Число → строка» форматирует её с одним знаком и выводит первой строкой на OLED SSD1306.",
+    "en": "The DS18B20 provides temperature; the number-to-string block formats it with one decimal and puts it on the first line of an SSD1306 OLED.",
+    "zh": "DS18B20 输出温度，“数字 → 字符串”块保留一位小数，并显示在 SSD1306 OLED 的第一行。"
+  },
+  "learn": {
+    "ru": [
+      "Прочитать temperature DS18B20 (GPIO 12).",
+      "Преобразовать real в строку: decimals = 1.",
+      "Подключить текст к line1 OLED SSD1306 (I2C-адрес 0x3C, он же 60).",
+      "Сравнить число на экране с исходным измерением."
+    ],
+    "en": [
+      "Read the DS18B20 temperature (GPIO 12).",
+      "Convert the real value to text with decimals = 1.",
+      "Connect the text to line1 of the SSD1306 OLED (I2C address 0x3C = 60).",
+      "Compare the number on screen with the original measurement."
+    ],
+    "zh": [
+      "读取 DS18B20 的温度（GPIO 12）。",
+      "用 decimals = 1 把实数转换为字符串。",
+      "将文本接到 SSD1306 OLED 的 line1（I2C 地址 0x3C，即 60）。",
+      "核对屏幕上的数字与原始测量值。"
+    ]
+  },
+  "difficulty": "basic",
+  "relatedBlocks": [
+    "sensor.ds18b20",
+    "logic.number_to_string",
+    "display.oled_ssd1306"
+  ],
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD: Температура на OLED: DS18B20 и число-строка",
+        "en": "FBD scheme: Temperature on OLED: DS18B20 and number-to-string",
+        "zh": "FBD 梯形图：OLED 温度显示：DS18B20 与数字转字符串"
+      },
+      "caption": {
+        "ru": "DS18B20 отдаёт температуру, блок «Число → строка» форматирует её с одним знаком и выводит первой строкой на OLED SSD1306.",
+        "en": "The DS18B20 provides temperature; the number-to-string block formats it with one decimal and puts it on the first line of an SSD1306 OLED.",
+        "zh": "DS18B20 输出温度，“数字 → 字符串”块保留一位小数，并显示在 SSD1306 OLED 的第一行。"
+      }
+    }
+  ],
+  "publication": "published"
+}

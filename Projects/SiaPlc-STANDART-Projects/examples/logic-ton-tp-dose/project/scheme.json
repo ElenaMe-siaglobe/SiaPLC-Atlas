@@ -1,0 +1,110 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 40,
+      "y": 20,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 132,
+        "text": "Удерживайте кнопку GPIO 7 не меньше 0,7 с: TON подтверждает команду, а TP выдаёт ровный импульс на 0,3 с для реле GPIO 2. CTU считает выданные дозы, TM1637 на GPIO 4/5 показывает их число. Короткое нажатие не запускает цикл.",
+        "textHidden": false,
+        "title": "Таймеры · TON и TP: дозированный импульс по удержанию",
+        "width": 1320
+      }
+    },
+    {
+      "id": "btn",
+      "passport": "input.button",
+      "x": 40,
+      "y": 180,
+      "view": "text",
+      "params": {
+        "pin": 7,
+        "activeLow": true,
+        "pullup": true
+      }
+    },
+    {
+      "id": "hold",
+      "passport": "logic.ton",
+      "x": 332,
+      "y": 192,
+      "view": "text",
+      "params": {
+        "delayMs": 700
+      }
+    },
+    {
+      "id": "dose",
+      "passport": "logic.tp",
+      "x": 624,
+      "y": 192,
+      "view": "text",
+      "params": {
+        "delayMs": 300
+      }
+    },
+    {
+      "id": "relay",
+      "passport": "logic.relay",
+      "x": 916,
+      "y": 205,
+      "view": "text",
+      "params": {
+        "pin": 2,
+        "activeLow": false
+      }
+    },
+    {
+      "id": "cnt",
+      "passport": "logic.ctu",
+      "x": 916,
+      "y": 348,
+      "view": "text",
+      "params": {
+        "pv": 1000
+      }
+    },
+    {
+      "id": "tm",
+      "passport": "display.tm1637",
+      "x": 1208,
+      "y": 348,
+      "view": "text",
+      "params": {
+        "clk": 4,
+        "dio": 5,
+        "brightness": 3,
+        "leadingZeros": false
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "btn.pressed",
+      "to": "hold.in"
+    },
+    {
+      "from": "hold.q",
+      "to": "dose.in"
+    },
+    {
+      "from": "dose.q",
+      "to": "relay.in"
+    },
+    {
+      "from": "dose.q",
+      "to": "cnt.cu"
+    },
+    {
+      "from": "cnt.cv",
+      "to": "tm.value"
+    }
+  ]
+}

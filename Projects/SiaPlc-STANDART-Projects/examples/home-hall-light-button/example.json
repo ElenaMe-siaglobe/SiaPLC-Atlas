@@ -1,0 +1,54 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "home-hall-light-button",
+  "slug": "home-hall-light-button",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Прихожая: кнопка включает свет",
+    "en": "Hallway: one button switches the light",
+    "zh": "玄关：按钮控制照明"
+  },
+  "summary": {
+    "ru": "Настенная кнопка подаёт команду на реле освещения: пока кнопка удерживается, лампа горит.",
+    "en": "A wall button commands the lighting relay: the lamp stays on while the button is held.",
+    "zh": "墙面按钮直接控制照明继电器：按住按钮时灯亮，松开即灭。"
+  },
+  "learn": {
+    "ru": [
+      "Подключить кнопку с подтяжкой к GPIO 4: нажатие даёт активный низкий уровень.",
+      "Передать выход pressed на вход реле, настроенного на GPIO 2 и активный низкий уровень.",
+      "Проверить, что отпущенная кнопка немедленно обесточивает реле."
+    ],
+    "en": [
+      "Wire a pulled-up button to GPIO 4 so that pressing it gives an active-low level.",
+      "Connect pressed to the relay input configured for GPIO 2 and active-low drive.",
+      "Verify that releasing the button immediately de-energizes the relay."
+    ],
+    "zh": [
+      "将带上拉的按钮接到 GPIO 4，按下时输入低电平。",
+      "把 pressed 接到继电器输入，继电器使用 GPIO 2 和低电平有效。",
+      "确认松开按钮后继电器立即断开。"
+    ]
+  },
+  "difficulty": "basic",
+  "relatedBlocks": [
+    "input.button",
+    "logic.relay"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Скриншот отрисованной FBD-схемы «Прихожая: кнопка включает свет»: все исполнимые блоки, провода и поясняющая заметка на тёмном холсте.",
+        "en": "Screenshot of the rendered FBD diagram “Hallway: one button switches the light”: all executable blocks, wires and an explanatory note on the dark canvas.",
+        "zh": "渲染后的 FBD 电路图“玄关：按钮控制照明”截图：深色画布上的全部可执行模块、连线和说明。"
+      },
+      "caption": {
+        "ru": "Схема «Прихожая: кнопка включает свет»: 2 исполнимых блоков и поясняющая заметка.",
+        "en": "Diagram “Hallway: one button switches the light”: 2 executable blocks and an explanatory note.",
+        "zh": "“玄关：按钮控制照明”电路图：2 个可执行模块及说明。"
+      }
+    }
+  ]
+}

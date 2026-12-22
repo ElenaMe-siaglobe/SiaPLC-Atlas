@@ -1,0 +1,56 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "logic-up-down-counter",
+  "slug": "logic-up-down-counter",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Счётчики · CTUD: реверсивный счёт и цель 10",
+    "en": "Counters · CTUD: up/down counting toward 10",
+    "zh": "计数 · CTUD：加减计数与目标 10"
+  },
+  "summary": {
+    "ru": "Кнопка Up на GPIO 7 увеличивает счётчик, кнопка Down на GPIO 8 уменьшает его, кнопка Reset на GPIO 9 обнуляет. CTUD хранит значение в диапазоне 0…1 000 000; при достижении цели 10 выход qu включает реле GPIO 2, а TM1637 на GPIO 4/5 показывает текущее cv.",
+    "en": "Up on GPIO 7 increments the counter, Down on GPIO 8 decrements it, and Reset on GPIO 9 clears it. CTUD keeps 0–1,000,000; on reaching target 10 the qu output turns the relay on GPIO 2 on, while TM1637 on GPIO 4/5 shows cv.",
+    "zh": "GPIO 7 的 Up 按钮加一，GPIO 8 的 Down 按钮减一，GPIO 9 的 Reset 按钮清零。CTUD 保存 0～1 000 000 的计数；达到目标 10 时 qu 输出让 GPIO 2 的继电器吸合，GPIO 4/5 的 TM1637 显示当前 cv。"
+  },
+  "learn": {
+    "ru": [
+      "Наберите 10 нажатиями Up и заметьте включение реле.",
+      "Нажмите Down — счёт уменьшится, реле выключится.",
+      "Нажмите Reset и проверьте обнуление; попробуйте уйти в минус."
+    ],
+    "en": [
+      "Reach 10 with Up presses and notice the relay turning on.",
+      "Press Down: the count drops and the relay turns off.",
+      "Press Reset to check zero; try counting below zero."
+    ],
+    "zh": [
+      "按 Up 累计到 10，注意继电器吸合。",
+      "按 Down：计数减少，继电器断开。",
+      "按 Reset 检查清零；尝试继续减到负值。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "display.tm1637",
+    "input.button",
+    "logic.ctud",
+    "logic.relay"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD «Счётчики · CTUD: реверсивный счёт и цель 10»: блоки, заметка и соединения",
+        "en": "FBD diagram “Counters · CTUD: up/down counting toward 10”: blocks, note and connections",
+        "zh": "FBD 图“计数 · CTUD：加减计数与目标 10”：模块、说明与连线"
+      },
+      "caption": {
+        "ru": "Учебная схема «Счётчики · CTUD: реверсивный счёт и цель 10» на холсте SiaPLC-FBD-Mini.",
+        "en": "Learning diagram “Counters · CTUD: up/down counting toward 10” on the SiaPLC-FBD-Mini canvas.",
+        "zh": "在 SiaPLC-FBD-Mini 画布上的学习示意图“计数 · CTUD：加减计数与目标 10”。"
+      }
+    }
+  ]
+}

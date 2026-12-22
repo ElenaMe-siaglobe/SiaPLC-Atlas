@@ -1,0 +1,59 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "drive-servo-soft-ramp",
+  "slug": "drive-servo-soft-ramp",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Практика: сервопривод — плавный ход по веб-слайдеру",
+    "en": "Practice: a softly ramped servo driven by a web slider",
+    "zh": "实践：网页滑块让舵机软启动"
+  },
+  "summary": {
+    "ru": "Слайдер 0–100 % масштабируется в 0…1, soft_start разгоняет выход за 3 с, а второй SCALE переводит его в угол 0–180°; переключатель разрешает движение.",
+    "en": "The 0–100% slider is scaled to 0…1, soft_start ramps the output over 3 s and a second SCALE converts it to an angle 0–180°; a switch enables motion.",
+    "zh": "0–100% 滑块缩放到 0…1，soft_start 用 3 s 斜坡输出，第二个 SCALE 把它转为 0–180° 角度；开关允许运动。"
+  },
+  "learn": {
+    "ru": [
+      "Масштабировать уставку слайдера в диапазон 0…1 блоком SCALE.",
+      "Запустить SOFT_START с rampMs 3000 и разрешением от веб-переключателя.",
+      "Перевести выход soft_start в угол блоком SCALE (0…1 → 0…180°) и проверить плавность в симуляторе."
+    ],
+    "en": [
+      "Scale the slider setpoint to 0…1 with SCALE.",
+      "Run SOFT_START with rampMs 3000, enabled by the web switch.",
+      "Convert the soft_start output to an angle with SCALE (0…1 → 0…180°) and check smoothness in the simulator."
+    ],
+    "zh": [
+      "用 SCALE 把滑块设定值缩放到 0…1。",
+      "soft_start 设 rampMs 3000，由网页开关允许启动。",
+      "用 SCALE 把 soft_start 输出换算为角度（0…1 → 0…180°），并在仿真器里检查平滑度。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "web.server",
+    "hmi.web_switch",
+    "hmi.web_slider",
+    "logic.scale",
+    "logic.soft_start",
+    "io.servo",
+    "hmi.web_header"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «Практика: сервопривод — плавный ход по веб-слайдеру»: веб-сервер, шапка, переключатель, слайдер, два SCALE, SOFT_START и сервопривод.",
+        "en": "FBD scheme “Practice: a softly ramped servo driven by a web slider”: web server, header, switch, slider, two SCALE blocks, SOFT_START and servo.",
+        "zh": "FBD 电路图“实践：网页滑块让舵机软启动”：网页服务器、页眉、开关、滑块、两个 SCALE、SOFT_START 与舵机。"
+      },
+      "caption": {
+        "ru": "Слайдер → SCALE → SOFT_START → SCALE 0–180° → сервопривод.",
+        "en": "Slider → SCALE → SOFT_START → SCALE 0–180° → servo.",
+        "zh": "滑块 → SCALE → SOFT_START → SCALE 0–180° → 舵机。"
+      }
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "drive-dc-reverse-number",
+  "slug": "drive-dc-reverse-number",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Практика: DC-мотор — реверс числом от −100 до 100 %",
+    "en": "Practice: DC motor reversing by a signed −100…100% value",
+    "zh": "实践：用 −100…100% 有符号数实现直流电机正反转"
+  },
+  "summary": {
+    "ru": "Веб-ввод задаёт знаковую скорость, SCALE переводит её в −1…+1, LIMIT ограничивает, а знак меняет направление через dirPin 15.",
+    "en": "A web number field sets signed speed, SCALE converts it to −1…+1, LIMIT clamps it, and the sign reverses direction on dirPin 15.",
+    "zh": "网页数字输入设定有符号速度，SCALE 换算到 −1…+1，LIMIT 限幅，符号通过 dirPin 15 改变方向。"
+  },
+  "learn": {
+    "ru": [
+      "Взять значение веб-ввода и отмасштабировать −100…100 % в −1…+1.",
+      "Ограничить результат LIMIT и подать на speed DC-мотора.",
+      "Разрешить выход веб-переключателем и вывести скорость на веб-шкалу."
+    ],
+    "en": [
+      "Take the web input and scale −100…100% into −1…+1.",
+      "Clamp the result with LIMIT and feed it to the DC motor speed.",
+      "Enable the output from a web switch and show speed on a web gauge."
+    ],
+    "zh": [
+      "取网页输入，把 −100…100% 换算为 −1…+1。",
+      "用 LIMIT 限幅后送入直流电机 speed。",
+      "用网页开关允许输出，并在网页仪表显示速度。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "web.server",
+    "hmi.web_number",
+    "logic.scale",
+    "logic.limit",
+    "hmi.web_switch",
+    "load.dc_motor",
+    "hmi.web_gauge",
+    "hmi.web_header"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «Практика: DC-мотор — реверс числом от −100 до 100 %»: веб-сервер, числовой ввод, SCALE, LIMIT, переключатель, DC-мотор и шкала.",
+        "en": "FBD scheme “Practice: DC motor reversing by a signed −100…100% value”: web server, number field, SCALE, LIMIT, switch, DC motor and gauge.",
+        "zh": "FBD 电路图“实践：用 −100…100% 有符号数实现直流电机正反转”：网页服务器、数字输入、SCALE、LIMIT、开关、直流电机与仪表。"
+      },
+      "caption": {
+        "ru": "Знаковое число → SCALE → LIMIT → speed DC-мотора; знак = направление.",
+        "en": "Signed number → SCALE → LIMIT → DC motor speed; sign = direction.",
+        "zh": "有符号数 → SCALE → LIMIT → 直流电机 speed；符号即方向。"
+      }
+    }
+  ]
+}

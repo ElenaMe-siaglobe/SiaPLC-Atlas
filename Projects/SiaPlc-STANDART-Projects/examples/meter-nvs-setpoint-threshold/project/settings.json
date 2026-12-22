@@ -1,0 +1,5 @@
+{
+  "format": "siaplc/fbd-mini/settings/1",
+  "project": "meter-nvs-setpoint-threshold",
+  "title": "Уставка в NVS: температура сравнивается с сохранённым порогом"
+}

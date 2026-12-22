@@ -1,0 +1,225 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 40,
+      "y": 20,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 132,
+        "text": "Массив из четырёх оценок [5, 6, 8, 7] хранится в array_values. Кнопка GPIO 7 добавляет в копию массива оценку 7 через array_push. array_sum считает сумму, array_get берёт элемент с индексом 1, array_find ищет первую 8. OLED показывает три числа, а признак found включает реле GPIO 2.",
+        "textHidden": false,
+        "title": "Данные · Массив оценок: сумма, выборка и поиск",
+        "width": 1320
+      }
+    },
+    {
+      "id": "values",
+      "passport": "logic.array_values",
+      "x": 40,
+      "y": 205,
+      "view": "text",
+      "params": {
+        "count": 4,
+        "v0": 5,
+        "v1": 6,
+        "v2": 8,
+        "v3": 7
+      }
+    },
+    {
+      "id": "push",
+      "passport": "logic.array_push",
+      "x": 332,
+      "y": 192,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "total",
+      "passport": "logic.array_sum",
+      "x": 624,
+      "y": 205,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "fmtSum",
+      "passport": "logic.number_to_string",
+      "x": 916,
+      "y": 218,
+      "view": "text",
+      "params": {
+        "decimals": 0
+      }
+    },
+    {
+      "id": "oled",
+      "passport": "display.oled_ssd1306",
+      "x": 1208,
+      "y": 180,
+      "view": "text",
+      "params": {
+        "address": 60,
+        "width": 128,
+        "height": 64
+      }
+    },
+    {
+      "id": "btnAdd",
+      "passport": "input.button",
+      "x": 40,
+      "y": 373,
+      "view": "text",
+      "params": {
+        "pin": 7,
+        "activeLow": true,
+        "pullup": true
+      }
+    },
+    {
+      "id": "pick",
+      "passport": "logic.array_get",
+      "x": 332,
+      "y": 386,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "fmtItem",
+      "passport": "logic.number_to_string",
+      "x": 624,
+      "y": 398,
+      "view": "text",
+      "params": {
+        "decimals": 0
+      }
+    },
+    {
+      "id": "idx",
+      "passport": "logic.constant",
+      "x": 332,
+      "y": 554,
+      "view": "text",
+      "params": {
+        "value": 1
+      }
+    },
+    {
+      "id": "addValue",
+      "passport": "logic.constant",
+      "x": 40,
+      "y": 554,
+      "view": "text",
+      "params": {
+        "value": 7
+      }
+    },
+    {
+      "id": "find",
+      "passport": "logic.array_find",
+      "x": 624,
+      "y": 541,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "fmtIndex",
+      "passport": "logic.number_to_string",
+      "x": 916,
+      "y": 554,
+      "view": "text",
+      "params": {
+        "decimals": 0
+      }
+    },
+    {
+      "id": "wanted",
+      "passport": "logic.constant",
+      "x": 624,
+      "y": 684,
+      "view": "text",
+      "params": {
+        "value": 8
+      }
+    },
+    {
+      "id": "relay",
+      "passport": "logic.relay",
+      "x": 1208,
+      "y": 684,
+      "view": "text",
+      "params": {
+        "pin": 2,
+        "activeLow": false
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "values.items",
+      "to": "push.items"
+    },
+    {
+      "from": "btnAdd.pressed",
+      "to": "push.push"
+    },
+    {
+      "from": "addValue.value",
+      "to": "push.value"
+    },
+    {
+      "from": "push.items",
+      "to": "total.items"
+    },
+    {
+      "from": "total.sum",
+      "to": "fmtSum.number"
+    },
+    {
+      "from": "fmtSum.text",
+      "to": "oled.line1"
+    },
+    {
+      "from": "push.items",
+      "to": "pick.items"
+    },
+    {
+      "from": "idx.value",
+      "to": "pick.index"
+    },
+    {
+      "from": "pick.value",
+      "to": "fmtItem.number"
+    },
+    {
+      "from": "fmtItem.text",
+      "to": "oled.line2"
+    },
+    {
+      "from": "push.items",
+      "to": "find.items"
+    },
+    {
+      "from": "wanted.value",
+      "to": "find.value"
+    },
+    {
+      "from": "find.index",
+      "to": "fmtIndex.number"
+    },
+    {
+      "from": "fmtIndex.text",
+      "to": "oled.line3"
+    },
+    {
+      "from": "find.found",
+      "to": "relay.in"
+    }
+  ]
+}

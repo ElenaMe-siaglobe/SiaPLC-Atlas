@@ -1,0 +1,63 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "logic-recipe-automaton",
+  "slug": "logic-recipe-automaton",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Автоматы · Рецепт: продувка → нагрев → выдержка → готово",
+    "en": "Automata · Recipe: purge → heat → hold → done",
+    "zh": "自动机 · 配方：吹扫 → 加热 → 保温 → 完成"
+  },
+  "summary": {
+    "ru": "Учебный тепловой автомат. «Пуск» GPIO 7 запускает program и purge, «Сброс» GPIO 8 останавливает рецепт 80 °C длительностью 6 с с продувкой до 60 °C. sim_thermal моделирует нагрев от разрешённой мощности, delay_float и delay_bool замыкают обратную связь по температуре и датчику, safety отключает нагрев при 140 °C или потере датчика. and управляет реле GPIO 2, OLED показывает статус, остаток, прогресс и цель.",
+    "en": "A classroom thermal automaton. Start on GPIO 7 launches program and purge; Reset on GPIO 8 stops the recipe: 80 °C for 6 s with a purge at 60 °C. sim_thermal models heating from permitted power; delay_float and delay_bool close the temperature and sensor feedback loops; safety removes heating above 140 °C or on sensor loss. AND drives the GPIO 2 relay; OLED shows status, remaining time, progress and target.",
+    "zh": "教学型热工自动机。GPIO 7 的“启动”运行 program 与 purge，GPIO 8 的“复位”停止配方：目标 80 °C、时长 6 秒，并在 60 °C 吹扫。sim_thermal 根据允许功率模拟升温；delay_float 与 delay_bool 闭合温度和传感器反馈；超过 140 °C 或传感器丢失时 safety 切断加热。and 驱动 GPIO 2 的继电器，OLED 显示状态、剩余时间、进度和目标。"
+  },
+  "learn": {
+    "ru": [
+      "Запустите рецепт и следите за сменой статуса и температуры в модели.",
+      "Убедитесь, что при снятии разрешения нагрев гаснет, а реле выключается.",
+      "Мысленно уберите safety или delay_bool и объясните, почему контур станет небезопасным или зациклится."
+    ],
+    "en": [
+      "Start the recipe and watch the status and modelled temperature change.",
+      "Confirm that removing enable turns heating off and drops the relay.",
+      "Mentally remove safety or delay_bool and explain why the loop becomes unsafe or cyclic."
+    ],
+    "zh": [
+      "启动配方，观察状态与模型温度的变化。",
+      "确认取消允许后加热停止且继电器断开。",
+      "设想去掉 safety 或 delay_bool，解释回路为何不安全或形成死循环。"
+    ]
+  },
+  "difficulty": "project",
+  "relatedBlocks": [
+    "display.oled_ssd1306",
+    "input.button",
+    "logic.and",
+    "logic.delay_bool",
+    "logic.delay_float",
+    "logic.number_to_string",
+    "logic.program",
+    "logic.purge",
+    "logic.relay",
+    "logic.safety",
+    "logic.sim_thermal"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD «Автоматы · Рецепт: продувка → нагрев → выдержка → готово»: блоки, заметка и соединения",
+        "en": "FBD diagram “Automata · Recipe: purge → heat → hold → done”: blocks, note and connections",
+        "zh": "FBD 图“自动机 · 配方：吹扫 → 加热 → 保温 → 完成”：模块、说明与连线"
+      },
+      "caption": {
+        "ru": "Учебная схема «Автоматы · Рецепт: продувка → нагрев → выдержка → готово» на холсте SiaPLC-FBD-Mini.",
+        "en": "Learning diagram “Automata · Recipe: purge → heat → hold → done” on the SiaPLC-FBD-Mini canvas.",
+        "zh": "在 SiaPLC-FBD-Mini 画布上的学习示意图“自动机 · 配方：吹扫 → 加热 → 保温 → 完成”。"
+      }
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 40,
+      "y": 20,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 132,
+        "text": "Текстовая строка « 250 » приходит из списка, обрезается trim и разбирается string_to_number в целое 250. Компаратор GT сравнивает результат с уставкой 200 и включает реле GPIO 2. Схема показывает, как текст с пробелами превращается в число для логики.",
+        "textHidden": false,
+        "title": "Данные · Разбор числовой строки и проверка порога",
+        "width": 1320
+      }
+    },
+    {
+      "id": "texts",
+      "passport": "logic.string_list",
+      "x": 40,
+      "y": 180,
+      "view": "text",
+      "params": {
+        "count": 2,
+        "item0": " 250 ",
+        "item1": " 90 "
+      }
+    },
+    {
+      "id": "pick",
+      "passport": "logic.string_at",
+      "x": 332,
+      "y": 180,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "trim",
+      "passport": "logic.string_trim",
+      "x": 624,
+      "y": 192,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "parse",
+      "passport": "logic.string_to_number",
+      "x": 916,
+      "y": 180,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "limit",
+      "passport": "logic.constant",
+      "x": 624,
+      "y": 336,
+      "view": "text",
+      "params": {
+        "value": 200
+      }
+    },
+    {
+      "id": "gt",
+      "passport": "logic.gt",
+      "x": 916,
+      "y": 323,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "relay",
+      "passport": "logic.relay",
+      "x": 1208,
+      "y": 336,
+      "view": "text",
+      "params": {
+        "pin": 2,
+        "activeLow": false
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "texts.items",
+      "to": "pick.items"
+    },
+    {
+      "from": "pick.text",
+      "to": "trim.text"
+    },
+    {
+      "from": "trim.result",
+      "to": "parse.in"
+    },
+    {
+      "from": "parse.value",
+      "to": "gt.a"
+    },
+    {
+      "from": "limit.value",
+      "to": "gt.b"
+    },
+    {
+      "from": "gt.q",
+      "to": "relay.in"
+    }
+  ]
+}

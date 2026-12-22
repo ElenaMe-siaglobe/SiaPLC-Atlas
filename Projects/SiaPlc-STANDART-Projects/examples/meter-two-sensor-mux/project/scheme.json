@@ -1,0 +1,117 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "noteTop",
+      "passport": "ui.note",
+      "x": 0,
+      "y": -170,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 130,
+        "text": "DS18B20 №1 на GPIO 12 (index 0) и DS18B20 №2 на GPIO 13 (index 0) подают temperature на входы a и b мультиплексора mux_float. Веб-переключатель (key sensor_sel) управляет sel: false — на выход идёт канал a, true — канал b. Выбранное значение показывает веб-шкала (key selected_t, °C). Мультиплексор выбирает один из двух измеренных сигналов, сам ничего не измеряет.",
+        "textHidden": false,
+        "title": "Мультиплексор · два DS18B20 и выбор канала",
+        "width": 1288
+      }
+    },
+    {
+      "id": "dsMain",
+      "passport": "sensor.ds18b20",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "pin": 12,
+        "index": 0
+      }
+    },
+    {
+      "id": "dsBackup",
+      "passport": "sensor.ds18b20",
+      "x": 0,
+      "y": 136,
+      "view": "text",
+      "params": {
+        "pin": 13,
+        "index": 0
+      }
+    },
+    {
+      "id": "pickSensor",
+      "passport": "logic.mux_float",
+      "x": 692,
+      "y": 0,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "selSwitch",
+      "passport": "hmi.web_switch",
+      "x": 346,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "title": "Резервный датчик",
+        "key": "sensor_sel"
+      }
+    },
+    {
+      "id": "server",
+      "passport": "web.server",
+      "x": 1038,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "port": 80,
+        "host": "example.local",
+        "refreshMs": 2000,
+        "simPin": ""
+      }
+    },
+    {
+      "id": "tGauge",
+      "passport": "hmi.web_gauge",
+      "x": 1038,
+      "y": 155,
+      "view": "text",
+      "params": {
+        "title": "Выбранный датчик, °C",
+        "key": "selected_t",
+        "unit": "°C"
+      }
+    },
+    {
+      "id": "webHeader",
+      "passport": "hmi.web_header",
+      "x": 692,
+      "y": 186,
+      "view": "text",
+      "params": {
+        "title": "Выбор датчика: основной и резервный DS18B20 через мультиплексор",
+        "key": "header"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "dsMain.temperature",
+      "to": "pickSensor.a"
+    },
+    {
+      "from": "dsBackup.temperature",
+      "to": "pickSensor.b"
+    },
+    {
+      "from": "selSwitch.value",
+      "to": "pickSensor.sel"
+    },
+    {
+      "from": "pickSensor.out",
+      "to": "tGauge.value"
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 60,
+        "text": "io.can — упрощённый блок встроенного TWAI: стандартный ID, 4 байта данных, отправка по фронту send. Константа 25 через io.can_float_to_bytes даёт 4 байта float32 (little-endian), они идут на d0…d3; константа 256 — на id. Импульс веб-кнопки send4 запускает отправку одного кадра. Принятые rx0…rx3 декодируются io.can_bytes_to_float в число, которое выводится на шкалу rxGauge и через number_to_string (decimals=1) — на табло rxValue. Выход valid зажигает индикатор twaiReady, когда драйвер TWAI поднят. Шина 500 кбит/с, TX GPIO4, RX GPIO5. Для приёма ответа нужен второй узел CAN; 4-байтовый io.can не смешивайте с 8-байтовыми кадрами io.can_tx/io.can_rx.",
+        "textHidden": false,
+        "title": "CAN TWAI · 4-байтовый обмен",
+        "width": 1200
+      }
+    },
+    {
+      "id": "srv",
+      "passport": "web.server",
+      "x": 320,
+      "y": 244,
+      "view": "text",
+      "params": {
+        "host": "example.local",
+        "port": 80,
+        "refreshMs": 2000
+      }
+    },
+    {
+      "id": "hdr",
+      "passport": "hmi.web_header",
+      "x": 634,
+      "y": 208,
+      "view": "text",
+      "params": {
+        "title": "CAN TWAI, 4 байта",
+        "key": "header"
+      }
+    },
+    {
+      "id": "can",
+      "passport": "io.can",
+      "x": 160,
+      "y": 600,
+      "view": "text",
+      "params": {
+        "txPin": 4,
+        "rxPin": 5,
+        "baudKbps": 500
+      }
+    },
+    {
+      "id": "idConst",
+      "passport": "logic.constant",
+      "x": 318,
+      "y": 428,
+      "view": "text",
+      "params": {
+        "value": 256
+      }
+    },
+    {
+      "id": "valConst",
+      "passport": "logic.constant",
+      "x": 632,
+      "y": 428,
+      "view": "text",
+      "params": {
+        "value": 25
+      }
+    },
+    {
+      "id": "f2b",
+      "passport": "io.can_float_to_bytes",
+      "x": 946,
+      "y": 392,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "btn",
+      "passport": "hmi.web_button",
+      "x": 4,
+      "y": 416,
+      "view": "text",
+      "params": {
+        "title": "Отправить 25.0",
+        "key": "send4"
+      }
+    },
+    {
+      "id": "b2f",
+      "passport": "io.can_bytes_to_float",
+      "x": 474,
+      "y": 636,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "n2s",
+      "passport": "logic.number_to_string",
+      "x": 788,
+      "y": 676,
+      "view": "text",
+      "params": {
+        "decimals": 1
+      }
+    },
+    {
+      "id": "disp",
+      "passport": "hmi.web_display",
+      "x": 160,
+      "y": 884,
+      "view": "text",
+      "params": {
+        "title": "Принятое значение",
+        "key": "rxValue",
+        "default": "—"
+      }
+    },
+    {
+      "id": "ga",
+      "passport": "hmi.web_gauge",
+      "x": 474,
+      "y": 896,
+      "view": "text",
+      "params": {
+        "title": "Принятое значение",
+        "key": "rxGauge",
+        "unit": ""
+      }
+    },
+    {
+      "id": "ind",
+      "passport": "hmi.web_indicator",
+      "x": 788,
+      "y": 896,
+      "view": "text",
+      "params": {
+        "title": "Драйвер TWAI активен",
+        "key": "twaiReady"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "btn.value",
+      "to": "can.send"
+    },
+    {
+      "from": "idConst.value",
+      "to": "can.id"
+    },
+    {
+      "from": "valConst.value",
+      "to": "f2b.value"
+    },
+    {
+      "from": "f2b.data0",
+      "to": "can.d0"
+    },
+    {
+      "from": "f2b.data1",
+      "to": "can.d1"
+    },
+    {
+      "from": "f2b.data2",
+      "to": "can.d2"
+    },
+    {
+      "from": "f2b.data3",
+      "to": "can.d3"
+    },
+    {
+      "from": "can.rx0",
+      "to": "b2f.data0"
+    },
+    {
+      "from": "can.rx1",
+      "to": "b2f.data1"
+    },
+    {
+      "from": "can.rx2",
+      "to": "b2f.data2"
+    },
+    {
+      "from": "can.rx3",
+      "to": "b2f.data3"
+    },
+    {
+      "from": "b2f.value",
+      "to": "n2s.number"
+    },
+    {
+      "from": "b2f.value",
+      "to": "ga.value"
+    },
+    {
+      "from": "n2s.text",
+      "to": "disp.text"
+    },
+    {
+      "from": "can.valid",
+      "to": "ind.active"
+    }
+  ]
+}

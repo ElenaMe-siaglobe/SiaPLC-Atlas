@@ -1,0 +1,138 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 0,
+      "y": -217,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 137,
+        "text": "Каждое нажатие «+1» (GPIO 4) увеличивает CTU до 8; двоичный код счёта cv выводится на 74HC595 (DATA 6, CLOCK 7, LATCH 15) — восемь светодиодов показывают число. При счёте ≥ 8 загораются лампа и веб-индикатор «Полный» (индикатору нужен web.server). Кнопка «Сброс» (GPIO 5) обнуляет счётчик. Код 8 = 0b10000000 зажигает последний выход.",
+        "textHidden": false,
+        "title": "Практика · Счётчик и 74HC595",
+        "width": 910
+      }
+    },
+    {
+      "id": "btnAdd",
+      "passport": "input.button",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "pin": 4,
+        "activeLow": true,
+        "pullup": true,
+        "debounceMs": 30,
+        "longMs": 1000
+      }
+    },
+    {
+      "id": "btnReset",
+      "passport": "input.button",
+      "x": 0,
+      "y": 173,
+      "view": "text",
+      "params": {
+        "pin": 5,
+        "activeLow": true,
+        "pullup": true,
+        "debounceMs": 30,
+        "longMs": 1000
+      }
+    },
+    {
+      "id": "counter",
+      "passport": "logic.ctu",
+      "x": 330,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "pv": 8
+      }
+    },
+    {
+      "id": "expander",
+      "passport": "io.expander_74hc595",
+      "x": 660,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "data": 6,
+        "clock": 7,
+        "latch": 15,
+        "bits": 8
+      }
+    },
+    {
+      "id": "lamp",
+      "passport": "load.lamp",
+      "x": 660,
+      "y": 123,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "web",
+      "passport": "web.server",
+      "x": 0,
+      "y": 346,
+      "view": "text",
+      "params": {
+        "port": 80,
+        "host": "example.local",
+        "refreshMs": 2000,
+        "simPin": ""
+      }
+    },
+    {
+      "id": "full",
+      "passport": "hmi.web_indicator",
+      "x": 660,
+      "y": 246,
+      "view": "text",
+      "params": {
+        "title": "Полный",
+        "key": "count_full"
+      }
+    },
+    {
+      "id": "header",
+      "passport": "hmi.web_header",
+      "x": 0,
+      "y": 447,
+      "view": "text",
+      "params": {
+        "title": "Счётчик и 74HC595",
+        "key": "header"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "btnAdd.pressed",
+      "to": "counter.cu"
+    },
+    {
+      "from": "btnReset.pressed",
+      "to": "counter.reset"
+    },
+    {
+      "from": "counter.cv",
+      "to": "expander.value"
+    },
+    {
+      "from": "counter.q",
+      "to": "lamp.on"
+    },
+    {
+      "from": "counter.q",
+      "to": "full.active"
+    }
+  ]
+}

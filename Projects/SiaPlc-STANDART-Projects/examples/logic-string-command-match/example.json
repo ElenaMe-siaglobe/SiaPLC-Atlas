@@ -1,0 +1,57 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "logic-string-command-match",
+  "slug": "logic-string-command-match",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Данные · Сравнение команд на точное совпадение",
+    "en": "Data · Exact comparison of command strings",
+    "zh": "数据 · 命令字符串的精确比较"
+  },
+  "summary": {
+    "ru": "Список содержит три строки: «СТОП», «СТОП», «ПУСК». Два блока string_at выбирают первую и вторую строки, string_compare сравнивает их. Так как обе равны «СТОП», выход eq истинен и реле GPIO 2 включено; замена одной строки снимает совпадение.",
+    "en": "The list contains STOP, STOP and RUN. Two string_at blocks select the first and second strings and string_compare compares them. Since both equal STOP, eq is true and the relay on GPIO 2 is on; changing one string removes the match.",
+    "zh": "列表保存“СТОП、СТОП、ПУСК”。两个 string_at 分别取第一条和第二条，string_compare 比较二者；两条都是“СТОП”，所以 eq 为真、GPIO 2 的继电器吸合；改动一条字符串即不再匹配。"
+  },
+  "learn": {
+    "ru": [
+      "Убедитесь, что сравнение точное и учитывает регистр.",
+      "Измените индекс второго string_at на 2 — команды различны, реле выключится.",
+      "Придумайте, как проверить пароль или команду запуска этим блоком."
+    ],
+    "en": [
+      "Confirm that comparison is exact and case-sensitive.",
+      "Change the second string_at index to 2: commands differ and the relay turns off.",
+      "Think how this block could check a password or start command."
+    ],
+    "zh": [
+      "确认比较是精确且区分大小写的。",
+      "把第二个 string_at 的索引改为 2：命令不同，继电器断开。",
+      "想一想如何用这个模块校验密码或启动命令。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "logic.constant",
+    "logic.relay",
+    "logic.string_at",
+    "logic.string_compare",
+    "logic.string_list"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD «Данные · Сравнение команд на точное совпадение»: блоки, заметка и соединения",
+        "en": "FBD diagram “Data · Exact comparison of command strings”: blocks, note and connections",
+        "zh": "FBD 图“数据 · 命令字符串的精确比较”：模块、说明与连线"
+      },
+      "caption": {
+        "ru": "Учебная схема «Данные · Сравнение команд на точное совпадение» на холсте SiaPLC-FBD-Mini.",
+        "en": "Learning diagram “Data · Exact comparison of command strings” on the SiaPLC-FBD-Mini canvas.",
+        "zh": "在 SiaPLC-FBD-Mini 画布上的学习示意图“数据 · 命令字符串的精确比较”。"
+      }
+    }
+  ]
+}

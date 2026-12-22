@@ -1,0 +1,54 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "drive-pca9685-pair",
+  "slug": "drive-pca9685-pair",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Основы: два сервопривода через PCA9685",
+    "en": "Basics: two servos driven through a PCA9685",
+    "zh": "基础：PCA9685 驱动两个舵机"
+  },
+  "summary": {
+    "ru": "Две константы задают углы 45° и 135° каналам 0 и 1 драйвера PCA9685 (I²C 0x40, 50 Гц).",
+    "en": "Two constants set 45° and 135° on channels 0 and 1 of a PCA9685 driver (I²C 0x40, 50 Hz).",
+    "zh": "两个常量分别把 45° 和 135° 设到 PCA9685（I²C 0x40，50 Hz）的通道 0 和 1。"
+  },
+  "learn": {
+    "ru": [
+      "Задать углы константами и подключить их к ch0 и ch1.",
+      "Настроить PCA9685: адрес 64 (0x40), частота 50 Гц.",
+      "Проверить, что I²C-адрес свободен, а питание серво отдельное с общим GND."
+    ],
+    "en": [
+      "Set the angles with constants and feed them to ch0 and ch1.",
+      "Configure the PCA9685: address 64 (0x40), frequency 50 Hz.",
+      "Check that the I²C address is free and the servo supply is separate with a common GND."
+    ],
+    "zh": [
+      "用常量设置角度并接到 ch0、ch1。",
+      "配置 PCA9685：地址 64（0x40），频率 50 Hz。",
+      "检查 I²C 地址未冲突，舵机电源独立且共地。"
+    ]
+  },
+  "difficulty": "basic",
+  "relatedBlocks": [
+    "logic.constant",
+    "pwm.pca9685"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «Основы: два сервопривода через PCA9685»: две константы 45 и 135 и драйвер PCA9685.",
+        "en": "FBD scheme “Basics: two servos driven through a PCA9685”: two constants 45 and 135 and a PCA9685 driver.",
+        "zh": "FBD 电路图“基础：PCA9685 驱动两个舵机”：两个常量 45、135 与 PCA9685 驱动器。"
+      },
+      "caption": {
+        "ru": "Углы 45° и 135° на каналах 0 и 1 PCA9685.",
+        "en": "Angles 45° and 135° on PCA9685 channels 0 and 1.",
+        "zh": "PCA9685 通道 0 和 1 分别输出 45° 与 135°。"
+      }
+    }
+  ]
+}

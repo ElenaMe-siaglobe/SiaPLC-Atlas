@@ -1,0 +1,58 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "meter-motion-tof-lamp",
+  "slug": "meter-motion-tof-lamp",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Датчик движения: свет держится 30 секунд",
+    "en": "Motion sensor: light stays on for 30 seconds",
+    "zh": "人体感应：灯保持点亮 30 秒"
+  },
+  "summary": {
+    "ru": "Дискретный вход GPIO 6 принимает сигнал датчика движения (активный высокий уровень). Таймер TOF сразу включает лампу и держит её 30 секунд после пропадания движения.",
+    "en": "Digital input GPIO 6 reads a motion sensor (active high). A TOF timer turns the lamp on immediately and keeps it on for 30 seconds after motion ends.",
+    "zh": "GPIO 6 数字输入接收人体感应信号（高电平有效）。TOF 定时器立即点亮灯，并在感应消失后保持 30 秒。"
+  },
+  "learn": {
+    "ru": [
+      "Настроить io.digital_input: GPIO 6, activeLow = false, без подтяжки.",
+      "Подать value на вход in таймера TOF с delayMs = 30000.",
+      "Соединить TOF.q с load.lamp.on.",
+      "Проверить: лампа гаснет через 30 с после последнего срабатывания датчика."
+    ],
+    "en": [
+      "Configure io.digital_input: GPIO 6, activeLow = false, no pull-up.",
+      "Feed value into the TOF timer input with delayMs = 30000.",
+      "Wire TOF.q to load.lamp.on.",
+      "Verify that the lamp goes off 30 s after the last motion event."
+    ],
+    "zh": [
+      "配置 io.digital_input：GPIO 6，activeLow = false，不启用上拉。",
+      "将 value 送入 TOF 定时器输入，delayMs = 30000。",
+      "将 TOF.q 接到 load.lamp.on。",
+      "验证：最后一次感应后 30 秒灯熄灭。"
+    ]
+  },
+  "difficulty": "basic",
+  "relatedBlocks": [
+    "io.digital_input",
+    "logic.tof",
+    "load.lamp"
+  ],
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD: Датчик движения: свет держится 30 секунд",
+        "en": "FBD scheme: Motion sensor: light stays on for 30 seconds",
+        "zh": "FBD 梯形图：人体感应：灯保持点亮 30 秒"
+      },
+      "caption": {
+        "ru": "Дискретный вход GPIO 6 принимает сигнал датчика движения (активный высокий уровень). Таймер TOF сразу включает лампу и держит её 30 секунд после пропадания движения.",
+        "en": "Digital input GPIO 6 reads a motion sensor (active high). A TOF timer turns the lamp on immediately and keeps it on for 30 seconds after motion ends.",
+        "zh": "GPIO 6 数字输入接收人体感应信号（高电平有效）。TOF 定时器立即点亮灯，并在感应消失后保持 30 秒。"
+      }
+    }
+  ],
+  "publication": "published"
+}

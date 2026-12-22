@@ -1,0 +1,119 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 60,
+        "text": "net.ntp даёт epoch и флаг synced. system.ntp_schedule разрешён только при synced=1 (до синхронизации q=false) и сравнивает локальное время платы с окном 08:00–20:00: внутри окна q=true. Выход q зажигает веб-индикатор window. Параллельно time.split с gmtOffset=36000 формирует строку времени для табло clock. Обратите внимание: расписание берёт локальное время платы, а time.split — собственное смещение gmtOffset.",
+        "textHidden": false,
+        "title": "NTP · расписание дневного окна",
+        "width": 1200
+      }
+    },
+    {
+      "id": "srv",
+      "passport": "web.server",
+      "x": 320,
+      "y": 220,
+      "view": "text",
+      "params": {
+        "host": "example.local",
+        "port": 80,
+        "refreshMs": 2000
+      }
+    },
+    {
+      "id": "hdr",
+      "passport": "hmi.web_header",
+      "x": 634,
+      "y": 184,
+      "view": "text",
+      "params": {
+        "title": "Расписание NTP",
+        "key": "header"
+      }
+    },
+    {
+      "id": "ntp",
+      "passport": "net.ntp",
+      "x": 160,
+      "y": 432,
+      "view": "text",
+      "params": {
+        "server": "pool.ntp.org"
+      }
+    },
+    {
+      "id": "split",
+      "passport": "time.split",
+      "x": 474,
+      "y": 368,
+      "view": "text",
+      "params": {
+        "gmtOffset": 36000
+      }
+    },
+    {
+      "id": "sched",
+      "passport": "system.ntp_schedule",
+      "x": 788,
+      "y": 456,
+      "view": "text",
+      "params": {
+        "onHour": 8,
+        "onMinute": 0,
+        "offHour": 20,
+        "offMinute": 0
+      }
+    },
+    {
+      "id": "disp",
+      "passport": "hmi.web_display",
+      "x": 320,
+      "y": 680,
+      "view": "text",
+      "params": {
+        "title": "Локальное время",
+        "key": "clock",
+        "default": "—"
+      }
+    },
+    {
+      "id": "ind",
+      "passport": "hmi.web_indicator",
+      "x": 634,
+      "y": 692,
+      "view": "text",
+      "params": {
+        "title": "Дневное окно NTP",
+        "key": "window"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "ntp.epoch",
+      "to": "split.epoch"
+    },
+    {
+      "from": "split.time",
+      "to": "disp.text"
+    },
+    {
+      "from": "ntp.synced",
+      "to": "sched.enable"
+    },
+    {
+      "from": "sched.q",
+      "to": "ind.active"
+    }
+  ]
+}

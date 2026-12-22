@@ -1,0 +1,220 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 60,
+        "text": "net.wifi (ключ wifi) поднимает сеть и отдаёт ip и staConnected. net.ntp (pool.ntp.org) даёт epoch и synced. time.split с gmtOffset=36000 (+10:00) раскладывает epoch на поля, все восемь входов logic.clock_face (hour, minute, second, day, month, year, weekday, synced) получают значения, а выход face.text выводится на веб-табло clockText. logic.clock_face зарегистрирован у web.server как блок настроек с ключом clock. system.ntp_schedule (08:00–20:00) разрешён только при synced=1 и зажигает индикатор timeWindow, когда локальное время внутри окна. На веб-панели также ipText, wifiOnline (STA) и timeSynced. Wi-Fi и NTP требуют настроенной сети; SSID/пароль — в секретах проекта. Panel.json: header, wifi_setup bind wifi, два info_value и три status_lamp.",
+        "textHidden": false,
+        "title": "Сетевые часы · Wi-Fi, NTP и расписание",
+        "width": 1200
+      }
+    },
+    {
+      "id": "srv",
+      "passport": "web.server",
+      "x": 320,
+      "y": 264,
+      "view": "text",
+      "params": {
+        "host": "example.local",
+        "port": 80,
+        "refreshMs": 2000
+      }
+    },
+    {
+      "id": "hdr",
+      "passport": "hmi.web_header",
+      "x": 634,
+      "y": 228,
+      "view": "text",
+      "params": {
+        "title": "Сетевые часы",
+        "key": "header"
+      }
+    },
+    {
+      "id": "wifi",
+      "passport": "net.wifi",
+      "x": 160,
+      "y": 460,
+      "view": "text",
+      "params": {
+        "title": "Домашняя сеть",
+        "key": "wifi",
+        "hostname": "siaplc-clock"
+      }
+    },
+    {
+      "id": "ntp",
+      "passport": "net.ntp",
+      "x": 474,
+      "y": 472,
+      "view": "text",
+      "params": {
+        "server": "pool.ntp.org"
+      }
+    },
+    {
+      "id": "split",
+      "passport": "time.split",
+      "x": 788,
+      "y": 412,
+      "view": "text",
+      "params": {
+        "gmtOffset": 36000
+      }
+    },
+    {
+      "id": "sched",
+      "passport": "system.ntp_schedule",
+      "x": 160,
+      "y": 808,
+      "view": "text",
+      "params": {
+        "onHour": 8,
+        "onMinute": 0,
+        "offHour": 20,
+        "offMinute": 0
+      }
+    },
+    {
+      "id": "face",
+      "passport": "logic.clock_face",
+      "x": 474,
+      "y": 720,
+      "view": "text",
+      "params": {
+        "key": "clock",
+        "title": "Цифры часов"
+      }
+    },
+    {
+      "id": "dispClock",
+      "passport": "hmi.web_display",
+      "x": 788,
+      "y": 796,
+      "view": "text",
+      "params": {
+        "title": "Время (строка часов)",
+        "key": "clockText",
+        "default": "—"
+      }
+    },
+    {
+      "id": "dispIp",
+      "passport": "hmi.web_display",
+      "x": 4,
+      "y": 1028,
+      "view": "text",
+      "params": {
+        "title": "IP-адрес",
+        "key": "ipText",
+        "default": "—"
+      }
+    },
+    {
+      "id": "indWifi",
+      "passport": "hmi.web_indicator",
+      "x": 318,
+      "y": 1040,
+      "view": "text",
+      "params": {
+        "title": "Wi-Fi: STA подключена",
+        "key": "wifiOnline"
+      }
+    },
+    {
+      "id": "indSync",
+      "passport": "hmi.web_indicator",
+      "x": 632,
+      "y": 1040,
+      "view": "text",
+      "params": {
+        "title": "NTP синхронизирован",
+        "key": "timeSynced"
+      }
+    },
+    {
+      "id": "indWindow",
+      "passport": "hmi.web_indicator",
+      "x": 946,
+      "y": 1040,
+      "view": "text",
+      "params": {
+        "title": "Дневное окно NTP",
+        "key": "timeWindow"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "ntp.epoch",
+      "to": "split.epoch"
+    },
+    {
+      "from": "split.hour",
+      "to": "face.hour"
+    },
+    {
+      "from": "split.minute",
+      "to": "face.minute"
+    },
+    {
+      "from": "split.second",
+      "to": "face.second"
+    },
+    {
+      "from": "split.day",
+      "to": "face.day"
+    },
+    {
+      "from": "split.month",
+      "to": "face.month"
+    },
+    {
+      "from": "split.year",
+      "to": "face.year"
+    },
+    {
+      "from": "split.weekday",
+      "to": "face.weekday"
+    },
+    {
+      "from": "ntp.synced",
+      "to": "face.synced"
+    },
+    {
+      "from": "face.text",
+      "to": "dispClock.text"
+    },
+    {
+      "from": "wifi.ip",
+      "to": "dispIp.text"
+    },
+    {
+      "from": "wifi.staConnected",
+      "to": "indWifi.active"
+    },
+    {
+      "from": "ntp.synced",
+      "to": "indSync.active"
+    },
+    {
+      "from": "ntp.synced",
+      "to": "sched.enable"
+    },
+    {
+      "from": "sched.q",
+      "to": "indWindow.active"
+    }
+  ]
+}

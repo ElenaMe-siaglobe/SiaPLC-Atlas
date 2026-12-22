@@ -1,0 +1,231 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 0,
+      "y": -238,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 158,
+        "text": "Каретка на шаговом приводе едет к позиции энкодера (A 16, B 17, кнопка 18), только пока нажата кнопка «Разрешение» (GPIO 4) и HC-SR04 (TRIG 14, ECHO 15) видит расстояние больше 8 см: GT → AND → enabled. STEP 5, DIR 6, EN 7. Захват — сервопривод GPIO 11: веб-переключатель «Захват закрыт» через SELECT выбирает 120° (закрыт) или 20° (открыт). Препятствие зажигает лампу «Авария». Это логика модели; реальный робот требует аварийного останова, ограничителей и аттестованной защиты.",
+        "textHidden": false,
+        "title": "Проект · Робоячейка: каретка и захват",
+        "width": 1240
+      }
+    },
+    {
+      "id": "enc",
+      "passport": "input.encoder",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "pinA": 16,
+        "pinB": 17,
+        "buttonPin": 18,
+        "invert": false,
+        "debounceMs": 30
+      }
+    },
+    {
+      "id": "run",
+      "passport": "input.button",
+      "x": 0,
+      "y": 173,
+      "view": "text",
+      "params": {
+        "pin": 4,
+        "activeLow": true,
+        "pullup": true,
+        "debounceMs": 30,
+        "longMs": 1000
+      }
+    },
+    {
+      "id": "dist",
+      "passport": "sensor.hcsr04",
+      "x": 0,
+      "y": 346,
+      "view": "text",
+      "params": {
+        "trigPin": 14,
+        "echoPin": 15
+      }
+    },
+    {
+      "id": "safeDist",
+      "passport": "logic.constant",
+      "x": 330,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "value": 8
+      }
+    },
+    {
+      "id": "cmp",
+      "passport": "logic.gt",
+      "x": 330,
+      "y": 123,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "gate",
+      "passport": "logic.and",
+      "x": 330,
+      "y": 271,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "stepper",
+      "passport": "load.stepper",
+      "x": 660,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "stepPin": 5,
+        "dirPin": 6,
+        "enablePin": 7,
+        "invertDir": false,
+        "enableActiveLow": true,
+        "stepsPerRev": 200
+      }
+    },
+    {
+      "id": "web",
+      "passport": "web.server",
+      "x": 0,
+      "y": 469,
+      "view": "text",
+      "params": {
+        "port": 80,
+        "host": "example.local",
+        "refreshMs": 2000,
+        "simPin": ""
+      }
+    },
+    {
+      "id": "gripSwitch",
+      "passport": "hmi.web_switch",
+      "x": 330,
+      "y": 419,
+      "view": "text",
+      "params": {
+        "title": "Захват закрыт",
+        "key": "grip_closed"
+      }
+    },
+    {
+      "id": "angClose",
+      "passport": "logic.constant",
+      "x": 660,
+      "y": 173,
+      "view": "text",
+      "params": {
+        "value": 120
+      }
+    },
+    {
+      "id": "angOpen",
+      "passport": "logic.constant",
+      "x": 660,
+      "y": 296,
+      "view": "text",
+      "params": {
+        "value": 20
+      }
+    },
+    {
+      "id": "gripSel",
+      "passport": "logic.select",
+      "x": 660,
+      "y": 419,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "servo",
+      "passport": "io.servo",
+      "x": 990,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "pin": 11,
+        "minUs": 500,
+        "maxUs": 2500
+      }
+    },
+    {
+      "id": "alarm",
+      "passport": "load.alarm",
+      "x": 660,
+      "y": 592,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "header",
+      "passport": "hmi.web_header",
+      "x": 0,
+      "y": 570,
+      "view": "text",
+      "params": {
+        "title": "Робоячейка: каретка и захват",
+        "key": "header"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "enc.position",
+      "to": "stepper.target"
+    },
+    {
+      "from": "run.pressed",
+      "to": "gate.in1"
+    },
+    {
+      "from": "dist.distanceCm",
+      "to": "cmp.a"
+    },
+    {
+      "from": "safeDist.value",
+      "to": "cmp.b"
+    },
+    {
+      "from": "cmp.q",
+      "to": "gate.in2"
+    },
+    {
+      "from": "gate.q",
+      "to": "stepper.enabled"
+    },
+    {
+      "from": "gripSwitch.value",
+      "to": "gripSel.cond"
+    },
+    {
+      "from": "angClose.value",
+      "to": "gripSel.a"
+    },
+    {
+      "from": "angOpen.value",
+      "to": "gripSel.b"
+    },
+    {
+      "from": "gripSel.out",
+      "to": "servo.angle"
+    },
+    {
+      "from": "cmp.q",
+      "to": "alarm.on"
+    }
+  ]
+}

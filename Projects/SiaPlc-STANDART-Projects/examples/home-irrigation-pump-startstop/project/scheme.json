@@ -1,0 +1,83 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": -112,
+      "y": -408,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 152,
+        "text": "Две кнопки с подтяжкой и активным низким уровнем занимают GPIO 4 («Пуск») и GPIO 5 («Стоп»). RS-триггер хранит состояние: импульс set включает q, импульс reset снимает q; при одновременном нажатии приоритет у reset. Выход q держит реле насоса на GPIO 2 включённым после отпускания кнопки. Это учебная защёлка без защит от сухого хода и перегрузки — для реального насоса нужны отдельные датчики и защита.",
+        "textHidden": false,
+        "title": "Дом и ферма · Полив: кнопки «Пуск» и «Стоп» с фиксацией",
+        "width": 1280
+      }
+    },
+    {
+      "id": "pumpStart",
+      "passport": "input.button",
+      "x": 0,
+      "y": -176,
+      "view": "text",
+      "params": {
+        "pin": 4,
+        "activeLow": true,
+        "pullup": true,
+        "debounceMs": 30,
+        "longMs": 1000
+      }
+    },
+    {
+      "id": "pumpStop",
+      "passport": "input.button",
+      "x": 0,
+      "y": 32,
+      "view": "text",
+      "params": {
+        "pin": 5,
+        "activeLow": true,
+        "pullup": true,
+        "debounceMs": 30,
+        "longMs": 1000
+      }
+    },
+    {
+      "id": "pumpLatch",
+      "passport": "logic.rs",
+      "x": 394,
+      "y": -56,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "pumpRelay",
+      "passport": "logic.relay",
+      "x": 788,
+      "y": -48,
+      "view": "text",
+      "params": {
+        "pin": 2,
+        "activeLow": true
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "pumpStart.pressed",
+      "to": "pumpLatch.set"
+    },
+    {
+      "from": "pumpStop.pressed",
+      "to": "pumpLatch.reset"
+    },
+    {
+      "from": "pumpLatch.q",
+      "to": "pumpRelay.in"
+    }
+  ]
+}

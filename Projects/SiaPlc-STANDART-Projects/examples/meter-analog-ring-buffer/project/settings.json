@@ -1,0 +1,5 @@
+{
+  "format": "siaplc/fbd-mini/settings/1",
+  "project": "meter-analog-ring-buffer",
+  "title": "Кольцевой буфер отсчётов АЦП: выборка, хранение, вывод на веб-шкалу"
+}

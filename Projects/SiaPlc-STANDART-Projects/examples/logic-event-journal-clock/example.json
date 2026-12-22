@@ -1,0 +1,64 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "logic-event-journal-clock",
+  "slug": "logic-event-journal-clock",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Время · Часы NTP, журнал событий и дневное расписание",
+    "en": "Time · NTP clock, event journal and daytime schedule",
+    "zh": "时间 · NTP 时钟、事件日志与白天定时"
+  },
+  "summary": {
+    "ru": "Сеть NTP даёт epoch. time.split раскладывает его на часы, минуты и секунды для clock_display и TM1637 (формат ЧЧММ). Каждое нажатие кнопки GPIO 7 нумеруется CTU и записывается в event_log вместе с epoch; OLED показывает время, последний код и число записей. Расписание 08:00–20:00 удерживает реле GPIO 2, пока часы синхронизированы.",
+    "en": "NTP provides the epoch. time.split extracts hours, minutes and seconds for clock_display and the HHMM TM1637 display. Each press of GPIO 7 is numbered by CTU and written to event_log with the epoch; the OLED shows time, last event code and record count. An 08:00–20:00 schedule holds the GPIO 2 relay while the clock is synced.",
+    "zh": "NTP 提供 epoch，time.split 分解出时分秒供 clock_display 和显示 HHMM 的 TM1637 使用。每次按下 GPIO 7 的按钮，CTU 递增编号，event_log 连同时钟写入记录；OLED 显示时间、最近事件码和记录数。时钟同步后，08:00–20:00 的日程让 GPIO 2 的继电器保持吸合。"
+  },
+  "learn": {
+    "ru": [
+      "Проследите путь epoch от net.ntp до time.split и часов.",
+      "Нажмите кнопку несколько раз: код события и счётчик записей должны расти.",
+      "Измените gmtOffset и границы расписания, затем проверьте новые часы и окно."
+    ],
+    "en": [
+      "Follow the epoch from net.ntp through time.split to the displays.",
+      "Press the button several times: the event code and record count should grow.",
+      "Change gmtOffset and the schedule limits, then verify the new clock and window."
+    ],
+    "zh": [
+      "跟踪 epoch 从 net.ntp 经 time.split 到显示器的路径。",
+      "多次按按钮：事件码和记录数应递增。",
+      "修改 gmtOffset 和日程上下限，验证新的时间和时间窗口。"
+    ]
+  },
+  "difficulty": "project",
+  "relatedBlocks": [
+    "display.oled_ssd1306",
+    "display.tm1637",
+    "input.button",
+    "logic.clock_display",
+    "logic.ctu",
+    "logic.event_log",
+    "logic.number_to_string",
+    "logic.r_trig",
+    "logic.relay",
+    "net.ntp",
+    "system.ntp_schedule",
+    "time.split"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD «Время · Часы NTP, журнал событий и дневное расписание»: блоки, заметка и соединения",
+        "en": "FBD diagram “Time · NTP clock, event journal and daytime schedule”: blocks, note and connections",
+        "zh": "FBD 图“时间 · NTP 时钟、事件日志与白天定时”：模块、说明与连线"
+      },
+      "caption": {
+        "ru": "Учебная схема «Время · Часы NTP, журнал событий и дневное расписание» на холсте SiaPLC-FBD-Mini.",
+        "en": "Learning diagram “Time · NTP clock, event journal and daytime schedule” on the SiaPLC-FBD-Mini canvas.",
+        "zh": "在 SiaPLC-FBD-Mini 画布上的学习示意图“时间 · NTP 时钟、事件日志与白天定时”。"
+      }
+    }
+  ]
+}

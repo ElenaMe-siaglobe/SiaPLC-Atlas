@@ -1,0 +1,57 @@
+{
+  "format": "sia-panel/2",
+  "name": "Уровень в баке: 200 − расстояние и сигнал низкого уровня",
+  "mode": "tablet",
+  "settings": {
+    "grid": true,
+    "snap": true,
+    "gridSize": 10,
+    "editMode": true,
+    "autoSave": false,
+    "header": {
+      "show": true,
+      "showClock": false,
+      "showStatus": true
+    }
+  },
+  "activePageId": "main",
+  "pageOrder": [
+    "main"
+  ],
+  "pages": {
+    "main": {
+      "id": "main",
+      "name": "Мониторинг",
+      "widgets": []
+    }
+  },
+  "sharedWidgets": [
+    {
+      "id": "header",
+      "type": "web_header",
+      "props": {
+        "title": "Уровень в баке: 200 − расстояние и сигнал низкого уровня",
+        "status": "",
+        "alarm": false,
+        "showClock": false,
+        "showModes": true,
+        "showSim": false,
+        "bind": "header"
+      },
+      "layout": {
+        "tablet": {
+          "x": 16,
+          "y": 12,
+          "w": 992,
+          "h": 56
+        },
+        "phone": {
+          "x": 8,
+          "y": 8,
+          "w": 360,
+          "h": 52
+        }
+      }
+    }
+  ]
+}

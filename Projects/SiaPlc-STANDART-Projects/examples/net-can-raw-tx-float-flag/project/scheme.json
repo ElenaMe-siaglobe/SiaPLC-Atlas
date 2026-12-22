@@ -1,0 +1,133 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 60,
+        "text": "Мигалка periodMs=1000 меняет q каждые 1000 мс, поэтому фронт send бывает раз в 2 секунды. Константа 36 (float32 36.0) через io.can_float_to_bytes даёт data0…data3, а текущий bool мигалки через io.can_bool_to_byte — data4. Константы задают ID 256 и length 5. Кадр уходит через io.can_tx на 500 кбит/с (TX GPIO4, RX GPIO5), extended=false. Это ручная раскладка; типизированный вариант — io.can_tx_data с payload=value.",
+        "textHidden": false,
+        "title": "CAN · сырой кадр из float32 и bool",
+        "width": 1200
+      }
+    },
+    {
+      "id": "blink",
+      "passport": "logic.blink",
+      "x": 4,
+      "y": 184,
+      "view": "text",
+      "params": {
+        "periodMs": 1000
+      }
+    },
+    {
+      "id": "constId",
+      "passport": "logic.constant",
+      "x": 318,
+      "y": 184,
+      "view": "text",
+      "params": {
+        "value": 256
+      }
+    },
+    {
+      "id": "constLen",
+      "passport": "logic.constant",
+      "x": 632,
+      "y": 184,
+      "view": "text",
+      "params": {
+        "value": 5
+      }
+    },
+    {
+      "id": "constVal",
+      "passport": "logic.constant",
+      "x": 946,
+      "y": 184,
+      "view": "text",
+      "params": {
+        "value": 36
+      }
+    },
+    {
+      "id": "f2b",
+      "passport": "io.can_float_to_bytes",
+      "x": 160,
+      "y": 420,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "b2b",
+      "passport": "io.can_bool_to_byte",
+      "x": 474,
+      "y": 456,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "tx",
+      "passport": "io.can_tx",
+      "x": 788,
+      "y": 320,
+      "view": "text",
+      "params": {
+        "txPin": 4,
+        "rxPin": 5,
+        "baudKbps": 500,
+        "intervalMs": 0
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "blink.q",
+      "to": "tx.send"
+    },
+    {
+      "from": "blink.q",
+      "to": "b2b.value"
+    },
+    {
+      "from": "constId.value",
+      "to": "tx.id"
+    },
+    {
+      "from": "constLen.value",
+      "to": "tx.length"
+    },
+    {
+      "from": "constVal.value",
+      "to": "f2b.value"
+    },
+    {
+      "from": "f2b.data0",
+      "to": "tx.data0"
+    },
+    {
+      "from": "f2b.data1",
+      "to": "tx.data1"
+    },
+    {
+      "from": "f2b.data2",
+      "to": "tx.data2"
+    },
+    {
+      "from": "f2b.data3",
+      "to": "tx.data3"
+    },
+    {
+      "from": "b2b.byte",
+      "to": "tx.data4"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "home-workshop-manual-fan",
+  "slug": "home-workshop-manual-fan",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Мастерская: тумблер и силовое реле вытяжки",
+    "en": "Workshop: a toggle switch and load relay for extraction",
+    "zh": "车间：拨动开关经负载继电器控制排风"
+  },
+  "summary": {
+    "ru": "Настенный тумблер подаёт логическую команду на силовое реле, а его контакт включает вытяжной вентилятор.",
+    "en": "A wall toggle sends a logic command to a load relay, whose contact switches the exhaust fan.",
+    "zh": "墙壁拨动开关向负载继电器发出逻辑指令，继电器触点接通排风扇。"
+  },
+  "learn": {
+    "ru": [
+      "Настроить дискретный вход GPIO 7 с подтяжкой и активным низким уровнем.",
+      "Подать value на command силового реле actuator.relay с выводом GPIO 6.",
+      "Связать выход on со входом on вентилятора load.fan и проверить оба положения тумблера."
+    ],
+    "en": [
+      "Configure digital input GPIO 7 with pull-up and active-low logic.",
+      "Feed value into command of actuator.relay on GPIO 6.",
+      "Connect its on output to load.fan.on and check both toggle positions."
+    ],
+    "zh": [
+      "将 GPIO 7 配置为带上拉、低电平有效的数字输入。",
+      "把 value 送入使用 GPIO 6 的 actuator.relay 的 command。",
+      "将继电器的 on 输出接到 load.fan.on，并测试拨动开关的两个位置。"
+    ]
+  },
+  "difficulty": "basic",
+  "relatedBlocks": [
+    "io.digital_input",
+    "actuator.relay",
+    "load.fan"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Скриншот отрисованной FBD-схемы «Мастерская: тумблер и силовое реле вытяжки»: все исполнимые блоки, провода и поясняющая заметка на тёмном холсте.",
+        "en": "Screenshot of the rendered FBD diagram “Workshop: a toggle switch and load relay for extraction”: all executable blocks, wires and an explanatory note on the dark canvas.",
+        "zh": "渲染后的 FBD 电路图“车间：拨动开关经负载继电器控制排风”截图：深色画布上的全部可执行模块、连线和说明。"
+      },
+      "caption": {
+        "ru": "Схема «Мастерская: тумблер и силовое реле вытяжки»: 3 исполнимых блоков и поясняющая заметка.",
+        "en": "Diagram “Workshop: a toggle switch and load relay for extraction”: 3 executable blocks and an explanatory note.",
+        "zh": "“车间：拨动开关经负载继电器控制排风”电路图：3 个可执行模块及说明。"
+      }
+    }
+  ]
+}

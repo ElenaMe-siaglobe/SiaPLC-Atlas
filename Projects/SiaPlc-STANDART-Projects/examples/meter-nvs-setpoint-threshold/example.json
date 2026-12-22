@@ -1,0 +1,62 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "meter-nvs-setpoint-threshold",
+  "slug": "meter-nvs-setpoint-threshold",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Уставка в NVS: температура сравнивается с сохранённым порогом",
+    "en": "NVS setpoint: temperature compared with a stored threshold",
+    "zh": "NVS 设定值：温度与保存的阈值比较"
+  },
+  "summary": {
+    "ru": "Веб-слайдер задаёт порог температуры; блок NVS-уставки сохраняет его во flash и отдаёт значение на компаратор GE, который сравнивает порог с измерением DHT22.",
+    "en": "A web slider sets the temperature threshold; the NVS setpoint block stores it in flash and feeds the GE comparator, which compares it with the DHT22 measurement.",
+    "zh": "网页滑块设定温度阈值；NVS 设定值块将其保存到闪存并送入 GE 比较器，与 DHT22 的测量值比较。"
+  },
+  "learn": {
+    "ru": [
+      "Подключить hmi.web_slider.number к system.nvs_value.value (ключ temp_sp).",
+      "Понять: блок сохраняет float во внутреннюю flash через ~1,5 с после изменения.",
+      "Сравнить dht.temperature ≥ nvs.value компаратором GE.",
+      "Зажечь веб-индикатор при превышении уставки."
+    ],
+    "en": [
+      "Wire hmi.web_slider.number to system.nvs_value.value (key temp_sp).",
+      "Know that the block saves the float to internal flash about 1.5 s after a change.",
+      "Compare dht.temperature ≥ nvs.value with a GE comparator.",
+      "Light the web indicator when the setpoint is exceeded."
+    ],
+    "zh": [
+      "将 hmi.web_slider.number 接到 system.nvs_value.value（键 temp_sp）。",
+      "了解该块在数值变化约 1.5 秒后把浮点数写入内部闪存。",
+      "用 GE 比较器比较 dht.temperature ≥ nvs.value。",
+      "超过设定值时点亮网页指示器。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "sensor.dht22",
+    "hmi.web_slider",
+    "system.nvs_value",
+    "logic.ge",
+    "web.server",
+    "hmi.web_indicator",
+    "hmi.web_header"
+  ],
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD: Уставка в NVS: температура сравнивается с сохранённым порогом",
+        "en": "FBD scheme: NVS setpoint: temperature compared with a stored threshold",
+        "zh": "FBD 梯形图：NVS 设定值：温度与保存的阈值比较"
+      },
+      "caption": {
+        "ru": "Веб-слайдер задаёт порог температуры; блок NVS-уставки сохраняет его во flash и отдаёт значение на компаратор GE, который сравнивает порог с измерением DHT22.",
+        "en": "A web slider sets the temperature threshold; the NVS setpoint block stores it in flash and feeds the GE comparator, which compares it with the DHT22 measurement.",
+        "zh": "网页滑块设定温度阈值；NVS 设定值块将其保存到闪存并送入 GE 比较器，与 DHT22 的测量值比较。"
+      }
+    }
+  ],
+  "publication": "published"
+}

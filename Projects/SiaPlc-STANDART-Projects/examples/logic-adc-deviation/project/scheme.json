@@ -1,0 +1,132 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 40,
+      "y": 20,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 132,
+        "text": "12-битный код АЦП GPIO 10 вычитает середину 2048. Модуль убирает знак, SCALE превращает 0…2048 в 0…100 %, а GT включает реле GPIO 2, когда отклонение строго больше 20 %. Цепочка показывает путь от сырого кода к понятному проценту.",
+        "textHidden": false,
+        "title": "Расчёты · Отклонение от середины шкалы",
+        "width": 1320
+      }
+    },
+    {
+      "id": "adc",
+      "passport": "io.adc",
+      "x": 40,
+      "y": 180,
+      "view": "text",
+      "params": {
+        "pin": 10,
+        "outMin": 0,
+        "outMax": 100
+      }
+    },
+    {
+      "id": "mid",
+      "passport": "logic.constant",
+      "x": 40,
+      "y": 336,
+      "view": "text",
+      "params": {
+        "value": 2048
+      }
+    },
+    {
+      "id": "sub",
+      "passport": "logic.sub",
+      "x": 332,
+      "y": 180,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "abs",
+      "passport": "logic.abs",
+      "x": 624,
+      "y": 192,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "scale",
+      "passport": "logic.scale",
+      "x": 916,
+      "y": 192,
+      "view": "text",
+      "params": {
+        "inMin": 0,
+        "inMax": 2048,
+        "outMin": 0,
+        "outMax": 100
+      }
+    },
+    {
+      "id": "alarm",
+      "passport": "logic.constant",
+      "x": 624,
+      "y": 336,
+      "view": "text",
+      "params": {
+        "value": 20
+      }
+    },
+    {
+      "id": "gt",
+      "passport": "logic.gt",
+      "x": 916,
+      "y": 323,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "relay",
+      "passport": "logic.relay",
+      "x": 1208,
+      "y": 336,
+      "view": "text",
+      "params": {
+        "pin": 2,
+        "activeLow": false
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "adc.raw",
+      "to": "sub.a"
+    },
+    {
+      "from": "mid.value",
+      "to": "sub.b"
+    },
+    {
+      "from": "sub.out",
+      "to": "abs.in"
+    },
+    {
+      "from": "abs.out",
+      "to": "scale.in"
+    },
+    {
+      "from": "scale.out",
+      "to": "gt.a"
+    },
+    {
+      "from": "alarm.value",
+      "to": "gt.b"
+    },
+    {
+      "from": "gt.q",
+      "to": "relay.in"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "home-greenhouse-overheat-buzzer",
+  "slug": "home-greenhouse-overheat-buzzer",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Теплица: звуковой сигнал перегрева",
+    "en": "Greenhouse: audible overheat alarm",
+    "zh": "温室：过热声音报警"
+  },
+  "summary": {
+    "ru": "DHT22 измеряет температуру; при превышении 35 °C включается активный зуммер.",
+    "en": "A DHT22 measures temperature; an active buzzer sounds above 35 °C.",
+    "zh": "DHT22 测量温度；超过 35 °C 时，有源蜂鸣器鸣响。"
+  },
+  "learn": {
+    "ru": [
+      "Подключить DHT22 к GPIO 13 и взять его выход temperature.",
+      "Сравнить температуру с числовой уставкой 35 °C через компаратор GT.",
+      "Подать результат на активный зуммер GPIO 17 и проверить порог в стенде."
+    ],
+    "en": [
+      "Connect a DHT22 to GPIO 13 and use its temperature output.",
+      "Compare temperature with the 35 °C numeric setpoint through a GT comparator.",
+      "Drive the active buzzer on GPIO 17 and test the threshold in the simulator."
+    ],
+    "zh": [
+      "将 DHT22 接到 GPIO 13，并取其 temperature 输出。",
+      "通过 GT 比较器把温度与 35 °C 的数值设定值比较。",
+      "将结果送到 GPIO 17 的有源蜂鸣器，并在仿真器中验证阈值。"
+    ]
+  },
+  "difficulty": "basic",
+  "relatedBlocks": [
+    "sensor.dht22",
+    "logic.constant",
+    "logic.gt",
+    "output.buzzer"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Скриншот отрисованной FBD-схемы «Теплица: звуковой сигнал перегрева»: все исполнимые блоки, провода и поясняющая заметка на тёмном холсте.",
+        "en": "Screenshot of the rendered FBD diagram “Greenhouse: audible overheat alarm”: all executable blocks, wires and an explanatory note on the dark canvas.",
+        "zh": "渲染后的 FBD 电路图“温室：过热声音报警”截图：深色画布上的全部可执行模块、连线和说明。"
+      },
+      "caption": {
+        "ru": "Схема «Теплица: звуковой сигнал перегрева»: 4 исполнимых блоков и поясняющая заметка.",
+        "en": "Diagram “Greenhouse: audible overheat alarm”: 4 executable blocks and an explanatory note.",
+        "zh": "“温室：过热声音报警”电路图：4 个可执行模块及说明。"
+      }
+    }
+  ]
+}

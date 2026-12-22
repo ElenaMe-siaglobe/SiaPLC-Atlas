@@ -1,0 +1,64 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "net-netclock-panel",
+  "slug": "net-netclock-panel",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Сетевые часы: Wi-Fi, NTP, расписание и веб-панель",
+    "en": "Network clock: Wi-Fi, NTP, schedule and a web panel",
+    "zh": "网络时钟：Wi-Fi、NTP、时间计划与网页面板"
+  },
+  "summary": {
+    "ru": "net.wifi даёт сеть и ip, net.ntp — epoch и synced. time.split с gmtOffset=36000 раскладывает время, logic.clock_face собирает строку часов для табло. Расписание system.ntp_schedule разрешено только при synced и показывает дневное окно 08:00–20:00; веб-панель выводит время, IP и три состояния.",
+    "en": "net.wifi provides the network and ip, net.ntp gives epoch and synced. time.split (gmtOffset=36000) splits the time, logic.clock_face builds the clock string for a display. system.ntp_schedule is enabled only when synced and shows the 08:00–20:00 daytime window; the web panel shows time, IP and three states.",
+    "zh": "net.wifi 提供网络与 ip，net.ntp 给出 epoch 与 synced。time.split（gmtOffset=36000）拆分时间，logic.clock_face 生成时钟字符串。system.ntp_schedule 仅在 synced 时使能，并显示 08:00–20:00 白天窗口；网页面板显示时间、IP 和三个状态。"
+  },
+  "learn": {
+    "ru": [
+      "Соединять все поля time.split с входами logic.clock_face и передавать synced на вход synced.",
+      "Выводить строку face.text на веб-табло и ip с wifi.ip на второе табло.",
+      "Разрешать расписание только сигналом ntp.synced и показывать его q отдельным индикатором.",
+      "Помнить, что hmi.web_header и панель с wifi_setup (ключ wifi) обязательны для web.server и net.wifi."
+    ],
+    "en": [
+      "Connect all time.split fields to logic.clock_face inputs and feed synced to its synced input.",
+      "Show face.text on a web display and wifi.ip on a second display.",
+      "Enable the schedule only with ntp.synced and show its q on a separate indicator.",
+      "Remember: hmi.web_header and a panel with wifi_setup (key wifi) are required for web.server and net.wifi."
+    ],
+    "zh": [
+      "将 time.split 的各字段接到 logic.clock_face 输入，并把 synced 送入其 synced 输入。",
+      "将 face.text 送到一个网页显示牌，wifi.ip 送到另一个显示牌。",
+      "仅用 ntp.synced 使能计划块，并用单独指示灯显示其 q。",
+      "记住 web.server 与 net.wifi 需要 hmi.web_header 以及带 wifi_setup（键 wifi）的面板。"
+    ]
+  },
+  "difficulty": "project",
+  "relatedBlocks": [
+    "web.server",
+    "hmi.web_header",
+    "net.wifi",
+    "net.ntp",
+    "time.split",
+    "system.ntp_schedule",
+    "logic.clock_face",
+    "hmi.web_display",
+    "hmi.web_indicator"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «Сетевые часы: Wi-Fi, NTP, расписание и веб-панель»: все блоки и провода на холсте редактора SiaPLC-FBD-Mini.",
+        "en": "FBD scheme “Network clock: Wi-Fi, NTP, schedule and a web panel”: all blocks and wires on the SiaPLC-FBD-Mini editor canvas.",
+        "zh": "FBD 电路图“网络时钟：Wi-Fi、NTP、时间计划与网页面板”：SiaPLC-FBD-Mini 编辑器画布上的全部模块与导线。"
+      },
+      "caption": {
+        "ru": "Схема «Сетевые часы: Wi-Fi, NTP, расписание и веб-панель» в редакторе SiaPLC-FBD-Mini: видны вся схема, блоки и провода.",
+        "en": "The scheme “Network clock: Wi-Fi, NTP, schedule and a web panel” in SiaPLC-FBD-Mini: the whole scheme, blocks and wires are visible.",
+        "zh": "SiaPLC-FBD-Mini 中的电路图“网络时钟：Wi-Fi、NTP、时间计划与网页面板”：完整显示电路、模块与导线。"
+      }
+    }
+  ]
+}

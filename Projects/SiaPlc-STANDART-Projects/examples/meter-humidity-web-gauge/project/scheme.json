@@ -1,0 +1,74 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "noteTop",
+      "passport": "ui.note",
+      "x": -92,
+      "y": -177,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 130,
+        "text": "DHT22 (GPIO 13) → hmi.web_gauge с ключом humidity и единицей %RH. Системный блок web.server публикует страницу на порту 80 с именем хоста example.local и обновлением раз в 2 с. Шкала показывает измеренную относительную влажность; Wi‑Fi для учебного просмотра не обязателен.",
+        "textHidden": false,
+        "title": "Влажность · DHT22 → веб-шкала",
+        "width": 780
+      }
+    },
+    {
+      "id": "dht",
+      "passport": "sensor.dht22",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "pin": 13
+      }
+    },
+    {
+      "id": "server",
+      "passport": "web.server",
+      "x": 346,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "port": 80,
+        "host": "example.local",
+        "refreshMs": 2000,
+        "simPin": ""
+      }
+    },
+    {
+      "id": "gaugeRh",
+      "passport": "hmi.web_gauge",
+      "x": 346,
+      "y": 155,
+      "view": "text",
+      "params": {
+        "title": "Влажность, %RH",
+        "key": "humidity",
+        "unit": "%RH"
+      }
+    },
+    {
+      "id": "webHeader",
+      "passport": "hmi.web_header",
+      "x": 0,
+      "y": 161,
+      "view": "text",
+      "params": {
+        "title": "Влажность DHT22 на веб-шкале",
+        "key": "header"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "dht.humidity",
+      "to": "gaugeRh.value"
+    }
+  ]
+}

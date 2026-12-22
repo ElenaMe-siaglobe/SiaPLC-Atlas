@@ -1,0 +1,49 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 60,
+        "text": "Мигалка periodMs=2500 переключает q каждые 2,5 с, поэтому фронт запускает WebClient раз в 5 секунд. Блок выполняет HTTP GET нейтрального адреса http://example.local/status с таймаутом 1500 мс и выдаёт status (HTTP-код), ok (успех) и body (до 256 символов). Вызов блокирующий, поэтому период опроса больше таймаута. Замените url на адрес своего стенда; Wi-Fi должен быть настроен в проекте.",
+        "textHidden": false,
+        "title": "HTTP-клиент · опрос по таймеру",
+        "width": 1200
+      }
+    },
+    {
+      "id": "blink",
+      "passport": "logic.blink",
+      "x": 320,
+      "y": 212,
+      "view": "text",
+      "params": {
+        "periodMs": 2500
+      }
+    },
+    {
+      "id": "cli",
+      "passport": "net.web_client",
+      "x": 634,
+      "y": 184,
+      "view": "text",
+      "params": {
+        "url": "http://example.local/status",
+        "timeoutMs": 1500
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "blink.q",
+      "to": "cli.trigger"
+    }
+  ]
+}

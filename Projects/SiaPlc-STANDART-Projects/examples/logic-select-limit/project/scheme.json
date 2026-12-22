@@ -1,0 +1,117 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 40,
+      "y": 20,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 132,
+        "text": "SELECT выбирает число по логическому условию cond. Пока кнопка GPIO 7 отпущена, на выход идёт 30; пока нажата — 70. Компаратор GT сравнивает выбранную уставку с 50 и включает реле GPIO 2 только во втором режиме.",
+        "textHidden": false,
+        "title": "Логические операции · Переключатель двух уставок SELECT",
+        "width": 1320
+      }
+    },
+    {
+      "id": "btn",
+      "passport": "input.button",
+      "x": 40,
+      "y": 180,
+      "view": "text",
+      "params": {
+        "pin": 7,
+        "activeLow": true,
+        "pullup": true
+      }
+    },
+    {
+      "id": "sel",
+      "passport": "logic.select",
+      "x": 332,
+      "y": 180,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "cmp",
+      "passport": "logic.gt",
+      "x": 624,
+      "y": 192,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "relay",
+      "passport": "logic.relay",
+      "x": 916,
+      "y": 205,
+      "view": "text",
+      "params": {
+        "pin": 2,
+        "activeLow": false
+      }
+    },
+    {
+      "id": "low",
+      "passport": "logic.constant",
+      "x": 40,
+      "y": 348,
+      "view": "text",
+      "params": {
+        "value": 30
+      }
+    },
+    {
+      "id": "high",
+      "passport": "logic.constant",
+      "x": 332,
+      "y": 348,
+      "view": "text",
+      "params": {
+        "value": 70
+      }
+    },
+    {
+      "id": "level",
+      "passport": "logic.constant",
+      "x": 624,
+      "y": 348,
+      "view": "text",
+      "params": {
+        "value": 50
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "btn.pressed",
+      "to": "sel.cond"
+    },
+    {
+      "from": "low.value",
+      "to": "sel.a"
+    },
+    {
+      "from": "high.value",
+      "to": "sel.b"
+    },
+    {
+      "from": "sel.out",
+      "to": "cmp.a"
+    },
+    {
+      "from": "level.value",
+      "to": "cmp.b"
+    },
+    {
+      "from": "cmp.q",
+      "to": "relay.in"
+    }
+  ]
+}

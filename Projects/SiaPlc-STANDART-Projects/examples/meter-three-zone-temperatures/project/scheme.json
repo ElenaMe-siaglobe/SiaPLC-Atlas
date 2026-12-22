@@ -1,0 +1,234 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "noteTop",
+      "passport": "ui.note",
+      "x": 117,
+      "y": -177,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 130,
+        "text": "Три DS18B20 на GPIO 12, 13, 14 (index 0 каждый) измеряют температуру в трёх зонах. MAX12 выбирает большее из зон 1–2, MAXAll — большее из MAX12 и зоны 3; аналогично MIN12 и MINAll дают минимум. SUB считает spread = maxAll − minAll. GT сравнивает разброс с уставкой 5 °C и зажигает веб-индикатор zone_spread_alarm. Веб-шкалы показывают максимум зон (°C) и разброс (°C). Максимум, минимум и разброс — расчётные величины по трём измерениям; для длинных линий 1-Wire нужна подтяжка 4,7 кОм и общий провод.",
+        "textHidden": false,
+        "title": "Три зоны DS18B20 · max, min и разброс температур",
+        "width": 1400
+      }
+    },
+    {
+      "id": "zone1",
+      "passport": "sensor.ds18b20",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "pin": 12,
+        "index": 0
+      }
+    },
+    {
+      "id": "zone2",
+      "passport": "sensor.ds18b20",
+      "x": 0,
+      "y": 136,
+      "view": "text",
+      "params": {
+        "pin": 13,
+        "index": 0
+      }
+    },
+    {
+      "id": "zone3",
+      "passport": "sensor.ds18b20",
+      "x": 0,
+      "y": 272,
+      "view": "text",
+      "params": {
+        "pin": 14,
+        "index": 0
+      }
+    },
+    {
+      "id": "spreadLimit",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": 408,
+      "view": "text",
+      "params": {
+        "value": 5
+      }
+    },
+    {
+      "id": "max12",
+      "passport": "logic.max",
+      "x": 346,
+      "y": 0,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "min12",
+      "passport": "logic.min",
+      "x": 346,
+      "y": 161,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "maxAll",
+      "passport": "logic.max",
+      "x": 692,
+      "y": 0,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "minAll",
+      "passport": "logic.min",
+      "x": 692,
+      "y": 161,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "spread",
+      "passport": "logic.sub",
+      "x": 1038,
+      "y": 0,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "gtSpread",
+      "passport": "logic.gt",
+      "x": 1038,
+      "y": 161,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "server",
+      "passport": "web.server",
+      "x": 1384,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "port": 80,
+        "host": "example.local",
+        "refreshMs": 2000,
+        "simPin": ""
+      }
+    },
+    {
+      "id": "gaugeMax",
+      "passport": "hmi.web_gauge",
+      "x": 1384,
+      "y": 155,
+      "view": "text",
+      "params": {
+        "title": "Максимум зон, °C",
+        "key": "zone_max",
+        "unit": "°C"
+      }
+    },
+    {
+      "id": "gaugeSpread",
+      "passport": "hmi.web_gauge",
+      "x": 1384,
+      "y": 318,
+      "view": "text",
+      "params": {
+        "title": "Разброс max−min, °C",
+        "key": "zone_spread",
+        "unit": "°C"
+      }
+    },
+    {
+      "id": "spreadInd",
+      "passport": "hmi.web_indicator",
+      "x": 1384,
+      "y": 481,
+      "view": "text",
+      "params": {
+        "title": "Разброс больше 5 °C",
+        "key": "zone_spread_alarm"
+      }
+    },
+    {
+      "id": "webHeader",
+      "passport": "hmi.web_header",
+      "x": 1038,
+      "y": 322,
+      "view": "text",
+      "params": {
+        "title": "Три температурные зоны DS18B20: максимум, минимум и тревога рассогласования больше 5 °C",
+        "key": "header"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "zone1.temperature",
+      "to": "max12.a"
+    },
+    {
+      "from": "zone2.temperature",
+      "to": "max12.b"
+    },
+    {
+      "from": "max12.out",
+      "to": "maxAll.a"
+    },
+    {
+      "from": "zone3.temperature",
+      "to": "maxAll.b"
+    },
+    {
+      "from": "zone1.temperature",
+      "to": "min12.a"
+    },
+    {
+      "from": "zone2.temperature",
+      "to": "min12.b"
+    },
+    {
+      "from": "min12.out",
+      "to": "minAll.a"
+    },
+    {
+      "from": "zone3.temperature",
+      "to": "minAll.b"
+    },
+    {
+      "from": "maxAll.out",
+      "to": "spread.a"
+    },
+    {
+      "from": "minAll.out",
+      "to": "spread.b"
+    },
+    {
+      "from": "spread.out",
+      "to": "gtSpread.a"
+    },
+    {
+      "from": "spreadLimit.value",
+      "to": "gtSpread.b"
+    },
+    {
+      "from": "maxAll.out",
+      "to": "gaugeMax.value"
+    },
+    {
+      "from": "spread.out",
+      "to": "gaugeSpread.value"
+    },
+    {
+      "from": "gtSpread.q",
+      "to": "spreadInd.active"
+    }
+  ]
+}

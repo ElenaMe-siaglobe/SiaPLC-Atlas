@@ -1,0 +1,221 @@
+{
+  "format": "sia-panel/2",
+  "name": "net-ntp-schedule-window",
+  "mode": "phone",
+  "settings": {
+    "grid": true,
+    "snap": true,
+    "gridSize": 10,
+    "editMode": true,
+    "autoSave": false
+  },
+  "activePageId": "main",
+  "pageOrder": [
+    "main"
+  ],
+  "pages": {
+    "main": {
+      "id": "main",
+      "name": "Пульт",
+      "widgets": [
+        {
+          "id": "w_disp",
+          "type": "info_value",
+          "props": {
+            "label": "ЛОКАЛЬНОЕ ВРЕМЯ",
+            "value": "—",
+            "unit": "",
+            "hint": "",
+            "tone": "normal",
+            "bind": "clock"
+          },
+          "layout": {
+            "tablet": {
+              "x": 20,
+              "y": 96,
+              "w": 480,
+              "h": 88
+            },
+            "phone": {
+              "x": 10,
+              "y": 76,
+              "w": 358,
+              "h": 80
+            },
+            "square": {
+              "x": 8,
+              "y": 64,
+              "w": 224,
+              "h": 88
+            }
+          }
+        },
+        {
+          "id": "w_ind",
+          "type": "status_lamp",
+          "props": {
+            "title": "ДНЕВНОЕ ОКНО NTP",
+            "on": false,
+            "colorOn": "#34d399",
+            "colorOff": "#334155",
+            "bind": "window"
+          },
+          "layout": {
+            "tablet": {
+              "x": 520,
+              "y": 96,
+              "w": 480,
+              "h": 88
+            },
+            "phone": {
+              "x": 10,
+              "y": 164,
+              "w": 358,
+              "h": 80
+            },
+            "square": {
+              "x": 240,
+              "y": 64,
+              "w": 224,
+              "h": 88
+            }
+          }
+        }
+      ]
+    }
+  },
+  "sharedWidgets": [
+    {
+      "id": "header",
+      "type": "web_header",
+      "props": {
+        "title": "Расписание NTP",
+        "status": "",
+        "alarm": false,
+        "showClock": false,
+        "showModes": false,
+        "showSim": false,
+        "bind": "header"
+      },
+      "layout": {
+        "tablet": {
+          "x": 20,
+          "y": 20,
+          "w": 980,
+          "h": 56
+        },
+        "phone": {
+          "x": 10,
+          "y": 10,
+          "w": 358,
+          "h": 52
+        },
+        "square": {
+          "x": 8,
+          "y": 8,
+          "w": 464,
+          "h": 40
+        }
+      }
+    }
+  ],
+  "selectedId": null,
+  "widgets": [
+    {
+      "id": "header",
+      "type": "web_header",
+      "props": {
+        "title": "Расписание NTP",
+        "status": "",
+        "alarm": false,
+        "showClock": false,
+        "showModes": false,
+        "showSim": false,
+        "bind": "header"
+      },
+      "layout": {
+        "tablet": {
+          "x": 20,
+          "y": 20,
+          "w": 980,
+          "h": 56
+        },
+        "phone": {
+          "x": 10,
+          "y": 10,
+          "w": 358,
+          "h": 52
+        },
+        "square": {
+          "x": 8,
+          "y": 8,
+          "w": 464,
+          "h": 40
+        }
+      }
+    },
+    {
+      "id": "w_disp",
+      "type": "info_value",
+      "props": {
+        "label": "ЛОКАЛЬНОЕ ВРЕМЯ",
+        "value": "—",
+        "unit": "",
+        "hint": "",
+        "tone": "normal",
+        "bind": "clock"
+      },
+      "layout": {
+        "tablet": {
+          "x": 20,
+          "y": 96,
+          "w": 480,
+          "h": 88
+        },
+        "phone": {
+          "x": 10,
+          "y": 76,
+          "w": 358,
+          "h": 80
+        },
+        "square": {
+          "x": 8,
+          "y": 64,
+          "w": 224,
+          "h": 88
+        }
+      }
+    },
+    {
+      "id": "w_ind",
+      "type": "status_lamp",
+      "props": {
+        "title": "ДНЕВНОЕ ОКНО NTP",
+        "on": false,
+        "colorOn": "#34d399",
+        "colorOff": "#334155",
+        "bind": "window"
+      },
+      "layout": {
+        "tablet": {
+          "x": 520,
+          "y": 96,
+          "w": 480,
+          "h": 88
+        },
+        "phone": {
+          "x": 10,
+          "y": 164,
+          "w": 358,
+          "h": 80
+        },
+        "square": {
+          "x": 240,
+          "y": 64,
+          "w": 224,
+          "h": 88
+        }
+      }
+    }
+  ]
+}

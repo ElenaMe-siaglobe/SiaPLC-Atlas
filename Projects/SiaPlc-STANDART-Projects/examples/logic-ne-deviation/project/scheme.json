@@ -1,0 +1,117 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 40,
+      "y": 20,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 132,
+        "text": "Условное показание АЦП GPIO 10 умножается на 0.8, сглаживается фильтром α=0.3 и сравнивается с уставкой 50. Компаратор NE включает реле GPIO 2, пока значение не равно 50. Схема показывает совместную работу MUL, FILTER и сравнения «не равно».",
+        "textHidden": false,
+        "title": "Расчёты · NE: контроль отличия после усиления и фильтра",
+        "width": 1320
+      }
+    },
+    {
+      "id": "adc",
+      "passport": "io.adc",
+      "x": 40,
+      "y": 180,
+      "view": "text",
+      "params": {
+        "pin": 10,
+        "outMin": 0,
+        "outMax": 100
+      }
+    },
+    {
+      "id": "gain",
+      "passport": "logic.constant",
+      "x": 40,
+      "y": 323,
+      "view": "text",
+      "params": {
+        "value": 0.8
+      }
+    },
+    {
+      "id": "mul",
+      "passport": "logic.mul",
+      "x": 332,
+      "y": 180,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "filt",
+      "passport": "logic.filter",
+      "x": 624,
+      "y": 192,
+      "view": "text",
+      "params": {
+        "alpha": 0.3
+      }
+    },
+    {
+      "id": "ref",
+      "passport": "logic.constant",
+      "x": 624,
+      "y": 323,
+      "view": "text",
+      "params": {
+        "value": 50
+      }
+    },
+    {
+      "id": "ne",
+      "passport": "logic.ne",
+      "x": 916,
+      "y": 180,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "relay",
+      "passport": "logic.relay",
+      "x": 1208,
+      "y": 192,
+      "view": "text",
+      "params": {
+        "pin": 2,
+        "activeLow": false
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "adc.value",
+      "to": "mul.a"
+    },
+    {
+      "from": "gain.value",
+      "to": "mul.b"
+    },
+    {
+      "from": "mul.out",
+      "to": "filt.in"
+    },
+    {
+      "from": "filt.out",
+      "to": "ne.a"
+    },
+    {
+      "from": "ref.value",
+      "to": "ne.b"
+    },
+    {
+      "from": "ne.q",
+      "to": "relay.in"
+    }
+  ]
+}

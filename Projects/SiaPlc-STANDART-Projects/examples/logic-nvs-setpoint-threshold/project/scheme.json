@@ -1,0 +1,94 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 40,
+      "y": 20,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 132,
+        "text": "Позиция энкодера задаёт уставку. system.nvs_value сохраняет её в энергонезависимую память после 1,5 с стабильности и отдаёт значение на компаратор GT. Туда же приходит условное показание АЦП GPIO 10: реле GPIO 2 включено, пока сохранённая уставка строго больше измерения.",
+        "textHidden": false,
+        "title": "Данные · Уставка в NVS против показания АЦП",
+        "width": 1320
+      }
+    },
+    {
+      "id": "enc",
+      "passport": "input.encoder",
+      "x": 40,
+      "y": 180,
+      "view": "text",
+      "params": {
+        "pinA": 4,
+        "pinB": 5,
+        "buttonPin": 6,
+        "debounceMs": 20
+      }
+    },
+    {
+      "id": "store",
+      "passport": "system.nvs_value",
+      "x": 332,
+      "y": 205,
+      "view": "text",
+      "params": {
+        "key": "setpoint"
+      }
+    },
+    {
+      "id": "cmp",
+      "passport": "logic.gt",
+      "x": 624,
+      "y": 192,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "relay",
+      "passport": "logic.relay",
+      "x": 916,
+      "y": 205,
+      "view": "text",
+      "params": {
+        "pin": 2,
+        "activeLow": false
+      }
+    },
+    {
+      "id": "adc",
+      "passport": "io.adc",
+      "x": 624,
+      "y": 348,
+      "view": "text",
+      "params": {
+        "pin": 10,
+        "outMin": 0,
+        "outMax": 100
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "enc.position",
+      "to": "store.value"
+    },
+    {
+      "from": "store.value",
+      "to": "cmp.a"
+    },
+    {
+      "from": "adc.value",
+      "to": "cmp.b"
+    },
+    {
+      "from": "cmp.q",
+      "to": "relay.in"
+    }
+  ]
+}

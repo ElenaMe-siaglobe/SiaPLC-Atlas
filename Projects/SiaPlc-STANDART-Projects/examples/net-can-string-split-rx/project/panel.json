@@ -1,0 +1,285 @@
+{
+  "format": "sia-panel/2",
+  "name": "net-can-string-split-rx",
+  "mode": "phone",
+  "settings": {
+    "grid": true,
+    "snap": true,
+    "gridSize": 10,
+    "editMode": true,
+    "autoSave": false
+  },
+  "activePageId": "main",
+  "pageOrder": [
+    "main"
+  ],
+  "pages": {
+    "main": {
+      "id": "main",
+      "name": "Пульт",
+      "widgets": [
+        {
+          "id": "w_dispMsg",
+          "type": "info_value",
+          "props": {
+            "label": "ПРИНЯТАЯ СТРОКА",
+            "value": "—",
+            "unit": "",
+            "hint": "",
+            "tone": "normal",
+            "bind": "message"
+          },
+          "layout": {
+            "tablet": {
+              "x": 20,
+              "y": 96,
+              "w": 480,
+              "h": 88
+            },
+            "phone": {
+              "x": 10,
+              "y": 76,
+              "w": 358,
+              "h": 80
+            },
+            "square": {
+              "x": 8,
+              "y": 64,
+              "w": 224,
+              "h": 88
+            }
+          }
+        },
+        {
+          "id": "w_dispLen",
+          "type": "info_value",
+          "props": {
+            "label": "ДЛИНА СТРОКИ",
+            "value": "0",
+            "unit": "",
+            "hint": "",
+            "tone": "normal",
+            "bind": "msgLen"
+          },
+          "layout": {
+            "tablet": {
+              "x": 520,
+              "y": 96,
+              "w": 480,
+              "h": 88
+            },
+            "phone": {
+              "x": 10,
+              "y": 164,
+              "w": 358,
+              "h": 80
+            },
+            "square": {
+              "x": 240,
+              "y": 64,
+              "w": 224,
+              "h": 88
+            }
+          }
+        },
+        {
+          "id": "w_indComplete",
+          "type": "status_lamp",
+          "props": {
+            "title": "СТРОКА СОБРАНА",
+            "on": false,
+            "colorOn": "#34d399",
+            "colorOff": "#334155",
+            "bind": "msgComplete"
+          },
+          "layout": {
+            "tablet": {
+              "x": 20,
+              "y": 196,
+              "w": 480,
+              "h": 88
+            },
+            "phone": {
+              "x": 10,
+              "y": 252,
+              "w": 358,
+              "h": 80
+            },
+            "square": {
+              "x": 8,
+              "y": 160,
+              "w": 224,
+              "h": 88
+            }
+          }
+        }
+      ]
+    }
+  },
+  "sharedWidgets": [
+    {
+      "id": "header",
+      "type": "web_header",
+      "props": {
+        "title": "Приём строки CAN",
+        "status": "",
+        "alarm": false,
+        "showClock": false,
+        "showModes": false,
+        "showSim": false,
+        "bind": "header"
+      },
+      "layout": {
+        "tablet": {
+          "x": 20,
+          "y": 20,
+          "w": 980,
+          "h": 56
+        },
+        "phone": {
+          "x": 10,
+          "y": 10,
+          "w": 358,
+          "h": 52
+        },
+        "square": {
+          "x": 8,
+          "y": 8,
+          "w": 464,
+          "h": 40
+        }
+      }
+    }
+  ],
+  "selectedId": null,
+  "widgets": [
+    {
+      "id": "header",
+      "type": "web_header",
+      "props": {
+        "title": "Приём строки CAN",
+        "status": "",
+        "alarm": false,
+        "showClock": false,
+        "showModes": false,
+        "showSim": false,
+        "bind": "header"
+      },
+      "layout": {
+        "tablet": {
+          "x": 20,
+          "y": 20,
+          "w": 980,
+          "h": 56
+        },
+        "phone": {
+          "x": 10,
+          "y": 10,
+          "w": 358,
+          "h": 52
+        },
+        "square": {
+          "x": 8,
+          "y": 8,
+          "w": 464,
+          "h": 40
+        }
+      }
+    },
+    {
+      "id": "w_dispMsg",
+      "type": "info_value",
+      "props": {
+        "label": "ПРИНЯТАЯ СТРОКА",
+        "value": "—",
+        "unit": "",
+        "hint": "",
+        "tone": "normal",
+        "bind": "message"
+      },
+      "layout": {
+        "tablet": {
+          "x": 20,
+          "y": 96,
+          "w": 480,
+          "h": 88
+        },
+        "phone": {
+          "x": 10,
+          "y": 76,
+          "w": 358,
+          "h": 80
+        },
+        "square": {
+          "x": 8,
+          "y": 64,
+          "w": 224,
+          "h": 88
+        }
+      }
+    },
+    {
+      "id": "w_dispLen",
+      "type": "info_value",
+      "props": {
+        "label": "ДЛИНА СТРОКИ",
+        "value": "0",
+        "unit": "",
+        "hint": "",
+        "tone": "normal",
+        "bind": "msgLen"
+      },
+      "layout": {
+        "tablet": {
+          "x": 520,
+          "y": 96,
+          "w": 480,
+          "h": 88
+        },
+        "phone": {
+          "x": 10,
+          "y": 164,
+          "w": 358,
+          "h": 80
+        },
+        "square": {
+          "x": 240,
+          "y": 64,
+          "w": 224,
+          "h": 88
+        }
+      }
+    },
+    {
+      "id": "w_indComplete",
+      "type": "status_lamp",
+      "props": {
+        "title": "СТРОКА СОБРАНА",
+        "on": false,
+        "colorOn": "#34d399",
+        "colorOff": "#334155",
+        "bind": "msgComplete"
+      },
+      "layout": {
+        "tablet": {
+          "x": 20,
+          "y": 196,
+          "w": 480,
+          "h": 88
+        },
+        "phone": {
+          "x": 10,
+          "y": 252,
+          "w": 358,
+          "h": 80
+        },
+        "square": {
+          "x": 8,
+          "y": 160,
+          "w": 224,
+          "h": 88
+        }
+      }
+    }
+  ]
+}

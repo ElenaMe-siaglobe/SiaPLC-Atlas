@@ -1,0 +1,59 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "logic-string-parse-threshold",
+  "slug": "logic-string-parse-threshold",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Данные · Разбор числовой строки и проверка порога",
+    "en": "Data · Parsing a numeric string and checking a threshold",
+    "zh": "数据 · 解析数字字符串并检查阈值"
+  },
+  "summary": {
+    "ru": "Текстовая строка « 250 » приходит из списка, обрезается trim и разбирается string_to_number в целое 250. Компаратор GT сравнивает результат с уставкой 200 и включает реле GPIO 2. Схема показывает, как текст с пробелами превращается в число для логики.",
+    "en": "The text string 250 with surrounding spaces comes from a list, is trimmed and parsed by string_to_number into the integer 250. GT compares the result with 200 and turns the relay on GPIO 2 on. Text becomes a number for logic.",
+    "zh": "带空格的文本“ 250 ”来自列表，经 trim 去除首尾空格后由 string_to_number 解析成整数 250；GT 与设定值 200 比较，让 GPIO 2 的继电器吸合。示例演示文本如何转换为可比较的数。"
+  },
+  "learn": {
+    "ru": [
+      "Проследите trim до и после удаления пробелов.",
+      "Замените строку на « 150 » и проверьте, что реле выключится.",
+      "Попробуйте строку без цифр и обсудите смысл выхода valid."
+    ],
+    "en": [
+      "Trace trim before and after removing spaces.",
+      "Replace the string with 150 and check that the relay turns off.",
+      "Try a string without digits and discuss the valid output."
+    ],
+    "zh": [
+      "观察 trim 删除空格前后的字符串。",
+      "把字符串改为“ 150 ”，确认继电器断开。",
+      "尝试不含数字的字符串，讨论 valid 输出的意义。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "logic.constant",
+    "logic.gt",
+    "logic.relay",
+    "logic.string_at",
+    "logic.string_list",
+    "logic.string_to_number",
+    "logic.string_trim"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD «Данные · Разбор числовой строки и проверка порога»: блоки, заметка и соединения",
+        "en": "FBD diagram “Data · Parsing a numeric string and checking a threshold”: blocks, note and connections",
+        "zh": "FBD 图“数据 · 解析数字字符串并检查阈值”：模块、说明与连线"
+      },
+      "caption": {
+        "ru": "Учебная схема «Данные · Разбор числовой строки и проверка порога» на холсте SiaPLC-FBD-Mini.",
+        "en": "Learning diagram “Data · Parsing a numeric string and checking a threshold” on the SiaPLC-FBD-Mini canvas.",
+        "zh": "在 SiaPLC-FBD-Mini 画布上的学习示意图“数据 · 解析数字字符串并检查阈值”。"
+      }
+    }
+  ]
+}

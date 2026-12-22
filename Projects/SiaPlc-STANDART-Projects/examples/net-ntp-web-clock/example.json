@@ -1,0 +1,61 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "net-ntp-web-clock",
+  "slug": "net-ntp-web-clock",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "NTP: локальное время и флаг синхронизации на веб-панели",
+    "en": "NTP: local time and a sync flag on the web panel",
+    "zh": "NTP：网页面板上的本地时间与同步标志"
+  },
+  "summary": {
+    "ru": "Связка net.ntp → time.split с gmtOffset=36000 (+10:00) даёт строку ЧЧ:ММ:СС, которая выводится на веб-табло; веб-индикатор показывает выход synced часов.",
+    "en": "net.ntp → time.split with gmtOffset=36000 (+10:00) yields HH:MM:SS shown on a web display; a web indicator shows the clock synced output.",
+    "zh": "net.ntp → time.split（gmtOffset=36000，+10:00）生成 HH:MM:SS 并显示在网页显示牌；网页指示灯显示时钟的 synced 输出。"
+  },
+  "learn": {
+    "ru": [
+      "Подключать epoch часов NTP к входу разбора времени.",
+      "Отдавать строку time на вход text веб-табло (не value).",
+      "Связывать synced с active индикатора, чтобы отличать реальное время от нулей до синхронизации.",
+      "Менять смещение gmtOffset под свой часовой пояс в секундах."
+    ],
+    "en": [
+      "Connect the NTP clock epoch to the time splitter input.",
+      "Send the time string to the web display text input (not value).",
+      "Connect synced to the indicator active input to tell real time from zeros before sync.",
+      "Change gmtOffset for your timezone in seconds."
+    ],
+    "zh": [
+      "将 NTP 时钟的 epoch 接到时间解析块输入。",
+      "把 time 字符串送到网页显示牌的 text 输入（不是 value）。",
+      "将 synced 接到指示灯 active，用于区分同步前的零值与真实时间。",
+      "按所在时区以秒修改 gmtOffset。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "web.server",
+    "hmi.web_header",
+    "net.ntp",
+    "time.split",
+    "hmi.web_display",
+    "hmi.web_indicator"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «NTP: локальное время и флаг синхронизации на веб-панели»: все блоки и провода на холсте редактора SiaPLC-FBD-Mini.",
+        "en": "FBD scheme “NTP: local time and a sync flag on the web panel”: all blocks and wires on the SiaPLC-FBD-Mini editor canvas.",
+        "zh": "FBD 电路图“NTP：网页面板上的本地时间与同步标志”：SiaPLC-FBD-Mini 编辑器画布上的全部模块与导线。"
+      },
+      "caption": {
+        "ru": "Схема «NTP: локальное время и флаг синхронизации на веб-панели» в редакторе SiaPLC-FBD-Mini: видны вся схема, блоки и провода.",
+        "en": "The scheme “NTP: local time and a sync flag on the web panel” in SiaPLC-FBD-Mini: the whole scheme, blocks and wires are visible.",
+        "zh": "SiaPLC-FBD-Mini 中的电路图“NTP：网页面板上的本地时间与同步标志”：完整显示电路、模块与导线。"
+      }
+    }
+  ]
+}

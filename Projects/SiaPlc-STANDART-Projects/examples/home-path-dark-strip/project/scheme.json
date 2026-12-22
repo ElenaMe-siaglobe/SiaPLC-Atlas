@@ -1,0 +1,106 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 80,
+      "y": -440,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 152,
+        "text": "BH1750 (I2C, 0x23) измеряет освещённость. LT сравнивает lux<20; при этом должно быть разрешение тумблера на GPIO 7 (INPUT_PULLUP, замыкание на GND, activeLow=true). AND включает WS2812B-ленту: data на GPIO 16, 60 пикселей, бюджет 3000 мА. Вход power включает ленту целиком, это не плавный диммер; для питания ленты нужен отдельный 5-вольтовый источник с запасом по току, общий GND с платой и при длинной линии — согласователь уровня данных.",
+        "textHidden": false,
+        "title": "Дом и ферма · Дорожка: ночная LED-лента по датчику света",
+        "width": 1280
+      }
+    },
+    {
+      "id": "pathLux",
+      "passport": "sensor.bh1750",
+      "x": 0,
+      "y": -208,
+      "view": "text",
+      "params": {
+        "address": "0x23"
+      }
+    },
+    {
+      "id": "pathLuxLimit",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": -48,
+      "view": "text",
+      "params": {
+        "value": 20
+      }
+    },
+    {
+      "id": "pathIsDark",
+      "passport": "logic.lt",
+      "x": 394,
+      "y": -56,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "pathEnable",
+      "passport": "io.digital_input",
+      "x": 0,
+      "y": 120,
+      "view": "text",
+      "params": {
+        "pin": 7,
+        "activeLow": true,
+        "pullup": true,
+        "debounceMs": 30
+      }
+    },
+    {
+      "id": "pathStripOn",
+      "passport": "logic.and",
+      "x": 788,
+      "y": -56,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "pathStrip",
+      "passport": "output.ws2812b-strip",
+      "x": 1182,
+      "y": -48,
+      "view": "text",
+      "params": {
+        "pin": 16,
+        "count": 60,
+        "colorOrder": "GRB",
+        "maxMilliamps": 3000
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "pathLux.lux",
+      "to": "pathIsDark.a"
+    },
+    {
+      "from": "pathLuxLimit.value",
+      "to": "pathIsDark.b"
+    },
+    {
+      "from": "pathIsDark.q",
+      "to": "pathStripOn.in1"
+    },
+    {
+      "from": "pathEnable.value",
+      "to": "pathStripOn.in2"
+    },
+    {
+      "from": "pathStripOn.q",
+      "to": "pathStrip.power"
+    }
+  ]
+}

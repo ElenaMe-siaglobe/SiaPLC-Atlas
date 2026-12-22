@@ -1,0 +1,5 @@
+{
+  "format": "siaplc/fbd-mini/settings/1",
+  "project": "meter-eeprom-event-counter",
+  "title": "Счётчик событий с сохранением в EEPROM и выводом на OLED"
+}

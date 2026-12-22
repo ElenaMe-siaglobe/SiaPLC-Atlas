@@ -1,0 +1,60 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "net-wifi-status-panel",
+  "slug": "net-wifi-status-panel",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Wi-Fi STA/AP: адреса и лампы состояния на веб-панели",
+    "en": "Wi-Fi STA/AP: addresses and status lamps on the web panel",
+    "zh": "Wi-Fi STA/AP：网页面板上的地址与状态指示灯"
+  },
+  "summary": {
+    "ru": "Блок net.wifi отдаёт ip, apSsid, staConnected и apActive; строки выводятся на два веб-табло, а булевы состояния — на два веб-индикатора.",
+    "en": "net.wifi exposes ip, apSsid, staConnected and apActive; the strings go to two web displays and the booleans to two web indicators.",
+    "zh": "net.wifi 输出 ip、apSsid、staConnected 与 apActive；字符串送到两个网页显示牌，布尔状态送到两个网页指示灯。"
+  },
+  "learn": {
+    "ru": [
+      "Выводить строковые выходы ip и apSsid на вход text веб-табло.",
+      "Показывать staConnected и apActive раздельно: станция и резервная точка доступа — разные состояния.",
+      "Связывать виджет wifi_setup с ключом wifi блока сети через bind.",
+      "Не хранить SSID и пароль в схеме: они задаются в секретах проекта и NVS."
+    ],
+    "en": [
+      "Send the string outputs ip and apSsid to the web display text inputs.",
+      "Show staConnected and apActive separately: station and fallback access point are different states.",
+      "Bind the wifi_setup widget to the network key wifi via bind.",
+      "Do not store SSID or password in the scheme: they live in project secrets and NVS."
+    ],
+    "zh": [
+      "将字符串输出 ip 与 apSsid 送到网页显示牌的 text 输入。",
+      "分别显示 staConnected 与 apActive：站点和备用接入点是不同状态。",
+      "通过 bind 将 wifi_setup 控件绑定到网络块的 wifi 键。",
+      "不要在电路图中保存 SSID 与密码：它们放在项目机密和 NVS 中。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "web.server",
+    "hmi.web_header",
+    "net.wifi",
+    "hmi.web_display",
+    "hmi.web_indicator"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «Wi-Fi STA/AP: адреса и лампы состояния на веб-панели»: все блоки и провода на холсте редактора SiaPLC-FBD-Mini.",
+        "en": "FBD scheme “Wi-Fi STA/AP: addresses and status lamps on the web panel”: all blocks and wires on the SiaPLC-FBD-Mini editor canvas.",
+        "zh": "FBD 电路图“Wi-Fi STA/AP：网页面板上的地址与状态指示灯”：SiaPLC-FBD-Mini 编辑器画布上的全部模块与导线。"
+      },
+      "caption": {
+        "ru": "Схема «Wi-Fi STA/AP: адреса и лампы состояния на веб-панели» в редакторе SiaPLC-FBD-Mini: видны вся схема, блоки и провода.",
+        "en": "The scheme “Wi-Fi STA/AP: addresses and status lamps on the web panel” in SiaPLC-FBD-Mini: the whole scheme, blocks and wires are visible.",
+        "zh": "SiaPLC-FBD-Mini 中的电路图“Wi-Fi STA/AP：网页面板上的地址与状态指示灯”：完整显示电路、模块与导线。"
+      }
+    }
+  ]
+}

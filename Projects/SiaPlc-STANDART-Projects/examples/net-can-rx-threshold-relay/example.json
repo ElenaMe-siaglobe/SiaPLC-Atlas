@@ -1,0 +1,61 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "net-can-rx-threshold-relay",
+  "slug": "net-can-rx-threshold-relay",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "CAN: порог 30 и снятый флаг включают реле",
+    "en": "CAN: a threshold of 30 and a cleared flag enable the relay",
+    "zh": "CAN：阈值 30 且标志清除时继电器吸合"
+  },
+  "summary": {
+    "ru": "io.can_rx_data с payload=value и filterId=256 принимает float32 и bool; число сравнивается с 30, флаг инвертируется, и реле на GPIO 2 включается только при значении больше 30 и flag=false.",
+    "en": "io.can_rx_data (payload=value, filterId=256) receives float32 and bool; the value is compared with 30, the flag is inverted, and the GPIO 2 relay turns on only when value > 30 and flag=false.",
+    "zh": "io.can_rx_data（payload=value，filterId=256）接收 float32 与布尔值；数值与 30 比较，标志取反，仅当值大于 30 且 flag=false 时 GPIO 2 继电器吸合。"
+  },
+  "learn": {
+    "ru": [
+      "Настраивать типизированный приёмник payload=value, filterId=256, 500 кбит/с.",
+      "Передавать floatValue в компаратор GT (a > b) и flag в логическое НЕ.",
+      "Объединять условия через логическое И и подавать результат на реле.",
+      "Помнить: при кадре короче 5 байт приёмник отдаёт floatValue=0 и flag=false."
+    ],
+    "en": [
+      "Configure the typed receiver: payload=value, filterId=256, 500 kbit/s.",
+      "Feed floatValue to the GT comparator (a > b) and flag to logical NOT.",
+      "Combine both conditions with AND and drive the relay.",
+      "A frame shorter than 5 bytes yields floatValue=0 and flag=false."
+    ],
+    "zh": [
+      "配置类型化接收块：payload=value，filterId=256，500 kbit/s。",
+      "将 floatValue 送入 GT 比较器（a > b），flag 送入逻辑非。",
+      "用逻辑与合并两个条件，输出驱动继电器。",
+      "帧短于 5 字节时接收块给出 floatValue=0、flag=false。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "io.can_rx_data",
+    "logic.constant",
+    "logic.gt",
+    "logic.not",
+    "logic.and",
+    "logic.relay"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «CAN: порог 30 и снятый флаг включают реле»: все блоки и провода на холсте редактора SiaPLC-FBD-Mini.",
+        "en": "FBD scheme “CAN: a threshold of 30 and a cleared flag enable the relay”: all blocks and wires on the SiaPLC-FBD-Mini editor canvas.",
+        "zh": "FBD 电路图“CAN：阈值 30 且标志清除时继电器吸合”：SiaPLC-FBD-Mini 编辑器画布上的全部模块与导线。"
+      },
+      "caption": {
+        "ru": "Схема «CAN: порог 30 и снятый флаг включают реле» в редакторе SiaPLC-FBD-Mini: видны вся схема, блоки и провода.",
+        "en": "The scheme “CAN: a threshold of 30 and a cleared flag enable the relay” in SiaPLC-FBD-Mini: the whole scheme, blocks and wires are visible.",
+        "zh": "SiaPLC-FBD-Mini 中的电路图“CAN：阈值 30 且标志清除时继电器吸合”：完整显示电路、模块与导线。"
+      }
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 280,
+      "y": -416,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 174,
+        "text": "Потенциометр подключён к ADC GPIO 10 (ADC1 ESP32-S3, 12 бит) и настроен как outMin=0, outMax=1. Limit удерживает уставку в коридоре 0.05…0.9, чтобы диммер не уходил в ноль и не перегружал драйвер. Пока кнопка на GPIO 5 удерживается, soft_start плавно наращивает target к уставке за 4000 мс; при отпускании выход сбрасывается в ноль. SoftStart работает в долях 0…1, поэтому scale переводит 0…1 в проценты 0…100 для io.pwm на GPIO 9 (канал 0, 1 кГц, 10 бит). Выход ШИМ подавайте на вход драйвера LED, а не на мощный светодиод напрямую.",
+        "textHidden": false,
+        "title": "Дом и ферма · Аквариум: плавная регулировка света потенциометром",
+        "width": 1280
+      }
+    },
+    {
+      "id": "aquaKnob",
+      "passport": "io.adc",
+      "x": 0,
+      "y": -160,
+      "view": "text",
+      "params": {
+        "pin": 10,
+        "outMin": 0,
+        "outMax": 1
+      }
+    },
+    {
+      "id": "aquaDutyLimit",
+      "passport": "logic.limit",
+      "x": 394,
+      "y": -48,
+      "view": "text",
+      "params": {
+        "min": 0.05,
+        "max": 0.9
+      }
+    },
+    {
+      "id": "aquaEnable",
+      "passport": "input.button",
+      "x": 0,
+      "y": 24,
+      "view": "text",
+      "params": {
+        "pin": 5,
+        "activeLow": true,
+        "pullup": true,
+        "debounceMs": 30,
+        "longMs": 1000
+      }
+    },
+    {
+      "id": "aquaSoftRamp",
+      "passport": "logic.soft_start",
+      "x": 788,
+      "y": -72,
+      "view": "text",
+      "params": {
+        "rampMs": 4000
+      }
+    },
+    {
+      "id": "aquaPercent",
+      "passport": "logic.scale",
+      "x": 1182,
+      "y": -48,
+      "view": "text",
+      "params": {
+        "inMin": 0,
+        "inMax": 1,
+        "outMin": 0,
+        "outMax": 100
+      }
+    },
+    {
+      "id": "aquaPwm",
+      "passport": "io.pwm",
+      "x": 1576,
+      "y": -48,
+      "view": "text",
+      "params": {
+        "pin": 9,
+        "channel": 0,
+        "frequency": 1000,
+        "resolution": 10
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "aquaKnob.value",
+      "to": "aquaDutyLimit.in"
+    },
+    {
+      "from": "aquaDutyLimit.out",
+      "to": "aquaSoftRamp.target"
+    },
+    {
+      "from": "aquaEnable.pressed",
+      "to": "aquaSoftRamp.enable"
+    },
+    {
+      "from": "aquaSoftRamp.out",
+      "to": "aquaPercent.in"
+    },
+    {
+      "from": "aquaPercent.out",
+      "to": "aquaPwm.duty"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "net-can-telemetry-panel-tx",
+  "slug": "net-can-telemetry-panel-tx",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "CAN-телеметрия с веб-панели: уставка и флаг в кадре ID 256",
+    "en": "CAN telemetry from a web panel: setpoint and flag in ID 256",
+    "zh": "网页面板的 CAN 遥测：ID 256 帧中的设定值与标志"
+  },
+  "summary": {
+    "ru": "Оператор включает периодическую отправку тумблером canSend, задаёт температуру числом setpointIn и флаг тревоги canFlag. io.can_tx_data с payload=value и intervalMs=1000 шлёт по ID 256 float32 и bool; табло и шкала показывают заданную уставку, индикатор — valid драйвера TWAI.",
+    "en": "The operator enables periodic sending with canSend, enters a setpoint with setpointIn and an alarm flag with canFlag. io.can_tx_data (payload=value, intervalMs=1000) sends float32 and bool under ID 256; a display and gauge show the setpoint, an indicator shows TWAI valid.",
+    "zh": "操作员用 canSend 启动周期发送，用 setpointIn 输入设定值、canFlag 给出报警标志。io.can_tx_data（payload=value，intervalMs=1000）以 ID 256 发送 float32 与布尔值；显示牌和仪表显示设定值，指示灯显示 TWAI 的 valid。"
+  },
+  "learn": {
+    "ru": [
+      "Связывать web_switch.value с send и flag, web_number.value — с floatValue.",
+      "Задавать ID константой 256, payload=value, intervalMs=1000: кадр повторяется, пока send=true.",
+      "Понимать, что число и шкала показывают уставку оператора, а не измеренную температуру.",
+      "Помнить, что valid — признак поднятого драйвера TWAI, а не подтверждение приёма другим узлом."
+    ],
+    "en": [
+      "Connect web_switch.value to send and flag, web_number.value to floatValue.",
+      "Set ID from constant 256, payload=value, intervalMs=1000: the frame repeats while send=true.",
+      "The display and gauge show the operator setpoint, not a measured temperature.",
+      "valid means the TWAI driver is up, not that another node acknowledged the frame."
+    ],
+    "zh": [
+      "将 web_switch.value 接到 send 与 flag，web_number.value 接到 floatValue。",
+      "用常数 256 设 ID，payload=value，intervalMs=1000：send=true 时周期重发。",
+      "显示牌和仪表显示操作员设定值，不是测量温度。",
+      "valid 表示 TWAI 驱动已启动，不是另一节点已确认接收。"
+    ]
+  },
+  "difficulty": "project",
+  "relatedBlocks": [
+    "web.server",
+    "hmi.web_header",
+    "hmi.web_switch",
+    "hmi.web_number",
+    "hmi.web_display",
+    "hmi.web_gauge",
+    "logic.constant",
+    "io.can_tx_data",
+    "hmi.web_indicator"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «CAN-телеметрия с веб-панели: уставка и флаг в кадре ID 256»: все блоки и провода на холсте редактора SiaPLC-FBD-Mini.",
+        "en": "FBD scheme “CAN telemetry from a web panel: setpoint and flag in ID 256”: all blocks and wires on the SiaPLC-FBD-Mini editor canvas.",
+        "zh": "FBD 电路图“网页面板的 CAN 遥测：ID 256 帧中的设定值与标志”：SiaPLC-FBD-Mini 编辑器画布上的全部模块与导线。"
+      },
+      "caption": {
+        "ru": "Схема «CAN-телеметрия с веб-панели: уставка и флаг в кадре ID 256» в редакторе SiaPLC-FBD-Mini: видны вся схема, блоки и провода.",
+        "en": "The scheme “CAN telemetry from a web panel: setpoint and flag in ID 256” in SiaPLC-FBD-Mini: the whole scheme, blocks and wires are visible.",
+        "zh": "SiaPLC-FBD-Mini 中的电路图“网页面板的 CAN 遥测：ID 256 帧中的设定值与标志”：完整显示电路、模块与导线。"
+      }
+    }
+  ]
+}

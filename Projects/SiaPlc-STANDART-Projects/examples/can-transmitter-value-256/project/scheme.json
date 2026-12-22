@@ -1,0 +1,84 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "noteTx",
+      "passport": "ui.note",
+      "x": -40,
+      "y": -280,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 140,
+        "text": "Передатчик для пары из двух ESP32-S3 на одной CAN-шине. Мигалка раз в секунду запускает отправку и задаёт логический флаг; число 24.0 передаётся как float32. Приёмник — отдельный проект can-receiver-value-256. Для реальной работы нужны CAN-трансиверы, общий провод и терминаторы 120 Ом; одному передатчику на шине без второго участника не будет ACK.",
+        "textHidden": false,
+        "title": "CAN · передатчик значения, ID 256",
+        "width": 780
+      }
+    },
+    {
+      "id": "blink",
+      "passport": "logic.blink",
+      "x": -20,
+      "y": -60,
+      "view": "text",
+      "params": {
+        "periodMs": 1000
+      }
+    },
+    {
+      "id": "setId",
+      "passport": "logic.constant",
+      "x": -20,
+      "y": 40,
+      "view": "text",
+      "params": {
+        "value": 256
+      }
+    },
+    {
+      "id": "setTemp",
+      "passport": "logic.constant",
+      "x": -20,
+      "y": 140,
+      "view": "text",
+      "params": {
+        "value": 24
+      }
+    },
+    {
+      "id": "canTx",
+      "passport": "io.can_tx_data",
+      "x": 380,
+      "y": -60,
+      "view": "text",
+      "params": {
+        "baudKbps": 500,
+        "intervalMs": 0,
+        "payload": "value",
+        "rxPin": 5,
+        "txPin": 4
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "blink.q",
+      "to": "canTx.send"
+    },
+    {
+      "from": "blink.q",
+      "to": "canTx.flag"
+    },
+    {
+      "from": "setId.value",
+      "to": "canTx.id"
+    },
+    {
+      "from": "setTemp.value",
+      "to": "canTx.floatValue"
+    }
+  ]
+}

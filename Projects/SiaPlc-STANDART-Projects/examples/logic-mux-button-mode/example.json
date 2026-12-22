@@ -1,0 +1,55 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "logic-mux-button-mode",
+  "slug": "logic-mux-button-mode",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Логика · Мультиплексор: выбор сигнала кнопкой",
+    "en": "Logic · Multiplexer: selecting a Boolean signal",
+    "zh": "逻辑 · 多路选择器：用按钮选择布尔信号"
+  },
+  "summary": {
+    "ru": "Мультиплексор bool выбирает вход A при Sel=false и вход B при Sel=true. Здесь A — кнопка на GPIO 7, B постоянно равен false, а Sel — кнопка на GPIO 8. Поэтому реле на GPIO 2 повторяет первую кнопку, только пока вторая кнопка-разрешение не нажата.",
+    "en": "A Boolean multiplexer selects input A when Sel is false and input B when Sel is true. Here A is the button on GPIO 7, B is constantly false, and Sel is the button on GPIO 8. The relay on GPIO 2 follows the first button only while the second button is not pressed.",
+    "zh": "布尔多路选择器在 Sel=false 时选 A，在 Sel=true 时选 B。这里 A 接 GPIO 7 的按钮，B 固定为 false，Sel 接 GPIO 8 的按钮，因此仅当第二个按钮未按下时，GPIO 2 的继电器才跟随第一个按钮。"
+  },
+  "learn": {
+    "ru": [
+      "Поочерёдно меняйте A и Sel и составьте таблицу выходов.",
+      "Объясните, почему вторая кнопка действует как запрет.",
+      "Подумайте, что изменится, если B соединить со второй кнопкой."
+    ],
+    "en": [
+      "Toggle A and Sel in turn and tabulate the output.",
+      "Explain why the second button acts as an inhibit.",
+      "Predict what changes if B is connected to the second button."
+    ],
+    "zh": [
+      "依次改变 A 和 Sel，列出输出表。",
+      "解释为什么第二个按钮相当于禁止信号。",
+      "预测把 B 也接到第二个按钮后会发生什么。"
+    ]
+  },
+  "difficulty": "basic",
+  "relatedBlocks": [
+    "input.button",
+    "logic.mux_bool",
+    "logic.relay"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD «Логика · Мультиплексор: выбор сигнала кнопкой»: блоки, заметка и соединения",
+        "en": "FBD diagram “Logic · Multiplexer: selecting a Boolean signal”: blocks, note and connections",
+        "zh": "FBD 图“逻辑 · 多路选择器：用按钮选择布尔信号”：模块、说明与连线"
+      },
+      "caption": {
+        "ru": "Учебная схема «Логика · Мультиплексор: выбор сигнала кнопкой» на холсте SiaPLC-FBD-Mini.",
+        "en": "Learning diagram “Logic · Multiplexer: selecting a Boolean signal” on the SiaPLC-FBD-Mini canvas.",
+        "zh": "在 SiaPLC-FBD-Mini 画布上的学习示意图“逻辑 · 多路选择器：用按钮选择布尔信号”。"
+      }
+    }
+  ]
+}

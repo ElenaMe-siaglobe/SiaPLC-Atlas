@@ -1,0 +1,66 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": -112,
+      "y": -304,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 174,
+        "text": "Переключатель замыкает GPIO 7 на GND; включённая внутренняя подтяжка даёт HIGH при разомкнутом контакте, а activeLow=true превращает LOW в value=true. Сигнал command идёт на силовое реле actuator.relay с GPIO 6 (activeLow=true, допустимый ток 10 А указан условно для учебного модуля). Выход on одновременно подтверждает состояние реле и передаётся на блок вентилятора load.fan. Силовую нагрузку подключайте через сертифицированный релейный модуль и защиту.",
+        "textHidden": false,
+        "title": "Дом и ферма · Мастерская: тумблер и силовое реле вытяжки",
+        "width": 1280
+      }
+    },
+    {
+      "id": "wallToggle",
+      "passport": "io.digital_input",
+      "x": 0,
+      "y": -48,
+      "view": "text",
+      "params": {
+        "pin": 7,
+        "activeLow": true,
+        "pullup": true,
+        "debounceMs": 30
+      }
+    },
+    {
+      "id": "fanLoadRelay",
+      "passport": "actuator.relay",
+      "x": 394,
+      "y": -48,
+      "view": "text",
+      "params": {
+        "pin": 6,
+        "activeLow": true,
+        "maxCurrentA": 10,
+        "safeState": "off"
+      }
+    },
+    {
+      "id": "extractFan",
+      "passport": "load.fan",
+      "x": 788,
+      "y": -48,
+      "view": "text",
+      "params": {}
+    }
+  ],
+  "wires": [
+    {
+      "from": "wallToggle.value",
+      "to": "fanLoadRelay.command"
+    },
+    {
+      "from": "fanLoadRelay.on",
+      "to": "extractFan.on"
+    }
+  ]
+}

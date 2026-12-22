@@ -1,0 +1,205 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "noteTop",
+      "passport": "ui.note",
+      "x": 0,
+      "y": -177,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 130,
+        "text": "HC-SR04 (TRIG 14, ECHO 15) измеряет расстояние до поверхности. SUB: level = 200 − distanceCm (200 см — высота бака, настройте под свой бак). Гистерезис: цель 50 см, смещения −5/+5 → насос включается при уровне ≤ 45 см и выключается при ≥ 55 см; heat идёт на GPIO 8 (сигнал на модуль реле насоса). LT сравнивает level < 30 см → зуммер GPIO 17 и веб-индикатор tank_low. Веб-шкала tank_level (°C не нужна: единица см) показывает расчётный уровень. Границы правдоподобия 0…200 см запрещают насос при недостоверном уровне.",
+        "textHidden": false,
+        "title": "Автоматика бака · уровень, насос 45–55 см, авария < 30 см",
+        "width": 1288
+      }
+    },
+    {
+      "id": "sonar",
+      "passport": "sensor.hcsr04",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "trigPin": 14,
+        "echoPin": 15
+      }
+    },
+    {
+      "id": "tankH",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": 136,
+      "view": "text",
+      "params": {
+        "value": 200
+      }
+    },
+    {
+      "id": "pumpTarget",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": 272,
+      "view": "text",
+      "params": {
+        "value": 50
+      }
+    },
+    {
+      "id": "lowLimit",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": 408,
+      "view": "text",
+      "params": {
+        "value": 30
+      }
+    },
+    {
+      "id": "levelSub",
+      "passport": "logic.sub",
+      "x": 346,
+      "y": 0,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "levelHyst",
+      "passport": "logic.hysteresis",
+      "x": 346,
+      "y": 161,
+      "view": "text",
+      "params": {
+        "targetC": 50,
+        "lowerOffsetC": -5,
+        "upperOffsetC": 5,
+        "minTemperatureC": 0,
+        "maxTemperatureC": 200
+      }
+    },
+    {
+      "id": "ltLow",
+      "passport": "logic.lt",
+      "x": 346,
+      "y": 378,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "pumpOut",
+      "passport": "output.gpio",
+      "x": 692,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "pin": 8,
+        "activeLow": false
+      }
+    },
+    {
+      "id": "buzzer",
+      "passport": "output.buzzer",
+      "x": 692,
+      "y": 136,
+      "view": "text",
+      "params": {
+        "type": "active",
+        "activeHigh": true,
+        "pin": 17
+      }
+    },
+    {
+      "id": "levelGauge",
+      "passport": "hmi.web_gauge",
+      "x": 692,
+      "y": 272,
+      "view": "text",
+      "params": {
+        "title": "Расчётный уровень, см",
+        "key": "tank_level",
+        "unit": "см"
+      }
+    },
+    {
+      "id": "lowInd",
+      "passport": "hmi.web_indicator",
+      "x": 692,
+      "y": 435,
+      "view": "text",
+      "params": {
+        "title": "Авария: низкий уровень",
+        "key": "tank_low"
+      }
+    },
+    {
+      "id": "server",
+      "passport": "web.server",
+      "x": 1038,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "port": 80,
+        "host": "example.local",
+        "refreshMs": 2000,
+        "simPin": ""
+      }
+    },
+    {
+      "id": "webHeader",
+      "passport": "hmi.web_header",
+      "x": 1038,
+      "y": 155,
+      "view": "text",
+      "params": {
+        "title": "Бак: расчёт уровня по дальномеру, насос с гистерезисом 45–55 см и авария ниже 30 см",
+        "key": "header"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "tankH.value",
+      "to": "levelSub.a"
+    },
+    {
+      "from": "sonar.distanceCm",
+      "to": "levelSub.b"
+    },
+    {
+      "from": "levelSub.out",
+      "to": "levelHyst.temperature"
+    },
+    {
+      "from": "pumpTarget.value",
+      "to": "levelHyst.target"
+    },
+    {
+      "from": "levelSub.out",
+      "to": "ltLow.a"
+    },
+    {
+      "from": "lowLimit.value",
+      "to": "ltLow.b"
+    },
+    {
+      "from": "levelHyst.heat",
+      "to": "pumpOut.value"
+    },
+    {
+      "from": "ltLow.q",
+      "to": "buzzer.on"
+    },
+    {
+      "from": "ltLow.q",
+      "to": "lowInd.active"
+    },
+    {
+      "from": "levelSub.out",
+      "to": "levelGauge.value"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "logic-string-list-find",
+  "slug": "logic-string-list-find",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Данные · Поиск строки в списке",
+    "en": "Data · Searching a string list",
+    "zh": "数据 · 在字符串列表中查找"
+  },
+  "summary": {
+    "ru": "Блок string_list хранит команды «Пуск», «Норма», «Авария», а string_array_find ищет в массиве точное слово «Норма». При совпадении реле на GPIO 2 включается. Список и искомый текст можно заменить своими.",
+    "en": "The string_list block stores the commands Start, Normal and Alarm, and string_array_find searches the array for the exact word Normal. On a match the relay on GPIO 2 turns on. Replace the list and search text with your own.",
+    "zh": "string_list 保存“启动、正常、报警”三个命令，string_array_find 在数组中查找完全匹配的词“正常”。找到后 GPIO 2 的继电器吸合；可把列表和查找文本换成自己的内容。"
+  },
+  "learn": {
+    "ru": [
+      "Сравните искомую строку с каждым элементом списка.",
+      "Измените слово на отсутствующее и проверьте, что реле выключено.",
+      "Попробуйте другой регистр и объясните, почему совпадение пропало."
+    ],
+    "en": [
+      "Compare the search text with each item of the list.",
+      "Change the word to a missing one and check that the relay is off.",
+      "Try a different letter case and explain why the match disappears."
+    ],
+    "zh": [
+      "把查找文本与列表中的每一项比较。",
+      "改成列表中不存在的词，确认继电器断开。",
+      "尝试改变大小写，解释为什么不再匹配。"
+    ]
+  },
+  "difficulty": "basic",
+  "relatedBlocks": [
+    "logic.relay",
+    "logic.string_array_find",
+    "logic.string_at",
+    "logic.string_list"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD «Данные · Поиск строки в списке»: блоки, заметка и соединения",
+        "en": "FBD diagram “Data · Searching a string list”: blocks, note and connections",
+        "zh": "FBD 图“数据 · 在字符串列表中查找”：模块、说明与连线"
+      },
+      "caption": {
+        "ru": "Учебная схема «Данные · Поиск строки в списке» на холсте SiaPLC-FBD-Mini.",
+        "en": "Learning diagram “Data · Searching a string list” on the SiaPLC-FBD-Mini canvas.",
+        "zh": "在 SiaPLC-FBD-Mini 画布上的学习示意图“数据 · 在字符串列表中查找”。"
+      }
+    }
+  ]
+}

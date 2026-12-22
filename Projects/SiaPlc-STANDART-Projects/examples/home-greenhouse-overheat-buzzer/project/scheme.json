@@ -1,0 +1,76 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": -112,
+      "y": -368,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 152,
+        "text": "DHT22 подключается к GPIO 13 (линия данных с подтяжкой к питанию, опрос не чаще раза в две секунды). Компаратор GT сравнивает temperature с уставкой 35 °C; при превышении q=true. Выход q включает активный зуммер на GPIO 17 (activeHigh=true). Зуммер звучит непрерывно, пока температура выше порога; для прерывистого сигнала понадобится тональный формирователь или внешний модуль.",
+        "textHidden": false,
+        "title": "Дом и ферма · Теплица: звуковой сигнал перегрева",
+        "width": 1280
+      }
+    },
+    {
+      "id": "airProbe",
+      "passport": "sensor.dht22",
+      "x": 0,
+      "y": -136,
+      "view": "text",
+      "params": {
+        "pin": 13
+      }
+    },
+    {
+      "id": "hotSetpoint",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": 48,
+      "view": "text",
+      "params": {
+        "value": 35
+      }
+    },
+    {
+      "id": "isOverheated",
+      "passport": "logic.gt",
+      "x": 394,
+      "y": -56,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "alarmBuzzer",
+      "passport": "output.buzzer",
+      "x": 788,
+      "y": -48,
+      "view": "text",
+      "params": {
+        "pin": 17,
+        "activeHigh": true,
+        "type": "active"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "airProbe.temperature",
+      "to": "isOverheated.a"
+    },
+    {
+      "from": "hotSetpoint.value",
+      "to": "isOverheated.b"
+    },
+    {
+      "from": "isOverheated.q",
+      "to": "alarmBuzzer.on"
+    }
+  ]
+}

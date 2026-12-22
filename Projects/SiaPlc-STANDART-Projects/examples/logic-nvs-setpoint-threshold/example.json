@@ -1,0 +1,57 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "logic-nvs-setpoint-threshold",
+  "slug": "logic-nvs-setpoint-threshold",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Данные · Уставка в NVS против показания АЦП",
+    "en": "Data · An NVS setpoint compared with the ADC reading",
+    "zh": "数据 · 将 NVS 设定值与 ADC 读数比较"
+  },
+  "summary": {
+    "ru": "Позиция энкодера задаёт уставку. system.nvs_value сохраняет её в энергонезависимую память после 1,5 с стабильности и отдаёт значение на компаратор GT. Туда же приходит условное показание АЦП GPIO 10: реле GPIO 2 включено, пока сохранённая уставка строго больше измерения.",
+    "en": "The encoder position sets the setpoint. system.nvs_value saves it to non-volatile memory after 1.5 s of stability and feeds the GT comparator. The conventional ADC reading from GPIO 10 is the other input: the relay on GPIO 2 is on while the stored setpoint is strictly greater than the measurement.",
+    "zh": "编码器位置设定数值。system.nvs_value 在稳定 1.5 秒后将其写入非易失存储，并送入 GT 比较器；另一个输入是 GPIO 10 的约定 ADC 读数。只要保存的设定值严格大于测量值，GPIO 2 的继电器就吸合。"
+  },
+  "learn": {
+    "ru": [
+      "Поверните энкодер и подождите 1,5 с — уставка сохранится.",
+      "Сравните уставку с текущим показанием АЦП и проверьте реле.",
+      "Перезагрузите плату и убедитесь, что значение восстановилось из NVS."
+    ],
+    "en": [
+      "Turn the encoder and wait 1.5 s: the setpoint is saved.",
+      "Compare the setpoint with the current ADC reading and check the relay.",
+      "Reboot the board and confirm the value is restored from NVS."
+    ],
+    "zh": [
+      "转动编码器并等待 1.5 秒，设定值会被保存。",
+      "把设定值与当前 ADC 读数比较，检查继电器。",
+      "重启开发板，确认数值从 NVS 恢复。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "input.encoder",
+    "io.adc",
+    "logic.gt",
+    "logic.relay",
+    "system.nvs_value"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD «Данные · Уставка в NVS против показания АЦП»: блоки, заметка и соединения",
+        "en": "FBD diagram “Data · An NVS setpoint compared with the ADC reading”: blocks, note and connections",
+        "zh": "FBD 图“数据 · 将 NVS 设定值与 ADC 读数比较”：模块、说明与连线"
+      },
+      "caption": {
+        "ru": "Учебная схема «Данные · Уставка в NVS против показания АЦП» на холсте SiaPLC-FBD-Mini.",
+        "en": "Learning diagram “Data · An NVS setpoint compared with the ADC reading” on the SiaPLC-FBD-Mini canvas.",
+        "zh": "在 SiaPLC-FBD-Mini 画布上的学习示意图“数据 · 将 NVS 设定值与 ADC 读数比较”。"
+      }
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 0,
+      "y": -217,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 137,
+        "text": "Шаговый стол едет к цели от энкодера (A 16, B 17, кнопка 18): position → target. Движение разрешено, только пока нажата кнопка (GPIO 4) и препятствие дальше 10 см: HC-SR04 (TRIG 14, ECHO 15) → LT → NOT → AND → enabled. Драйвер: STEP 5, DIR 6, EN 7. В реальном станке нужны концевики, аварийный останов и независимая защита.",
+        "textHidden": false,
+        "title": "Практика · Шаговый стол и барьер",
+        "width": 1240
+      }
+    },
+    {
+      "id": "enc",
+      "passport": "input.encoder",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "pinA": 16,
+        "pinB": 17,
+        "buttonPin": 18,
+        "invert": false,
+        "debounceMs": 30
+      }
+    },
+    {
+      "id": "btn",
+      "passport": "input.button",
+      "x": 0,
+      "y": 173,
+      "view": "text",
+      "params": {
+        "pin": 4,
+        "activeLow": true,
+        "pullup": true,
+        "debounceMs": 30,
+        "longMs": 1000
+      }
+    },
+    {
+      "id": "dist",
+      "passport": "sensor.hcsr04",
+      "x": 0,
+      "y": 346,
+      "view": "text",
+      "params": {
+        "trigPin": 14,
+        "echoPin": 15
+      }
+    },
+    {
+      "id": "limit",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": 469,
+      "view": "text",
+      "params": {
+        "value": 10
+      }
+    },
+    {
+      "id": "cmp",
+      "passport": "logic.lt",
+      "x": 330,
+      "y": 0,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "gate",
+      "passport": "logic.and",
+      "x": 660,
+      "y": 0,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "stepper",
+      "passport": "load.stepper",
+      "x": 990,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "stepPin": 5,
+        "dirPin": 6,
+        "enablePin": 7,
+        "invertDir": false,
+        "enableActiveLow": true,
+        "stepsPerRev": 200
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "enc.position",
+      "to": "stepper.target"
+    },
+    {
+      "from": "btn.pressed",
+      "to": "gate.in1"
+    },
+    {
+      "from": "cmp.q",
+      "to": "gate.in2"
+    },
+    {
+      "from": "gate.q",
+      "to": "stepper.enabled"
+    },
+    {
+      "from": "dist.distanceCm",
+      "to": "cmp.a"
+    },
+    {
+      "from": "limit.value",
+      "to": "cmp.b"
+    }
+  ]
+}

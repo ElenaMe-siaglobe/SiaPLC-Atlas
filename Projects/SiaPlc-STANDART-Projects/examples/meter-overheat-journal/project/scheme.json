@@ -1,0 +1,215 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "noteTop",
+      "passport": "ui.note",
+      "x": 290,
+      "y": -177,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 130,
+        "text": "DS18B20 (GPIO 12) → GT: температура > 35 °C → сразу зуммер GPIO 17 и лампа «Авария». r_trig выделяет передний фронт GT.q; CTU (pv = 100) считает эпизоды перегрева. ctu.cv (integer) идёт на event_log.event: каждое новое ненулевое значение становится записью журнала; rtc.epoch (DS3231, I2C 0x68) подаётся на event_log.clock как метка времени. Журнал-event_log хранит записи в NVS. ctu.cv через number_to_string выводится на OLED. RTC также даёт hour, minute, second блоку clock_display → TM1637 (CLK 4, DIO 5) с двоеточием. Счётчик cv и число записей после перезагрузки расходятся: cv — в памяти, журнал — в NVS.",
+        "textHidden": false,
+        "title": "Журнал перегревов · счётчик эпизодов и метки времени RTC",
+        "width": 1400
+      }
+    },
+    {
+      "id": "dsTemp",
+      "passport": "sensor.ds18b20",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "pin": 12,
+        "index": 0
+      }
+    },
+    {
+      "id": "limit",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": 136,
+      "view": "text",
+      "params": {
+        "value": 35
+      }
+    },
+    {
+      "id": "gtOver",
+      "passport": "logic.gt",
+      "x": 346,
+      "y": 0,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "edge",
+      "passport": "logic.r_trig",
+      "x": 692,
+      "y": 0,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "rtc",
+      "passport": "sensor.rtc_ds3231",
+      "x": 692,
+      "y": 136,
+      "view": "text",
+      "params": {
+        "address": 104,
+        "pollMs": 1000
+      }
+    },
+    {
+      "id": "buzzer",
+      "passport": "output.buzzer",
+      "x": 692,
+      "y": 447,
+      "view": "text",
+      "params": {
+        "type": "active",
+        "activeHigh": true,
+        "pin": 17
+      }
+    },
+    {
+      "id": "alarmLamp",
+      "passport": "load.alarm",
+      "x": 692,
+      "y": 583,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "count",
+      "passport": "logic.ctu",
+      "x": 1038,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "pv": 100
+      }
+    },
+    {
+      "id": "clock",
+      "passport": "logic.clock_display",
+      "x": 1038,
+      "y": 161,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "journal",
+      "passport": "logic.event_log",
+      "x": 1384,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "capacity": 32
+      }
+    },
+    {
+      "id": "fmtCount",
+      "passport": "logic.number_to_string",
+      "x": 1384,
+      "y": 311,
+      "view": "text",
+      "params": {
+        "decimals": 0
+      }
+    },
+    {
+      "id": "tm",
+      "passport": "display.tm1637",
+      "x": 1384,
+      "y": 447,
+      "view": "text",
+      "params": {
+        "clk": 4,
+        "dio": 5,
+        "brightness": 3,
+        "leadingZeros": true
+      }
+    },
+    {
+      "id": "oled",
+      "passport": "display.oled_ssd1306",
+      "x": 1730,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "address": 60,
+        "width": 128,
+        "height": 64
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "dsTemp.temperature",
+      "to": "gtOver.a"
+    },
+    {
+      "from": "limit.value",
+      "to": "gtOver.b"
+    },
+    {
+      "from": "gtOver.q",
+      "to": "edge.in"
+    },
+    {
+      "from": "edge.q",
+      "to": "count.cu"
+    },
+    {
+      "from": "count.cv",
+      "to": "journal.event"
+    },
+    {
+      "from": "rtc.epoch",
+      "to": "journal.clock"
+    },
+    {
+      "from": "count.cv",
+      "to": "fmtCount.number"
+    },
+    {
+      "from": "fmtCount.text",
+      "to": "oled.line1"
+    },
+    {
+      "from": "rtc.hour",
+      "to": "clock.hour"
+    },
+    {
+      "from": "rtc.minute",
+      "to": "clock.minute"
+    },
+    {
+      "from": "rtc.second",
+      "to": "clock.second"
+    },
+    {
+      "from": "clock.value",
+      "to": "tm.value"
+    },
+    {
+      "from": "clock.colon",
+      "to": "tm.colon"
+    },
+    {
+      "from": "gtOver.q",
+      "to": "buzzer.on"
+    },
+    {
+      "from": "gtOver.q",
+      "to": "alarmLamp.on"
+    }
+  ]
+}

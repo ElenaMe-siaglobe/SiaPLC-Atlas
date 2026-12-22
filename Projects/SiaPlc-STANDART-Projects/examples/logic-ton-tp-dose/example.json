@@ -1,0 +1,58 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "logic-ton-tp-dose",
+  "slug": "logic-ton-tp-dose",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Таймеры · TON и TP: дозированный импульс по удержанию",
+    "en": "Timers · TON and TP: a timed dose after holding a button",
+    "zh": "定时器 · TON 与 TP：按住后输出定长脉冲"
+  },
+  "summary": {
+    "ru": "Удерживайте кнопку GPIO 7 не меньше 0,7 с: TON подтверждает команду, а TP выдаёт ровный импульс на 0,3 с для реле GPIO 2. CTU считает выданные дозы, TM1637 на GPIO 4/5 показывает их число. Короткое нажатие не запускает цикл.",
+    "en": "Hold the GPIO 7 button for at least 0.7 s: TON confirms the command and TP produces a clean 0.3 s pulse for the relay on GPIO 2. CTU counts the issued doses and TM1637 on GPIO 4/5 shows the total. A short press does not start a cycle.",
+    "zh": "按住 GPIO 7 的按钮至少 0.7 秒：TON 确认命令，TP 为 GPIO 2 的继电器输出干净的 0.3 秒脉冲；CTU 统计输出次数，GPIO 4/5 的 TM1637 显示计数。短按不会启动。"
+  },
+  "learn": {
+    "ru": [
+      "Коротко нажмите кнопку — реле не должно сработать.",
+      "Удерживайте дольше 0,7 с и измерьте длительность импульса.",
+      "Повторите удержание: счётчик доз увеличится, даже если кнопку не отпускать."
+    ],
+    "en": [
+      "Short-press the button: the relay should not fire.",
+      "Hold longer than 0.7 s and measure the pulse duration.",
+      "Hold again: the dose counter advances even if the button stays down."
+    ],
+    "zh": [
+      "短按按钮，继电器不应动作。",
+      "按住超过 0.7 秒，测量脉冲长度。",
+      "再次长按：即使不松开，剂量计数也会继续增加。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "display.tm1637",
+    "input.button",
+    "logic.ctu",
+    "logic.relay",
+    "logic.ton",
+    "logic.tp"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD «Таймеры · TON и TP: дозированный импульс по удержанию»: блоки, заметка и соединения",
+        "en": "FBD diagram “Timers · TON and TP: a timed dose after holding a button”: blocks, note and connections",
+        "zh": "FBD 图“定时器 · TON 与 TP：按住后输出定长脉冲”：模块、说明与连线"
+      },
+      "caption": {
+        "ru": "Учебная схема «Таймеры · TON и TP: дозированный импульс по удержанию» на холсте SiaPLC-FBD-Mini.",
+        "en": "Learning diagram “Timers · TON and TP: a timed dose after holding a button” on the SiaPLC-FBD-Mini canvas.",
+        "zh": "在 SiaPLC-FBD-Mini 画布上的学习示意图“定时器 · TON 与 TP：按住后输出定长脉冲”。"
+      }
+    }
+  ]
+}

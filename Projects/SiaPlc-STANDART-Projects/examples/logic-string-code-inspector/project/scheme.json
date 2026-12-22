@@ -1,0 +1,121 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 40,
+      "y": 20,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 132,
+        "text": "Строка «A42» выбирается из списка. string_char_at берёт символ с индексом 0 и выдаёт «A» для первой строки OLED, string_length считает длину 3 и через number_to_string выводит её во второй строке. Признак valid подтверждает, что индекс 0 существует, и включает реле GPIO 2.",
+        "textHidden": false,
+        "title": "Данные · Инспектор кода: первый символ и длина",
+        "width": 1320
+      }
+    },
+    {
+      "id": "texts",
+      "passport": "logic.string_list",
+      "x": 40,
+      "y": 180,
+      "view": "text",
+      "params": {
+        "count": 2,
+        "item0": "A42",
+        "item1": "B7"
+      }
+    },
+    {
+      "id": "pick",
+      "passport": "logic.string_at",
+      "x": 332,
+      "y": 180,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "char",
+      "passport": "logic.string_char_at",
+      "x": 624,
+      "y": 180,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "len",
+      "passport": "logic.string_length",
+      "x": 624,
+      "y": 360,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "fmt",
+      "passport": "logic.number_to_string",
+      "x": 916,
+      "y": 360,
+      "view": "text",
+      "params": {
+        "decimals": 0
+      }
+    },
+    {
+      "id": "oled",
+      "passport": "display.oled_ssd1306",
+      "x": 1208,
+      "y": 323,
+      "view": "text",
+      "params": {
+        "address": 60,
+        "width": 128,
+        "height": 64
+      }
+    },
+    {
+      "id": "relay",
+      "passport": "logic.relay",
+      "x": 916,
+      "y": 192,
+      "view": "text",
+      "params": {
+        "pin": 2,
+        "activeLow": false
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "texts.items",
+      "to": "pick.items"
+    },
+    {
+      "from": "pick.text",
+      "to": "char.text"
+    },
+    {
+      "from": "pick.text",
+      "to": "len.in"
+    },
+    {
+      "from": "len.length",
+      "to": "fmt.number"
+    },
+    {
+      "from": "char.ch",
+      "to": "oled.line1"
+    },
+    {
+      "from": "fmt.text",
+      "to": "oled.line2"
+    },
+    {
+      "from": "char.valid",
+      "to": "relay.in"
+    }
+  ]
+}

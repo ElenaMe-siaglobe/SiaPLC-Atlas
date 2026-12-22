@@ -1,0 +1,5 @@
+{
+  "format": "siaplc/fbd-mini/settings/1",
+  "project": "net-ntp-web-clock",
+  "title": "NTP: локальное время и флаг синхронизации на веб-панели"
+}

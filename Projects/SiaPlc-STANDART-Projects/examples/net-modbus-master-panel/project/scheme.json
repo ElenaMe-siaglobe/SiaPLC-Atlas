@@ -1,0 +1,138 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 60,
+        "text": "logic.modbus_master настроен на UART1 (9600 бод, RX GPIO16, TX GPIO17), slaveId=1, опрос каждые 1000 мс. Раз в pollMs мастер читает input-регистры 0…3 (функция 0x04) и отдаёт их как in0…in3, уже делённые на 10; in0 выводится на веб-шкалу reg0. valid зажигает индикатор online, errors выводится числом на табло errors. Веб-кнопка write0 даёт импульс на write: по фронту мастер пишет holding-регистр 0 (функция 0x06) значением константы 500. Для RS-485 нужен трансивер и общий slaveId; на шине допустим один master.",
+        "textHidden": false,
+        "title": "Modbus RTU · мастер и веб-панель",
+        "width": 1200
+      }
+    },
+    {
+      "id": "srv",
+      "passport": "web.server",
+      "x": 320,
+      "y": 220,
+      "view": "text",
+      "params": {
+        "host": "example.local",
+        "port": 80,
+        "refreshMs": 2000
+      }
+    },
+    {
+      "id": "hdr",
+      "passport": "hmi.web_header",
+      "x": 634,
+      "y": 184,
+      "view": "text",
+      "params": {
+        "title": "Modbus RTU master",
+        "key": "header"
+      }
+    },
+    {
+      "id": "master",
+      "passport": "logic.modbus_master",
+      "x": 160,
+      "y": 368,
+      "view": "text",
+      "params": {
+        "port": 1,
+        "baud": 9600,
+        "rxPin": 16,
+        "txPin": 17,
+        "slaveId": 1,
+        "pollMs": 1000
+      }
+    },
+    {
+      "id": "ga",
+      "passport": "hmi.web_gauge",
+      "x": 474,
+      "y": 444,
+      "view": "text",
+      "params": {
+        "title": "Input-регистр 0",
+        "key": "reg0",
+        "unit": ""
+      }
+    },
+    {
+      "id": "ind",
+      "passport": "hmi.web_indicator",
+      "x": 788,
+      "y": 444,
+      "view": "text",
+      "params": {
+        "title": "Обмен идёт",
+        "key": "online"
+      }
+    },
+    {
+      "id": "disp",
+      "passport": "hmi.web_display",
+      "x": 788,
+      "y": 652,
+      "view": "text",
+      "params": {
+        "title": "Ошибки обмена",
+        "key": "errors",
+        "default": "0"
+      }
+    },
+    {
+      "id": "btn",
+      "passport": "hmi.web_button",
+      "x": 474,
+      "y": 652,
+      "view": "text",
+      "params": {
+        "title": "Записать 500 в Holding 0",
+        "key": "write0"
+      }
+    },
+    {
+      "id": "c500",
+      "passport": "logic.constant",
+      "x": 160,
+      "y": 664,
+      "view": "text",
+      "params": {
+        "value": 500
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "master.in0",
+      "to": "ga.value"
+    },
+    {
+      "from": "master.valid",
+      "to": "ind.active"
+    },
+    {
+      "from": "master.errors",
+      "to": "disp.value"
+    },
+    {
+      "from": "btn.value",
+      "to": "master.write"
+    },
+    {
+      "from": "c500.value",
+      "to": "master.writeValue"
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 0,
+      "y": -217,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 137,
+        "text": "Веб-слайдер «Мощность нагрева, %» (0–100) идёт на вход b мультиплексора; на a — константа 0. Веб-переключатель «Разрешение нагрева» управляет sel: выключен — на SSR идёт 0. Выход SSR.load питает power нагревателя 230 В / 1200 Вт. Силовая часть — только через защищённый силовой модуль и квалифицированного электрика; это модель.",
+        "textHidden": false,
+        "title": "Практика · SSR: мощность и разрешение",
+        "width": 1240
+      }
+    },
+    {
+      "id": "web",
+      "passport": "web.server",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "port": 80,
+        "host": "example.local",
+        "refreshMs": 2000,
+        "simPin": ""
+      }
+    },
+    {
+      "id": "slider",
+      "passport": "hmi.web_slider",
+      "x": 0,
+      "y": 101,
+      "view": "text",
+      "params": {
+        "title": "Мощность нагрева, %",
+        "key": "heat_power"
+      }
+    },
+    {
+      "id": "permit",
+      "passport": "hmi.web_switch",
+      "x": 0,
+      "y": 224,
+      "view": "text",
+      "params": {
+        "title": "Разрешение нагрева",
+        "key": "heat_enable"
+      }
+    },
+    {
+      "id": "zero",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": 347,
+      "view": "text",
+      "params": {
+        "value": 0
+      }
+    },
+    {
+      "id": "mux",
+      "passport": "logic.mux",
+      "x": 330,
+      "y": 0,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "ssr",
+      "passport": "actuator.ssr",
+      "x": 660,
+      "y": 0,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "heater",
+      "passport": "load.heater",
+      "x": 990,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "voltage": 230,
+        "powerW": 1200
+      }
+    },
+    {
+      "id": "header",
+      "passport": "hmi.web_header",
+      "x": 0,
+      "y": 470,
+      "view": "text",
+      "params": {
+        "title": "SSR: мощность и разрешение",
+        "key": "header"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "permit.value",
+      "to": "mux.sel"
+    },
+    {
+      "from": "slider.number",
+      "to": "mux.b"
+    },
+    {
+      "from": "zero.value",
+      "to": "mux.a"
+    },
+    {
+      "from": "mux.out",
+      "to": "ssr.control"
+    },
+    {
+      "from": "ssr.load",
+      "to": "heater.power"
+    }
+  ]
+}

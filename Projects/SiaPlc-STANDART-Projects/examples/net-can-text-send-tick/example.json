@@ -1,0 +1,59 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "net-can-text-send-tick",
+  "slug": "net-can-text-send-tick",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "CAN: текстовый кадр «42.0» раз в секунду",
+    "en": "CAN: a text frame “42.0” once per second",
+    "zh": "CAN：每秒发送一次文本帧“42.0”"
+  },
+  "summary": {
+    "ru": "Мигалка periodMs=500 даёт фронт раз в секунду; константа 42 форматируется в строку с одним знаком (42.0) и отправляется через io.can_tx_data с payload=text и ID 300.",
+    "en": "A 500 ms blink fires once per second; constant 42 is formatted with one decimal (42.0) and sent by io.can_tx_data with payload=text and ID 300.",
+    "zh": "500 毫秒闪烁每秒触发一次；常数 42 格式化为一位小数（42.0），通过 payload=text、ID 300 的 io.can_tx_data 发送。"
+  },
+  "learn": {
+    "ru": [
+      "Выбирать payload=text для строки до 8 байт UTF-8.",
+      "Подключать number_to_string.text к входу text передатчика данных.",
+      "Согласовывать ID 300 и payload=text с приёмником io.can_rx_data.",
+      "Помнить, что для текста используется text, а floatValue и flag не подключаются."
+    ],
+    "en": [
+      "Use payload=text for a string of up to 8 UTF-8 bytes.",
+      "Connect number_to_string.text to the text input of the data transmitter.",
+      "Match ID 300 and payload=text with a receiver io.can_rx_data.",
+      "For text use the text pin; floatValue and flag stay unconnected."
+    ],
+    "zh": [
+      "字符串最长 8 字节 UTF-8，使用 payload=text。",
+      "将 number_to_string.text 接到数据发送块的 text 输入。",
+      "与接收块 io.can_rx_data 匹配 ID 300 和 payload=text。",
+      "文本使用 text 引脚，floatValue 与 flag 不连接。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "logic.blink",
+    "logic.constant",
+    "logic.number_to_string",
+    "io.can_tx_data"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «CAN: текстовый кадр «42.0» раз в секунду»: все блоки и провода на холсте редактора SiaPLC-FBD-Mini.",
+        "en": "FBD scheme “CAN: a text frame “42.0” once per second”: all blocks and wires on the SiaPLC-FBD-Mini editor canvas.",
+        "zh": "FBD 电路图“CAN：每秒发送一次文本帧“42.0””：SiaPLC-FBD-Mini 编辑器画布上的全部模块与导线。"
+      },
+      "caption": {
+        "ru": "Схема «CAN: текстовый кадр «42.0» раз в секунду» в редакторе SiaPLC-FBD-Mini: видны вся схема, блоки и провода.",
+        "en": "The scheme “CAN: a text frame “42.0” once per second” in SiaPLC-FBD-Mini: the whole scheme, blocks and wires are visible.",
+        "zh": "SiaPLC-FBD-Mini 中的电路图“CAN：每秒发送一次文本帧“42.0””：完整显示电路、模块与导线。"
+      }
+    }
+  ]
+}

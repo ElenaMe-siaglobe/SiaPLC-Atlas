@@ -1,0 +1,135 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 60,
+        "text": "logic.string_list хранит три слова: ALARM, TEMP, FAN. Константа 0 подаётся на index блока logic.string_at, поэтому на выходе text — «ALARM». io.can_text_part получает номер части 1 (константа) и текст ALARM, формируя «1ALARM» — 6 байт, помещающихся в текстовый кадр (до 8 байт UTF-8). Мигалка periodMs=500 раз в секунду даёт фронт send, и io.can_tx_data с payload=text, ID 300 отправляет кадр. Приёмник с io.can_text_collector и partsCount, равным числу частей полной строки, отличит номер 1 и склеит части. Один этот кадр полную строку не завершает.",
+        "textHidden": false,
+        "title": "CAN · фрагмент строки из списка",
+        "width": 1200
+      }
+    },
+    {
+      "id": "blink",
+      "passport": "logic.blink",
+      "x": 160,
+      "y": 220,
+      "view": "text",
+      "params": {
+        "periodMs": 500
+      }
+    },
+    {
+      "id": "list",
+      "passport": "logic.string_list",
+      "x": 474,
+      "y": 208,
+      "view": "text",
+      "params": {
+        "count": 3,
+        "item0": "ALARM",
+        "item1": "TEMP",
+        "item2": "FAN"
+      }
+    },
+    {
+      "id": "idx",
+      "passport": "logic.constant",
+      "x": 788,
+      "y": 220,
+      "view": "text",
+      "params": {
+        "value": 0
+      }
+    },
+    {
+      "id": "at",
+      "passport": "logic.string_at",
+      "x": 474,
+      "y": 364,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "num",
+      "passport": "logic.constant",
+      "x": 160,
+      "y": 376,
+      "view": "text",
+      "params": {
+        "value": 1
+      }
+    },
+    {
+      "id": "part",
+      "passport": "io.can_text_part",
+      "x": 788,
+      "y": 364,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "id",
+      "passport": "logic.constant",
+      "x": 320,
+      "y": 588,
+      "view": "text",
+      "params": {
+        "value": 300
+      }
+    },
+    {
+      "id": "tx",
+      "passport": "io.can_tx_data",
+      "x": 634,
+      "y": 524,
+      "view": "text",
+      "params": {
+        "payload": "text",
+        "baudKbps": 500,
+        "txPin": 4,
+        "rxPin": 5,
+        "intervalMs": 0
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "blink.q",
+      "to": "tx.send"
+    },
+    {
+      "from": "list.items",
+      "to": "at.items"
+    },
+    {
+      "from": "idx.value",
+      "to": "at.index"
+    },
+    {
+      "from": "at.text",
+      "to": "part.text"
+    },
+    {
+      "from": "num.value",
+      "to": "part.number"
+    },
+    {
+      "from": "part.part",
+      "to": "tx.text"
+    },
+    {
+      "from": "id.value",
+      "to": "tx.id"
+    }
+  ]
+}

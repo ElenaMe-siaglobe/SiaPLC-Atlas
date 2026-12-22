@@ -1,0 +1,69 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "meter-climate-station-oled-web",
+  "slug": "meter-climate-station-oled-web",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Метеостанция: BME280 и BH1750, OLED на четыре строки, веб-шкала и тревога перегрева",
+    "en": "Weather station: BME280 and BH1750, four-line OLED, web gauge and overheat alarm",
+    "zh": "气象站：BME280 与 BH1750、四行 OLED、网页仪表和过热报警"
+  },
+  "summary": {
+    "ru": "Комплексная метеостанция: BME280 измеряет температуру, влажность и давление, BH1750 — освещённость; фильтр сглаживает температуру, OLED показывает четыре строки, веб-шкала — сглаженную температуру, а GT с уставкой 35 °C зажигает веб-индикатор перегрева.",
+    "en": "An integrated weather station: the BME280 measures temperature, humidity and pressure, the BH1750 measures illuminance; a filter smooths temperature, the OLED shows four lines, a web gauge shows the smoothed temperature, and GT with a 35 °C limit lights an overheat web indicator.",
+    "zh": "综合气象站：BME280 测量温度、湿度和气压，BH1750 测量照度；滤波器平滑温度，OLED 显示四行，网页仪表显示平滑后的温度，GT 在 35 °C 阈值下点亮过热网页指示器。"
+  },
+  "learn": {
+    "ru": [
+      "Объединить два I2C-датчика с разными адресами: BME280 0x76 и BH1750 0x23.",
+      "Сгладить температуру фильтром alpha = 0,2 и развести её на OLED, шкалу и компаратор.",
+      "Отформатировать четыре величины блоками «Число → строка» с нужной точностью.",
+      "Настроить тревогу: отфильтрованная температура > 35 °C → веб-индикатор.",
+      "Помнить: давление отображается в гПа, а веб-шкала показывает °C только для температуры."
+    ],
+    "en": [
+      "Combine two I2C sensors with different addresses: BME280 0x76 and BH1750 0x23.",
+      "Smooth temperature with filter alpha = 0.2 and fan it out to OLED, gauge and comparator.",
+      "Format four values with number-to-string blocks at the needed precision.",
+      "Configure the alarm: filtered temperature > 35 °C → web indicator.",
+      "Remember: pressure is shown in hPa, while the web gauge shows °C for temperature only."
+    ],
+    "zh": [
+      "组合两个 I2C 地址不同的传感器：BME280 0x76 与 BH1750 0x23。",
+      "用 alpha = 0.2 的滤波器平滑温度，并同时送往 OLED、仪表和比较器。",
+      "用“数字 → 字符串”块按所需精度格式化四个量。",
+      "配置报警：滤波后温度 > 35 °C → 网页指示器。",
+      "记住：气压以 hPa 显示，网页仪表只显示温度的 °C。"
+    ]
+  },
+  "difficulty": "project",
+  "relatedBlocks": [
+    "sensor.bme280",
+    "sensor.bh1750",
+    "logic.constant",
+    "logic.filter",
+    "logic.gt",
+    "logic.number_to_string",
+    "display.oled_ssd1306",
+    "hmi.web_gauge",
+    "web.server",
+    "hmi.web_indicator",
+    "hmi.web_header"
+  ],
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD: Метеостанция: BME280 и BH1750, OLED на четыре строки, веб-шкала и тревога перегрева",
+        "en": "FBD scheme: Weather station: BME280 and BH1750, four-line OLED, web gauge and overheat alarm",
+        "zh": "FBD 梯形图：气象站：BME280 与 BH1750、四行 OLED、网页仪表和过热报警"
+      },
+      "caption": {
+        "ru": "Комплексная метеостанция: BME280 измеряет температуру, влажность и давление, BH1750 — освещённость; фильтр сглаживает температуру, OLED показывает четыре строки, веб-шкала — сглаженную температуру, а GT с уставкой 35 °C зажигает веб-индикатор перегрева.",
+        "en": "An integrated weather station: the BME280 measures temperature, humidity and pressure, the BH1750 measures illuminance; a filter smooths temperature, the OLED shows four lines, a web gauge shows the smoothed temperature, and GT with a 35 °C limit lights an overheat web indicator.",
+        "zh": "综合气象站：BME280 测量温度、湿度和气压，BH1750 测量照度；滤波器平滑温度，OLED 显示四行，网页仪表显示平滑后的温度，GT 在 35 °C 阈值下点亮过热网页指示器。"
+      }
+    }
+  ],
+  "publication": "published"
+}

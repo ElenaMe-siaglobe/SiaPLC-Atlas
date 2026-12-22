@@ -1,0 +1,56 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "drive-buzzer-pulse",
+  "slug": "drive-buzzer-pulse",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Основы: прерывистый зуммер по кнопке",
+    "en": "Basics: an intermittent buzzer while a button is held",
+    "zh": "基础：按住按钮时的间歇蜂鸣器"
+  },
+  "summary": {
+    "ru": "Мигалка 500 мс и нажатая кнопка проходят через И: зуммер звучит только при удержании, короткими посылками.",
+    "en": "A 500 ms blink and a pressed button pass through AND: the buzzer sounds only while the button is held, in short pulses.",
+    "zh": "500 ms 闪烁信号与按下的按钮通过“与”门：只有按住按钮时蜂鸣器才断续发声。"
+  },
+  "learn": {
+    "ru": [
+      "Пропустить мигалку и кнопку через логическое И.",
+      "Проверить: кнопка отпущена — на выходе И ложь и зуммер молчит.",
+      "Подать q на выход активного зуммера и сравнить ритм с периодом мигалки."
+    ],
+    "en": [
+      "Pass the blink and the button through a logical AND.",
+      "Check: release the button — the AND output is false and the buzzer is silent.",
+      "Feed q to an active buzzer output and compare the rhythm with the blink period."
+    ],
+    "zh": [
+      "让闪烁信号和按钮通过逻辑“与”。",
+      "检查：松开按钮时与门输出为假，蜂鸣器静音。",
+      "把 q 接到有源蜂鸣器输出，比较节奏与闪烁周期。"
+    ]
+  },
+  "difficulty": "basic",
+  "relatedBlocks": [
+    "input.button",
+    "logic.blink",
+    "logic.and",
+    "output.buzzer"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «Основы: прерывистый зуммер по кнопке»: кнопка, мигалка, И и зуммер.",
+        "en": "FBD scheme “Basics: an intermittent buzzer while a button is held”: button, blink, AND and buzzer.",
+        "zh": "FBD 电路图“基础：按住按钮时的间歇蜂鸣器”：按钮、闪烁模块、“与”门与蜂鸣器。"
+      },
+      "caption": {
+        "ru": "Кнопка, мигалка 500 мс, логическое И и зуммер.",
+        "en": "Button, 500 ms blink, logical AND and a buzzer.",
+        "zh": "按钮、500 ms 闪烁、“与”门与蜂鸣器。"
+      }
+    }
+  ]
+}

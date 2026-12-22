@@ -1,0 +1,56 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "drive-fan-threshold",
+  "slug": "drive-fan-threshold",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Основы: вентилятор по порогу температуры",
+    "en": "Basics: a fan driven by a temperature threshold",
+    "zh": "基础：按温度阈值启动风扇"
+  },
+  "summary": {
+    "ru": "DHT22 измеряет температуру, компаратор GT с уставкой 30 °C включает вентилятор. Простой порог без гистерезиса.",
+    "en": "A DHT22 measures temperature and a GT comparator with a 30 °C setpoint turns the fan on. A simple threshold without hysteresis.",
+    "zh": "DHT22 测量温度，GT 比较器以 30 °C 为设定值启动风扇。这是一个没有迟滞的简单阈值。"
+  },
+  "learn": {
+    "ru": [
+      "Подключить DHT22 к GPIO 13 и снять выход temperature.",
+      "Сравнить температуру с константой 30 °C блоком GT.",
+      "Подать q на load.fan и понаблюдать переключение около порога."
+    ],
+    "en": [
+      "Connect the DHT22 to GPIO 13 and take its temperature output.",
+      "Compare the temperature with a 30 °C constant using GT.",
+      "Feed q to load.fan and watch switching around the threshold."
+    ],
+    "zh": [
+      "将 DHT22 接到 GPIO 13 并取其 temperature 输出。",
+      "用 GT 把温度与常量 30 °C 比较。",
+      "将 q 接到 load.fan，观察阈值附近的切换。"
+    ]
+  },
+  "difficulty": "basic",
+  "relatedBlocks": [
+    "sensor.dht22",
+    "logic.constant",
+    "logic.gt",
+    "load.fan"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «Основы: вентилятор по порогу температуры»: DHT22, константа 30, компаратор GT и вентилятор.",
+        "en": "FBD scheme “Basics: a fan driven by a temperature threshold”: DHT22, constant 30, a GT comparator and a fan.",
+        "zh": "FBD 电路图“基础：按温度阈值启动风扇”：DHT22、常量 30、GT 比较器与风扇。"
+      },
+      "caption": {
+        "ru": "DHT22, порог 30 °C, компаратор GT и вентилятор.",
+        "en": "DHT22, 30 °C threshold, GT comparator and a fan.",
+        "zh": "DHT22、30 °C 阈值、GT 比较器与风扇。"
+      }
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 40,
+      "y": 20,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 132,
+        "text": "Та же защёлка, но теперь при одновременном нажатии «Пуск» и «Стоп» побеждает установка. Пуск — GPIO 7, Стоп — GPIO 8, реле — GPIO 2. Сравните с RS-триггером: выбор приоритета меняет поведение при конфликте команд.",
+        "textHidden": false,
+        "title": "Логика · SR-триггер: пуск имеет приоритет",
+        "width": 1320
+      }
+    },
+    {
+      "id": "btnStart",
+      "passport": "input.button",
+      "x": 40,
+      "y": 180,
+      "view": "text",
+      "params": {
+        "pin": 7,
+        "activeLow": true,
+        "pullup": true
+      }
+    },
+    {
+      "id": "btnStop",
+      "passport": "input.button",
+      "x": 40,
+      "y": 348,
+      "view": "text",
+      "params": {
+        "pin": 8,
+        "activeLow": true,
+        "pullup": true
+      }
+    },
+    {
+      "id": "latch",
+      "passport": "logic.sr",
+      "x": 332,
+      "y": 192,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "relay",
+      "passport": "logic.relay",
+      "x": 624,
+      "y": 205,
+      "view": "text",
+      "params": {
+        "pin": 2,
+        "activeLow": false
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "btnStart.pressed",
+      "to": "latch.set"
+    },
+    {
+      "from": "btnStop.pressed",
+      "to": "latch.reset"
+    },
+    {
+      "from": "latch.q",
+      "to": "relay.in"
+    }
+  ]
+}

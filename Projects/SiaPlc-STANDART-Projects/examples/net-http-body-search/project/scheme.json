@@ -1,0 +1,127 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 60,
+        "text": "Мигалка periodMs=2500 даёт фронт раз в 5 секунд и запускает net.web_client (url http://example.local/status, timeoutMs=1500). Тело ответа body поступает на вход text блока logic.string_find. Искомая строка создаётся без текстовой константы: число 200 проходит через number_to_string с decimals=0 и даёт «200» на входе needle. Если подстрока найдена, found=true зажигает веб-индикатор http200. Сервер и шапка подключены к панели. Не забудьте заменить нейтральный URL и настроить Wi-Fi в проекте.",
+        "textHidden": false,
+        "title": "HTTP · поиск в теле ответа",
+        "width": 1200
+      }
+    },
+    {
+      "id": "blink",
+      "passport": "logic.blink",
+      "x": 320,
+      "y": 396,
+      "view": "text",
+      "params": {
+        "periodMs": 2500
+      }
+    },
+    {
+      "id": "cli",
+      "passport": "net.web_client",
+      "x": 634,
+      "y": 368,
+      "view": "text",
+      "params": {
+        "url": "http://example.local/status",
+        "timeoutMs": 1500
+      }
+    },
+    {
+      "id": "c200",
+      "passport": "logic.constant",
+      "x": 4,
+      "y": 564,
+      "view": "text",
+      "params": {
+        "value": 200
+      }
+    },
+    {
+      "id": "n2s",
+      "passport": "logic.number_to_string",
+      "x": 318,
+      "y": 564,
+      "view": "text",
+      "params": {
+        "decimals": 0
+      }
+    },
+    {
+      "id": "find",
+      "passport": "logic.string_find",
+      "x": 632,
+      "y": 552,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "srv",
+      "passport": "web.server",
+      "x": 320,
+      "y": 220,
+      "view": "text",
+      "params": {
+        "host": "example.local",
+        "port": 80,
+        "refreshMs": 2000
+      }
+    },
+    {
+      "id": "hdr",
+      "passport": "hmi.web_header",
+      "x": 634,
+      "y": 184,
+      "view": "text",
+      "params": {
+        "title": "Поиск в HTTP-ответе",
+        "key": "header"
+      }
+    },
+    {
+      "id": "ind",
+      "passport": "hmi.web_indicator",
+      "x": 946,
+      "y": 564,
+      "view": "text",
+      "params": {
+        "title": "Найдено «200»",
+        "key": "http200"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "blink.q",
+      "to": "cli.trigger"
+    },
+    {
+      "from": "c200.value",
+      "to": "n2s.number"
+    },
+    {
+      "from": "n2s.text",
+      "to": "find.needle"
+    },
+    {
+      "from": "cli.body",
+      "to": "find.text"
+    },
+    {
+      "from": "find.found",
+      "to": "ind.active"
+    }
+  ]
+}

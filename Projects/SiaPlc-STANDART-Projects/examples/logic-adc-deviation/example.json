@@ -1,0 +1,59 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "logic-adc-deviation",
+  "slug": "logic-adc-deviation",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Расчёты · Отклонение от середины шкалы",
+    "en": "Computing · Deviation from mid-scale",
+    "zh": "计算 · 偏离量程中点"
+  },
+  "summary": {
+    "ru": "12-битный код АЦП GPIO 10 вычитает середину 2048. Модуль убирает знак, SCALE превращает 0…2048 в 0…100 %, а GT включает реле GPIO 2, когда отклонение строго больше 20 %. Цепочка показывает путь от сырого кода к понятному проценту.",
+    "en": "The 12-bit ADC code on GPIO 10 has mid-scale 2048 subtracted. ABS removes the sign, SCALE maps 0–2048 to 0–100%, and GT turns the relay on GPIO 2 on when deviation exceeds 20%. The chain turns a raw code into a readable percentage.",
+    "zh": "GPIO 10 的 12 位 ADC 码先减去中点 2048；ABS 去掉符号，SCALE 把 0～2048 映射为 0～100%，当偏差严格大于 20% 时 GT 让 GPIO 2 的继电器吸合。该链把原始码转换为易读百分比。"
+  },
+  "learn": {
+    "ru": [
+      "Проследите, как из кода получается абсолютное отклонение.",
+      "Проверьте границу 20 %: равенство ещё не включает реле.",
+      "Измените inMax у SCALE и объясните, почему масштаб стал другим."
+    ],
+    "en": [
+      "Follow how the raw code becomes an absolute deviation.",
+      "Check the 20% boundary: equality does not turn the relay on.",
+      "Change inMax in SCALE and explain how the scale changes."
+    ],
+    "zh": [
+      "跟踪原始码如何变为绝对偏差。",
+      "检查 20% 边界：等于 20% 时继电器不吸合。",
+      "修改 SCALE 的 inMax，解释量程如何变化。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "io.adc",
+    "logic.abs",
+    "logic.constant",
+    "logic.gt",
+    "logic.relay",
+    "logic.scale",
+    "logic.sub"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD «Расчёты · Отклонение от середины шкалы»: блоки, заметка и соединения",
+        "en": "FBD diagram “Computing · Deviation from mid-scale”: blocks, note and connections",
+        "zh": "FBD 图“计算 · 偏离量程中点”：模块、说明与连线"
+      },
+      "caption": {
+        "ru": "Учебная схема «Расчёты · Отклонение от середины шкалы» на холсте SiaPLC-FBD-Mini.",
+        "en": "Learning diagram “Computing · Deviation from mid-scale” on the SiaPLC-FBD-Mini canvas.",
+        "zh": "在 SiaPLC-FBD-Mini 画布上的学习示意图“计算 · 偏离量程中点”。"
+      }
+    }
+  ]
+}

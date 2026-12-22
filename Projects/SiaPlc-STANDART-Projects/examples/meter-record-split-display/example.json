@@ -1,0 +1,61 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "meter-record-split-display",
+  "slug": "meter-record-split-display",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Пакет измерения: упаковка температуры и влажности в запись и её разбор",
+    "en": "Measurement packet: packing temperature and humidity into a record and unpacking it",
+    "zh": "测量数据包：把温度与湿度打包为记录再拆分"
+  },
+  "summary": {
+    "ru": "DHT22 даёт два числа; record_make упаковывает температуру и влажность в одну запись, record_split извлекает их обратно, и две веб-шкалы показывают восстановленные значения.",
+    "en": "A DHT22 provides two numbers; record_make packs temperature and humidity into one record, record_split extracts them again, and two web gauges show the restored values.",
+    "zh": "DHT22 提供两个数值；record_make 将温度与湿度打包为一条记录，record_split 再将其拆出，两个网页仪表显示还原后的数值。"
+  },
+  "learn": {
+    "ru": [
+      "Подать dht.temperature → record_make.valueA, dht.humidity → record_make.valueB.",
+      "Соединить record_make.record с record_split.record.",
+      "Развести valueA и valueB на две веб-шкалы: температуру в °C и влажность в %RH.",
+      "Понять запись как составной тип данных для передачи нескольких величин одним сигналом."
+    ],
+    "en": [
+      "Feed dht.temperature → record_make.valueA and dht.humidity → record_make.valueB.",
+      "Connect record_make.record to record_split.record.",
+      "Route valueA and valueB to two web gauges: temperature in °C and humidity in %RH.",
+      "See a record as a composite data type for carrying several values in one signal."
+    ],
+    "zh": [
+      "将 dht.temperature 接到 record_make.valueA，dht.humidity 接到 record_make.valueB。",
+      "把 record_make.record 连到 record_split.record。",
+      "将 valueA、valueB 分别接到两个网页仪表：温度 °C、湿度 %RH。",
+      "把记录理解为用一路信号携带多个数值的复合数据类型。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "sensor.dht22",
+    "logic.record_make",
+    "logic.record_split",
+    "web.server",
+    "hmi.web_gauge",
+    "hmi.web_header"
+  ],
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD: Пакет измерения: упаковка температуры и влажности в запись и её разбор",
+        "en": "FBD scheme: Measurement packet: packing temperature and humidity into a record and unpacking it",
+        "zh": "FBD 梯形图：测量数据包：把温度与湿度打包为记录再拆分"
+      },
+      "caption": {
+        "ru": "DHT22 даёт два числа; record_make упаковывает температуру и влажность в одну запись, record_split извлекает их обратно, и две веб-шкалы показывают восстановленные значения.",
+        "en": "A DHT22 provides two numbers; record_make packs temperature and humidity into one record, record_split extracts them again, and two web gauges show the restored values.",
+        "zh": "DHT22 提供两个数值；record_make 将温度与湿度打包为一条记录，record_split 再将其拆出，两个网页仪表显示还原后的数值。"
+      }
+    }
+  ],
+  "publication": "published"
+}

@@ -1,0 +1,5 @@
+{
+  "format": "siaplc/fbd-mini/settings/1",
+  "project": "meter-pressure-max7219",
+  "title": "Давление BME280 на MAX7219"
+}

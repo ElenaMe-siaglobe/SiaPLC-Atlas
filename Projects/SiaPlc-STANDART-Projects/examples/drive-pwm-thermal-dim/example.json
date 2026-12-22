@@ -1,0 +1,57 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "drive-pwm-thermal-dim",
+  "slug": "drive-pwm-thermal-dim",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Практика: ШИМ-выход 70 % с тепловой защитой",
+    "en": "Practice: a 70% PWM output with thermal foldback",
+    "zh": "实践：带过热折返的 70% PWM 输出"
+  },
+  "summary": {
+    "ru": "Константа 70 задаёт скважность, но при температуре DHT22 выше 45 °C мультиплексор переключает ШИМ на 0.",
+    "en": "A constant sets 70% duty, but when the DHT22 temperature exceeds 45 °C a multiplexer switches the PWM to 0.",
+    "zh": "常量设定 70% 占空比，但当 DHT22 温度超过 45 °C 时，多路选择器把 PWM 切到 0。"
+  },
+  "learn": {
+    "ru": [
+      "Подать константу 70 на вход a мультиплексора, ноль — на b.",
+      "Сравнить температуру DHT22 с 45 °C блоком GT и подать результат на sel.",
+      "Проверить, что при перегреве выход ШИМ становится 0, и помнить: это не замена тепловому предохранителю."
+    ],
+    "en": [
+      "Feed the constant 70 to mux input a and zero to input b.",
+      "Compare the DHT22 temperature with 45 °C using GT and feed the result to sel.",
+      "Check that the PWM output becomes 0 on overheat; remember this is not a replacement for a thermal fuse."
+    ],
+    "zh": [
+      "把常量 70 接到 mux 的 a 输入，把 0 接到 b 输入。",
+      "用 GT 将 DHT22 温度与 45 °C 比较，结果接 sel。",
+      "验证过热时 PWM 输出为 0；记住它不能替代热熔断器。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "sensor.dht22",
+    "logic.constant",
+    "logic.gt",
+    "logic.mux",
+    "io.pwm"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «Практика: ШИМ-выход 70 % с тепловой защитой»: DHT22, три константы, GT, мультиплексор и ШИМ-выход.",
+        "en": "FBD scheme “Practice: a 70% PWM output with thermal foldback”: DHT22, three constants, GT, multiplexer and PWM output.",
+        "zh": "FBD 电路图“实践：带过热折返的 70% PWM 输出”：DHT22、三个常量、GT、多路选择器与 PWM 输出。"
+      },
+      "caption": {
+        "ru": "Константа 70 → MUX → ШИМ; перегрев выше 45 °C обнуляет скважность.",
+        "en": "Constant 70 → MUX → PWM; overheat above 45 °C zeroes the duty.",
+        "zh": "常量 70 → MUX → PWM；超过 45 °C 时占空比归零。"
+      }
+    }
+  ]
+}

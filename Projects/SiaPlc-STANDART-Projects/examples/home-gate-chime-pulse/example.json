@@ -1,0 +1,55 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "home-gate-chime-pulse",
+  "slug": "home-gate-chime-pulse",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Калитка: импульсный звонок на 1,5 секунды",
+    "en": "Garden gate: a 1.5-second chime pulse",
+    "zh": "院门：1.5 秒门铃脉冲"
+  },
+  "summary": {
+    "ru": "Сенсорная кнопка запускает одновибратор TP: зуммер звучит ровно 1,5 секунды, даже если палец удерживать дольше.",
+    "en": "A touch button triggers a TP one-shot: the buzzer sounds for exactly 1.5 seconds even if the finger stays on the pad.",
+    "zh": "触摸按钮触发 TP 单稳态模块：即使继续按住，蜂鸣器也只响 1.5 秒。"
+  },
+  "learn": {
+    "ru": [
+      "Настроить ёмкостную кнопку ESP32 на GPIO 4 и подать pressed на вход TP.",
+      "Задать delayMs=1500 и проверить, что q держится ровно заданное время по переднему фронту.",
+      "Подключить q к активному зуммеру GPIO 17; убедиться, что удержание кнопки не продлевает импульс."
+    ],
+    "en": [
+      "Configure the ESP32 capacitive button on GPIO 4 and feed pressed into TP.",
+      "Set delayMs=1500 and check that q lasts the set time from the rising edge.",
+      "Drive the active buzzer on GPIO 17 and confirm that holding the pad does not extend the pulse."
+    ],
+    "zh": [
+      "将 ESP32 电容触摸按钮配置到 GPIO 4，并把 pressed 接到 TP。",
+      "设置 delayMs=1500，确认 q 从上升沿开始保持设定时长。",
+      "用 q 驱动 GPIO 17 的有源蜂鸣器，并确认一直按住不会延长脉冲。"
+    ]
+  },
+  "difficulty": "basic",
+  "relatedBlocks": [
+    "input.touch",
+    "logic.tp",
+    "output.buzzer"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Скриншот отрисованной FBD-схемы «Калитка: импульсный звонок на 1,5 секунды»: все исполнимые блоки, провода и поясняющая заметка на тёмном холсте.",
+        "en": "Screenshot of the rendered FBD diagram “Garden gate: a 1.5-second chime pulse”: all executable blocks, wires and an explanatory note on the dark canvas.",
+        "zh": "渲染后的 FBD 电路图“院门：1.5 秒门铃脉冲”截图：深色画布上的全部可执行模块、连线和说明。"
+      },
+      "caption": {
+        "ru": "Схема «Калитка: импульсный звонок на 1,5 секунды»: 3 исполнимых блоков и поясняющая заметка.",
+        "en": "Diagram “Garden gate: a 1.5-second chime pulse”: 3 executable blocks and an explanatory note.",
+        "zh": "“院门：1.5 秒门铃脉冲”电路图：3 个可执行模块及说明。"
+      }
+    }
+  ]
+}

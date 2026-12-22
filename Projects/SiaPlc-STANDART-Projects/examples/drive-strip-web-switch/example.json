@@ -1,0 +1,56 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "drive-strip-web-switch",
+  "slug": "drive-strip-web-switch",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Основы: веб-переключатель включает LED-ленту",
+    "en": "Basics: a web switch turns an addressable LED strip on",
+    "zh": "基础：网页开关点亮可寻址 LED 灯带"
+  },
+  "summary": {
+    "ru": "Веб-сервер и один веб-переключатель подают питание на ленту WS2812B из 30 светодиодов с ограничением тока 9000 мА.",
+    "en": "A web server and one web switch power a 30-LED WS2812B strip with a 9000 mA current limit.",
+    "zh": "网页服务器和一个网页开关为 30 颗 WS2812B 灯珠的可寻址灯带供电，限流 9000 mA。"
+  },
+  "learn": {
+    "ru": [
+      "Связать системный web.server с веб-переключателем: у сервера один хозяин.",
+      "Подать value переключателя на вход power адресной ленты.",
+      "Задать GPIO 16, число светодиодов и предел тока; помнить об отдельном питании ленты."
+    ],
+    "en": [
+      "Pair the system web.server with the web switch: one server per scheme.",
+      "Feed the switch value to the power input of the addressable strip.",
+      "Set GPIO 16, the LED count and the current limit; power the strip separately."
+    ],
+    "zh": [
+      "把系统 web.server 与网页开关配套：一个方案只有一个服务器。",
+      "把开关的 value 接到可寻址灯带的 power 输入。",
+      "设置 GPIO 16、灯珠数量和限流；灯带要单独供电。"
+    ]
+  },
+  "difficulty": "basic",
+  "relatedBlocks": [
+    "web.server",
+    "hmi.web_switch",
+    "output.ws2812b-strip",
+    "hmi.web_header"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «Основы: веб-переключатель включает LED-ленту»: веб-сервер, веб-переключатель «Лента» и адресная LED-лента.",
+        "en": "FBD scheme “Basics: a web switch turns an addressable LED strip on”: web server, the “Strip” web switch and the addressable LED strip.",
+        "zh": "FBD 电路图“基础：网页开关点亮可寻址 LED 灯带”：网页服务器、“灯带”网页开关与可寻址 LED 灯带。"
+      },
+      "caption": {
+        "ru": "Веб-сервер, переключатель «Лента» и WS2812B на 30 светодиодов.",
+        "en": "Web server, the “Strip” switch and a 30-LED WS2812B strip.",
+        "zh": "网页服务器、“灯带”开关与 30 颗 WS2812B 灯珠。"
+      }
+    }
+  ]
+}

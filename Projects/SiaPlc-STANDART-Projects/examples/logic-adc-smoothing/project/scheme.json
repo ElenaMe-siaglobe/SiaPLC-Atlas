@@ -1,0 +1,121 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 40,
+      "y": 20,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 132,
+        "text": "Текущее показание АЦП GPIO 10 и его копия из предыдущего скана складываются и делятся на 2. Среднее проходит экспоненциальный фильтр с α=0,25 и поступает на ШИМ GPIO 9 как коэффициент заполнения 0…100 %. Так видно, как задержка на такт и DIV работают вместе.",
+        "textHidden": false,
+        "title": "Расчёты · Сглаживание двух последовательных отсчётов",
+        "width": 1320
+      }
+    },
+    {
+      "id": "adc",
+      "passport": "io.adc",
+      "x": 40,
+      "y": 180,
+      "view": "text",
+      "params": {
+        "pin": 10,
+        "outMin": 0,
+        "outMax": 100
+      }
+    },
+    {
+      "id": "prev",
+      "passport": "logic.delay_float",
+      "x": 40,
+      "y": 323,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "add",
+      "passport": "logic.add",
+      "x": 332,
+      "y": 180,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "two",
+      "passport": "logic.constant",
+      "x": 332,
+      "y": 336,
+      "view": "text",
+      "params": {
+        "value": 2
+      }
+    },
+    {
+      "id": "div",
+      "passport": "logic.div",
+      "x": 624,
+      "y": 180,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "filt",
+      "passport": "logic.filter",
+      "x": 916,
+      "y": 192,
+      "view": "text",
+      "params": {
+        "alpha": 0.25
+      }
+    },
+    {
+      "id": "pwm",
+      "passport": "io.pwm",
+      "x": 1208,
+      "y": 192,
+      "view": "text",
+      "params": {
+        "pin": 9,
+        "channel": 0,
+        "frequency": 1000,
+        "resolution": 10
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "adc.value",
+      "to": "add.a"
+    },
+    {
+      "from": "adc.value",
+      "to": "prev.in"
+    },
+    {
+      "from": "prev.out",
+      "to": "add.b"
+    },
+    {
+      "from": "add.out",
+      "to": "div.a"
+    },
+    {
+      "from": "two.value",
+      "to": "div.b"
+    },
+    {
+      "from": "div.out",
+      "to": "filt.in"
+    },
+    {
+      "from": "filt.out",
+      "to": "pwm.duty"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "meter-eeprom-event-counter",
+  "slug": "meter-eeprom-event-counter",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Счётчик событий с сохранением в EEPROM и выводом на OLED",
+    "en": "Event counter saved to EEPROM and shown on OLED",
+    "zh": "事件计数器：保存到 EEPROM 并显示在 OLED 上"
+  },
+  "summary": {
+    "ru": "Каждый фронт дискретного входа GPIO 6 увеличивает счётчик CTU; по тому же фронту EEPROM сохраняет значение, а OLED показывает прочитанное из памяти число.",
+    "en": "Each rising edge on digital input GPIO 6 increments a CTU counter; on the same edge EEPROM stores the value, and the OLED shows the number read back from memory.",
+    "zh": "GPIO 6 数字输入的每个上升沿使 CTU 计数器加一；同一上升沿把数值保存到 EEPROM，OLED 显示从存储器读回的数字。"
+  },
+  "learn": {
+    "ru": [
+      "Настроить io.digital_input (GPIO 6, подтяжка, activeLow) и детектор фронта r_trig.",
+      "Подать импульс на cu счётчика CTU с pv = 10; cv растёт с каждым событием.",
+      "Тот же импульс подать на eeprom.write, а ctu.cv — на eeprom.value (integer).",
+      "Вывести eeprom.stored через number_to_string на OLED; EEPROM пишет по фронту write."
+    ],
+    "en": [
+      "Configure io.digital_input (GPIO 6, pull-up, activeLow) and an r_trig edge detector.",
+      "Feed the pulse into CTU cu with pv = 10; cv grows with every event.",
+      "Feed the same pulse to eeprom.write and ctu.cv to eeprom.value (integer).",
+      "Show eeprom.stored via number_to_string on OLED; EEPROM writes on the rising edge of write."
+    ],
+    "zh": [
+      "配置 io.digital_input（GPIO 6、上拉、activeLow）和 r_trig 边沿检测。",
+      "将脉冲送入 CTU 的 cu（pv = 10）；cv 随事件递增。",
+      "同一脉冲接 eeprom.write，ctu.cv 接 eeprom.value（整数）。",
+      "通过 number_to_string 在 OLED 显示 eeprom.stored；EEPROM 在 write 上升沿写入。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "io.digital_input",
+    "logic.r_trig",
+    "logic.ctu",
+    "storage.eeprom",
+    "logic.number_to_string",
+    "display.oled_ssd1306"
+  ],
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD: Счётчик событий с сохранением в EEPROM и выводом на OLED",
+        "en": "FBD scheme: Event counter saved to EEPROM and shown on OLED",
+        "zh": "FBD 梯形图：事件计数器：保存到 EEPROM 并显示在 OLED 上"
+      },
+      "caption": {
+        "ru": "Каждый фронт дискретного входа GPIO 6 увеличивает счётчик CTU; по тому же фронту EEPROM сохраняет значение, а OLED показывает прочитанное из памяти число.",
+        "en": "Each rising edge on digital input GPIO 6 increments a CTU counter; on the same edge EEPROM stores the value, and the OLED shows the number read back from memory.",
+        "zh": "GPIO 6 数字输入的每个上升沿使 CTU 计数器加一；同一上升沿把数值保存到 EEPROM，OLED 显示从存储器读回的数字。"
+      }
+    }
+  ],
+  "publication": "published"
+}

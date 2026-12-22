@@ -1,0 +1,126 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "noteTop",
+      "passport": "ui.note",
+      "x": 0,
+      "y": -170,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 130,
+        "text": "HC-SR04 (TRIG 14, ECHO 15) измеряет расстояние до поверхности. SUB вычитает его из 200 см: level = 200 − distanceCm. Это расчётная величина по дальномеру, а не показание отдельного датчика уровня. LT сравнивает level < 30 см и зажигает веб-индикатор low_level. Настройте константу 200 по фактической высоте бака.",
+        "textHidden": false,
+        "title": "Уровень в баке · расчёт 200 − расстояние",
+        "width": 1288
+      }
+    },
+    {
+      "id": "sonar",
+      "passport": "sensor.hcsr04",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "trigPin": 14,
+        "echoPin": 15
+      }
+    },
+    {
+      "id": "tankH",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": 136,
+      "view": "text",
+      "params": {
+        "value": 200
+      }
+    },
+    {
+      "id": "lowLimit",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": 272,
+      "view": "text",
+      "params": {
+        "value": 30
+      }
+    },
+    {
+      "id": "levelSub",
+      "passport": "logic.sub",
+      "x": 346,
+      "y": 0,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "ltLow",
+      "passport": "logic.lt",
+      "x": 692,
+      "y": 0,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "server",
+      "passport": "web.server",
+      "x": 1038,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "port": 80,
+        "host": "example.local",
+        "refreshMs": 2000,
+        "simPin": ""
+      }
+    },
+    {
+      "id": "lowInd",
+      "passport": "hmi.web_indicator",
+      "x": 1038,
+      "y": 155,
+      "view": "text",
+      "params": {
+        "title": "Низкий уровень",
+        "key": "low_level"
+      }
+    },
+    {
+      "id": "webHeader",
+      "passport": "hmi.web_header",
+      "x": 692,
+      "y": 161,
+      "view": "text",
+      "params": {
+        "title": "Уровень в баке: 200 − расстояние и сигнал низкого уровня",
+        "key": "header"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "tankH.value",
+      "to": "levelSub.a"
+    },
+    {
+      "from": "sonar.distanceCm",
+      "to": "levelSub.b"
+    },
+    {
+      "from": "levelSub.out",
+      "to": "ltLow.a"
+    },
+    {
+      "from": "lowLimit.value",
+      "to": "ltLow.b"
+    },
+    {
+      "from": "ltLow.q",
+      "to": "lowInd.active"
+    }
+  ]
+}

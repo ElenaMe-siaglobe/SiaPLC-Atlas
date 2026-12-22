@@ -1,0 +1,237 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 0,
+      "y": -217,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 137,
+        "text": "Кнопка «Пуск» (GPIO 4) взводит RS-триггер, «Стоп» (GPIO 5) сбрасывает. Пока q активен, TP выдаёт импульс 5000 мс: SELECT переводит сервопривод (GPIO 11) с 0° на 90°, зажигаются лампа «Работа», digital-выход GPIO 8 «Цикл», реле GPIO 2 (его on включает зуммер GPIO 17). output.gpio 18 показывает «Готов». Это учебная последовательность; реальный станок требует концевиков, аварийного останова и защиты.",
+        "textHidden": false,
+        "title": "Проект · Станок: цикл по таймеру",
+        "width": 1240
+      }
+    },
+    {
+      "id": "btnStart",
+      "passport": "input.button",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "pin": 4,
+        "activeLow": true,
+        "pullup": true,
+        "debounceMs": 30,
+        "longMs": 1000
+      }
+    },
+    {
+      "id": "btnStop",
+      "passport": "input.button",
+      "x": 0,
+      "y": 173,
+      "view": "text",
+      "params": {
+        "pin": 5,
+        "activeLow": true,
+        "pullup": true,
+        "debounceMs": 30,
+        "longMs": 1000
+      }
+    },
+    {
+      "id": "latch",
+      "passport": "logic.rs",
+      "x": 330,
+      "y": 0,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "cycle",
+      "passport": "logic.tp",
+      "x": 660,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "delayMs": 5000
+      }
+    },
+    {
+      "id": "angOpen",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": 346,
+      "view": "text",
+      "params": {
+        "value": 90
+      }
+    },
+    {
+      "id": "angHome",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": 469,
+      "view": "text",
+      "params": {
+        "value": 0
+      }
+    },
+    {
+      "id": "flapSel",
+      "passport": "logic.select",
+      "x": 330,
+      "y": 148,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "servo",
+      "passport": "io.servo",
+      "x": 990,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "pin": 11,
+        "minUs": 500,
+        "maxUs": 2500
+      }
+    },
+    {
+      "id": "lamp",
+      "passport": "load.lamp",
+      "x": 660,
+      "y": 148,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "cycleOut",
+      "passport": "io.digital_output",
+      "x": 660,
+      "y": 271,
+      "view": "text",
+      "params": {
+        "pin": 8,
+        "activeLow": false
+      }
+    },
+    {
+      "id": "ready",
+      "passport": "output.gpio",
+      "x": 330,
+      "y": 321,
+      "view": "text",
+      "params": {
+        "pin": 18,
+        "activeLow": false
+      }
+    },
+    {
+      "id": "relay",
+      "passport": "actuator.relay",
+      "x": 660,
+      "y": 394,
+      "view": "text",
+      "params": {
+        "pin": 2,
+        "activeLow": true,
+        "maxCurrentA": 10,
+        "safeState": "off"
+      }
+    },
+    {
+      "id": "buzzer",
+      "passport": "output.buzzer",
+      "x": 990,
+      "y": 123,
+      "view": "text",
+      "params": {
+        "type": "active",
+        "activeHigh": true,
+        "pin": 17
+      }
+    },
+    {
+      "id": "web",
+      "passport": "web.server",
+      "x": 990,
+      "y": 246,
+      "view": "text",
+      "params": {
+        "port": 80,
+        "host": "example.local",
+        "refreshMs": 2000,
+        "simPin": ""
+      }
+    },
+    {
+      "id": "header",
+      "passport": "hmi.web_header",
+      "x": 990,
+      "y": 347,
+      "view": "text",
+      "params": {
+        "title": "Станок: цикл по таймеру",
+        "key": "header"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "btnStart.pressed",
+      "to": "latch.set"
+    },
+    {
+      "from": "btnStop.pressed",
+      "to": "latch.reset"
+    },
+    {
+      "from": "latch.q",
+      "to": "cycle.in"
+    },
+    {
+      "from": "cycle.q",
+      "to": "flapSel.cond"
+    },
+    {
+      "from": "angOpen.value",
+      "to": "flapSel.a"
+    },
+    {
+      "from": "angHome.value",
+      "to": "flapSel.b"
+    },
+    {
+      "from": "flapSel.out",
+      "to": "servo.angle"
+    },
+    {
+      "from": "cycle.q",
+      "to": "lamp.on"
+    },
+    {
+      "from": "cycle.q",
+      "to": "cycleOut.value"
+    },
+    {
+      "from": "latch.q",
+      "to": "ready.value"
+    },
+    {
+      "from": "cycle.q",
+      "to": "relay.command"
+    },
+    {
+      "from": "relay.on",
+      "to": "buzzer.on"
+    }
+  ]
+}

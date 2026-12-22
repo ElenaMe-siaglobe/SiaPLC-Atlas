@@ -1,0 +1,5 @@
+{
+  "format": "siaplc/fbd-mini/settings/1",
+  "project": "net-modbus-slave-panel",
+  "title": "Modbus RTU slave: уставка со слайдера и катушка с веб-переключателя"
+}

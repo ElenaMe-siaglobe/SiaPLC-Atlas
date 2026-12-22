@@ -1,0 +1,134 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 0,
+      "y": -238,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 158,
+        "text": "Два энкодера задают линии дешифратора: первый (A 4, B 5, кнопка 6) — tens, второй (A 7, B 8, кнопка 9) — units. logic.decode собирает из них 10-битную маску (tensBits 4, unitsBits 6; DATA 10, CLOCK 11, LATCH 12) и выдаёт её на 74HC595 (DATA 13, CLOCK 14, LATCH 15). Кнопка первого энкодера — enable; веб-индикатор показывает, что вывод разрешён. Проверьте распиновку и отсутствие конфликтов GPIO.",
+        "textHidden": false,
+        "title": "Практика · Дешифратор линий",
+        "width": 910
+      }
+    },
+    {
+      "id": "encTens",
+      "passport": "input.encoder",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "pinA": 4,
+        "pinB": 5,
+        "buttonPin": 6,
+        "invert": false,
+        "debounceMs": 30
+      }
+    },
+    {
+      "id": "encUnits",
+      "passport": "input.encoder",
+      "x": 0,
+      "y": 173,
+      "view": "text",
+      "params": {
+        "pinA": 7,
+        "pinB": 8,
+        "buttonPin": 9,
+        "invert": false,
+        "debounceMs": 30
+      }
+    },
+    {
+      "id": "decode",
+      "passport": "logic.decode",
+      "x": 330,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "dataPin": 10,
+        "clockPin": 11,
+        "latchPin": 12,
+        "tensBits": 4,
+        "unitsBits": 6
+      }
+    },
+    {
+      "id": "expander",
+      "passport": "io.expander_74hc595",
+      "x": 660,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "data": 13,
+        "clock": 14,
+        "latch": 15,
+        "bits": 8
+      }
+    },
+    {
+      "id": "web",
+      "passport": "web.server",
+      "x": 0,
+      "y": 346,
+      "view": "text",
+      "params": {
+        "port": 80,
+        "host": "example.local",
+        "refreshMs": 2000,
+        "simPin": ""
+      }
+    },
+    {
+      "id": "enabled",
+      "passport": "hmi.web_indicator",
+      "x": 330,
+      "y": 173,
+      "view": "text",
+      "params": {
+        "title": "Вывод разрешён",
+        "key": "decode_enabled"
+      }
+    },
+    {
+      "id": "header",
+      "passport": "hmi.web_header",
+      "x": 0,
+      "y": 447,
+      "view": "text",
+      "params": {
+        "title": "Дешифратор линий",
+        "key": "header"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "encTens.position",
+      "to": "decode.tens"
+    },
+    {
+      "from": "encUnits.position",
+      "to": "decode.units"
+    },
+    {
+      "from": "encTens.button",
+      "to": "decode.enable"
+    },
+    {
+      "from": "decode.mask",
+      "to": "expander.value"
+    },
+    {
+      "from": "encTens.button",
+      "to": "enabled.active"
+    }
+  ]
+}

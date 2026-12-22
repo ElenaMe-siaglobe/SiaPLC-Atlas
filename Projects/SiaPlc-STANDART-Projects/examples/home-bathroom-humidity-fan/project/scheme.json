@@ -1,0 +1,89 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 80,
+      "y": -392,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 174,
+        "text": "DHT22 на GPIO 13 измеряет относительную влажность в процентах. Компаратор GT сравнивает humidity с уставкой 65 %; при превышении запускается TOF с выдержкой 180000 мс (3 минуты). TOF сразу включает q при появлении входа и удерживает его после снятия входа, затем выключает реле вентилятора на GPIO 6. Для DHT22 соблюдайте интервал опроса не чаще раза в две секунды; возле порога возможны повторные включения, поэтому в реальном проекте полезно добавить гистерезис по влажности.",
+        "textHidden": false,
+        "title": "Дом и ферма · Ванная: вытяжка по влажности с выдержкой",
+        "width": 1280
+      }
+    },
+    {
+      "id": "bathDht",
+      "passport": "sensor.dht22",
+      "x": 0,
+      "y": -136,
+      "view": "text",
+      "params": {
+        "pin": 13
+      }
+    },
+    {
+      "id": "humidSetpoint",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": 48,
+      "view": "text",
+      "params": {
+        "value": 65
+      }
+    },
+    {
+      "id": "isHumid",
+      "passport": "logic.gt",
+      "x": 394,
+      "y": -56,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "fanRunOn",
+      "passport": "logic.tof",
+      "x": 788,
+      "y": -56,
+      "view": "text",
+      "params": {
+        "delayMs": 180000
+      }
+    },
+    {
+      "id": "fanRelay",
+      "passport": "logic.relay",
+      "x": 1182,
+      "y": -48,
+      "view": "text",
+      "params": {
+        "pin": 6,
+        "activeLow": true
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "bathDht.humidity",
+      "to": "isHumid.a"
+    },
+    {
+      "from": "humidSetpoint.value",
+      "to": "isHumid.b"
+    },
+    {
+      "from": "isHumid.q",
+      "to": "fanRunOn.in"
+    },
+    {
+      "from": "fanRunOn.q",
+      "to": "fanRelay.in"
+    }
+  ]
+}

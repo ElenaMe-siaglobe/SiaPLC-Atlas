@@ -1,0 +1,120 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "noteTop",
+      "passport": "ui.note",
+      "x": 0,
+      "y": -170,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 130,
+        "text": "HC-SR04 (TRIG GPIO 14, ECHO GPIO 15) измеряет distanceCm; TM1637 (CLK 4, DIO 5) показывает расстояние. LT сравнивает distanceCm < 30 см. Мигалка с periodMs = 250 постоянно переключает q; логическое И пропускает её импульсы на активный зуммер GPIO 17 только пока LT.q истинен. Так получается прерывистый сигнал при опасной близости.",
+        "textHidden": false,
+        "title": "Парктроник · расстояние и прерывистый сигнал",
+        "width": 1288
+      }
+    },
+    {
+      "id": "sonar",
+      "passport": "sensor.hcsr04",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "trigPin": 14,
+        "echoPin": 15
+      }
+    },
+    {
+      "id": "limit",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": 136,
+      "view": "text",
+      "params": {
+        "value": 30
+      }
+    },
+    {
+      "id": "ltNear",
+      "passport": "logic.lt",
+      "x": 346,
+      "y": 0,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "blink",
+      "passport": "logic.blink",
+      "x": 346,
+      "y": 161,
+      "view": "text",
+      "params": {
+        "periodMs": 250
+      }
+    },
+    {
+      "id": "tm",
+      "passport": "display.tm1637",
+      "x": 346,
+      "y": 297,
+      "view": "text",
+      "params": {
+        "clk": 4,
+        "dio": 5,
+        "brightness": 3,
+        "leadingZeros": false
+      }
+    },
+    {
+      "id": "gate",
+      "passport": "logic.and",
+      "x": 692,
+      "y": 0,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "buzzer",
+      "passport": "output.buzzer",
+      "x": 1038,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "type": "active",
+        "activeHigh": true,
+        "pin": 17
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "sonar.distanceCm",
+      "to": "ltNear.a"
+    },
+    {
+      "from": "limit.value",
+      "to": "ltNear.b"
+    },
+    {
+      "from": "ltNear.q",
+      "to": "gate.in1"
+    },
+    {
+      "from": "blink.q",
+      "to": "gate.in2"
+    },
+    {
+      "from": "gate.q",
+      "to": "buzzer.on"
+    },
+    {
+      "from": "sonar.distanceCm",
+      "to": "tm.value"
+    }
+  ]
+}

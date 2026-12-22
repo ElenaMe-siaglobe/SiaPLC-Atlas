@@ -1,0 +1,55 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "home-door-open-alarm",
+  "slug": "home-door-open-alarm",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Дверь: сигнал открытия по геркону",
+    "en": "Door: an open-door alarm from a reed contact",
+    "zh": "房门：干簧管开门报警"
+  },
+  "summary": {
+    "ru": "Нормально замкнутый геркон удерживает вход активным, пока дверь закрыта; инверсия включает сирену при размыкании.",
+    "en": "A normally closed reed contact keeps the input active while the door is shut; inversion turns the siren on when it opens.",
+    "zh": "常闭干簧管在门关闭时保持输入有效；门打开后反相器启动警报。"
+  },
+  "learn": {
+    "ru": [
+      "Подключить нормально замкнутый геркон между GPIO 7 и GND с подтяжкой и activeLow=true.",
+      "Передать value через логическое НЕ и проверить, что закрытой двери соответствует выключенная сирена.",
+      "Подать инвертированный сигнал на load.alarm и проверить открытие двери в стенде."
+    ],
+    "en": [
+      "Wire a normally closed reed switch between GPIO 7 and GND with pull-up and activeLow=true.",
+      "Pass value through a NOT block and verify that a closed door keeps the alarm off.",
+      "Feed the inverted signal to load.alarm and test opening the door in the simulator."
+    ],
+    "zh": [
+      "将常闭干簧管接在 GPIO 7 与 GND 之间，启用上拉并设 activeLow=true。",
+      "让 value 经过逻辑非，确认门关闭时警报不响。",
+      "把反相信号送入 load.alarm，并在仿真器中测试开门。"
+    ]
+  },
+  "difficulty": "basic",
+  "relatedBlocks": [
+    "io.digital_input",
+    "logic.not",
+    "load.alarm"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Скриншот отрисованной FBD-схемы «Дверь: сигнал открытия по геркону»: все исполнимые блоки, провода и поясняющая заметка на тёмном холсте.",
+        "en": "Screenshot of the rendered FBD diagram “Door: an open-door alarm from a reed contact”: all executable blocks, wires and an explanatory note on the dark canvas.",
+        "zh": "渲染后的 FBD 电路图“房门：干簧管开门报警”截图：深色画布上的全部可执行模块、连线和说明。"
+      },
+      "caption": {
+        "ru": "Схема «Дверь: сигнал открытия по геркону»: 3 исполнимых блоков и поясняющая заметка.",
+        "en": "Diagram “Door: an open-door alarm from a reed contact”: 3 executable blocks and an explanatory note.",
+        "zh": "“房门：干簧管开门报警”电路图：3 个可执行模块及说明。"
+      }
+    }
+  ]
+}

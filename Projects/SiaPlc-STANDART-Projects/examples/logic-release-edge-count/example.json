@@ -1,0 +1,58 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "logic-release-edge-count",
+  "slug": "logic-release-edge-count",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Триггеры · F-триггер считает отпускания кнопки",
+    "en": "Triggers · F trigger counts button releases",
+    "zh": "触发器 · F 触发器统计松开次数"
+  },
+  "summary": {
+    "ru": "Кнопка на GPIO 7 подаёт pressed=true, пока нажата. F-триггер выдаёт импульс на один скан именно при переходе 1→0, то есть при отпускании. CTU считает эти импульсы и выводит число через number_to_string на OLED; при пяти отпусканиях реле GPIO 2 включается как признак достижения цели.",
+    "en": "The GPIO 7 button is true while held. An F trigger outputs a one-scan pulse only on the 1→0 transition, when the button is released. CTU counts these pulses and shows the total through number_to_string on the OLED; at five releases the relay on GPIO 2 turns on.",
+    "zh": "GPIO 7 的按钮按下时为 true。F 触发器仅在 1→0 的松开瞬间输出一个扫描周期的脉冲；CTU 计数，经 number_to_string 显示在 OLED 上；松开五次后 GPIO 2 的继电器吸合。"
+  },
+  "learn": {
+    "ru": [
+      "Нажмите и отпустите кнопку пять раз, следя за числом на дисплее.",
+      "Остановитесь на нажатой кнопке: счёт не увеличится, пока не отпустите.",
+      "Поменяйте pv у CTU и определите новую цель."
+    ],
+    "en": [
+      "Press and release the button five times while watching the display.",
+      "Pause while holding the button: the count does not rise until release.",
+      "Change CTU pv and find the new goal."
+    ],
+    "zh": [
+      "按下并松开按钮五次，观察屏幕上的数字。",
+      "保持按住：在松开之前计数不会增加。",
+      "修改 CTU 的 pv，确定新的目标次数。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "display.oled_ssd1306",
+    "input.button",
+    "logic.ctu",
+    "logic.f_trig",
+    "logic.number_to_string",
+    "logic.relay"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD «Триггеры · F-триггер считает отпускания кнопки»: блоки, заметка и соединения",
+        "en": "FBD diagram “Triggers · F trigger counts button releases”: blocks, note and connections",
+        "zh": "FBD 图“触发器 · F 触发器统计松开次数”：模块、说明与连线"
+      },
+      "caption": {
+        "ru": "Учебная схема «Триггеры · F-триггер считает отпускания кнопки» на холсте SiaPLC-FBD-Mini.",
+        "en": "Learning diagram “Triggers · F trigger counts button releases” on the SiaPLC-FBD-Mini canvas.",
+        "zh": "在 SiaPLC-FBD-Mini 画布上的学习示意图“触发器 · F 触发器统计松开次数”。"
+      }
+    }
+  ]
+}

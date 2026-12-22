@@ -1,0 +1,66 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "meter-tank-pump-automation",
+  "slug": "meter-tank-pump-automation",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Бак: расчёт уровня по дальномеру, насос с гистерезисом 45–55 см и авария ниже 30 см",
+    "en": "Tank: level from a rangefinder, pump with 45–55 cm hysteresis and a below-30 cm alarm",
+    "zh": "水箱：由测距计算液位，泵按 45–55 cm 回差动作，低于 30 cm 报警"
+  },
+  "summary": {
+    "ru": "HC-SR04 сверху измеряет расстояние до поверхности; SUB даёт расчётный уровень 200 − расстояние. Гистерезис включает насос (GPIO 8) ниже 45 см и выключает выше 55 см; ниже 30 см звучит зуммер и горит веб-индикатор, а уровень виден на веб-шкале.",
+    "en": "An HC-SR04 on top measures the distance to the surface; SUB gives the calculated level 200 − distance. Hysteresis switches the pump (GPIO 8) on below 45 cm and off above 55 cm; below 30 cm a buzzer sounds and a web indicator lights, while a web gauge shows the level.",
+    "zh": "顶部的 HC-SR04 测量到液面的距离；SUB 得到计算液位 200 − 距离。回差块在低于 45 cm 时开启泵（GPIO 8）、高于 55 cm 时关闭；低于 30 cm 时蜂鸣器鸣叫并点亮网页指示器，网页仪表显示液位。"
+  },
+  "learn": {
+    "ru": [
+      "Пересчитать расстояние в уровень: level = 200 − distanceCm (SUB).",
+      "Настроить гистерезис: цель 50 см, смещения −5/+5, границы 0…200 см; heat → GPIO 8.",
+      "Сравнить level < 30 см: зуммер и веб-индикатор аварии.",
+      "Вывести расчётный уровень на веб-шкалу и помнить, что это оценка по дальномеру."
+    ],
+    "en": [
+      "Convert distance to level: level = 200 − distanceCm (SUB).",
+      "Set hysteresis: target 50 cm, offsets −5/+5, limits 0…200 cm; heat → GPIO 8.",
+      "Compare level < 30 cm: buzzer and low-level web indicator.",
+      "Show the calculated level on a web gauge and remember it is a rangefinder estimate."
+    ],
+    "zh": [
+      "把距离换算为液位：level = 200 − distanceCm（SUB）。",
+      "设置回差：目标 50 cm，偏移 −5/+5，限幅 0…200 cm；heat → GPIO 8。",
+      "比较 level < 30 cm：蜂鸣器与低液位网页指示器。",
+      "在网页仪表上显示计算液位，并记住这是测距估算值。"
+    ]
+  },
+  "difficulty": "project",
+  "relatedBlocks": [
+    "sensor.hcsr04",
+    "logic.constant",
+    "logic.sub",
+    "logic.hysteresis",
+    "logic.lt",
+    "output.gpio",
+    "output.buzzer",
+    "hmi.web_gauge",
+    "hmi.web_indicator",
+    "web.server",
+    "hmi.web_header"
+  ],
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD: Бак: расчёт уровня по дальномеру, насос с гистерезисом 45–55 см и авария ниже 30 см",
+        "en": "FBD scheme: Tank: level from a rangefinder, pump with 45–55 cm hysteresis and a below-30 cm alarm",
+        "zh": "FBD 梯形图：水箱：由测距计算液位，泵按 45–55 cm 回差动作，低于 30 cm 报警"
+      },
+      "caption": {
+        "ru": "HC-SR04 сверху измеряет расстояние до поверхности; SUB даёт расчётный уровень 200 − расстояние. Гистерезис включает насос (GPIO 8) ниже 45 см и выключает выше 55 см; ниже 30 см звучит зуммер и горит веб-индикатор, а уровень виден на веб-шкале.",
+        "en": "An HC-SR04 on top measures the distance to the surface; SUB gives the calculated level 200 − distance. Hysteresis switches the pump (GPIO 8) on below 45 cm and off above 55 cm; below 30 cm a buzzer sounds and a web indicator lights, while a web gauge shows the level.",
+        "zh": "顶部的 HC-SR04 测量到液面的距离；SUB 得到计算液位 200 − 距离。回差块在低于 45 cm 时开启泵（GPIO 8）、高于 55 cm 时关闭；低于 30 cm 时蜂鸣器鸣叫并点亮网页指示器，网页仪表显示液位。"
+      }
+    }
+  ],
+  "publication": "published"
+}

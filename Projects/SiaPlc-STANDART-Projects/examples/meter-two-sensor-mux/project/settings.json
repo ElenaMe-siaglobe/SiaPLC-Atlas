@@ -1,0 +1,5 @@
+{
+  "format": "siaplc/fbd-mini/settings/1",
+  "project": "meter-two-sensor-mux",
+  "title": "Выбор датчика: основной и резервный DS18B20 через мультиплексор"
+}

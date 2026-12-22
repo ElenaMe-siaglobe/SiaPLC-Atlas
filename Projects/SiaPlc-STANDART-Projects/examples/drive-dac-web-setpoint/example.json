@@ -1,0 +1,59 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "drive-dac-web-setpoint",
+  "slug": "drive-dac-web-setpoint",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Практика: ЦАП MCP4725 — уставка 0–5 В с веб-панели",
+    "en": "Practice: an MCP4725 DAC setpoint from 0 to 5 V",
+    "zh": "实践：网页面板给 MCP4725 数模转换器设 0–5 V"
+  },
+  "summary": {
+    "ru": "Слайдер 0–100 % ограничивается, масштабируется в 0–5 В и подаётся на ЦАП; веб-шкала показывает расчётное напряжение.",
+    "en": "The 0–100% slider is clamped, scaled to 0–5 V and fed to the DAC; the web gauge shows the calculated voltage.",
+    "zh": "0–100% 滑块经限幅、换算为 0–5 V 后送入数模转换器；网页仪表显示计算电压。"
+  },
+  "learn": {
+    "ru": [
+      "Ограничить вход LIMIT диапазоном 0–100.",
+      "Пересчитать проценты в вольты блоком SCALE (0…100 → 0…5).",
+      "Подать результат на MCP4725 и показать его на веб-шкале как расчётное значение."
+    ],
+    "en": [
+      "Clamp the input with LIMIT to 0–100.",
+      "Convert percent to volts with SCALE (0…100 → 0…5).",
+      "Feed the result to the MCP4725 and show it on a web gauge as a calculated value."
+    ],
+    "zh": [
+      "用 LIMIT 把输入限制在 0–100。",
+      "用 SCALE 把百分比换算成电压（0…100 → 0…5）。",
+      "把结果送入 MCP4725，并在网页仪表上显示为计算值。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "web.server",
+    "hmi.web_slider",
+    "logic.limit",
+    "logic.scale",
+    "dac.mcp4725",
+    "hmi.web_gauge",
+    "hmi.web_header"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «Практика: ЦАП MCP4725 — уставка 0–5 В с веб-панели»: веб-сервер, слайдер, LIMIT, SCALE, MCP4725 и веб-шкала.",
+        "en": "FBD scheme “Practice: an MCP4725 DAC setpoint from 0 to 5 V”: web server, slider, LIMIT, SCALE, MCP4725 and gauge.",
+        "zh": "FBD 电路图“实践：网页面板给 MCP4725 数模转换器设 0–5 V”：网页服务器、滑块、LIMIT、SCALE、MCP4725 与网页仪表。"
+      },
+      "caption": {
+        "ru": "Слайдер → LIMIT → SCALE 0–5 В → MCP4725 и веб-шкала.",
+        "en": "Slider → LIMIT → SCALE 0–5 V → MCP4725 and gauge.",
+        "zh": "滑块 → LIMIT → SCALE 0–5 V → MCP4725 与网页仪表。"
+      }
+    }
+  ]
+}

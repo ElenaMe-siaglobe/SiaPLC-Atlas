@@ -1,0 +1,55 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "home-bath-fan-runtoff",
+  "slug": "home-bath-fan-runtoff",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Санузел: вытяжка с выбегом 5 минут",
+    "en": "Bathroom: extractor with a five-minute run-on",
+    "zh": "浴室：排风扇延时 5 分钟关闭"
+  },
+  "summary": {
+    "ru": "Кнопка включает вентилятор, а таймер TOF удерживает реле после её отпускания ещё пять минут.",
+    "en": "A button starts the fan, and a TOF timer keeps the relay on for another five minutes after release.",
+    "zh": "按钮启动排风扇，松开后 TOF 定时器仍让继电器保持吸合五分钟。"
+  },
+  "learn": {
+    "ru": [
+      "Подать pressed кнопки на вход in таймера TOF.",
+      "Задать delayMs=300000 и понять, что q снимается только через пять минут после пропадания входа.",
+      "Подключить q к реле вентилятора на GPIO 6 и проверить выбег в стенде."
+    ],
+    "en": [
+      "Feed the button's pressed output to the in input of a TOF timer.",
+      "Set delayMs=300000: q falls only five minutes after the input disappears.",
+      "Drive the fan relay on GPIO 6 from q and check the run-on delay in the simulator."
+    ],
+    "zh": [
+      "将按钮的 pressed 接到 TOF 定时器的 in 输入。",
+      "设置 delayMs=300000：输入消失后，q 仍保持五分钟才断开。",
+      "用 q 驱动 GPIO 6 上的排风扇继电器，并在仿真器中检查延时。"
+    ]
+  },
+  "difficulty": "basic",
+  "relatedBlocks": [
+    "input.button",
+    "logic.tof",
+    "logic.relay"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Скриншот отрисованной FBD-схемы «Санузел: вытяжка с выбегом 5 минут»: все исполнимые блоки, провода и поясняющая заметка на тёмном холсте.",
+        "en": "Screenshot of the rendered FBD diagram “Bathroom: extractor with a five-minute run-on”: all executable blocks, wires and an explanatory note on the dark canvas.",
+        "zh": "渲染后的 FBD 电路图“浴室：排风扇延时 5 分钟关闭”截图：深色画布上的全部可执行模块、连线和说明。"
+      },
+      "caption": {
+        "ru": "Схема «Санузел: вытяжка с выбегом 5 минут»: 3 исполнимых блоков и поясняющая заметка.",
+        "en": "Diagram “Bathroom: extractor with a five-minute run-on”: 3 executable blocks and an explanatory note.",
+        "zh": "“浴室：排风扇延时 5 分钟关闭”电路图：3 个可执行模块及说明。"
+      }
+    }
+  ]
+}

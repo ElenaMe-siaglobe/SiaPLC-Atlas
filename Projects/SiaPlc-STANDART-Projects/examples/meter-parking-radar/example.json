@@ -1,0 +1,62 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "meter-parking-radar",
+  "slug": "meter-parking-radar",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Парктроник: расстояние на TM1637 и прерывистый зуммер",
+    "en": "Parking radar: distance on TM1637 and an intermittent buzzer",
+    "zh": "倒车雷达：TM1637 显示距离，蜂鸣器间歇鸣叫"
+  },
+  "summary": {
+    "ru": "HC-SR04 измеряет расстояние; TM1637 показывает сантиметры, а при расстоянии ближе 30 см компаратор LT вместе с мигалкой 250 мс включает прерывистый сигнал зуммера.",
+    "en": "An HC-SR04 measures distance; a TM1637 shows centimetres, and below 30 cm an LT comparator combined with a 250 ms blinker makes the buzzer beep intermittently.",
+    "zh": "HC-SR04 测量距离，TM1637 显示厘米；距离小于 30 厘米时，LT 比较器与 250 ms 闪烁块共同使蜂鸣器间歇鸣叫。"
+  },
+  "learn": {
+    "ru": [
+      "Подключить HC-SR04 (TRIG 14, ECHO 15) и TM1637 (CLK 4, DIO 5).",
+      "Сравнить distanceCm с 30 см компаратором LT.",
+      "Пропустить LT.q и импульсы blink через логическое И.",
+      "Настроить период мигалки: 250 мс — тон слышен только при опасной близости."
+    ],
+    "en": [
+      "Connect the HC-SR04 (TRIG 14, ECHO 15) and the TM1637 (CLK 4, DIO 5).",
+      "Compare distanceCm with 30 cm using an LT comparator.",
+      "Pass LT.q and the blink pulses through an AND block.",
+      "Set the blinker period to 250 ms: the tone is heard only at a close range."
+    ],
+    "zh": [
+      "连接 HC-SR04（TRIG 14、ECHO 15）和 TM1637（CLK 4、DIO 5）。",
+      "用 LT 比较器将 distanceCm 与 30 厘米比较。",
+      "将 LT.q 与 blink 脉冲送入逻辑与块。",
+      "闪烁周期 250 ms：只有距离过近时蜂鸣器才间歇发声。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "sensor.hcsr04",
+    "logic.constant",
+    "logic.lt",
+    "logic.blink",
+    "display.tm1637",
+    "logic.and",
+    "output.buzzer"
+  ],
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD: Парктроник: расстояние на TM1637 и прерывистый зуммер",
+        "en": "FBD scheme: Parking radar: distance on TM1637 and an intermittent buzzer",
+        "zh": "FBD 梯形图：倒车雷达：TM1637 显示距离，蜂鸣器间歇鸣叫"
+      },
+      "caption": {
+        "ru": "HC-SR04 измеряет расстояние; TM1637 показывает сантиметры, а при расстоянии ближе 30 см компаратор LT вместе с мигалкой 250 мс включает прерывистый сигнал зуммера.",
+        "en": "An HC-SR04 measures distance; a TM1637 shows centimetres, and below 30 cm an LT comparator combined with a 250 ms blinker makes the buzzer beep intermittently.",
+        "zh": "HC-SR04 测量距离，TM1637 显示厘米；距离小于 30 厘米时，LT 比较器与 250 ms 闪烁块共同使蜂鸣器间歇鸣叫。"
+      }
+    }
+  ],
+  "publication": "published"
+}

@@ -1,0 +1,5 @@
+{
+  "format": "siaplc/fbd-mini/settings/1",
+  "project": "net-uart-number-tick",
+  "title": "UART: число 42 уходит в линию раз в секунду"
+}

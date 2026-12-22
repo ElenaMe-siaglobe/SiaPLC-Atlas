@@ -1,0 +1,57 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "drive-door-interlock-relay",
+  "slug": "drive-door-interlock-relay",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Практика: реле с блокировкой по двери",
+    "en": "Practice: relay enabled only with the door closed",
+    "zh": "实践：门关闭才允许吸合的继电器联锁"
+  },
+  "summary": {
+    "ru": "Пуск проходит через И с концевиком двери, RS-триггер запоминает включение, «Стоп» сбрасывает. Три входа, одно реле.",
+    "en": "Start passes through AND with a door limit switch, an RS latch remembers the run, Stop resets it. Three inputs, one relay.",
+    "zh": "启动信号与门磁开关经“与”门，RS 触发器记忆运行，停止复位。三个输入，一个继电器。"
+  },
+  "learn": {
+    "ru": [
+      "Поставить И между кнопкой «Пуск» и сигналом двери.",
+      "Защёлкнуть результат RS-триггером, сброс — кнопкой «Стоп».",
+      "Проверить, что при открытой двери пуск невозможен; обсудить, почему контроль двери после пуска тоже нужен."
+    ],
+    "en": [
+      "Put an AND between the Start button and the door signal.",
+      "Latch the result with an RS latch; the Stop button resets it.",
+      "Check that start is impossible with the door open; discuss why door monitoring after start is also needed."
+    ],
+    "zh": [
+      "在“启动”按钮和门信号之间加入“与”门。",
+      "用 RS 触发器锁存结果，“停止”按钮复位。",
+      "验证门打开时无法启动；并讨论启动后为什么仍需门监控。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "input.button",
+    "io.digital_input",
+    "logic.and",
+    "logic.rs",
+    "logic.relay"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «Практика: реле с блокировкой по двери»: две кнопки, концевик двери, И, RS-триггер и реле.",
+        "en": "FBD scheme “Practice: relay enabled only with the door closed”: two buttons, door limit switch, AND, RS latch and relay.",
+        "zh": "FBD 电路图“实践：门关闭才允许吸合的继电器联锁”：两个按钮、门开关、“与”门、RS 触发器与继电器。"
+      },
+      "caption": {
+        "ru": "Пуск через И с концевиком двери, RS-триггер и реле.",
+        "en": "Start through AND with a door switch, RS latch and relay.",
+        "zh": "经门开关与“与”门的启动、RS 触发器与继电器。"
+      }
+    }
+  ]
+}

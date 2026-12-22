@@ -1,0 +1,5 @@
+{
+  "format": "siaplc/fbd-mini/settings/1",
+  "project": "net-http-parse-panel",
+  "title": "HTTP-ответ: очистка, срез, регистр и поиск «200» на веб-панели"
+}

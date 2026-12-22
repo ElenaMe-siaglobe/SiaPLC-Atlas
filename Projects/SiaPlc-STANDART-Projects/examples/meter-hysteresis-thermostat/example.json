@@ -1,0 +1,62 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "meter-hysteresis-thermostat",
+  "slug": "meter-hysteresis-thermostat",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Термостат с гистерезисом: уставка 24 °C",
+    "en": "Hysteresis thermostat: 24 °C setpoint",
+    "zh": "回差温控器：24 °C 设定值"
+  },
+  "summary": {
+    "ru": "DS18B20 измеряет температуру, гистерезис включает нагрев ниже 23,5 °C и выключает выше 24,5 °C около уставки 24 °C; сигнал уходит на GPIO 8 и веб-индикатор.",
+    "en": "A DS18B20 measures temperature; hysteresis switches heating on below 23.5 °C and off above 24.5 °C around a 24 °C setpoint, driving GPIO 8 and a web indicator.",
+    "zh": "DS18B20 测量温度；回差块在 23.5 °C 以下开启加热、在 24.5 °C 以上关闭加热（设定值 24 °C），信号送往 GPIO 8 和网页指示器。"
+  },
+  "learn": {
+    "ru": [
+      "Подать температуру DS18B20 и уставку 24 °C на входы hysteresis.",
+      "Задать смещения: lowerOffsetC −0,5 °C, upperOffsetC +0,5 °C, границы правдоподобия −55…125 °C.",
+      "Соединить heat с GPIO 8 (сигнал на модуль реле нагревателя) и веб-индикатором.",
+      "Проследить окно: нагрев включается при ≤ 23,5 °C и выключается при ≥ 24,5 °C."
+    ],
+    "en": [
+      "Feed the DS18B20 temperature and a 24 °C setpoint into hysteresis.",
+      "Set offsets: lowerOffsetC −0.5 °C, upperOffsetC +0.5 °C, plausibility limits −55…125 °C.",
+      "Wire heat to GPIO 8 (a relay-module signal) and to a web indicator.",
+      "Trace the window: heating turns on at ≤ 23.5 °C and off at ≥ 24.5 °C."
+    ],
+    "zh": [
+      "将 DS18B20 温度和 24 °C 设定值送入 hysteresis。",
+      "设置偏移：lowerOffsetC −0.5 °C、upperOffsetC +0.5 °C，合理范围 −55…125 °C。",
+      "将 heat 接到 GPIO 8（继电器模块信号）和网页指示器。",
+      "观察回差窗口：≤ 23.5 °C 开启加热，≥ 24.5 °C 关闭加热。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "sensor.ds18b20",
+    "logic.constant",
+    "logic.hysteresis",
+    "output.gpio",
+    "hmi.web_indicator",
+    "web.server",
+    "hmi.web_header"
+  ],
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD: Термостат с гистерезисом: уставка 24 °C",
+        "en": "FBD scheme: Hysteresis thermostat: 24 °C setpoint",
+        "zh": "FBD 梯形图：回差温控器：24 °C 设定值"
+      },
+      "caption": {
+        "ru": "DS18B20 измеряет температуру, гистерезис включает нагрев ниже 23,5 °C и выключает выше 24,5 °C около уставки 24 °C; сигнал уходит на GPIO 8 и веб-индикатор.",
+        "en": "A DS18B20 measures temperature; hysteresis switches heating on below 23.5 °C and off above 24.5 °C around a 24 °C setpoint, driving GPIO 8 and a web indicator.",
+        "zh": "DS18B20 测量温度；回差块在 23.5 °C 以下开启加热、在 24.5 °C 以上关闭加热（设定值 24 °C），信号送往 GPIO 8 和网页指示器。"
+      }
+    }
+  ],
+  "publication": "published"
+}

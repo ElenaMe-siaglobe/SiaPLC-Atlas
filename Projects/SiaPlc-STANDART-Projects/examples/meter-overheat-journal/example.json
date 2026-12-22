@@ -1,0 +1,71 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "meter-overheat-journal",
+  "slug": "meter-overheat-journal",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Журнал перегревов: счётчик эпизодов, метки времени RTC, OLED, часы на TM1637 и сигнализация",
+    "en": "Overheat journal: episode counter, RTC time stamps, OLED, TM1637 clock and alarm",
+    "zh": "过热日志：事件计数、RTC 时间戳、OLED、TM1637 时钟与报警"
+  },
+  "summary": {
+    "ru": "DS18B20 измеряет температуру; превышение 35 °C зажигает зуммер и аварию. Передний фронт сигнала увеличивает счётчик CTU, новое значение счётчика записывается в энергонезависимый журнал событий с меткой epoch от DS3231, а OLED показывает число эпизодов. DS3231 также ведёт часы на TM1637.",
+    "en": "A DS18B20 measures temperature; exceeding 35 °C turns on a buzzer and the alarm lamp. The rising edge increments a CTU counter, the new counter value is recorded in a non-volatile event journal with a DS3231 epoch stamp, and the OLED shows the episode count. The DS3231 also drives a TM1637 clock.",
+    "zh": "DS18B20 测量温度；超过 35 °C 打开蜂鸣器与报警灯。上升沿使 CTU 计数器加一，新的计数值连同 DS3231 的 epoch 时间戳写入非易失事件日志，OLED 显示事件数。DS3231 还驱动 TM1637 时钟。"
+  },
+  "learn": {
+    "ru": [
+      "Сравнить dsTemp.temperature > 35 (GT): сигнал сразу идёт на зуммер и лампу «Авария».",
+      "Передним фронтом GT.q (r_trig) посчитать эпизоды перегрева счётчиком CTU.",
+      "Подать ctu.cv на event_log.event: каждое новое ненулевое значение — запись в журнал.",
+      "Подключить rtc.epoch к event_log.clock, а часы, минуты и секунды — к clock_display → TM1637.",
+      "Вывести ctu.cv на OLED; помнить: журнал хранится в NVS, счётчик cv — в памяти."
+    ],
+    "en": [
+      "Compare dsTemp.temperature > 35 (GT): the signal directly drives the buzzer and alarm lamp.",
+      "Count overheat episodes with a CTU counter clocked by the rising edge of GT.q (r_trig).",
+      "Feed ctu.cv into event_log.event: every new non-zero value becomes a journal entry.",
+      "Wire rtc.epoch to event_log.clock and hour/minute/second to clock_display → TM1637.",
+      "Show ctu.cv on the OLED; remember the journal lives in NVS, while cv is in RAM."
+    ],
+    "zh": [
+      "比较 dsTemp.temperature > 35（GT）：信号直接驱动蜂鸣器和报警灯。",
+      "用 GT.q 的上升沿（r_trig）触发 CTU 计数器统计过热事件。",
+      "将 ctu.cv 接到 event_log.event：每个新的非零值都会写入日志。",
+      "将 rtc.epoch 接到 event_log.clock，时、分、秒接到 clock_display → TM1637。",
+      "在 OLED 显示 ctu.cv；记住日志保存在 NVS，而 cv 在内存中。"
+    ]
+  },
+  "difficulty": "project",
+  "relatedBlocks": [
+    "sensor.ds18b20",
+    "logic.constant",
+    "logic.gt",
+    "logic.r_trig",
+    "sensor.rtc_ds3231",
+    "output.buzzer",
+    "load.alarm",
+    "logic.ctu",
+    "logic.clock_display",
+    "logic.event_log",
+    "logic.number_to_string",
+    "display.tm1637",
+    "display.oled_ssd1306"
+  ],
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD: Журнал перегревов: счётчик эпизодов, метки времени RTC, OLED, часы на TM1637 и сигнализация",
+        "en": "FBD scheme: Overheat journal: episode counter, RTC time stamps, OLED, TM1637 clock and alarm",
+        "zh": "FBD 梯形图：过热日志：事件计数、RTC 时间戳、OLED、TM1637 时钟与报警"
+      },
+      "caption": {
+        "ru": "DS18B20 измеряет температуру; превышение 35 °C зажигает зуммер и аварию. Передний фронт сигнала увеличивает счётчик CTU, новое значение счётчика записывается в энергонезависимый журнал событий с меткой epoch от DS3231, а OLED показывает число эпизодов. DS3231 также ведёт часы на TM1637.",
+        "en": "A DS18B20 measures temperature; exceeding 35 °C turns on a buzzer and the alarm lamp. The rising edge increments a CTU counter, the new counter value is recorded in a non-volatile event journal with a DS3231 epoch stamp, and the OLED shows the episode count. The DS3231 also drives a TM1637 clock.",
+        "zh": "DS18B20 测量温度；超过 35 °C 打开蜂鸣器与报警灯。上升沿使 CTU 计数器加一，新的计数值连同 DS3231 的 epoch 时间戳写入非易失事件日志，OLED 显示事件数。DS3231 还驱动 TM1637 时钟。"
+      }
+    }
+  ],
+  "publication": "published"
+}

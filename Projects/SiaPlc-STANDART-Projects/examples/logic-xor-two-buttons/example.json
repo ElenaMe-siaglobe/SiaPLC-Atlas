@@ -1,0 +1,55 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "logic-xor-two-buttons",
+  "slug": "logic-xor-two-buttons",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Логика · Исключающее ИЛИ: свет только при различии",
+    "en": "Logic · XOR: light only when inputs differ",
+    "zh": "逻辑 · 异或：输入不同才点亮"
+  },
+  "summary": {
+    "ru": "Реле горит, когда нажата ровно одна кнопка. Нажатие обеих одновременно снимает выход XOR: это учебная модель переключателя «или-или». Кнопки подключены к GPIO 7 и GPIO 8, реле — к GPIO 2.",
+    "en": "The relay is on when exactly one button is pressed. Pressing both cancels the XOR output: a classroom model of an either-or switch. The buttons use GPIO 7 and GPIO 8, the relay uses GPIO 2.",
+    "zh": "恰好按下一个按钮时继电器点亮；两个同时按下时异或输出为 false，这是“二选一”开关的模型。两个按钮接 GPIO 7、GPIO 8，继电器接 GPIO 2。"
+  },
+  "learn": {
+    "ru": [
+      "Проверьте все четыре комбинации двух кнопок.",
+      "Сравните XOR с ИЛИ: чем они различаются при двух нажатиях?",
+      "Подумайте, где в быту нужен переключатель с двух точек."
+    ],
+    "en": [
+      "Test all four combinations of the two buttons.",
+      "Compare XOR with OR: how do they differ when both are pressed?",
+      "Think of a real two-way switch built from this rule."
+    ],
+    "zh": [
+      "测试两个按钮的全部四种组合。",
+      "比较异或与或：两个都按下时结果有什么不同？",
+      "想一想生活中哪些双控开关可以用它解释。"
+    ]
+  },
+  "difficulty": "basic",
+  "relatedBlocks": [
+    "input.button",
+    "logic.relay",
+    "logic.xor"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD «Логика · Исключающее ИЛИ: свет только при различии»: блоки, заметка и соединения",
+        "en": "FBD diagram “Logic · XOR: light only when inputs differ”: blocks, note and connections",
+        "zh": "FBD 图“逻辑 · 异或：输入不同才点亮”：模块、说明与连线"
+      },
+      "caption": {
+        "ru": "Учебная схема «Логика · Исключающее ИЛИ: свет только при различии» на холсте SiaPLC-FBD-Mini.",
+        "en": "Learning diagram “Logic · XOR: light only when inputs differ” on the SiaPLC-FBD-Mini canvas.",
+        "zh": "在 SiaPLC-FBD-Mini 画布上的学习示意图“逻辑 · 异或：输入不同才点亮”。"
+      }
+    }
+  ]
+}

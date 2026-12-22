@@ -1,0 +1,57 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "can-receiver-value-256",
+  "slug": "can-receiver-value-256",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "CAN: приёмник значения · ID 256",
+    "en": "CAN: value receiver · ID 256",
+    "zh": "CAN：数值接收端 · ID 256"
+  },
+  "summary": {
+    "ru": "Приёмник для второй ESP32-S3: отбирает кадры ID 256, распаковывает float32 и bool и превращает число в строку с одним знаком после запятой.",
+    "en": "Receiver for the second ESP32-S3: accepts ID 256 frames, unpacks float32 and bool, and formats the number with one decimal place.",
+    "zh": "第二块 ESP32-S3 的接收端：筛选 ID 256 的数据帧，解包 float32 和 bool，并将数值格式化为一位小数。"
+  },
+  "learn": {
+    "ru": [
+      "Настраивать io.can_rx_data на тот же ID, скорость и раскладку value.",
+      "Брать распакованное число с выхода floatValue, а флаг — с выхода flag.",
+      "Преобразовывать принятое значение в текст блоком «Число → строка».",
+      "Проверять пару передатчик–приёмник только на двух платах, соединённых CAN-шиной."
+    ],
+    "en": [
+      "Configure io.can_rx_data with the same ID, bitrate and value payload.",
+      "Take the unpacked number from floatValue and the flag from the flag output.",
+      "Convert the received value to text with the number-to-string block.",
+      "Test the transmitter–receiver pair only on two boards connected by a CAN bus."
+    ],
+    "zh": [
+      "将 io.can_rx_data 配置为相同的 ID、波特率和 value 数据布局。",
+      "从 floatValue 输出取得解包后的数值，从 flag 输出取得布尔标志。",
+      "使用“数值 → 字符串”模块将接收值转换为文本。",
+      "仅在通过 CAN 总线连接的两块开发板上测试发送端与接收端。"
+    ]
+  },
+  "difficulty": "project",
+  "relatedBlocks": [
+    "io.can_rx_data",
+    "logic.number_to_string"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «CAN: приёмник значения · ID 256»: приёмник CAN, блок «Число → строка» и пояснительная заметка.",
+        "en": "FBD scheme “CAN: value receiver · ID 256”: a CAN receiver, a Number → String block and an explanatory note.",
+        "zh": "FBD 电路图“CAN：数值接收端 · ID 256”：CAN 接收模块、“数值 → 字符串”模块和说明便签。"
+      },
+      "caption": {
+        "ru": "Приём CAN значения с ID 256 и преобразование floatValue в строку с одним знаком после запятой.",
+        "en": "Receiving a CAN value with ID 256 and converting floatValue to a string with one decimal place.",
+        "zh": "接收 ID 256 的 CAN 数值，并将 floatValue 转换为保留一位小数的字符串。"
+      }
+    }
+  ]
+}

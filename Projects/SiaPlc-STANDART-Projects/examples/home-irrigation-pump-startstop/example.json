@@ -1,0 +1,55 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "home-irrigation-pump-startstop",
+  "slug": "home-irrigation-pump-startstop",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Полив: кнопки «Пуск» и «Стоп» с фиксацией",
+    "en": "Irrigation: latched Start and Stop buttons",
+    "zh": "灌溉：启动/停止按钮与自锁"
+  },
+  "summary": {
+    "ru": "RS-триггер запоминает команду: «Пуск» включает насос, «Стоп» выключает; одновременно приоритет у кнопки «Стоп».",
+    "en": "An RS latch remembers the command: Start turns the pump on, Stop turns it off; Stop has priority if both are pressed.",
+    "zh": "RS 触发器保存命令：启动按钮开泵，停止按钮停泵；同时按下时停止优先。"
+  },
+  "learn": {
+    "ru": [
+      "Соединить две кнопки с GPIO 4 и GPIO 5 с входами set и reset RS-триггера.",
+      "Проверить, что q запоминает «Пуск» после отпускания кнопки.",
+      "Убедиться, что «Стоп» сбрасывает q и что при обоих нажатиях приоритет у сброса."
+    ],
+    "en": [
+      "Connect the two buttons on GPIO 4 and GPIO 5 to set and reset of an RS latch.",
+      "Verify that q remembers Start after the button is released.",
+      "Check that Stop clears q and wins when both buttons are active."
+    ],
+    "zh": [
+      "将 GPIO 4 和 GPIO 5 的两个按钮分别接到 RS 的 set 和 reset。",
+      "确认松开启动按钮后，q 仍保持置位。",
+      "确认停止按钮会复位 q，且两个按钮同时有效时复位优先。"
+    ]
+  },
+  "difficulty": "basic",
+  "relatedBlocks": [
+    "input.button",
+    "logic.rs",
+    "logic.relay"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Скриншот отрисованной FBD-схемы «Полив: кнопки «Пуск» и «Стоп» с фиксацией»: все исполнимые блоки, провода и поясняющая заметка на тёмном холсте.",
+        "en": "Screenshot of the rendered FBD diagram “Irrigation: latched Start and Stop buttons”: all executable blocks, wires and an explanatory note on the dark canvas.",
+        "zh": "渲染后的 FBD 电路图“灌溉：启动/停止按钮与自锁”截图：深色画布上的全部可执行模块、连线和说明。"
+      },
+      "caption": {
+        "ru": "Схема «Полив: кнопки «Пуск» и «Стоп» с фиксацией»: 4 исполнимых блоков и поясняющая заметка.",
+        "en": "Diagram “Irrigation: latched Start and Stop buttons”: 4 executable blocks and an explanatory note.",
+        "zh": "“灌溉：启动/停止按钮与自锁”电路图：4 个可执行模块及说明。"
+      }
+    }
+  ]
+}

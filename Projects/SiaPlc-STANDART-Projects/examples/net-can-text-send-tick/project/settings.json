@@ -1,0 +1,5 @@
+{
+  "format": "siaplc/fbd-mini/settings/1",
+  "project": "net-can-text-send-tick",
+  "title": "CAN: текстовый кадр «42.0» раз в секунду"
+}

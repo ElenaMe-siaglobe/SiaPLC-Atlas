@@ -1,0 +1,97 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 40,
+      "y": 20,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 132,
+        "text": "Мигалка с периодом 100 мс имитирует импульсы датчика: примерно 5 Гц. Speed_counter за окно 1 с считает частоту и обороты при 20 импульсах на оборот. Два форматчика показывают Гц и об/мин на OLED-дисплее (I2C, адрес 0x3C).",
+        "textHidden": false,
+        "title": "Измерения · Скоростной счётчик на имитаторе импульсов",
+        "width": 1320
+      }
+    },
+    {
+      "id": "blink",
+      "passport": "logic.blink",
+      "x": 40,
+      "y": 218,
+      "view": "text",
+      "params": {
+        "periodMs": 100
+      }
+    },
+    {
+      "id": "speed",
+      "passport": "logic.speed_counter",
+      "x": 332,
+      "y": 192,
+      "view": "text",
+      "params": {
+        "windowMs": 1000,
+        "ppr": 20
+      }
+    },
+    {
+      "id": "fmtHz",
+      "passport": "logic.number_to_string",
+      "x": 624,
+      "y": 218,
+      "view": "text",
+      "params": {
+        "decimals": 1
+      }
+    },
+    {
+      "id": "fmtRpm",
+      "passport": "logic.number_to_string",
+      "x": 624,
+      "y": 373,
+      "view": "text",
+      "params": {
+        "decimals": 1
+      }
+    },
+    {
+      "id": "oled",
+      "passport": "display.oled_ssd1306",
+      "x": 916,
+      "y": 180,
+      "view": "text",
+      "params": {
+        "address": 60,
+        "width": 128,
+        "height": 64
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "blink.q",
+      "to": "speed.pulse"
+    },
+    {
+      "from": "speed.hz",
+      "to": "fmtHz.number"
+    },
+    {
+      "from": "speed.rpm",
+      "to": "fmtRpm.number"
+    },
+    {
+      "from": "fmtHz.text",
+      "to": "oled.line1"
+    },
+    {
+      "from": "fmtRpm.text",
+      "to": "oled.line2"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "logic-eq-encoder-step",
+  "slug": "logic-eq-encoder-step",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Логика · Равенство EQ: позиция энкодера 8",
+    "en": "Logic · EQ: encoder at position 8",
+    "zh": "逻辑 · EQ：编码器位置等于 8"
+  },
+  "summary": {
+    "ru": "Поворачивайте энкодер и следите за его целочисленной позицией. Компаратор EQ включает реле на GPIO 2, только когда position точно равна уставке 8. Любое соседнее значение снимает сигнал равенства.",
+    "en": "Turn the encoder and follow its integer position. The EQ comparator turns the relay on GPIO 2 on only when position is exactly the setpoint 8. Any neighbouring value removes the equality signal.",
+    "zh": "转动编码器并观察其整数位置。仅当 position 恰好等于设定值 8 时，EQ 比较器才让 GPIO 2 的继电器吸合；相邻值都会使相等信号失效。"
+  },
+  "learn": {
+    "ru": [
+      "Медленно пройдите позиции 7, 8, 9 и отметьте момент включения.",
+      "Убедитесь, что равенство — не диапазон, а одно значение.",
+      "Смените уставку и найдите новую позицию совпадения."
+    ],
+    "en": [
+      "Move slowly through positions 7, 8, 9 and note when the relay turns on.",
+      "Confirm that equality is one value, not a range.",
+      "Change the setpoint and find the new matching position."
+    ],
+    "zh": [
+      "缓慢经过位置 7、8、9，观察继电器何时吸合。",
+      "确认相等不是范围，而是一个值。",
+      "修改设定值，找到新的匹配位置。"
+    ]
+  },
+  "difficulty": "basic",
+  "relatedBlocks": [
+    "input.encoder",
+    "logic.constant",
+    "logic.eq",
+    "logic.relay"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD «Логика · Равенство EQ: позиция энкодера 8»: блоки, заметка и соединения",
+        "en": "FBD diagram “Logic · EQ: encoder at position 8”: blocks, note and connections",
+        "zh": "FBD 图“逻辑 · EQ：编码器位置等于 8”：模块、说明与连线"
+      },
+      "caption": {
+        "ru": "Учебная схема «Логика · Равенство EQ: позиция энкодера 8» на холсте SiaPLC-FBD-Mini.",
+        "en": "Learning diagram “Logic · EQ: encoder at position 8” on the SiaPLC-FBD-Mini canvas.",
+        "zh": "在 SiaPLC-FBD-Mini 画布上的学习示意图“逻辑 · EQ：编码器位置等于 8”。"
+      }
+    }
+  ]
+}

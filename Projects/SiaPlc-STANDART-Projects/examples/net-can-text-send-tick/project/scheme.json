@@ -1,0 +1,94 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 60,
+        "text": "Мигалка periodMs=500 запускает отправку раз в секунду. Константа 42 подаётся на logic.number_to_string с decimals=1 и превращается в строку «42.0» (4 байта UTF-8). Блок io.can_tx_data настроен на payload=text, ID 300 берётся с константы; на вход text идёт готовая строка. Шина 500 кбит/с, TX GPIO4, RX GPIO5, intervalMs=0 — кадр уходит по фронту send. Приёмник должен использовать io.can_rx_data с payload=text и filterId=300.",
+        "textHidden": false,
+        "title": "CAN · текстовый кадр «42.0»",
+        "width": 1200
+      }
+    },
+    {
+      "id": "blink",
+      "passport": "logic.blink",
+      "x": 320,
+      "y": 184,
+      "view": "text",
+      "params": {
+        "periodMs": 500
+      }
+    },
+    {
+      "id": "constVal",
+      "passport": "logic.constant",
+      "x": 160,
+      "y": 380,
+      "view": "text",
+      "params": {
+        "value": 42
+      }
+    },
+    {
+      "id": "n2s",
+      "passport": "logic.number_to_string",
+      "x": 474,
+      "y": 380,
+      "view": "text",
+      "params": {
+        "decimals": 1
+      }
+    },
+    {
+      "id": "constId",
+      "passport": "logic.constant",
+      "x": 634,
+      "y": 184,
+      "view": "text",
+      "params": {
+        "value": 300
+      }
+    },
+    {
+      "id": "tx",
+      "passport": "io.can_tx_data",
+      "x": 788,
+      "y": 320,
+      "view": "text",
+      "params": {
+        "payload": "text",
+        "baudKbps": 500,
+        "txPin": 4,
+        "rxPin": 5,
+        "intervalMs": 0
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "blink.q",
+      "to": "tx.send"
+    },
+    {
+      "from": "constVal.value",
+      "to": "n2s.number"
+    },
+    {
+      "from": "n2s.text",
+      "to": "tx.text"
+    },
+    {
+      "from": "constId.value",
+      "to": "tx.id"
+    }
+  ]
+}

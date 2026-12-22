@@ -1,0 +1,114 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 40,
+      "y": 20,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 132,
+        "text": "Кнопка Up на GPIO 7 увеличивает счётчик, кнопка Down на GPIO 8 уменьшает его, кнопка Reset на GPIO 9 обнуляет. CTUD хранит значение в диапазоне 0…1 000 000; при достижении цели 10 выход qu включает реле GPIO 2, а TM1637 на GPIO 4/5 показывает текущее cv.",
+        "textHidden": false,
+        "title": "Счётчики · CTUD: реверсивный счёт и цель 10",
+        "width": 1320
+      }
+    },
+    {
+      "id": "btnUp",
+      "passport": "input.button",
+      "x": 40,
+      "y": 192,
+      "view": "text",
+      "params": {
+        "pin": 7,
+        "activeLow": true,
+        "pullup": true
+      }
+    },
+    {
+      "id": "cnt",
+      "passport": "logic.ctud",
+      "x": 332,
+      "y": 180,
+      "view": "text",
+      "params": {
+        "pv": 10
+      }
+    },
+    {
+      "id": "relay",
+      "passport": "logic.relay",
+      "x": 624,
+      "y": 218,
+      "view": "text",
+      "params": {
+        "pin": 2,
+        "activeLow": false
+      }
+    },
+    {
+      "id": "tm",
+      "passport": "display.tm1637",
+      "x": 916,
+      "y": 205,
+      "view": "text",
+      "params": {
+        "clk": 4,
+        "dio": 5,
+        "brightness": 3,
+        "leadingZeros": true
+      }
+    },
+    {
+      "id": "btnDown",
+      "passport": "input.button",
+      "x": 40,
+      "y": 373,
+      "view": "text",
+      "params": {
+        "pin": 8,
+        "activeLow": true,
+        "pullup": true
+      }
+    },
+    {
+      "id": "btnReset",
+      "passport": "input.button",
+      "x": 332,
+      "y": 373,
+      "view": "text",
+      "params": {
+        "pin": 9,
+        "activeLow": true,
+        "pullup": true
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "btnUp.pressed",
+      "to": "cnt.cu"
+    },
+    {
+      "from": "btnDown.pressed",
+      "to": "cnt.cd"
+    },
+    {
+      "from": "btnReset.pressed",
+      "to": "cnt.reset"
+    },
+    {
+      "from": "cnt.qu",
+      "to": "relay.in"
+    },
+    {
+      "from": "cnt.cv",
+      "to": "tm.value"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "format": "siaplc/fbd-mini/settings/1",
+  "project": "meter-tank-pump-automation",
+  "title": "Бак: расчёт уровня по дальномеру, насос с гистерезисом 45–55 см и авария ниже 30 см"
+}

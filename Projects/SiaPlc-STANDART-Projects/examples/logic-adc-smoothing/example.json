@@ -1,0 +1,59 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "logic-adc-smoothing",
+  "slug": "logic-adc-smoothing",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Расчёты · Сглаживание двух последовательных отсчётов",
+    "en": "Computing · Smoothing two consecutive samples",
+    "zh": "计算 · 对相邻两次采样求平均并滤波"
+  },
+  "summary": {
+    "ru": "Текущее показание АЦП GPIO 10 и его копия из предыдущего скана складываются и делятся на 2. Среднее проходит экспоненциальный фильтр с α=0,25 и поступает на ШИМ GPIO 9 как коэффициент заполнения 0…100 %. Так видно, как задержка на такт и DIV работают вместе.",
+    "en": "The current ADC reading on GPIO 10 and its copy from the previous scan are added and divided by 2. The average passes an exponential filter with α=0.25 and drives PWM on GPIO 9 as a 0–100% duty cycle. The example combines a one-scan delay with DIV.",
+    "zh": "GPIO 10 的当前 ADC 读数与上一次扫描的副本相加后除以 2，平均值经过 α=0.25 的指数滤波器，再作为 0～100% 占空比输出到 GPIO 9 的 PWM。这里把一周期延迟与 DIV 结合起来。"
+  },
+  "learn": {
+    "ru": [
+      "Найдите три части цепочки: задержка, среднее, фильтр.",
+      "Подайте ступеньку на АЦП и оцените плавность ШИМ.",
+      "Уменьшите α и объясните, что станет с реакцией на резкое изменение."
+    ],
+    "en": [
+      "Identify the three stages: delay, averaging, and filtering.",
+      "Apply a step to the ADC and judge how smoothly PWM reacts.",
+      "Reduce α and explain what happens to the response to a sudden change."
+    ],
+    "zh": [
+      "找出链路的三个阶段：延迟、求平均、滤波。",
+      "给 ADC 加一个阶跃，观察 PWM 变化的平滑程度。",
+      "减小 α，解释输出对突变的响应会怎样变化。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "io.adc",
+    "io.pwm",
+    "logic.add",
+    "logic.constant",
+    "logic.delay_float",
+    "logic.div",
+    "logic.filter"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD «Расчёты · Сглаживание двух последовательных отсчётов»: блоки, заметка и соединения",
+        "en": "FBD diagram “Computing · Smoothing two consecutive samples”: blocks, note and connections",
+        "zh": "FBD 图“计算 · 对相邻两次采样求平均并滤波”：模块、说明与连线"
+      },
+      "caption": {
+        "ru": "Учебная схема «Расчёты · Сглаживание двух последовательных отсчётов» на холсте SiaPLC-FBD-Mini.",
+        "en": "Learning diagram “Computing · Smoothing two consecutive samples” on the SiaPLC-FBD-Mini canvas.",
+        "zh": "在 SiaPLC-FBD-Mini 画布上的学习示意图“计算 · 对相邻两次采样求平均并滤波”。"
+      }
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "noteTop",
+      "passport": "ui.note",
+      "x": 0,
+      "y": -177,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 130,
+        "text": "DHT22 (GPIO 13) даёт temperature и humidity (real). record_make упаковывает их в valueA и valueB одной записи (count, flag и label остаются по умолчанию). record_split разбирает ту же запись обратно: valueA → веб-шкала температуры (key rec_t, °C), valueB → веб-шкала влажности (key rec_rh, %RH). Поля count, flag, label не используются. Так составной тип данных передаёт несколько измерений одним сигналом.",
+        "textHidden": false,
+        "title": "Запись · упаковка и разбор пакета измерения",
+        "width": 1288
+      }
+    },
+    {
+      "id": "dht",
+      "passport": "sensor.dht22",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "pin": 13
+      }
+    },
+    {
+      "id": "pack",
+      "passport": "logic.record_make",
+      "x": 346,
+      "y": 0,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "unpack",
+      "passport": "logic.record_split",
+      "x": 692,
+      "y": 0,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "server",
+      "passport": "web.server",
+      "x": 1038,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "port": 80,
+        "host": "example.local",
+        "refreshMs": 2000,
+        "simPin": ""
+      }
+    },
+    {
+      "id": "tGauge",
+      "passport": "hmi.web_gauge",
+      "x": 1038,
+      "y": 155,
+      "view": "text",
+      "params": {
+        "title": "Температура из записи, °C",
+        "key": "rec_t",
+        "unit": "°C"
+      }
+    },
+    {
+      "id": "rhGauge",
+      "passport": "hmi.web_gauge",
+      "x": 1038,
+      "y": 318,
+      "view": "text",
+      "params": {
+        "title": "Влажность из записи, %RH",
+        "key": "rec_rh",
+        "unit": "%RH"
+      }
+    },
+    {
+      "id": "webHeader",
+      "passport": "hmi.web_header",
+      "x": 692,
+      "y": 236,
+      "view": "text",
+      "params": {
+        "title": "Пакет измерения: упаковка температуры и влажности в запись и её разбор",
+        "key": "header"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "dht.temperature",
+      "to": "pack.valueA"
+    },
+    {
+      "from": "dht.humidity",
+      "to": "pack.valueB"
+    },
+    {
+      "from": "pack.record",
+      "to": "unpack.record"
+    },
+    {
+      "from": "unpack.valueA",
+      "to": "tGauge.value"
+    },
+    {
+      "from": "unpack.valueB",
+      "to": "rhGauge.value"
+    }
+  ]
+}

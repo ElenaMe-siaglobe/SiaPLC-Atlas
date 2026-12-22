@@ -1,0 +1,59 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "net-web-slider-gauge",
+  "slug": "net-web-slider-gauge",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Веб-слайдер и шкала: уставка числом с экрана",
+    "en": "Web slider and gauge: a numeric setpoint from the screen",
+    "zh": "网页滑块与仪表：从屏幕设定数值"
+  },
+  "summary": {
+    "ru": "Веб-слайдер hmi.web_slider отдаёт число number, а веб-шкала hmi.web_gauge принимает его на вход value и рисует уровень на странице.",
+    "en": "A web slider outputs a number; a web gauge takes it on the value input and draws the level on the page.",
+    "zh": "网页滑块输出数值，网页仪表在 value 输入端接收并绘出水平。"
+  },
+  "learn": {
+    "ru": [
+      "Связывать slider.number с gauge.value без преобразований.",
+      "Различать ключ органа управления setpoint и ключ публикации шкалы setpointView.",
+      "Задавать диапазон и единицу шкалы в свойствах виджета панели.",
+      "Помнить, что шкала лишь отображает значение и ничего не регулирует."
+    ],
+    "en": [
+      "Connect slider.number to gauge.value without conversions.",
+      "Distinguish the control key setpoint from the gauge feed key setpointView.",
+      "Set the gauge range and unit in the panel widget properties.",
+      "Remember that the gauge only displays a value and controls nothing."
+    ],
+    "zh": [
+      "将 slider.number 直接连接到 gauge.value，无需转换。",
+      "区分控件键 setpoint 与仪表发布键 setpointView。",
+      "在面板控件属性中设置仪表范围和单位。",
+      "记住仪表仅显示数值，不进行任何调节。"
+    ]
+  },
+  "difficulty": "basic",
+  "relatedBlocks": [
+    "web.server",
+    "hmi.web_header",
+    "hmi.web_slider",
+    "hmi.web_gauge"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «Веб-слайдер и шкала: уставка числом с экрана»: все блоки и провода на холсте редактора SiaPLC-FBD-Mini.",
+        "en": "FBD scheme “Web slider and gauge: a numeric setpoint from the screen”: all blocks and wires on the SiaPLC-FBD-Mini editor canvas.",
+        "zh": "FBD 电路图“网页滑块与仪表：从屏幕设定数值”：SiaPLC-FBD-Mini 编辑器画布上的全部模块与导线。"
+      },
+      "caption": {
+        "ru": "Схема «Веб-слайдер и шкала: уставка числом с экрана» в редакторе SiaPLC-FBD-Mini: видны вся схема, блоки и провода.",
+        "en": "The scheme “Web slider and gauge: a numeric setpoint from the screen” in SiaPLC-FBD-Mini: the whole scheme, blocks and wires are visible.",
+        "zh": "SiaPLC-FBD-Mini 中的电路图“网页滑块与仪表：从屏幕设定数值”：完整显示电路、模块与导线。"
+      }
+    }
+  ]
+}

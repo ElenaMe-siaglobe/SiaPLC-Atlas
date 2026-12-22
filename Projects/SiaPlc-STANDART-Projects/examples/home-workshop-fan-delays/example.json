@@ -1,0 +1,57 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "home-workshop-fan-delays",
+  "slug": "home-workshop-fan-delays",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Мастерская: задержка пуска и выбег вентилятора",
+    "en": "Workshop: fan start delay and run-on",
+    "zh": "车间：风扇延迟启动与延时关闭"
+  },
+  "summary": {
+    "ru": "Тумблер запускает вытяжку: TON включает её через пять секунд после подачи команды, а TOF держит вентилятор ещё две минуты после снятия.",
+    "en": "A toggle starts extraction: TON switches the fan on five seconds after the command, and TOF keeps it running for two minutes after it is removed.",
+    "zh": "拨动开关启动排风：TON 在指令后五秒开启风扇，TOF 在指令撤销后再保持两分钟。"
+  },
+  "learn": {
+    "ru": [
+      "Подать value дискретного входа GPIO 7 на TON с delayMs=5000 и убедиться, что короткое включение не запускает вентилятор.",
+      "Передать q таймера TON на TOF с delayMs=120000 для двухминутного выбега.",
+      "Управлять реле GPIO 2 и одновременно вывести статус на GPIO 15 для внешнего светодиода."
+    ],
+    "en": [
+      "Feed GPIO 7 digital input value into TON with delayMs=5000 and verify a short pulse does not start the fan.",
+      "Pass TON q into TOF with delayMs=120000 to obtain the two-minute run-on.",
+      "Drive the GPIO 2 relay and mirror the status on GPIO 15 for an external LED."
+    ],
+    "zh": [
+      "把 GPIO 7 数字输入的 value 送入 delayMs=5000 的 TON，确认短脉冲不会启动风扇。",
+      "把 TON 的 q 送入 delayMs=120000 的 TOF，获得两分钟延时关闭。",
+      "驱动 GPIO 2 继电器，同时在 GPIO 15 输出状态以驱动外部 LED。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "io.digital_input",
+    "logic.ton",
+    "logic.tof",
+    "logic.relay",
+    "output.gpio"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Скриншот отрисованной FBD-схемы «Мастерская: задержка пуска и выбег вентилятора»: все исполнимые блоки, провода и поясняющая заметка на тёмном холсте.",
+        "en": "Screenshot of the rendered FBD diagram “Workshop: fan start delay and run-on”: all executable blocks, wires and an explanatory note on the dark canvas.",
+        "zh": "渲染后的 FBD 电路图“车间：风扇延迟启动与延时关闭”截图：深色画布上的全部可执行模块、连线和说明。"
+      },
+      "caption": {
+        "ru": "Схема «Мастерская: задержка пуска и выбег вентилятора»: 5 исполнимых блоков и поясняющая заметка.",
+        "en": "Diagram “Workshop: fan start delay and run-on”: 5 executable blocks and an explanatory note.",
+        "zh": "“车间：风扇延迟启动与延时关闭”电路图：5 个可执行模块及说明。"
+      }
+    }
+  ]
+}

@@ -1,0 +1,357 @@
+{
+  "format": "sia-panel/2",
+  "name": "net-modbus-master-panel",
+  "mode": "phone",
+  "settings": {
+    "grid": true,
+    "snap": true,
+    "gridSize": 10,
+    "editMode": true,
+    "autoSave": false
+  },
+  "activePageId": "main",
+  "pageOrder": [
+    "main"
+  ],
+  "pages": {
+    "main": {
+      "id": "main",
+      "name": "Пульт",
+      "widgets": [
+        {
+          "id": "w_ga",
+          "type": "gauge_bar",
+          "props": {
+            "title": "Input-регистр 0",
+            "value": 0,
+            "unit": "",
+            "min": 0,
+            "max": 100,
+            "decimals": 1,
+            "warn": 70,
+            "alarm": 90,
+            "bind": "reg0"
+          },
+          "layout": {
+            "tablet": {
+              "x": 20,
+              "y": 96,
+              "w": 480,
+              "h": 88
+            },
+            "phone": {
+              "x": 10,
+              "y": 76,
+              "w": 358,
+              "h": 80
+            },
+            "square": {
+              "x": 8,
+              "y": 64,
+              "w": 224,
+              "h": 88
+            }
+          }
+        },
+        {
+          "id": "w_ind",
+          "type": "status_lamp",
+          "props": {
+            "title": "ОБМЕН ИДЁТ",
+            "on": false,
+            "colorOn": "#34d399",
+            "colorOff": "#334155",
+            "bind": "online"
+          },
+          "layout": {
+            "tablet": {
+              "x": 520,
+              "y": 96,
+              "w": 480,
+              "h": 88
+            },
+            "phone": {
+              "x": 10,
+              "y": 164,
+              "w": 358,
+              "h": 80
+            },
+            "square": {
+              "x": 240,
+              "y": 64,
+              "w": 224,
+              "h": 88
+            }
+          }
+        },
+        {
+          "id": "w_disp",
+          "type": "info_value",
+          "props": {
+            "label": "ОШИБКИ ОБМЕНА",
+            "value": "0",
+            "unit": "",
+            "hint": "",
+            "tone": "normal",
+            "bind": "errors"
+          },
+          "layout": {
+            "tablet": {
+              "x": 20,
+              "y": 196,
+              "w": 480,
+              "h": 88
+            },
+            "phone": {
+              "x": 10,
+              "y": 252,
+              "w": 358,
+              "h": 80
+            },
+            "square": {
+              "x": 8,
+              "y": 160,
+              "w": 224,
+              "h": 88
+            }
+          }
+        },
+        {
+          "id": "w_btn",
+          "type": "action_button",
+          "props": {
+            "label": "ЗАПИСАТЬ 500 В HOLDING 0",
+            "kind": "primary",
+            "disabled": false,
+            "action": "pulse",
+            "targetKey": "write0",
+            "bind": "write0",
+            "can": ""
+          },
+          "layout": {
+            "tablet": {
+              "x": 520,
+              "y": 196,
+              "w": 480,
+              "h": 88
+            },
+            "phone": {
+              "x": 10,
+              "y": 340,
+              "w": 358,
+              "h": 80
+            },
+            "square": {
+              "x": 240,
+              "y": 160,
+              "w": 224,
+              "h": 88
+            }
+          }
+        }
+      ]
+    }
+  },
+  "sharedWidgets": [
+    {
+      "id": "header",
+      "type": "web_header",
+      "props": {
+        "title": "Modbus RTU master",
+        "status": "",
+        "alarm": false,
+        "showClock": false,
+        "showModes": false,
+        "showSim": false,
+        "bind": "header"
+      },
+      "layout": {
+        "tablet": {
+          "x": 20,
+          "y": 20,
+          "w": 980,
+          "h": 56
+        },
+        "phone": {
+          "x": 10,
+          "y": 10,
+          "w": 358,
+          "h": 52
+        },
+        "square": {
+          "x": 8,
+          "y": 8,
+          "w": 464,
+          "h": 40
+        }
+      }
+    }
+  ],
+  "selectedId": null,
+  "widgets": [
+    {
+      "id": "header",
+      "type": "web_header",
+      "props": {
+        "title": "Modbus RTU master",
+        "status": "",
+        "alarm": false,
+        "showClock": false,
+        "showModes": false,
+        "showSim": false,
+        "bind": "header"
+      },
+      "layout": {
+        "tablet": {
+          "x": 20,
+          "y": 20,
+          "w": 980,
+          "h": 56
+        },
+        "phone": {
+          "x": 10,
+          "y": 10,
+          "w": 358,
+          "h": 52
+        },
+        "square": {
+          "x": 8,
+          "y": 8,
+          "w": 464,
+          "h": 40
+        }
+      }
+    },
+    {
+      "id": "w_ga",
+      "type": "gauge_bar",
+      "props": {
+        "title": "Input-регистр 0",
+        "value": 0,
+        "unit": "",
+        "min": 0,
+        "max": 100,
+        "decimals": 1,
+        "warn": 70,
+        "alarm": 90,
+        "bind": "reg0"
+      },
+      "layout": {
+        "tablet": {
+          "x": 20,
+          "y": 96,
+          "w": 480,
+          "h": 88
+        },
+        "phone": {
+          "x": 10,
+          "y": 76,
+          "w": 358,
+          "h": 80
+        },
+        "square": {
+          "x": 8,
+          "y": 64,
+          "w": 224,
+          "h": 88
+        }
+      }
+    },
+    {
+      "id": "w_ind",
+      "type": "status_lamp",
+      "props": {
+        "title": "ОБМЕН ИДЁТ",
+        "on": false,
+        "colorOn": "#34d399",
+        "colorOff": "#334155",
+        "bind": "online"
+      },
+      "layout": {
+        "tablet": {
+          "x": 520,
+          "y": 96,
+          "w": 480,
+          "h": 88
+        },
+        "phone": {
+          "x": 10,
+          "y": 164,
+          "w": 358,
+          "h": 80
+        },
+        "square": {
+          "x": 240,
+          "y": 64,
+          "w": 224,
+          "h": 88
+        }
+      }
+    },
+    {
+      "id": "w_disp",
+      "type": "info_value",
+      "props": {
+        "label": "ОШИБКИ ОБМЕНА",
+        "value": "0",
+        "unit": "",
+        "hint": "",
+        "tone": "normal",
+        "bind": "errors"
+      },
+      "layout": {
+        "tablet": {
+          "x": 20,
+          "y": 196,
+          "w": 480,
+          "h": 88
+        },
+        "phone": {
+          "x": 10,
+          "y": 252,
+          "w": 358,
+          "h": 80
+        },
+        "square": {
+          "x": 8,
+          "y": 160,
+          "w": 224,
+          "h": 88
+        }
+      }
+    },
+    {
+      "id": "w_btn",
+      "type": "action_button",
+      "props": {
+        "label": "ЗАПИСАТЬ 500 В HOLDING 0",
+        "kind": "primary",
+        "disabled": false,
+        "action": "pulse",
+        "targetKey": "write0",
+        "bind": "write0",
+        "can": ""
+      },
+      "layout": {
+        "tablet": {
+          "x": 520,
+          "y": 196,
+          "w": 480,
+          "h": 88
+        },
+        "phone": {
+          "x": 10,
+          "y": 340,
+          "w": 358,
+          "h": 80
+        },
+        "square": {
+          "x": 240,
+          "y": 160,
+          "w": 224,
+          "h": 88
+        }
+      }
+    }
+  ]
+}

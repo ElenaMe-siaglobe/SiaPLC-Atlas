@@ -1,0 +1,59 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "net-web-button-relay",
+  "slug": "net-web-button-relay",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Веб-кнопка: импульс с экрана включает реле",
+    "en": "Web button: a screen pulse drives a relay",
+    "zh": "网页按钮：屏幕脉冲驱动继电器"
+  },
+  "summary": {
+    "ru": "Кнопка hmi.web_button на странице даёт импульс value на 250 мс; логическое реле на GPIO 2 повторяет импульс. Для фиксации состояния нужен триггер или переключатель.",
+    "en": "A web button gives a 250 ms value pulse; the relay logic block on GPIO 2 follows it. Use a latch or a switch to keep the state.",
+    "zh": "网页按钮输出 250 毫秒的 value 脉冲，GPIO 2 上的继电器逻辑块跟随该脉冲；要锁存状态请用触发器或开关。"
+  },
+  "learn": {
+    "ru": [
+      "Понимать разницу между hmi.web_button (краткий импульс) и hmi.web_switch (постоянное состояние).",
+      "Передавать bool с выхода value на вход in блока logic.relay.",
+      "Указывать GPIO реле в параметре pin и помнить о допустимом токе модуля.",
+      "Проверить, что без удержания реле включается только на время импульса 250 мс."
+    ],
+    "en": [
+      "Understand the difference between hmi.web_button (a short pulse) and hmi.web_switch (a held state).",
+      "Pass the bool from value to the in input of logic.relay.",
+      "Set the relay GPIO in the pin parameter and respect the relay module current rating.",
+      "Verify that without a latch the relay is on only during the 250 ms pulse."
+    ],
+    "zh": [
+      "理解 hmi.web_button（短脉冲）与 hmi.web_switch（保持状态）的区别。",
+      "将 value 输出的布尔值送入 logic.relay 的 in 输入。",
+      "在 pin 参数中设置继电器 GPIO，并注意模块允许电流。",
+      "验证未加锁存时继电器只在 250 毫秒脉冲期间吸合。"
+    ]
+  },
+  "difficulty": "basic",
+  "relatedBlocks": [
+    "web.server",
+    "hmi.web_header",
+    "hmi.web_button",
+    "logic.relay"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «Веб-кнопка: импульс с экрана включает реле»: все блоки и провода на холсте редактора SiaPLC-FBD-Mini.",
+        "en": "FBD scheme “Web button: a screen pulse drives a relay”: all blocks and wires on the SiaPLC-FBD-Mini editor canvas.",
+        "zh": "FBD 电路图“网页按钮：屏幕脉冲驱动继电器”：SiaPLC-FBD-Mini 编辑器画布上的全部模块与导线。"
+      },
+      "caption": {
+        "ru": "Схема «Веб-кнопка: импульс с экрана включает реле» в редакторе SiaPLC-FBD-Mini: видны вся схема, блоки и провода.",
+        "en": "The scheme “Web button: a screen pulse drives a relay” in SiaPLC-FBD-Mini: the whole scheme, blocks and wires are visible.",
+        "zh": "SiaPLC-FBD-Mini 中的电路图“网页按钮：屏幕脉冲驱动继电器”：完整显示电路、模块与导线。"
+      }
+    }
+  ]
+}

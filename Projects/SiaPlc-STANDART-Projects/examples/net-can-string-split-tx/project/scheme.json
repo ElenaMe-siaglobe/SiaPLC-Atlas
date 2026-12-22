@@ -1,0 +1,256 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 152,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 60,
+        "text": "logic.string_list хранит ALARM, TEMP, FAN. Два string_at по индексам 0 и 1 дают «ALARM» и «TEMP». io.can_text_part №1 формирует «1ALARM» (6 байт), №2 — «2TEMP» (5 байт): первая цифра — номер части. Первый фрагмент идёт в io.can_tx_data с payload=text (ID 300). Второй — в io.can_string_to_bytes, откуда length и data0…7 подаются на сырой io.can_tx; это ровно 5 байт. Мигалка periodMs=500 раз в секунду запускает send обоих передатчиков. Оба кадра ID 300, 500 кбит/с, TX GPIO4, RX GPIO5. Приёмник net-can-string-split-rx с io.can_text_collector (partsCount=2) склеит «ALARMTEMP». На реальной шине нужны два узла, трансиверы и терминаторы 120 Ом.",
+        "textHidden": false,
+        "title": "CAN · два фрагмента строки, передатчик",
+        "width": 1200
+      }
+    },
+    {
+      "id": "blink",
+      "passport": "logic.blink",
+      "x": 0,
+      "y": 660,
+      "view": "text",
+      "params": {
+        "periodMs": 500
+      }
+    },
+    {
+      "id": "list",
+      "passport": "logic.string_list",
+      "x": 156,
+      "y": 208,
+      "view": "text",
+      "params": {
+        "count": 3,
+        "item0": "ALARM",
+        "item1": "TEMP",
+        "item2": "FAN"
+      }
+    },
+    {
+      "id": "idx1",
+      "passport": "logic.constant",
+      "x": 470,
+      "y": 220,
+      "view": "text",
+      "params": {
+        "value": 0
+      }
+    },
+    {
+      "id": "idx2",
+      "passport": "logic.constant",
+      "x": 784,
+      "y": 220,
+      "view": "text",
+      "params": {
+        "value": 1
+      }
+    },
+    {
+      "id": "at1",
+      "passport": "logic.string_at",
+      "x": 0,
+      "y": 364,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "at2",
+      "passport": "logic.string_at",
+      "x": 628,
+      "y": 364,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "num1",
+      "passport": "logic.constant",
+      "x": 314,
+      "y": 376,
+      "view": "text",
+      "params": {
+        "value": 1
+      }
+    },
+    {
+      "id": "num2",
+      "passport": "logic.constant",
+      "x": 942,
+      "y": 376,
+      "view": "text",
+      "params": {
+        "value": 2
+      }
+    },
+    {
+      "id": "part1",
+      "passport": "io.can_text_part",
+      "x": 314,
+      "y": 648,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "part2",
+      "passport": "io.can_text_part",
+      "x": 1256,
+      "y": 364,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "id",
+      "passport": "logic.constant",
+      "x": 1098,
+      "y": 220,
+      "view": "text",
+      "params": {
+        "value": 300
+      }
+    },
+    {
+      "id": "txTyped",
+      "passport": "io.can_tx_data",
+      "x": 628,
+      "y": 600,
+      "view": "text",
+      "params": {
+        "payload": "text",
+        "baudKbps": 500,
+        "txPin": 4,
+        "rxPin": 5,
+        "intervalMs": 0
+      }
+    },
+    {
+      "id": "strBytes",
+      "passport": "io.can_string_to_bytes",
+      "x": 942,
+      "y": 560,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "txRaw",
+      "passport": "io.can_tx",
+      "x": 1256,
+      "y": 524,
+      "view": "text",
+      "params": {
+        "baudKbps": 500,
+        "txPin": 4,
+        "rxPin": 5,
+        "intervalMs": 0
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "blink.q",
+      "to": "txTyped.send"
+    },
+    {
+      "from": "blink.q",
+      "to": "txRaw.send"
+    },
+    {
+      "from": "list.items",
+      "to": "at1.items"
+    },
+    {
+      "from": "list.items",
+      "to": "at2.items"
+    },
+    {
+      "from": "idx1.value",
+      "to": "at1.index"
+    },
+    {
+      "from": "idx2.value",
+      "to": "at2.index"
+    },
+    {
+      "from": "at1.text",
+      "to": "part1.text"
+    },
+    {
+      "from": "num1.value",
+      "to": "part1.number"
+    },
+    {
+      "from": "at2.text",
+      "to": "part2.text"
+    },
+    {
+      "from": "num2.value",
+      "to": "part2.number"
+    },
+    {
+      "from": "part1.part",
+      "to": "txTyped.text"
+    },
+    {
+      "from": "id.value",
+      "to": "txTyped.id"
+    },
+    {
+      "from": "part2.part",
+      "to": "strBytes.text"
+    },
+    {
+      "from": "strBytes.length",
+      "to": "txRaw.length"
+    },
+    {
+      "from": "strBytes.data0",
+      "to": "txRaw.data0"
+    },
+    {
+      "from": "strBytes.data1",
+      "to": "txRaw.data1"
+    },
+    {
+      "from": "strBytes.data2",
+      "to": "txRaw.data2"
+    },
+    {
+      "from": "strBytes.data3",
+      "to": "txRaw.data3"
+    },
+    {
+      "from": "strBytes.data4",
+      "to": "txRaw.data4"
+    },
+    {
+      "from": "strBytes.data5",
+      "to": "txRaw.data5"
+    },
+    {
+      "from": "strBytes.data6",
+      "to": "txRaw.data6"
+    },
+    {
+      "from": "strBytes.data7",
+      "to": "txRaw.data7"
+    },
+    {
+      "from": "id.value",
+      "to": "txRaw.id"
+    }
+  ]
+}

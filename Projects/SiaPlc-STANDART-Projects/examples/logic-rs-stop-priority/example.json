@@ -1,0 +1,55 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "logic-rs-stop-priority",
+  "slug": "logic-rs-stop-priority",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Логика · RS-триггер: останов имеет приоритет",
+    "en": "Logic · RS latch: reset has priority",
+    "zh": "逻辑 · RS 触发器：复位优先"
+  },
+  "summary": {
+    "ru": "Нажатие «Пуск» запоминает включение, нажатие «Стоп» сбрасывает его. Если обе кнопки нажаты одновременно, RS-триггер выбирает сброс. Пуск — GPIO 7, Стоп — GPIO 8, реле — GPIO 2: защёлка с безопасным приоритетом останова.",
+    "en": "Pressing Start latches the output on and pressing Stop clears it. If both buttons are pressed together, the RS latch gives reset priority. Start is on GPIO 7, Stop on GPIO 8, relay on GPIO 2.",
+    "zh": "按“启动”后输出置位并保持，按“停止”后复位；两个按钮同时按下时 RS 触发器复位优先。启动接 GPIO 7，停止接 GPIO 8，继电器接 GPIO 2。"
+  },
+  "learn": {
+    "ru": [
+      "Кратковременно нажмите «Пуск» и отпустите — реле должно остаться включённым.",
+      "Нажмите «Стоп» — защёлка сбрасывается.",
+      "Проверьте одновременное нажатие: у RS побеждает сброс."
+    ],
+    "en": [
+      "Briefly press Start and release it: the relay should stay latched.",
+      "Press Stop: the latch resets.",
+      "Press both together: in RS the reset wins."
+    ],
+    "zh": [
+      "短按“启动”再松开，继电器应保持吸合。",
+      "按“停止”后锁存复位。",
+      "同时按下两个按钮：RS 中复位优先。"
+    ]
+  },
+  "difficulty": "basic",
+  "relatedBlocks": [
+    "input.button",
+    "logic.relay",
+    "logic.rs"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD «Логика · RS-триггер: останов имеет приоритет»: блоки, заметка и соединения",
+        "en": "FBD diagram “Logic · RS latch: reset has priority”: blocks, note and connections",
+        "zh": "FBD 图“逻辑 · RS 触发器：复位优先”：模块、说明与连线"
+      },
+      "caption": {
+        "ru": "Учебная схема «Логика · RS-триггер: останов имеет приоритет» на холсте SiaPLC-FBD-Mini.",
+        "en": "Learning diagram “Logic · RS latch: reset has priority” on the SiaPLC-FBD-Mini canvas.",
+        "zh": "在 SiaPLC-FBD-Mini 画布上的学习示意图“逻辑 · RS 触发器：复位优先”。"
+      }
+    }
+  ]
+}

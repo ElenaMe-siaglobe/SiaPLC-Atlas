@@ -1,0 +1,97 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 40,
+      "y": 20,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 132,
+        "text": "Мигалка blink раз в секунду меняет уровень; RANDOM срабатывает по переднему фронту next и выбирает целое от 1 до 6 включительно. Значение дублируется на OLED через number_to_string и на TM1637 как число. Seed=42 делает последовательность воспроизводимой.",
+        "textHidden": false,
+        "title": "Алгоритмы · Электронный кубик 1…6",
+        "width": 1320
+      }
+    },
+    {
+      "id": "tick",
+      "passport": "logic.blink",
+      "x": 40,
+      "y": 218,
+      "view": "text",
+      "params": {
+        "periodMs": 1000
+      }
+    },
+    {
+      "id": "dice",
+      "passport": "logic.random",
+      "x": 332,
+      "y": 218,
+      "view": "text",
+      "params": {
+        "min": 1,
+        "max": 6,
+        "seed": 42
+      }
+    },
+    {
+      "id": "fmt",
+      "passport": "logic.number_to_string",
+      "x": 624,
+      "y": 218,
+      "view": "text",
+      "params": {
+        "decimals": 0
+      }
+    },
+    {
+      "id": "oled",
+      "passport": "display.oled_ssd1306",
+      "x": 916,
+      "y": 180,
+      "view": "text",
+      "params": {
+        "address": 60,
+        "width": 128,
+        "height": 64
+      }
+    },
+    {
+      "id": "tm",
+      "passport": "display.tm1637",
+      "x": 624,
+      "y": 373,
+      "view": "text",
+      "params": {
+        "clk": 4,
+        "dio": 5,
+        "brightness": 3,
+        "leadingZeros": false
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "tick.q",
+      "to": "dice.next"
+    },
+    {
+      "from": "dice.value",
+      "to": "fmt.number"
+    },
+    {
+      "from": "fmt.text",
+      "to": "oled.line1"
+    },
+    {
+      "from": "dice.value",
+      "to": "tm.value"
+    }
+  ]
+}

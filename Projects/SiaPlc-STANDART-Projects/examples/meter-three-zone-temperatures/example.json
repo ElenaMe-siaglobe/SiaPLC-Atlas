@@ -1,0 +1,68 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "meter-three-zone-temperatures",
+  "slug": "meter-three-zone-temperatures",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Три температурные зоны DS18B20: максимум, минимум и тревога рассогласования больше 5 °C",
+    "en": "Three DS18B20 temperature zones: maximum, minimum and a spread alarm above 5 °C",
+    "zh": "三个 DS18B20 温度区：最大值、最小值及温差大于 5 °C 报警"
+  },
+  "summary": {
+    "ru": "Три датчика DS18B20 на GPIO 12, 13, 14 измеряют температуру в трёх зонах. Каскады MAX и MIN находят самую горячую и самую холодную зону, SUB считает разброс max − min, GT сравнивает его с 5 °C и зажигает веб-индикатор; веб-шкалы показывают максимум и разброс.",
+    "en": "Three DS18B20 sensors on GPIO 12, 13, 14 measure temperature in three zones. MAX and MIN cascades find the hottest and coldest zone, SUB computes the spread max − min, GT compares it with 5 °C and lights a web indicator; web gauges show the maximum and the spread.",
+    "zh": "GPIO 12、13、14 上的三个 DS18B20 测量三个区的温度。MAX 和 MIN 级联找出最热与最冷区，SUB 计算温差 max − min，GT 与 5 °C 比较并点亮网页指示器；网页仪表显示最大值与温差。"
+  },
+  "learn": {
+    "ru": [
+      "Разместить три DS18B20 на разных GPIO: 12, 13, 14 (index 0).",
+      "Найти максимум и минимум трёх значений каскадами из двух MAX и двух MIN.",
+      "Вычислить разброс: spread = maxAll − minAll (SUB).",
+      "Сравнить spread > 5 °C (GT) и вывести тревогу на веб-индикатор.",
+      "Показать maxAll и spread на веб-шкалах; помнить, что это расчётные величины по измерениям."
+    ],
+    "en": [
+      "Place three DS18B20 sensors on separate GPIOs: 12, 13, 14 (index 0).",
+      "Find the maximum and minimum of three values with cascades of two MAX and two MIN blocks.",
+      "Compute the spread: spread = maxAll − minAll (SUB).",
+      "Compare spread > 5 °C (GT) and drive a web indicator.",
+      "Show maxAll and spread on web gauges; remember they are values derived from measurements."
+    ],
+    "zh": [
+      "将三个 DS18B20 放在不同 GPIO：12、13、14（index 0）。",
+      "用两个 MAX 与两个 MIN 的级联求三个值的最大值和最小值。",
+      "计算温差：spread = maxAll − minAll（SUB）。",
+      "比较 spread > 5 °C（GT）并驱动网页指示器。",
+      "在网页仪表显示 maxAll 与 spread；记住它们是测量值的派生量。"
+    ]
+  },
+  "difficulty": "project",
+  "relatedBlocks": [
+    "sensor.ds18b20",
+    "logic.constant",
+    "logic.max",
+    "logic.min",
+    "logic.sub",
+    "logic.gt",
+    "web.server",
+    "hmi.web_gauge",
+    "hmi.web_indicator",
+    "hmi.web_header"
+  ],
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD: Три температурные зоны DS18B20: максимум, минимум и тревога рассогласования больше 5 °C",
+        "en": "FBD scheme: Three DS18B20 temperature zones: maximum, minimum and a spread alarm above 5 °C",
+        "zh": "FBD 梯形图：三个 DS18B20 温度区：最大值、最小值及温差大于 5 °C 报警"
+      },
+      "caption": {
+        "ru": "Три датчика DS18B20 на GPIO 12, 13, 14 измеряют температуру в трёх зонах. Каскады MAX и MIN находят самую горячую и самую холодную зону, SUB считает разброс max − min, GT сравнивает его с 5 °C и зажигает веб-индикатор; веб-шкалы показывают максимум и разброс.",
+        "en": "Three DS18B20 sensors on GPIO 12, 13, 14 measure temperature in three zones. MAX and MIN cascades find the hottest and coldest zone, SUB computes the spread max − min, GT compares it with 5 °C and lights a web indicator; web gauges show the maximum and the spread.",
+        "zh": "GPIO 12、13、14 上的三个 DS18B20 测量三个区的温度。MAX 和 MIN 级联找出最热与最冷区，SUB 计算温差 max − min，GT 与 5 °C 比较并点亮网页指示器；网页仪表显示最大值与温差。"
+      }
+    }
+  ],
+  "publication": "published"
+}

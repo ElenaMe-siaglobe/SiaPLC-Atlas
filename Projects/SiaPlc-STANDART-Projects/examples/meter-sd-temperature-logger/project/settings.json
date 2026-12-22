@@ -1,0 +1,5 @@
+{
+  "format": "siaplc/fbd-mini/settings/1",
+  "project": "meter-sd-temperature-logger",
+  "title": "Логгер температуры на SD: запись раз в секунду и счётчик записей на OLED"
+}

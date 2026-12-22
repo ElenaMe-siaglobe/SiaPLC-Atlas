@@ -1,0 +1,62 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "net-ntp-schedule-window",
+  "slug": "net-ntp-schedule-window",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Расписание NTP: дневное окно 08:00–20:00 на веб-панели",
+    "en": "NTP schedule: a daytime 08:00–20:00 window on the web panel",
+    "zh": "NTP 计划：网页面板上的 08:00–20:00 白天窗口"
+  },
+  "summary": {
+    "ru": "system.ntp_schedule получает разрешение enable от synced часов NTP и сравнивает локальное время с окном 08:00–20:00; его выход q зажигает индикатор «Дневное окно NTP». Время на табло по-прежнему формирует time.split.",
+    "en": "system.ntp_schedule is enabled by the NTP synced flag and compares local time with the 08:00–20:00 window; its q output lights the “NTP daytime window” indicator. time.split still drives the clock display.",
+    "zh": "system.ntp_schedule 由 NTP 的 synced 标志使能，将本地时间与 08:00–20:00 窗口比较；q 输出点亮“NTP 白天窗口”指示灯，时间字符串仍由 time.split 生成。"
+  },
+  "learn": {
+    "ru": [
+      "Подавать synced на enable расписания — до синхронизации выход q принудительно false.",
+      "Задавать границы окна параметрами onHour/onMinute/offHour/offMinute.",
+      "Читать q как признак «сейчас внутри окна», а не как команду синхронизации.",
+      "Понимать, что расписание использует локальное время платы, а time.split — своё смещение gmtOffset."
+    ],
+    "en": [
+      "Feed synced to the schedule enable: before sync q is forced false.",
+      "Set the window bounds with onHour/onMinute/offHour/offMinute.",
+      "Read q as “we are inside the window now”, not as a synchronization command.",
+      "The schedule uses the board local time while time.split uses its own gmtOffset."
+    ],
+    "zh": [
+      "将 synced 送到计划块的 enable：同步前 q 强制为假。",
+      "用 onHour/onMinute/offHour/offMinute 设置窗口边界。",
+      "q 表示“当前处于窗口内”，不是同步命令。",
+      "计划块使用板卡本地时间，而 time.split 使用自己的 gmtOffset。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "web.server",
+    "hmi.web_header",
+    "net.ntp",
+    "time.split",
+    "system.ntp_schedule",
+    "hmi.web_display",
+    "hmi.web_indicator"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «Расписание NTP: дневное окно 08:00–20:00 на веб-панели»: все блоки и провода на холсте редактора SiaPLC-FBD-Mini.",
+        "en": "FBD scheme “NTP schedule: a daytime 08:00–20:00 window on the web panel”: all blocks and wires on the SiaPLC-FBD-Mini editor canvas.",
+        "zh": "FBD 电路图“NTP 计划：网页面板上的 08:00–20:00 白天窗口”：SiaPLC-FBD-Mini 编辑器画布上的全部模块与导线。"
+      },
+      "caption": {
+        "ru": "Схема «Расписание NTP: дневное окно 08:00–20:00 на веб-панели» в редакторе SiaPLC-FBD-Mini: видны вся схема, блоки и провода.",
+        "en": "The scheme “NTP schedule: a daytime 08:00–20:00 window on the web panel” in SiaPLC-FBD-Mini: the whole scheme, blocks and wires are visible.",
+        "zh": "SiaPLC-FBD-Mini 中的电路图“NTP 计划：网页面板上的 08:00–20:00 白天窗口”：完整显示电路、模块与导线。"
+      }
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 0,
+      "y": -196,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 116,
+        "text": "Веб-слайдер «Уставка, %» (0–100) проходит LIMIT, затем SCALE переводит проценты в 0–5 В. Напряжение идёт на MCP4725 (I²C 0x60) и на веб-шкалу как расчётное значение, а не как измерение вольтметром. Выход ЦАП маломощный: для нагрузки нужен буфер или драйвер.",
+        "textHidden": false,
+        "title": "Практика · ЦАП MCP4725",
+        "width": 1240
+      }
+    },
+    {
+      "id": "web",
+      "passport": "web.server",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "port": 80,
+        "host": "example.local",
+        "refreshMs": 2000,
+        "simPin": ""
+      }
+    },
+    {
+      "id": "slider",
+      "passport": "hmi.web_slider",
+      "x": 0,
+      "y": 101,
+      "view": "text",
+      "params": {
+        "title": "Уставка, %",
+        "key": "dac_set"
+      }
+    },
+    {
+      "id": "limit",
+      "passport": "logic.limit",
+      "x": 330,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "min": 0,
+        "max": 100
+      }
+    },
+    {
+      "id": "scale",
+      "passport": "logic.scale",
+      "x": 660,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "inMin": 0,
+        "inMax": 100,
+        "outMin": 0,
+        "outMax": 5
+      }
+    },
+    {
+      "id": "dac",
+      "passport": "dac.mcp4725",
+      "x": 990,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "address": 96
+      }
+    },
+    {
+      "id": "gauge",
+      "passport": "hmi.web_gauge",
+      "x": 990,
+      "y": 123,
+      "view": "text",
+      "params": {
+        "title": "Выход ЦАП, В",
+        "key": "dac_volts",
+        "unit": "В"
+      }
+    },
+    {
+      "id": "header",
+      "passport": "hmi.web_header",
+      "x": 0,
+      "y": 224,
+      "view": "text",
+      "params": {
+        "title": "ЦАП MCP4725",
+        "key": "header"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "slider.number",
+      "to": "limit.in"
+    },
+    {
+      "from": "limit.out",
+      "to": "scale.in"
+    },
+    {
+      "from": "scale.out",
+      "to": "dac.value"
+    },
+    {
+      "from": "scale.out",
+      "to": "gauge.value"
+    }
+  ]
+}

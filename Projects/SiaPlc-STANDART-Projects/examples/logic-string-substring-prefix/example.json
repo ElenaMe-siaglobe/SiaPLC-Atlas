@@ -1,0 +1,58 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "logic-string-substring-prefix",
+  "slug": "logic-string-substring-prefix",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Данные · Подстрока: выделение префикса заказа",
+    "en": "Data · Substring: extracting an order prefix",
+    "zh": "数据 · 截取子串：取订单前缀"
+  },
+  "summary": {
+    "ru": "Из списка выбирается строка «ЗАКАЗ-2026». Массив значений задаёт длину 6, array_get с индексом 0 возвращает это число, а string_substring берёт первые 6 символов, начиная с нуля. В первой строке OLED появляется «ЗАКАЗ».",
+    "en": "The string ЗАКАЗ-2026 is selected from a list. An integer array supplies the length 6; array_get at index 0 returns it, and string_substring takes the first six characters starting at zero. The first OLED line shows ЗАКАЗ.",
+    "zh": "从列表选出字符串 ЗАКАЗ-2026。整数数组提供长度 6，array_get 取索引 0 得到该值，string_substring 从 0 开始取前 6 个字符，OLED 第一行显示 ЗАКАЗ。"
+  },
+  "learn": {
+    "ru": [
+      "Посчитайте шесть символов исходной строки вручную.",
+      "Замените v0 на 5 и объясните новый префикс.",
+      "Попробуйте задать start=6 и длину 4 для выделения года."
+    ],
+    "en": [
+      "Count the first six characters of the source manually.",
+      "Change v0 to 5 and explain the new prefix.",
+      "Try start=6 and length 4 to extract the year."
+    ],
+    "zh": [
+      "手动数出源字符串的前六个字符。",
+      "把 v0 改为 5，解释新的前缀。",
+      "尝试 start=6、长度 4 来截取年份。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "display.oled_ssd1306",
+    "logic.array_get",
+    "logic.array_values",
+    "logic.string_at",
+    "logic.string_list",
+    "logic.string_substring"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD «Данные · Подстрока: выделение префикса заказа»: блоки, заметка и соединения",
+        "en": "FBD diagram “Data · Substring: extracting an order prefix”: blocks, note and connections",
+        "zh": "FBD 图“数据 · 截取子串：取订单前缀”：模块、说明与连线"
+      },
+      "caption": {
+        "ru": "Учебная схема «Данные · Подстрока: выделение префикса заказа» на холсте SiaPLC-FBD-Mini.",
+        "en": "Learning diagram “Data · Substring: extracting an order prefix” on the SiaPLC-FBD-Mini canvas.",
+        "zh": "在 SiaPLC-FBD-Mini 画布上的学习示意图“数据 · 截取子串：取订单前缀”。"
+      }
+    }
+  ]
+}

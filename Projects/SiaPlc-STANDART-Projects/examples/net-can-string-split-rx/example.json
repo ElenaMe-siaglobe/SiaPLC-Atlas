@@ -1,0 +1,64 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "net-can-string-split-rx",
+  "slug": "net-can-string-split-rx",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "CAN: приём строки из фрагментов и её показ на веб-панели",
+    "en": "CAN: assembling a string from fragments and showing it on the web panel",
+    "zh": "CAN：从分片重组字符串并显示在网页面板"
+  },
+  "summary": {
+    "ru": "io.can_rx_data с payload=text и filterId=300 принимает кадры фрагментов; io.can_text_collector с partsCount=2 по newPart=received склеивает части 1 и 2. Собранная строка очищается trim, её длина выводится на табло; complete зажигает индикатор и кратко включает реле GPIO 2.",
+    "en": "io.can_rx_data (payload=text, filterId=300) accepts fragment frames; io.can_text_collector with partsCount=2 concatenates parts 1 and 2 on newPart=received. The assembled string is trimmed, its length shown on a display; complete lights an indicator and pulses the GPIO 2 relay.",
+    "zh": "io.can_rx_data（payload=text，filterId=300）接收分片帧；partsCount=2 的 io.can_text_collector 在 newPart=received 时拼接第 1、2 片。重组后的字符串经 trim，长度送到显示牌；complete 点亮指示灯并短暂驱动 GPIO 2 继电器。"
+  },
+  "learn": {
+    "ru": [
+      "Настраивать io.can_rx_data на payload=text, filterId=300, 500 кбит/с.",
+      "Соединять text с collector.part, а импульс received — с collector.newPart.",
+      "Задавать partsCount=2 для строки «ALARMTEMP» из фрагментов «1ALARM» и «2TEMP».",
+      "Использовать complete как импульс: он зажигает индикатор и реле на один скан, а text и length остаются доступны."
+    ],
+    "en": [
+      "Configure io.can_rx_data for payload=text, filterId=300, 500 kbit/s.",
+      "Connect text to collector.part and the received pulse to collector.newPart.",
+      "Set partsCount=2 for “ALARMTEMP” assembled from “1ALARM” and “2TEMP”.",
+      "Use complete as a pulse: it lights the indicator and relay for one scan, while text and length stay available."
+    ],
+    "zh": [
+      "将 io.can_rx_data 配置为 payload=text、filterId=300、500 kbit/s。",
+      "将 text 接到 collector.part，把 received 脉冲接到 collector.newPart。",
+      "设 partsCount=2，把“1ALARM”和“2TEMP”拼成“ALARMTEMP”。",
+      "complete 是单扫描脉冲：点亮指示灯并驱动继电器，text 与 length 保持可用。"
+    ]
+  },
+  "difficulty": "project",
+  "relatedBlocks": [
+    "web.server",
+    "hmi.web_header",
+    "io.can_rx_data",
+    "io.can_text_collector",
+    "logic.string_trim",
+    "logic.string_length",
+    "hmi.web_display",
+    "hmi.web_indicator",
+    "logic.relay"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «CAN: приём строки из фрагментов и её показ на веб-панели»: все блоки и провода на холсте редактора SiaPLC-FBD-Mini.",
+        "en": "FBD scheme “CAN: assembling a string from fragments and showing it on the web panel”: all blocks and wires on the SiaPLC-FBD-Mini editor canvas.",
+        "zh": "FBD 电路图“CAN：从分片重组字符串并显示在网页面板”：SiaPLC-FBD-Mini 编辑器画布上的全部模块与导线。"
+      },
+      "caption": {
+        "ru": "Схема «CAN: приём строки из фрагментов и её показ на веб-панели» в редакторе SiaPLC-FBD-Mini: видны вся схема, блоки и провода.",
+        "en": "The scheme “CAN: assembling a string from fragments and showing it on the web panel” in SiaPLC-FBD-Mini: the whole scheme, blocks and wires are visible.",
+        "zh": "SiaPLC-FBD-Mini 中的电路图“CAN：从分片重组字符串并显示在网页面板”：完整显示电路、模块与导线。"
+      }
+    }
+  ]
+}

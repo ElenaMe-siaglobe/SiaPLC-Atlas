@@ -1,0 +1,127 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 280,
+      "y": -416,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 174,
+        "text": "NTC-делитель 10 кОм / 10 кОм типа B3950 подключён к ADC GPIO 4 (ADC1 ESP32-S3). Фильтр с alpha=0.2 сглаживает celsius; исходный valid датчика идёт в safety отдельно. Супервизор с maxTemperatureC=70 выдаёт heaterEnable только при валидном датчике и температуре не выше 70 °C; при обрыве, NaN или перегреве поднимается fault и включается сирена load.alarm. Кнопка на GPIO 5 должна удерживаться для разрешения нагрева: И соединяет button.pressed и heaterEnable, реле обогрева — GPIO 2. В реальной теплице кнопку заменяют фиксированным переключателем режима, а силовой контур ставят на отдельную защиту.",
+        "textHidden": false,
+        "title": "Дом и ферма · Теплица: обогрев с тепловой защитой",
+        "width": 1280
+      }
+    },
+    {
+      "id": "heaterNtc",
+      "passport": "sensor.ntc",
+      "x": 0,
+      "y": -160,
+      "view": "text",
+      "params": {
+        "pin": 4,
+        "r25": 10000,
+        "beta": 3950,
+        "dividerOhms": 10000
+      }
+    },
+    {
+      "id": "smoothTemp",
+      "passport": "logic.filter",
+      "x": 394,
+      "y": -48,
+      "view": "text",
+      "params": {
+        "alpha": 0.2
+      }
+    },
+    {
+      "id": "heatGuard",
+      "passport": "logic.safety",
+      "x": 788,
+      "y": -56,
+      "view": "text",
+      "params": {
+        "maxTemperatureC": 70,
+        "maxMilliamps": 9000
+      }
+    },
+    {
+      "id": "permitHeat",
+      "passport": "input.button",
+      "x": 0,
+      "y": 24,
+      "view": "text",
+      "params": {
+        "pin": 5,
+        "activeLow": true,
+        "pullup": true,
+        "debounceMs": 30,
+        "longMs": 1000
+      }
+    },
+    {
+      "id": "enableHeater",
+      "passport": "logic.and",
+      "x": 1182,
+      "y": 24,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "heaterRelay",
+      "passport": "logic.relay",
+      "x": 1576,
+      "y": -48,
+      "view": "text",
+      "params": {
+        "pin": 2,
+        "activeLow": true
+      }
+    },
+    {
+      "id": "faultSiren",
+      "passport": "load.alarm",
+      "x": 1182,
+      "y": -136,
+      "view": "text",
+      "params": {}
+    }
+  ],
+  "wires": [
+    {
+      "from": "heaterNtc.celsius",
+      "to": "smoothTemp.in"
+    },
+    {
+      "from": "smoothTemp.out",
+      "to": "heatGuard.temperature"
+    },
+    {
+      "from": "heaterNtc.valid",
+      "to": "heatGuard.sensorValid"
+    },
+    {
+      "from": "permitHeat.pressed",
+      "to": "enableHeater.in1"
+    },
+    {
+      "from": "heatGuard.heaterEnable",
+      "to": "enableHeater.in2"
+    },
+    {
+      "from": "enableHeater.q",
+      "to": "heaterRelay.in"
+    },
+    {
+      "from": "heatGuard.fault",
+      "to": "faultSiren.on"
+    }
+  ]
+}

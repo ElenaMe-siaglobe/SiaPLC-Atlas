@@ -1,0 +1,59 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "meter-adc-web-readout",
+  "slug": "meter-adc-web-readout",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Аналоговый вход на веб-табло",
+    "en": "Analog input on a web readout",
+    "zh": "模拟输入显示在网页数值牌上"
+  },
+  "summary": {
+    "ru": "АЦП ESP32-S3 читает потенциометр на GPIO 10; io.adc переводит код 0–4095 в напряжение 0–3,3 В, а веб-табло показывает вольты.",
+    "en": "The ESP32-S3 ADC reads a potentiometer on GPIO 10; io.adc maps the 0–4095 code to 0–3.3 V, and a web readout shows the volts.",
+    "zh": "ESP32-S3 的 ADC 读取 GPIO 10 上的电位器；io.adc 将 0–4095 的码值映射为 0–3.3 V，网页数值牌显示电压。"
+  },
+  "learn": {
+    "ru": [
+      "Подать на GPIO 10 напряжение от потенциометра в пределах 0–3,3 В.",
+      "Задать io.adc: outMin 0, outMax 3,3 — линейное преобразование кода АЦП.",
+      "Подключить value → hmi.web_display.value, добавить web.server.",
+      "Помнить: вход АЦП не переносит 5 В; делитель напряжения обязателен."
+    ],
+    "en": [
+      "Apply a potentiometer voltage within 0–3.3 V to GPIO 10.",
+      "Set io.adc: outMin 0, outMax 3.3 for a linear map of the ADC code.",
+      "Wire value → hmi.web_display.value and add web.server.",
+      "Remember: the ADC input does not tolerate 5 V; use a voltage divider."
+    ],
+    "zh": [
+      "把电位器的 0–3.3 V 电压加到 GPIO 10。",
+      "设置 io.adc：outMin 0、outMax 3.3，对 ADC 码值线性换算。",
+      "将 value 接到 hmi.web_display.value，并添加 web.server。",
+      "注意：ADC 输入不能承受 5 V，必须使用分压器。"
+    ]
+  },
+  "difficulty": "basic",
+  "relatedBlocks": [
+    "io.adc",
+    "web.server",
+    "hmi.web_display",
+    "hmi.web_header"
+  ],
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD: Аналоговый вход на веб-табло",
+        "en": "FBD scheme: Analog input on a web readout",
+        "zh": "FBD 梯形图：模拟输入显示在网页数值牌上"
+      },
+      "caption": {
+        "ru": "АЦП ESP32-S3 читает потенциометр на GPIO 10; io.adc переводит код 0–4095 в напряжение 0–3,3 В, а веб-табло показывает вольты.",
+        "en": "The ESP32-S3 ADC reads a potentiometer on GPIO 10; io.adc maps the 0–4095 code to 0–3.3 V, and a web readout shows the volts.",
+        "zh": "ESP32-S3 的 ADC 读取 GPIO 10 上的电位器；io.adc 将 0–4095 的码值映射为 0–3.3 V，网页数值牌显示电压。"
+      }
+    }
+  ],
+  "publication": "published"
+}

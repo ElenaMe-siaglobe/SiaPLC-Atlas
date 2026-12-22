@@ -1,0 +1,263 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 40,
+      "y": 20,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 137,
+        "text": "Учебный тепловой автомат. «Пуск» GPIO 7 запускает program и purge, «Сброс» GPIO 8 останавливает рецепт 80 °C длительностью 6 с с продувкой до 60 °C. sim_thermal моделирует нагрев от разрешённой мощности, delay_float и delay_bool замыкают обратную связь по температуре и датчику, safety отключает нагрев при 140 °C или потере датчика. and управляет реле GPIO 2, OLED показывает статус, остаток, прогресс и цель.",
+        "textHidden": false,
+        "title": "Автоматы · Рецепт: продувка → нагрев → выдержка → готово",
+        "width": 1320
+      }
+    },
+    {
+      "id": "btnStart",
+      "passport": "input.button",
+      "x": 40,
+      "y": 248,
+      "view": "text",
+      "params": {
+        "pin": 7,
+        "activeLow": true,
+        "pullup": true
+      }
+    },
+    {
+      "id": "program",
+      "passport": "logic.program",
+      "x": 332,
+      "y": 185,
+      "view": "text",
+      "params": {
+        "presets": "80:6:60:1",
+        "count": 1,
+        "toleranceC": 0.5,
+        "purgeTimeoutSeconds": 30
+      }
+    },
+    {
+      "id": "gate",
+      "passport": "logic.and",
+      "x": 624,
+      "y": 260,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "sim",
+      "passport": "logic.sim_thermal",
+      "x": 916,
+      "y": 227,
+      "view": "text",
+      "params": {
+        "roomC": 25,
+        "heatRateCPerSec": 0.5,
+        "coolTauSec": 45,
+        "minC": 0,
+        "maxC": 150,
+        "timeScale": 5
+      }
+    },
+    {
+      "id": "relay",
+      "passport": "logic.relay",
+      "x": 1208,
+      "y": 272,
+      "view": "text",
+      "params": {
+        "pin": 2,
+        "activeLow": false
+      }
+    },
+    {
+      "id": "btnReset",
+      "passport": "input.button",
+      "x": 40,
+      "y": 478,
+      "view": "text",
+      "params": {
+        "pin": 8,
+        "activeLow": true,
+        "pullup": true
+      }
+    },
+    {
+      "id": "tempDelay",
+      "passport": "logic.delay_float",
+      "x": 332,
+      "y": 490,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "safety",
+      "passport": "logic.safety",
+      "x": 624,
+      "y": 490,
+      "view": "text",
+      "params": {
+        "maxTemperatureC": 140
+      }
+    },
+    {
+      "id": "validDelay",
+      "passport": "logic.delay_bool",
+      "x": 916,
+      "y": 503,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "purge",
+      "passport": "logic.purge",
+      "x": 332,
+      "y": 671,
+      "view": "text",
+      "params": {
+        "targetC": 60,
+        "holdSeconds": 1,
+        "timeoutSeconds": 30
+      }
+    },
+    {
+      "id": "fmtRemain",
+      "passport": "logic.number_to_string",
+      "x": 624,
+      "y": 684,
+      "view": "text",
+      "params": {
+        "decimals": 0
+      }
+    },
+    {
+      "id": "fmtProgress",
+      "passport": "logic.number_to_string",
+      "x": 916,
+      "y": 684,
+      "view": "text",
+      "params": {
+        "decimals": 0
+      }
+    },
+    {
+      "id": "fmtTarget",
+      "passport": "logic.number_to_string",
+      "x": 1208,
+      "y": 684,
+      "view": "text",
+      "params": {
+        "decimals": 1
+      }
+    },
+    {
+      "id": "oled",
+      "passport": "display.oled_ssd1306",
+      "x": 1500,
+      "y": 646,
+      "view": "text",
+      "params": {
+        "address": 60,
+        "width": 128,
+        "height": 64
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "btnStart.pressed",
+      "to": "program.start"
+    },
+    {
+      "from": "btnStart.pressed",
+      "to": "purge.start"
+    },
+    {
+      "from": "btnReset.pressed",
+      "to": "program.reset"
+    },
+    {
+      "from": "program.heating",
+      "to": "gate.in1"
+    },
+    {
+      "from": "safety.heaterEnable",
+      "to": "gate.in2"
+    },
+    {
+      "from": "gate.q",
+      "to": "sim.power"
+    },
+    {
+      "from": "gate.q",
+      "to": "relay.in"
+    },
+    {
+      "from": "sim.temperature",
+      "to": "tempDelay.in"
+    },
+    {
+      "from": "tempDelay.out",
+      "to": "program.temperature"
+    },
+    {
+      "from": "tempDelay.out",
+      "to": "safety.temperature"
+    },
+    {
+      "from": "tempDelay.out",
+      "to": "purge.temperature"
+    },
+    {
+      "from": "sim.valid",
+      "to": "validDelay.in"
+    },
+    {
+      "from": "validDelay.out",
+      "to": "program.sensorValid"
+    },
+    {
+      "from": "validDelay.out",
+      "to": "safety.sensorValid"
+    },
+    {
+      "from": "safety.fault",
+      "to": "program.fault"
+    },
+    {
+      "from": "program.status",
+      "to": "oled.line1"
+    },
+    {
+      "from": "program.remaining",
+      "to": "fmtRemain.number"
+    },
+    {
+      "from": "fmtRemain.text",
+      "to": "oled.line2"
+    },
+    {
+      "from": "program.progress",
+      "to": "fmtProgress.number"
+    },
+    {
+      "from": "fmtProgress.text",
+      "to": "oled.line3"
+    },
+    {
+      "from": "program.target",
+      "to": "fmtTarget.number"
+    },
+    {
+      "from": "fmtTarget.text",
+      "to": "oled.line4"
+    }
+  ]
+}

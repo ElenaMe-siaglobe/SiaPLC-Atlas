@@ -1,0 +1,245 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 472,
+      "y": -624,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 218,
+        "text": "Клавиатура 4×4 занимает строки GPIO 7,15,16,17 и столбцы 18,21,38,39. key — индекс 0…15, а не ASCII-цифра; служебная клавиша 14 — предпоследняя в нижнем ряду. EQ(key,14) и keypad.pressed объединяются И и взводят RS-защёлку. Пока замок открыт (rsLock.q=true), TON отсчитывает 8000 мс; его q проходит через delay_bool, который разрывает цикл обратной связи для композера, и вместе с кнопкой «Выход» GPIO 4 через ИЛИ сбрасывает RS. Кнопка GPIO 4 также может закрыть замок раньше. Неверное нажатие определяется как pressed И NE(key,14); r_trig считает нажатия, CTU с pv=3 поднимает q и включает load.alarm. Успешное открытие (rsLock.q) сбрасывает CTU, поэтому сирена гаснет только после верного ввода. Реле замка — GPIO 2. Это учебная логика с одной служебной клавишей, не многоразрядный PIN и не средство безопасности для реального доступа.",
+        "textHidden": false,
+        "title": "Дом и ферма · Калитка: автозамок, три попытки и сирена",
+        "width": 1280
+      }
+    },
+    {
+      "id": "alarmKeypad",
+      "passport": "input.keypad",
+      "x": 0,
+      "y": -328,
+      "view": "text",
+      "params": {
+        "row1": 7,
+        "row2": 15,
+        "row3": 16,
+        "row4": 17,
+        "col1": 18,
+        "col2": 21,
+        "col3": 38,
+        "col4": 39,
+        "scanMs": 10
+      }
+    },
+    {
+      "id": "alarmServiceKey",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": -136,
+      "view": "text",
+      "params": {
+        "value": 14
+      }
+    },
+    {
+      "id": "alarmKeyEq",
+      "passport": "logic.eq",
+      "x": 394,
+      "y": -248,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "alarmValidPress",
+      "passport": "logic.and",
+      "x": 788,
+      "y": -152,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "alarmLockLatch",
+      "passport": "logic.rs",
+      "x": 1182,
+      "y": -136,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "alarmExitBtn",
+      "passport": "input.button",
+      "x": 0,
+      "y": 24,
+      "view": "text",
+      "params": {
+        "pin": 4,
+        "activeLow": true,
+        "pullup": true,
+        "debounceMs": 30,
+        "longMs": 1000
+      }
+    },
+    {
+      "id": "alarmAutoLock",
+      "passport": "logic.ton",
+      "x": 1576,
+      "y": -232,
+      "view": "text",
+      "params": {
+        "delayMs": 8000
+      }
+    },
+    {
+      "id": "alarmAutoLockEdge",
+      "passport": "logic.delay_bool",
+      "x": 0,
+      "y": 232,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "alarmResetOr",
+      "passport": "logic.or",
+      "x": 394,
+      "y": 128,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "alarmWrongKey",
+      "passport": "logic.ne",
+      "x": 394,
+      "y": -56,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "alarmWrongPress",
+      "passport": "logic.and",
+      "x": 788,
+      "y": 32,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "alarmWrongEdge",
+      "passport": "logic.r_trig",
+      "x": 1182,
+      "y": 48,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "alarmAttempts",
+      "passport": "logic.ctu",
+      "x": 1576,
+      "y": 120,
+      "view": "text",
+      "params": {
+        "pv": 3
+      }
+    },
+    {
+      "id": "alarmGateRelay",
+      "passport": "logic.relay",
+      "x": 1576,
+      "y": -48,
+      "view": "text",
+      "params": {
+        "pin": 2,
+        "activeLow": true
+      }
+    },
+    {
+      "id": "alarmSiren",
+      "passport": "load.alarm",
+      "x": 1970,
+      "y": -48,
+      "view": "text",
+      "params": {}
+    }
+  ],
+  "wires": [
+    {
+      "from": "alarmKeypad.key",
+      "to": "alarmKeyEq.a"
+    },
+    {
+      "from": "alarmServiceKey.value",
+      "to": "alarmKeyEq.b"
+    },
+    {
+      "from": "alarmKeypad.key",
+      "to": "alarmWrongKey.a"
+    },
+    {
+      "from": "alarmServiceKey.value",
+      "to": "alarmWrongKey.b"
+    },
+    {
+      "from": "alarmKeyEq.q",
+      "to": "alarmValidPress.in1"
+    },
+    {
+      "from": "alarmKeypad.pressed",
+      "to": "alarmValidPress.in2"
+    },
+    {
+      "from": "alarmValidPress.q",
+      "to": "alarmLockLatch.set"
+    },
+    {
+      "from": "alarmExitBtn.pressed",
+      "to": "alarmResetOr.in1"
+    },
+    {
+      "from": "alarmAutoLock.q",
+      "to": "alarmAutoLockEdge.in"
+    },
+    {
+      "from": "alarmAutoLockEdge.out",
+      "to": "alarmResetOr.in2"
+    },
+    {
+      "from": "alarmResetOr.q",
+      "to": "alarmLockLatch.reset"
+    },
+    {
+      "from": "alarmLockLatch.q",
+      "to": "alarmGateRelay.in"
+    },
+    {
+      "from": "alarmLockLatch.q",
+      "to": "alarmAutoLock.in"
+    },
+    {
+      "from": "alarmLockLatch.q",
+      "to": "alarmAttempts.reset"
+    },
+    {
+      "from": "alarmKeypad.pressed",
+      "to": "alarmWrongPress.in1"
+    },
+    {
+      "from": "alarmWrongKey.q",
+      "to": "alarmWrongPress.in2"
+    },
+    {
+      "from": "alarmWrongPress.q",
+      "to": "alarmWrongEdge.in"
+    },
+    {
+      "from": "alarmWrongEdge.q",
+      "to": "alarmAttempts.cu"
+    },
+    {
+      "from": "alarmAttempts.q",
+      "to": "alarmSiren.on"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 40,
+      "y": 20,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 132,
+        "text": "Реле горит, когда нажата ровно одна кнопка. Нажатие обеих одновременно снимает выход XOR: это учебная модель переключателя «или-или». Кнопки подключены к GPIO 7 и GPIO 8, реле — к GPIO 2.",
+        "textHidden": false,
+        "title": "Логика · Исключающее ИЛИ: свет только при различии",
+        "width": 1320
+      }
+    },
+    {
+      "id": "btn1",
+      "passport": "input.button",
+      "x": 40,
+      "y": 180,
+      "view": "text",
+      "params": {
+        "pin": 7,
+        "activeLow": true,
+        "pullup": true
+      }
+    },
+    {
+      "id": "btn2",
+      "passport": "input.button",
+      "x": 40,
+      "y": 348,
+      "view": "text",
+      "params": {
+        "pin": 8,
+        "activeLow": true,
+        "pullup": true
+      }
+    },
+    {
+      "id": "gate",
+      "passport": "logic.xor",
+      "x": 332,
+      "y": 192,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "relay",
+      "passport": "logic.relay",
+      "x": 624,
+      "y": 205,
+      "view": "text",
+      "params": {
+        "pin": 2,
+        "activeLow": false
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "btn1.pressed",
+      "to": "gate.in1"
+    },
+    {
+      "from": "btn2.pressed",
+      "to": "gate.in2"
+    },
+    {
+      "from": "gate.q",
+      "to": "relay.in"
+    }
+  ]
+}

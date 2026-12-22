@@ -1,0 +1,235 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 0,
+      "y": -217,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 137,
+        "text": "RS-триггер (пуск GPIO 4, стоп GPIO 5) замыкает реле GPIO 2, его контакт включает приточный вентилятор. Через TON 4 с запускается вытяжной вентилятор и выход digital GPIO 8 «вытяжка». TOF 10 с держит лампу «Проветривание» после остановки. output.gpio 18 — сигнал «Готов», веб-индикаторы «Работа» и «Выбег» дублируют состояние. Всё это модель последовательности; настоящая вентиляция требует защиты двигателей и датчиков.",
+        "textHidden": false,
+        "title": "Проект · Вентиляция: два вентилятора",
+        "width": 1240
+      }
+    },
+    {
+      "id": "btnStart",
+      "passport": "input.button",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "pin": 4,
+        "activeLow": true,
+        "pullup": true,
+        "debounceMs": 30,
+        "longMs": 1000
+      }
+    },
+    {
+      "id": "btnStop",
+      "passport": "input.button",
+      "x": 0,
+      "y": 173,
+      "view": "text",
+      "params": {
+        "pin": 5,
+        "activeLow": true,
+        "pullup": true,
+        "debounceMs": 30,
+        "longMs": 1000
+      }
+    },
+    {
+      "id": "latch",
+      "passport": "logic.rs",
+      "x": 330,
+      "y": 0,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "delayOn",
+      "passport": "logic.ton",
+      "x": 660,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "delayMs": 4000,
+        "pt": 4000
+      }
+    },
+    {
+      "id": "fanSupply",
+      "passport": "load.fan",
+      "x": 990,
+      "y": 0,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "fanExhaust",
+      "passport": "load.fan",
+      "x": 990,
+      "y": 123,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "delayOff",
+      "passport": "logic.tof",
+      "x": 660,
+      "y": 148,
+      "view": "text",
+      "params": {
+        "delayMs": 10000,
+        "pt": 10000
+      }
+    },
+    {
+      "id": "exhaustOut",
+      "passport": "io.digital_output",
+      "x": 990,
+      "y": 246,
+      "view": "text",
+      "params": {
+        "pin": 8,
+        "activeLow": false
+      }
+    },
+    {
+      "id": "relay",
+      "passport": "actuator.relay",
+      "x": 660,
+      "y": 296,
+      "view": "text",
+      "params": {
+        "pin": 2,
+        "activeLow": true,
+        "maxCurrentA": 10,
+        "safeState": "off"
+      }
+    },
+    {
+      "id": "lamp",
+      "passport": "load.lamp",
+      "x": 990,
+      "y": 369,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "web",
+      "passport": "web.server",
+      "x": 0,
+      "y": 346,
+      "view": "text",
+      "params": {
+        "port": 80,
+        "host": "example.local",
+        "refreshMs": 2000,
+        "simPin": ""
+      }
+    },
+    {
+      "id": "indRun",
+      "passport": "hmi.web_indicator",
+      "x": 660,
+      "y": 419,
+      "view": "text",
+      "params": {
+        "title": "Работа",
+        "key": "vent_run"
+      }
+    },
+    {
+      "id": "indTail",
+      "passport": "hmi.web_indicator",
+      "x": 990,
+      "y": 492,
+      "view": "text",
+      "params": {
+        "title": "Выбег",
+        "key": "vent_tail"
+      }
+    },
+    {
+      "id": "ready",
+      "passport": "output.gpio",
+      "x": 660,
+      "y": 542,
+      "view": "text",
+      "params": {
+        "pin": 18,
+        "activeLow": false
+      }
+    },
+    {
+      "id": "header",
+      "passport": "hmi.web_header",
+      "x": 0,
+      "y": 447,
+      "view": "text",
+      "params": {
+        "title": "Вентиляция: два вентилятора",
+        "key": "header"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "btnStart.pressed",
+      "to": "latch.set"
+    },
+    {
+      "from": "btnStop.pressed",
+      "to": "latch.reset"
+    },
+    {
+      "from": "latch.q",
+      "to": "relay.command"
+    },
+    {
+      "from": "relay.on",
+      "to": "fanSupply.on"
+    },
+    {
+      "from": "latch.q",
+      "to": "delayOn.in"
+    },
+    {
+      "from": "delayOn.q",
+      "to": "fanExhaust.on"
+    },
+    {
+      "from": "delayOn.q",
+      "to": "exhaustOut.value"
+    },
+    {
+      "from": "latch.q",
+      "to": "delayOff.in"
+    },
+    {
+      "from": "delayOff.q",
+      "to": "lamp.on"
+    },
+    {
+      "from": "latch.q",
+      "to": "indRun.active"
+    },
+    {
+      "from": "delayOff.q",
+      "to": "indTail.active"
+    },
+    {
+      "from": "latch.q",
+      "to": "ready.value"
+    }
+  ]
+}

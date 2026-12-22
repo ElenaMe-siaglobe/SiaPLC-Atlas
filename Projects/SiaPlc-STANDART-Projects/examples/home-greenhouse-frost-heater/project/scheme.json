@@ -1,0 +1,68 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": -112,
+      "y": -288,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 152,
+        "text": "DS18B20 (питание 3,3 В, линия данных на GPIO 12, подтяжка 4,7 кОм к 3,3 В) отдаёт температуру в °C. Гистерезис с targetC=5 и смещениями −1/+1 включает heat при температуре не выше 4 °C и снимает её при 6 °C и выше, поэтому реле не дребезжит. Выход heat управляет реле на GPIO 2; контакты реле коммутируют безопасный для выбранного нагревателя контур.",
+        "textHidden": false,
+        "title": "Дом и ферма · Теплица: обогрев при заморозках",
+        "width": 1280
+      }
+    },
+    {
+      "id": "soilProbe",
+      "passport": "sensor.ds18b20",
+      "x": 0,
+      "y": -48,
+      "view": "text",
+      "params": {
+        "pin": 12,
+        "index": 0
+      }
+    },
+    {
+      "id": "frostBand",
+      "passport": "logic.hysteresis",
+      "x": 394,
+      "y": -56,
+      "view": "text",
+      "params": {
+        "targetC": 5,
+        "lowerOffsetC": -1,
+        "upperOffsetC": 1,
+        "minTemperatureC": -20,
+        "maxTemperatureC": 60
+      }
+    },
+    {
+      "id": "heaterRelay",
+      "passport": "logic.relay",
+      "x": 788,
+      "y": -48,
+      "view": "text",
+      "params": {
+        "pin": 2,
+        "activeLow": true
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "soilProbe.temperature",
+      "to": "frostBand.temperature"
+    },
+    {
+      "from": "frostBand.heat",
+      "to": "heaterRelay.in"
+    }
+  ]
+}

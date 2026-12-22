@@ -1,0 +1,48 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 60,
+        "text": "Часы NTP (сервер pool.ntp.org) раз в цикл обновляют UTC epoch. Блок time.split прибавляет к epoch смещение gmtOffset = 36000 с (часовой пояс +10:00) и без обращения к сети раскладывает результат на hour, minute, second, day, month, year, weekday и строку time вида ЧЧ:ММ:СС. Пока часы не синхронизированы, epoch мал, и разбор отдаёт нули и 00:00:00. Выходы удобно смотреть в живом мониторе схемы.",
+        "textHidden": false,
+        "title": "NTP · разбор времени",
+        "width": 1200
+      }
+    },
+    {
+      "id": "ntp",
+      "passport": "net.ntp",
+      "x": 320,
+      "y": 248,
+      "view": "text",
+      "params": {
+        "server": "pool.ntp.org"
+      }
+    },
+    {
+      "id": "split",
+      "passport": "time.split",
+      "x": 634,
+      "y": 184,
+      "view": "text",
+      "params": {
+        "gmtOffset": 36000
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "ntp.epoch",
+      "to": "split.epoch"
+    }
+  ]
+}

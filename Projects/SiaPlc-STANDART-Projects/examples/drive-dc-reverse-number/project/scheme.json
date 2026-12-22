@@ -1,0 +1,141 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 0,
+      "y": -217,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 137,
+        "text": "Веб-ввод «Скорость −100…100 %» через SCALE (−100…100 → −1…+1) и LIMIT (−1…+1) подаётся на speed DC-мотора: знак меняет направление (dirPin 15), модуль — ШИМ GPIO 7 (20 кГц, 8 бит). Веб-переключатель «Пуск» разрешает enabled; шкала показывает уставку. Драйвер питается отдельно; реверс на ходу без торможения опасен — в реальной системе нужна своя логика.",
+        "textHidden": false,
+        "title": "Практика · DC-мотор: реверс",
+        "width": 1240
+      }
+    },
+    {
+      "id": "web",
+      "passport": "web.server",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "port": 80,
+        "host": "example.local",
+        "refreshMs": 2000,
+        "simPin": ""
+      }
+    },
+    {
+      "id": "num",
+      "passport": "hmi.web_number",
+      "x": 0,
+      "y": 101,
+      "view": "text",
+      "params": {
+        "title": "Скорость −100…100 %",
+        "key": "motor_set"
+      }
+    },
+    {
+      "id": "scale",
+      "passport": "logic.scale",
+      "x": 330,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "inMin": -100,
+        "inMax": 100,
+        "outMin": -1,
+        "outMax": 1
+      }
+    },
+    {
+      "id": "limit",
+      "passport": "logic.limit",
+      "x": 660,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "min": -1,
+        "max": 1
+      }
+    },
+    {
+      "id": "run",
+      "passport": "hmi.web_switch",
+      "x": 0,
+      "y": 224,
+      "view": "text",
+      "params": {
+        "title": "Пуск мотора",
+        "key": "motor_enable"
+      }
+    },
+    {
+      "id": "motor",
+      "passport": "load.dc_motor",
+      "x": 990,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "pwmPin": 7,
+        "channel": 0,
+        "frequency": 20000,
+        "resolution": 8,
+        "dirPin": 15,
+        "invertDir": false
+      }
+    },
+    {
+      "id": "gauge",
+      "passport": "hmi.web_gauge",
+      "x": 990,
+      "y": 148,
+      "view": "text",
+      "params": {
+        "title": "Скорость, %",
+        "key": "motor_speed_gauge",
+        "unit": "%"
+      }
+    },
+    {
+      "id": "header",
+      "passport": "hmi.web_header",
+      "x": 0,
+      "y": 347,
+      "view": "text",
+      "params": {
+        "title": "DC-мотор: реверс",
+        "key": "header"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "num.value",
+      "to": "scale.in"
+    },
+    {
+      "from": "scale.out",
+      "to": "limit.in"
+    },
+    {
+      "from": "limit.out",
+      "to": "motor.speed"
+    },
+    {
+      "from": "limit.out",
+      "to": "gauge.value"
+    },
+    {
+      "from": "run.value",
+      "to": "motor.enabled"
+    }
+  ]
+}

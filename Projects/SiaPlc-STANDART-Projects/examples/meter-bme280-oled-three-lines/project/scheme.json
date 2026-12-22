@@ -1,0 +1,100 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "noteTop",
+      "passport": "ui.note",
+      "x": 0,
+      "y": -177,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 130,
+        "text": "BME280 (I2C 0x76) → три блока number_to_string: температура и влажность с decimals = 1, давление с decimals = 0. Тексты идут на line1, line2, line3 OLED SSD1306 (I2C 0x3C). Четвёртая строка не используется. Значения на экране — измерения одного датчика BME280; единицы подпишите на корпусе прибора.",
+        "textHidden": false,
+        "title": "BME280 → три строки OLED",
+        "width": 942
+      }
+    },
+    {
+      "id": "bme",
+      "passport": "sensor.bme280",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "address": "0x76"
+      }
+    },
+    {
+      "id": "fmtT",
+      "passport": "logic.number_to_string",
+      "x": 346,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "decimals": 1
+      }
+    },
+    {
+      "id": "fmtH",
+      "passport": "logic.number_to_string",
+      "x": 346,
+      "y": 136,
+      "view": "text",
+      "params": {
+        "decimals": 1
+      }
+    },
+    {
+      "id": "fmtP",
+      "passport": "logic.number_to_string",
+      "x": 346,
+      "y": 272,
+      "view": "text",
+      "params": {
+        "decimals": 0
+      }
+    },
+    {
+      "id": "oled",
+      "passport": "display.oled_ssd1306",
+      "x": 692,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "address": 60,
+        "width": 128,
+        "height": 64
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "bme.temperature",
+      "to": "fmtT.number"
+    },
+    {
+      "from": "bme.humidity",
+      "to": "fmtH.number"
+    },
+    {
+      "from": "bme.pressure",
+      "to": "fmtP.number"
+    },
+    {
+      "from": "fmtT.text",
+      "to": "oled.line1"
+    },
+    {
+      "from": "fmtH.text",
+      "to": "oled.line2"
+    },
+    {
+      "from": "fmtP.text",
+      "to": "oled.line3"
+    }
+  ]
+}

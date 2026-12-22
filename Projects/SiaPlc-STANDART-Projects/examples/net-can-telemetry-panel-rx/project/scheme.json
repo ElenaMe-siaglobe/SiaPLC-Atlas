@@ -1,0 +1,207 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 60,
+        "text": "io.can_rx_data слушает шину 500 кбит/с с payload=value и filterId=256: float32 в байтах 0…3, bool в байте 4. floatValue идёт на веб-шкалу tempGauge и в number_to_string (decimals=1), текст — на табло tempText. Выход flag зажигает индикатор flagRx. Компаратор GT сравнивает floatValue с константой 30 (строго больше), логическое НЕ инвертирует flag, логическое И объединяет условия. При истине включаются реле на GPIO 2 и веб-индикатор alarmRx. При коротком кадре (<5 байт) приёмник отдаёт 0 и false. Параметр filterExtended=false — стандартный ID.",
+        "textHidden": false,
+        "title": "CAN-телеметрия · приёмник с веб-панелью",
+        "width": 1200
+      }
+    },
+    {
+      "id": "srv",
+      "passport": "web.server",
+      "x": 320,
+      "y": 244,
+      "view": "text",
+      "params": {
+        "host": "example.local",
+        "port": 80,
+        "refreshMs": 2000
+      }
+    },
+    {
+      "id": "hdr",
+      "passport": "hmi.web_header",
+      "x": 634,
+      "y": 208,
+      "view": "text",
+      "params": {
+        "title": "CAN-телеметрия RX",
+        "key": "header"
+      }
+    },
+    {
+      "id": "rx",
+      "passport": "io.can_rx_data",
+      "x": 160,
+      "y": 392,
+      "view": "text",
+      "params": {
+        "payload": "value",
+        "filterId": 256,
+        "filterExtended": false,
+        "baudKbps": 500,
+        "txPin": 4,
+        "rxPin": 5
+      }
+    },
+    {
+      "id": "n2s",
+      "passport": "logic.number_to_string",
+      "x": 4,
+      "y": 712,
+      "view": "text",
+      "params": {
+        "decimals": 1
+      }
+    },
+    {
+      "id": "const30",
+      "passport": "logic.constant",
+      "x": 474,
+      "y": 476,
+      "view": "text",
+      "params": {
+        "value": 30
+      }
+    },
+    {
+      "id": "gt",
+      "passport": "logic.gt",
+      "x": 788,
+      "y": 464,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "nf",
+      "passport": "logic.not",
+      "x": 318,
+      "y": 712,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "an",
+      "passport": "logic.and",
+      "x": 632,
+      "y": 700,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "relay",
+      "passport": "logic.relay",
+      "x": 946,
+      "y": 712,
+      "view": "text",
+      "params": {
+        "pin": 2,
+        "activeLow": false
+      }
+    },
+    {
+      "id": "dispTemp",
+      "passport": "hmi.web_display",
+      "x": 4,
+      "y": 860,
+      "view": "text",
+      "params": {
+        "title": "Принятая температура, °C",
+        "key": "tempText",
+        "default": "—"
+      }
+    },
+    {
+      "id": "gaTemp",
+      "passport": "hmi.web_gauge",
+      "x": 318,
+      "y": 872,
+      "view": "text",
+      "params": {
+        "title": "Принятая температура, °C",
+        "key": "tempGauge",
+        "unit": "°C"
+      }
+    },
+    {
+      "id": "indFlag",
+      "passport": "hmi.web_indicator",
+      "x": 632,
+      "y": 872,
+      "view": "text",
+      "params": {
+        "title": "Флаг из кадра",
+        "key": "flagRx"
+      }
+    },
+    {
+      "id": "indAlarm",
+      "passport": "hmi.web_indicator",
+      "x": 946,
+      "y": 872,
+      "view": "text",
+      "params": {
+        "title": "Авария: >30 °C и flag=false",
+        "key": "alarmRx"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "rx.floatValue",
+      "to": "n2s.number"
+    },
+    {
+      "from": "rx.floatValue",
+      "to": "gaTemp.value"
+    },
+    {
+      "from": "n2s.text",
+      "to": "dispTemp.text"
+    },
+    {
+      "from": "rx.flag",
+      "to": "indFlag.active"
+    },
+    {
+      "from": "rx.floatValue",
+      "to": "gt.a"
+    },
+    {
+      "from": "const30.value",
+      "to": "gt.b"
+    },
+    {
+      "from": "rx.flag",
+      "to": "nf.in"
+    },
+    {
+      "from": "gt.q",
+      "to": "an.in1"
+    },
+    {
+      "from": "nf.q",
+      "to": "an.in2"
+    },
+    {
+      "from": "an.q",
+      "to": "relay.in"
+    },
+    {
+      "from": "an.q",
+      "to": "indAlarm.active"
+    }
+  ]
+}

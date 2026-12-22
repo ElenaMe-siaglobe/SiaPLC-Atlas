@@ -1,0 +1,75 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": -112,
+      "y": -360,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 152,
+        "text": "BH1750 по I2C с адресом 0x23 измеряет освещённость в люксах. Компаратор LT сравнивает lux с уставкой 30 лк: когда light меньше 30, q=true и реле на GPIO 2 включает лампу. Это базовая схема без гистерезиса: прямо у порога возможны частые переключения. Для реального коридора добавьте гистерезис или задержку, а I2C-линии SDA/SCL подключите по распиновке выбранной платы.",
+        "textHidden": false,
+        "title": "Дом и ферма · Коридор: свет при недостатке освещённости",
+        "width": 1280
+      }
+    },
+    {
+      "id": "luxMeter",
+      "passport": "sensor.bh1750",
+      "x": 0,
+      "y": -128,
+      "view": "text",
+      "params": {
+        "address": "0x23"
+      }
+    },
+    {
+      "id": "luxSetpoint",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": 32,
+      "view": "text",
+      "params": {
+        "value": 30
+      }
+    },
+    {
+      "id": "isDark",
+      "passport": "logic.lt",
+      "x": 394,
+      "y": -56,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "corridorRelay",
+      "passport": "logic.relay",
+      "x": 788,
+      "y": -48,
+      "view": "text",
+      "params": {
+        "pin": 2,
+        "activeLow": true
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "luxMeter.lux",
+      "to": "isDark.a"
+    },
+    {
+      "from": "luxSetpoint.value",
+      "to": "isDark.b"
+    },
+    {
+      "from": "isDark.q",
+      "to": "corridorRelay.in"
+    }
+  ]
+}

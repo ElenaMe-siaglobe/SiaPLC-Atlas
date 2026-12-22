@@ -1,0 +1,5 @@
+{
+  "format": "siaplc/fbd-mini/settings/1",
+  "project": "meter-pid-humidity-loop",
+  "title": "ПИД-регулятор влажности: DHT22, задание со слайдера и расчётный выход 0–100 %"
+}

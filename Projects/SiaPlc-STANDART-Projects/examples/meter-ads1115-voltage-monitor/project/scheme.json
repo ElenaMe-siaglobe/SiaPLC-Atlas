@@ -1,0 +1,107 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "noteTop",
+      "passport": "ui.note",
+      "x": -92,
+      "y": -198,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 130,
+        "text": "ADS1115 по I2C (адрес 72 = 0x48, опрос каждые 100 мс) измеряет напряжения относительно GND в диапазоне ±4,096 В. ch0 и ch1 идут на веб-шкалы (key ain0, ain1; единица В), ch2 — на веб-табло (key ain2). ch3 не используется. web.server отдаёт страницу на порту 80 с обновлением раз в 2 с. Подключайте только безопасные для входа напряжения.",
+        "textHidden": false,
+        "title": "ADS1115 · три канала напряжения на веб-панели",
+        "width": 780
+      }
+    },
+    {
+      "id": "ads",
+      "passport": "sensor.ads1115",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "address": 72,
+        "pollMs": 100
+      }
+    },
+    {
+      "id": "g0",
+      "passport": "hmi.web_gauge",
+      "x": 346,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "title": "ADS1115 AIN0, В",
+        "key": "ain0",
+        "unit": "В"
+      }
+    },
+    {
+      "id": "g1",
+      "passport": "hmi.web_gauge",
+      "x": 346,
+      "y": 163,
+      "view": "text",
+      "params": {
+        "title": "ADS1115 AIN1, В",
+        "key": "ain1",
+        "unit": "В"
+      }
+    },
+    {
+      "id": "d2",
+      "passport": "hmi.web_display",
+      "x": 346,
+      "y": 326,
+      "view": "text",
+      "params": {
+        "title": "ADS1115 AIN2, В",
+        "key": "ain2",
+        "default": "—"
+      }
+    },
+    {
+      "id": "server",
+      "passport": "web.server",
+      "x": 346,
+      "y": 514,
+      "view": "text",
+      "params": {
+        "port": 80,
+        "host": "example.local",
+        "refreshMs": 2000,
+        "simPin": ""
+      }
+    },
+    {
+      "id": "webHeader",
+      "passport": "hmi.web_header",
+      "x": 0,
+      "y": 236,
+      "view": "text",
+      "params": {
+        "title": "Монитор напряжений ADS1115: три канала на веб-панели",
+        "key": "header"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "ads.ch0",
+      "to": "g0.value"
+    },
+    {
+      "from": "ads.ch1",
+      "to": "g1.value"
+    },
+    {
+      "from": "ads.ch2",
+      "to": "d2.value"
+    }
+  ]
+}

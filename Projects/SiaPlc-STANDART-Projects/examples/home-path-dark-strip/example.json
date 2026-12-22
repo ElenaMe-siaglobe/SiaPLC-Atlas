@@ -1,0 +1,58 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "home-path-dark-strip",
+  "slug": "home-path-dark-strip",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Дорожка: ночная LED-лента по датчику света",
+    "en": "Garden path: night LED strip controlled by a light sensor",
+    "zh": "小径：按光照控制的夜间 LED 灯带"
+  },
+  "summary": {
+    "ru": "Когда освещённость ниже 20 лк и включён тумблер, адресная LED-лента WS2812B загорается на 60 пикселей.",
+    "en": "When illuminance falls below 20 lx and the toggle is on, a 60-pixel WS2812B addressable strip turns on.",
+    "zh": "当照度低于 20 lx 且拨动开关打开时，60 像素的 WS2812B 灯带点亮。"
+  },
+  "learn": {
+    "ru": [
+      "Сравнить lux BH1750 с порогом 20 лк компаратором LT.",
+      "Объединить темноту с разрешающим сигналом дискретного входа GPIO 7 через И.",
+      "Настроить ленту WS2812B на GPIO 16, 60 пикселей и бюджет 3000 мА, передав результат на power."
+    ],
+    "en": [
+      "Compare BH1750 lux with a 20 lx threshold using an LT comparator.",
+      "Combine darkness with the permitting GPIO 7 digital input through AND.",
+      "Configure a 60-pixel WS2812B strip on GPIO 16 with a 3000 mA budget and feed the result to power."
+    ],
+    "zh": [
+      "用 LT 比较器把 BH1750 的 lux 与 20 lx 阈值比较。",
+      "用与门把“环境变暗”和 GPIO 7 的许可开关信号合并。",
+      "将 WS2812B 灯带设为 GPIO 16、60 像素、3000 mA 限额，并把结果送入 power。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "sensor.bh1750",
+    "logic.constant",
+    "logic.lt",
+    "io.digital_input",
+    "logic.and",
+    "output.ws2812b-strip"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Скриншот отрисованной FBD-схемы «Дорожка: ночная LED-лента по датчику света»: все исполнимые блоки, провода и поясняющая заметка на тёмном холсте.",
+        "en": "Screenshot of the rendered FBD diagram “Garden path: night LED strip controlled by a light sensor”: all executable blocks, wires and an explanatory note on the dark canvas.",
+        "zh": "渲染后的 FBD 电路图“小径：按光照控制的夜间 LED 灯带”截图：深色画布上的全部可执行模块、连线和说明。"
+      },
+      "caption": {
+        "ru": "Схема «Дорожка: ночная LED-лента по датчику света»: 6 исполнимых блоков и поясняющая заметка.",
+        "en": "Diagram “Garden path: night LED strip controlled by a light sensor”: 6 executable blocks and an explanatory note.",
+        "zh": "“小径：按光照控制的夜间 LED 灯带”电路图：6 个可执行模块及说明。"
+      }
+    }
+  ]
+}

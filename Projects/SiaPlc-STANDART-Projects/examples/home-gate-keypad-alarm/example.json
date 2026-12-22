@@ -1,0 +1,69 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "home-gate-keypad-alarm",
+  "slug": "home-gate-keypad-alarm",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Калитка: автозамок, три попытки и сирена",
+    "en": "Garden gate: auto-lock, three attempts and a siren",
+    "zh": "院门：自动上锁、三次尝试与警报"
+  },
+  "summary": {
+    "ru": "Служебная клавиша 14 открывает электрозамок на восемь секунд; три неверных нажатия подряд включают сирену, а успешный ввод её сбрасывает. Кнопка «Выход» закрывает замок досрочно.",
+    "en": "Service key 14 opens the electric lock for eight seconds; three wrong presses in a row sound the siren, and a valid press clears it. The Exit button closes the lock early.",
+    "zh": "专用按键 14 使电锁开启八秒；连续三次错误按键触发警报，正确按键可清除；“退出”按钮可提前关锁。"
+  },
+  "learn": {
+    "ru": [
+      "Собрать корректный ввод: key=14 И pressed подать на set RS-защёлки, а кнопкой «Выход» сбрасывать её.",
+      "Добавить TON на 8000 мс и разорвать обратную связь через delay_bool: по истечении q через ИЛИ сбрасывает RS-защёлку.",
+      "Считать неверные нажатия (key≠14 И pressed) детектором фронта и CTU с pv=3; выход CTU.q поднять на сирену, а сброс CTU привязать к открытию.",
+      "Проверить, что верный ввод обнуляет счётчик ошибок и что при трёх ошибках сирена остаётся до успешного открытия."
+    ],
+    "en": [
+      "Build a valid entry from key=14 AND pressed, set the RS latch, and clear it with the Exit button.",
+      "Add TON for 8000 ms and break the feedback through delay_bool: when it expires, OR clears the RS latch.",
+      "Count wrong presses (key≠14 AND pressed) with an edge detector and CTU pv=3; route CTU.q to the siren and reset CTU when the lock opens.",
+      "Verify that a valid entry clears the wrong-attempt count and that after three errors the siren persists until a valid opening."
+    ],
+    "zh": [
+      "用 key=14 与 pressed 相与置位 RS 锁存器，并用“退出”按钮复位。",
+      "加入 8000 ms 的 TON，并经 delay_bool 断开反馈：超时后通过逻辑或复位 RS。",
+      "用边沿检测和 pv=3 的 CTU 统计错误按键（key≠14 且 pressed）；CTU.q 驱动警报，开锁时复位 CTU。",
+      "确认有效输入会清零错误计数，而三次错误后警报会保持到下一次成功开锁。"
+    ]
+  },
+  "difficulty": "project",
+  "relatedBlocks": [
+    "input.keypad",
+    "logic.constant",
+    "logic.eq",
+    "logic.and",
+    "logic.rs",
+    "input.button",
+    "logic.ton",
+    "logic.delay_bool",
+    "logic.or",
+    "logic.ne",
+    "logic.r_trig",
+    "logic.ctu",
+    "logic.relay",
+    "load.alarm"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Скриншот отрисованной FBD-схемы «Калитка: автозамок, три попытки и сирена»: все исполнимые блоки, провода и поясняющая заметка на тёмном холсте.",
+        "en": "Screenshot of the rendered FBD diagram “Garden gate: auto-lock, three attempts and a siren”: all executable blocks, wires and an explanatory note on the dark canvas.",
+        "zh": "渲染后的 FBD 电路图“院门：自动上锁、三次尝试与警报”截图：深色画布上的全部可执行模块、连线和说明。"
+      },
+      "caption": {
+        "ru": "Схема «Калитка: автозамок, три попытки и сирена»: 15 исполнимых блоков и поясняющая заметка.",
+        "en": "Diagram “Garden gate: auto-lock, three attempts and a siren”: 15 executable blocks and an explanatory note.",
+        "zh": "“院门：自动上锁、三次尝试与警报”电路图：15 个可执行模块及说明。"
+      }
+    }
+  ]
+}

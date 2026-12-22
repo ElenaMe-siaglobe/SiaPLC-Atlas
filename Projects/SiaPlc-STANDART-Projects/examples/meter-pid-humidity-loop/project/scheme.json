@@ -1,0 +1,122 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "noteTop",
+      "passport": "ui.note",
+      "x": 0,
+      "y": -177,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 130,
+        "text": "DHT22 (GPIO 13) → pid.pv. Веб-слайдер (key rh_sp) задаёт уставку pid.sp; веб-переключатель (key pid_enable) разрешает регулятор. PID с kp = 2, ki = 0,05, kd = 0,1, outMin = 0, outMax = 100 % выдаёт управляющий сигнал; веб-шкала (key pid_out) показывает именно расчётный выход PID, а не измерение. Исполнительное устройство (увлажнитель) в схему не входит: это учебный контур регулирования.",
+        "textHidden": false,
+        "title": "ПИД-регулятор влажности · учебный контур",
+        "width": 942
+      }
+    },
+    {
+      "id": "dht",
+      "passport": "sensor.dht22",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "pin": 13
+      }
+    },
+    {
+      "id": "spSlider",
+      "passport": "hmi.web_slider",
+      "x": 0,
+      "y": 161,
+      "view": "text",
+      "params": {
+        "title": "Задание влажности, %RH",
+        "key": "rh_sp"
+      }
+    },
+    {
+      "id": "runSwitch",
+      "passport": "hmi.web_switch",
+      "x": 0,
+      "y": 324,
+      "view": "text",
+      "params": {
+        "title": "Регулятор включён",
+        "key": "pid_enable"
+      }
+    },
+    {
+      "id": "pid",
+      "passport": "logic.pid",
+      "x": 346,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "kp": 2,
+        "ki": 0.05,
+        "kd": 0.1,
+        "outMin": 0,
+        "outMax": 100
+      }
+    },
+    {
+      "id": "server",
+      "passport": "web.server",
+      "x": 692,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "port": 80,
+        "host": "example.local",
+        "refreshMs": 2000,
+        "simPin": ""
+      }
+    },
+    {
+      "id": "outGauge",
+      "passport": "hmi.web_gauge",
+      "x": 692,
+      "y": 155,
+      "view": "text",
+      "params": {
+        "title": "Расчётный выход PID, %",
+        "key": "pid_out",
+        "unit": "%"
+      }
+    },
+    {
+      "id": "webHeader",
+      "passport": "hmi.web_header",
+      "x": 346,
+      "y": 186,
+      "view": "text",
+      "params": {
+        "title": "ПИД-регулятор влажности: DHT22, задание со слайдера и расчётный выход 0–100 %",
+        "key": "header"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "dht.humidity",
+      "to": "pid.pv"
+    },
+    {
+      "from": "spSlider.number",
+      "to": "pid.sp"
+    },
+    {
+      "from": "runSwitch.value",
+      "to": "pid.enable"
+    },
+    {
+      "from": "pid.out",
+      "to": "outGauge.value"
+    }
+  ]
+}

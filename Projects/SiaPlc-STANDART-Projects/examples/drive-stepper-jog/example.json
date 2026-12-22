@@ -1,0 +1,55 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "drive-stepper-jog",
+  "slug": "drive-stepper-jog",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Основы: шаговый мотор — энкодер и кнопка разрешения",
+    "en": "Basics: stepper jog with an encoder and an enable button",
+    "zh": "基础：编码器给目标、按钮允许步进电机运动"
+  },
+  "summary": {
+    "ru": "Позиция энкодера задаёт target шагового мотора, кнопка — enabled. STEP/DIR-драйвер получает 200 шагов на оборот.",
+    "en": "The encoder position sets the stepper target, the button sets enabled. The STEP/DIR driver is configured for 200 steps per revolution.",
+    "zh": "编码器的 position 作为步进电机的 target，按钮控制 enabled。STEP/DIR 驱动器按每转 200 步设置。"
+  },
+  "learn": {
+    "ru": [
+      "Подать position энкодера на target шагового мотора.",
+      "Кнопкой разрешить движение (enabled).",
+      "Проверить пины STEP/DIR/EN и помнить, что драйвер и мотор питаются отдельно."
+    ],
+    "en": [
+      "Feed the encoder position to the stepper target.",
+      "Enable motion with the button (enabled).",
+      "Check the STEP/DIR/EN pins and remember the driver and motor need separate power."
+    ],
+    "zh": [
+      "把编码器的 position 接到步进电机的 target。",
+      "用按钮允许运动（enabled）。",
+      "检查 STEP/DIR/EN 引脚；驱动器和电机要单独供电。"
+    ]
+  },
+  "difficulty": "basic",
+  "relatedBlocks": [
+    "input.encoder",
+    "input.button",
+    "load.stepper"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «Основы: шаговый мотор — энкодер и кнопка разрешения»: энкодер, кнопка и шаговый мотор.",
+        "en": "FBD scheme “Basics: stepper jog with an encoder and an enable button”: encoder, button and stepper motor.",
+        "zh": "FBD 电路图“基础：编码器给目标、按钮允许步进电机运动”：编码器、按钮与步进电机。"
+      },
+      "caption": {
+        "ru": "Энкодер задаёт target, кнопка — enabled шагового мотора.",
+        "en": "The encoder sets target, the button sets enabled of the stepper motor.",
+        "zh": "编码器设定 target，按钮设定步进电机的 enabled。"
+      }
+    }
+  ]
+}

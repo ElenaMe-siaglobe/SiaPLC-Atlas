@@ -1,0 +1,67 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "drive-plc-heat-cell",
+  "slug": "drive-plc-heat-cell",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Проект: SiaPLC-16MR-HMI — шкаф нагрева, стенд и ЦАП",
+    "en": "Project: SiaPLC-16MR-HMI — heat cabinet, bench and DAC",
+    "zh": "项目：SiaPLC-16MR-HMI——加热柜、试验台与数模转换"
+  },
+  "summary": {
+    "ru": "ПЛК со встроенным термостатом управляет вентилятором, лампой, аварией и ШИМ нагрева; имитатор температуры возвращает AD0, веб-переключатели задают X0, X1 и стенд, ЦАП дублирует аналоговый выход.",
+    "en": "A PLC with a built-in thermostat drives a fan, lamp, alarm and heater PWM; a temperature simulator closes the loop into AD0, web switches set X0, X1 and bench mode, and a DAC mirrors the analogue output.",
+    "zh": "带内置温控器的 PLC 控制风扇、灯、报警与加热 PWM；温度仿真器闭环送入 AD0，网页开关设定 X0、X1 与试验台，数模转换器复现模拟输出。"
+  },
+  "learn": {
+    "ru": [
+      "Подать температуру имитатора на AD0, а выход Y6 через SCALE — на нагреватель и в sim_thermal.power.",
+      "Подключить Y0 к вентилятору, Y1 к лампе нагрева, Y2 к лампе «Авария» и входу alarm веб-шапки.",
+      "Веб-переключателями задать X0 (пуск), X1 (стоп/авария) и benchMode; веб-шкалу взять с AD0.",
+      "Убедиться, что ao0 через второй SCALE даёт 0–5 В на MCP4725 для внешней регистрации."
+    ],
+    "en": [
+      "Feed the simulator temperature to AD0 and route Y6 through SCALE to the heater and sim_thermal.power.",
+      "Connect Y0 to the fan, Y1 to the heating lamp, Y2 to the alarm lamp and the web header alarm input.",
+      "Use web switches for X0 (start), X1 (stop/alarm) and benchMode; show AD0 on a web gauge.",
+      "Verify that ao0 through a second SCALE gives 0–5 V on the MCP4725 for external recording."
+    ],
+    "zh": [
+      "把仿真器温度送入 AD0，Y6 经 SCALE 接到加热器并反馈到 sim_thermal.power。",
+      "Y0 接风扇，Y1 接加热灯，Y2 接报警灯与网页页眉的 alarm 输入。",
+      "用网页开关设定 X0（启动）、X1（停止/报警）和 benchMode；网页仪表显示 AD0。",
+      "确认 ao0 经第二个 SCALE 在 MCP4725 上给出 0–5 V 供外部记录。"
+    ]
+  },
+  "difficulty": "project",
+  "relatedBlocks": [
+    "plc.siaplc_16mr_hmi",
+    "logic.sim_thermal",
+    "logic.scale",
+    "load.heater",
+    "load.fan",
+    "load.lamp",
+    "load.alarm",
+    "web.server",
+    "hmi.web_switch",
+    "hmi.web_gauge",
+    "dac.mcp4725",
+    "hmi.web_header"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «Проект: SiaPLC-16MR-HMI — шкаф нагрева, стенд и ЦАП»: ПЛК, имитатор тепла, SCALE, нагреватель, вентилятор, лампа, авария, веб-сервер, три переключателя, шкала, веб-шапка, второй SCALE и MCP4725.",
+        "en": "FBD scheme “Project: SiaPLC-16MR-HMI — heat cabinet, bench and DAC”: PLC, thermal simulator, SCALE, heater, fan, lamp, alarm, web server, three switches, gauge, web header, second SCALE and MCP4725.",
+        "zh": "FBD 电路图“项目：SiaPLC-16MR-HMI——加热柜、试验台与数模转换”：PLC、热仿真器、SCALE、加热器、风扇、灯、报警、网页服务器、三个开关、仪表、网页页眉、第二个 SCALE 与 MCP4725。"
+      },
+      "caption": {
+        "ru": "ПЛК-термошкаф: Y6 → SCALE → ТЭН и имитатор → AD0; Y0/Y1/Y2, X0/X1, benchMode, веб-шкала, ЦАП на AO0.",
+        "en": "PLC heat cabinet: Y6 → SCALE → heater and simulator → AD0; Y0/Y1/Y2, X0/X1, benchMode, gauge, DAC on AO0.",
+        "zh": "PLC 加热柜：Y6 → SCALE → 加热器与仿真器 → AD0；Y0/Y1/Y2、X0/X1、benchMode、仪表、AO0 上的 DAC。"
+      }
+    }
+  ]
+}

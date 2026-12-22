@@ -1,0 +1,57 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "logic-toggle-delay-button",
+  "slug": "logic-toggle-delay-button",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Триггеры · Кнопка-переключатель на задержке и XOR",
+    "en": "Triggers · A push-on/push-off button using delay and XOR",
+    "zh": "触发器 · 用延迟与异或实现单键开关"
+  },
+  "summary": {
+    "ru": "R-триггер превращает каждое нажатие кнопки GPIO 7 в один импульс. XOR складывает импульс с прошлым состоянием выхода, а delay_bool возвращает это состояние на следующий скан. Получается T-защёлка: одно нажатие включает реле GPIO 2, следующее — выключает.",
+    "en": "An R trigger converts each press of the GPIO 7 button into one pulse. XOR combines the pulse with the previous output state and delay_bool feeds that state back on the next scan. The result is a toggle latch: one press turns the relay on GPIO 2 on, the next turns it off.",
+    "zh": "R 触发器把 GPIO 7 按钮的每次按下变成一个脉冲；异或把它与上一周期的输出状态相加，delay_bool 再在下一扫描把该状态反馈回来。这样构成翻转锁存器：按一次 GPIO 2 的继电器吸合，再按一次断开。"
+  },
+  "learn": {
+    "ru": [
+      "Нажмите и отпустите кнопку — реле должно включиться и остаться включённым.",
+      "Нажмите ещё раз — реле выключится.",
+      "Уберите R-триггер мысленно и объясните, почему выход начал бы дребезжать при удержании."
+    ],
+    "en": [
+      "Press and release the button: the relay should turn on and stay on.",
+      "Press again: the relay turns off.",
+      "Mentally remove the R trigger and explain why holding the button would make the output chatter."
+    ],
+    "zh": [
+      "按下再松开，继电器应吸合且保持。",
+      "再按一次，继电器断开。",
+      "设想去掉 R 触发器，解释为什么按住按钮时输出会来回抖动。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "input.button",
+    "logic.delay_bool",
+    "logic.r_trig",
+    "logic.relay",
+    "logic.xor"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD «Триггеры · Кнопка-переключатель на задержке и XOR»: блоки, заметка и соединения",
+        "en": "FBD diagram “Triggers · A push-on/push-off button using delay and XOR”: blocks, note and connections",
+        "zh": "FBD 图“触发器 · 用延迟与异或实现单键开关”：模块、说明与连线"
+      },
+      "caption": {
+        "ru": "Учебная схема «Триггеры · Кнопка-переключатель на задержке и XOR» на холсте SiaPLC-FBD-Mini.",
+        "en": "Learning diagram “Triggers · A push-on/push-off button using delay and XOR” on the SiaPLC-FBD-Mini canvas.",
+        "zh": "在 SiaPLC-FBD-Mini 画布上的学习示意图“触发器 · 用延迟与异或实现单键开关”。"
+      }
+    }
+  ]
+}

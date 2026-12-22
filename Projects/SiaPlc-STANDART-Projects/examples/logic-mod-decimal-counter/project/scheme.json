@@ -1,0 +1,91 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 40,
+      "y": 20,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 132,
+        "text": "Мигалка с периодом 500 мс даёт примерно один импульс в секунду. CTU считает эти импульсы, а MOD берёт остаток от деления счётчика на 10. Четырёхразрядный индикатор TM1637 на GPIO 4/5 показывает последнюю цифру цикла 0…9.",
+        "textHidden": false,
+        "title": "Счётчики · Счёт импульсов по модулю 10",
+        "width": 1320
+      }
+    },
+    {
+      "id": "blink",
+      "passport": "logic.blink",
+      "x": 40,
+      "y": 192,
+      "view": "text",
+      "params": {
+        "periodMs": 500
+      }
+    },
+    {
+      "id": "cnt",
+      "passport": "logic.ctu",
+      "x": 332,
+      "y": 180,
+      "view": "text",
+      "params": {
+        "pv": 1000
+      }
+    },
+    {
+      "id": "ten",
+      "passport": "logic.constant",
+      "x": 332,
+      "y": 323,
+      "view": "text",
+      "params": {
+        "value": 10
+      }
+    },
+    {
+      "id": "rem",
+      "passport": "logic.mod",
+      "x": 624,
+      "y": 180,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "tm",
+      "passport": "display.tm1637",
+      "x": 916,
+      "y": 180,
+      "view": "text",
+      "params": {
+        "clk": 4,
+        "dio": 5,
+        "brightness": 3,
+        "leadingZeros": false
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "blink.q",
+      "to": "cnt.cu"
+    },
+    {
+      "from": "cnt.cv",
+      "to": "rem.a"
+    },
+    {
+      "from": "ten.value",
+      "to": "rem.b"
+    },
+    {
+      "from": "rem.out",
+      "to": "tm.value"
+    }
+  ]
+}

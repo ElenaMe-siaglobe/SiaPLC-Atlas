@@ -1,0 +1,57 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "logic-select-limit",
+  "slug": "logic-select-limit",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Логические операции · Переключатель двух уставок SELECT",
+    "en": "Logic · SELECT between two setpoints",
+    "zh": "逻辑 · 用 SELECT 选择两个设定值"
+  },
+  "summary": {
+    "ru": "SELECT выбирает число по логическому условию cond. Пока кнопка GPIO 7 отпущена, на выход идёт 30; пока нажата — 70. Компаратор GT сравнивает выбранную уставку с 50 и включает реле GPIO 2 только во втором режиме.",
+    "en": "SELECT chooses a number by the Boolean condition cond. While the GPIO 7 button is released the output is 30; while pressed it is 70. GT compares the selected setpoint with 50 and turns the relay on GPIO 2 on only in the second mode.",
+    "zh": "SELECT 根据布尔条件 cond 选数：GPIO 7 按钮松开时输出 30，按下时输出 70。GT 把选中的设定值与 50 比较，仅在第二种模式让 GPIO 2 的继电器吸合。"
+  },
+  "learn": {
+    "ru": [
+      "Проверьте оба положения кнопки и назовите выбранное число.",
+      "Объясните, почему 30 не проходит порог 50, а 70 проходит.",
+      "Поменяйте константы так, чтобы реле включалось в обоих режимах."
+    ],
+    "en": [
+      "Test both button states and name the selected number.",
+      "Explain why 30 fails the threshold 50 while 70 passes.",
+      "Change the constants so that the relay is on in both modes."
+    ],
+    "zh": [
+      "测试按钮的两种状态，说出选中的数。",
+      "解释为什么 30 未超过阈值 50，而 70 超过。",
+      "修正常量，使两种模式下继电器都吸合。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "input.button",
+    "logic.constant",
+    "logic.gt",
+    "logic.relay",
+    "logic.select"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD «Логические операции · Переключатель двух уставок SELECT»: блоки, заметка и соединения",
+        "en": "FBD diagram “Logic · SELECT between two setpoints”: blocks, note and connections",
+        "zh": "FBD 图“逻辑 · 用 SELECT 选择两个设定值”：模块、说明与连线"
+      },
+      "caption": {
+        "ru": "Учебная схема «Логические операции · Переключатель двух уставок SELECT» на холсте SiaPLC-FBD-Mini.",
+        "en": "Learning diagram “Logic · SELECT between two setpoints” on the SiaPLC-FBD-Mini canvas.",
+        "zh": "在 SiaPLC-FBD-Mini 画布上的学习示意图“逻辑 · 用 SELECT 选择两个设定值”。"
+      }
+    }
+  ]
+}

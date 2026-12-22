@@ -1,0 +1,56 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "logic-le-adc-low",
+  "slug": "logic-le-adc-low",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Логика · Порог LE: предупреждение о низком уровне",
+    "en": "Logic · LE threshold: low-level warning",
+    "zh": "逻辑 · LE 阈值：低电平警告"
+  },
+  "summary": {
+    "ru": "Реле на GPIO 2 работает как предупреждающая лампа: оно включается, когда условное показание АЦП GPIO 10 меньше или равно 20. Сравнение LE срабатывает и на самой границе, поэтому 20 — уже тревога, а 21 — ещё нет.",
+    "en": "The relay on GPIO 2 acts as a warning lamp: it turns on when the conventional ADC reading on GPIO 10 is less than or equal to 20. LE is inclusive, so 20 already raises the warning while 21 does not.",
+    "zh": "GPIO 2 的继电器作为警告灯：GPIO 10 上 ADC 的约定读数小于或等于 20 时吸合。LE 比较包含边界，所以 20 已报警，21 则不报警。"
+  },
+  "learn": {
+    "ru": [
+      "Установите показание выше 20, ровно 20 и ниже 20.",
+      "Объясните разницу между LE и LT на границе.",
+      "Поменяйте уставку на 30 и проверьте новую границу."
+    ],
+    "en": [
+      "Set the reading above 20, exactly 20, and below 20.",
+      "Explain the LE versus LT difference at the boundary.",
+      "Change the threshold to 30 and check the new boundary."
+    ],
+    "zh": [
+      "把读数分别设为高于 20、等于 20 和低于 20。",
+      "解释边界处 LE 与 LT 的区别。",
+      "把阈值改为 30，验证新的边界。"
+    ]
+  },
+  "difficulty": "basic",
+  "relatedBlocks": [
+    "io.adc",
+    "logic.constant",
+    "logic.le",
+    "logic.relay"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD «Логика · Порог LE: предупреждение о низком уровне»: блоки, заметка и соединения",
+        "en": "FBD diagram “Logic · LE threshold: low-level warning”: blocks, note and connections",
+        "zh": "FBD 图“逻辑 · LE 阈值：低电平警告”：模块、说明与连线"
+      },
+      "caption": {
+        "ru": "Учебная схема «Логика · Порог LE: предупреждение о низком уровне» на холсте SiaPLC-FBD-Mini.",
+        "en": "Learning diagram “Logic · LE threshold: low-level warning” on the SiaPLC-FBD-Mini canvas.",
+        "zh": "在 SiaPLC-FBD-Mini 画布上的学习示意图“逻辑 · LE 阈值：低电平警告”。"
+      }
+    }
+  ]
+}

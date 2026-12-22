@@ -1,0 +1,61 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "net-can-fragment-from-list",
+  "slug": "net-can-fragment-from-list",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "CAN: фрагмент «1ALARM» из списка строк",
+    "en": "CAN: the fragment “1ALARM” from a string list",
+    "zh": "CAN：从字符串列表取出片段“1ALARM”"
+  },
+  "summary": {
+    "ru": "Мигалка periodMs=500 ежесекундно запускает текстовый кадр ID 300. string_list хранит три слова, string_at по индексу 0 выбирает ALARM, io.can_text_part добавляет номер части 1 → «1ALARM», и io.can_tx_data с payload=text отправляет до 8 байт.",
+    "en": "A 500 ms blink sends a text frame ID 300 every second. string_list stores three words, string_at with index 0 picks ALARM, io.can_text_part prepends part number 1 → “1ALARM”, and io.can_tx_data with payload=text sends up to 8 bytes.",
+    "zh": "500 毫秒闪烁每秒发送一次 ID 300 的文本帧。string_list 保存三个词，string_at 按索引 0 选出 ALARM，io.can_text_part 加上分片号 1 →“1ALARM”，io.can_tx_data（payload=text）发送最多 8 字节。"
+  },
+  "learn": {
+    "ru": [
+      "Задавать список строк параметрами count и item0…item2.",
+      "Выбирать элемент по индексу через logic.string_at (индекс 0 — первый элемент).",
+      "Формировать фрагмент io.can_text_part: число 1 + текст до 7 байт = «1ALARM».",
+      "Передавать part на вход text блока io.can_tx_data с payload=text; приёмник собирает части io.can_text_collector."
+    ],
+    "en": [
+      "Fill the string list with count and item0…item2.",
+      "Pick an element by index with logic.string_at (index 0 is the first item).",
+      "Build a fragment with io.can_text_part: number 1 + text up to 7 bytes = “1ALARM”.",
+      "Send part to io.can_tx_data.text with payload=text; io.can_text_collector reassembles fragments."
+    ],
+    "zh": [
+      "用 count 与 item0…item2 设置字符串列表。",
+      "用 logic.string_at 按索引取元素（索引 0 为第一项）。",
+      "用 io.can_text_part 生成分片：编号 1 + 最多 7 字节文本 =“1ALARM”。",
+      "把 part 送到 payload=text 的 io.can_tx_data.text；接收端用 io.can_text_collector 重组。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "logic.blink",
+    "logic.string_list",
+    "logic.constant",
+    "logic.string_at",
+    "io.can_text_part",
+    "io.can_tx_data"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «CAN: фрагмент «1ALARM» из списка строк»: все блоки и провода на холсте редактора SiaPLC-FBD-Mini.",
+        "en": "FBD scheme “CAN: the fragment “1ALARM” from a string list”: all blocks and wires on the SiaPLC-FBD-Mini editor canvas.",
+        "zh": "FBD 电路图“CAN：从字符串列表取出片段“1ALARM””：SiaPLC-FBD-Mini 编辑器画布上的全部模块与导线。"
+      },
+      "caption": {
+        "ru": "Схема «CAN: фрагмент «1ALARM» из списка строк» в редакторе SiaPLC-FBD-Mini: видны вся схема, блоки и провода.",
+        "en": "The scheme “CAN: the fragment “1ALARM” from a string list” in SiaPLC-FBD-Mini: the whole scheme, blocks and wires are visible.",
+        "zh": "SiaPLC-FBD-Mini 中的电路图“CAN：从字符串列表取出片段“1ALARM””：完整显示电路、模块与导线。"
+      }
+    }
+  ]
+}

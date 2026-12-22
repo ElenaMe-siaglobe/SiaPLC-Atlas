@@ -1,0 +1,210 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 280,
+      "y": -672,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 196,
+        "text": "BME280 (I2C, 0x76) измеряет температуру и влажность офиса. system.ntp_schedule с окном 07:00–19:00 управляет mux_float: q=true выбирает дневные 21 °C (вход b), q=false — ночные 17 °C (вход a); до синхронизации NTP безопасно действует ночная уставка. Гистерезис targetC=21, смещения −0,5/+0,5 °C: heat включается при target−0,5 и выключается при target+0,5; диапазон правдоподобия 5…45 °C. heat управляет реле GPIO 2. Независимо GT сравнивает temperature>26 °C и запускает TOF с выдержкой 120000 мс, который держит вентилятор GPIO 6 включённым после снижения температуры. OR(heat, q TOF) выводит общий статус работы на GPIO 15 (светодиод через резистор). Пороги и гистерезис — учебные; для конкретного помещения их уточняют теплотехническим расчётом.",
+        "textHidden": false,
+        "title": "Дом и ферма · Офис: день/ночь отопления и вентиляция перегрева",
+        "width": 1280
+      }
+    },
+    {
+      "id": "officeClimate",
+      "passport": "sensor.bme280",
+      "x": 0,
+      "y": -392,
+      "view": "text",
+      "params": {
+        "address": "0x76"
+      }
+    },
+    {
+      "id": "officeSchedule",
+      "passport": "system.ntp_schedule",
+      "x": 0,
+      "y": -184,
+      "view": "text",
+      "params": {
+        "onHour": 7,
+        "onMinute": 0,
+        "offHour": 19,
+        "offMinute": 0
+      }
+    },
+    {
+      "id": "nightTarget",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": -16,
+      "view": "text",
+      "params": {
+        "value": 17
+      }
+    },
+    {
+      "id": "dayTarget",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": 144,
+      "view": "text",
+      "params": {
+        "value": 21
+      }
+    },
+    {
+      "id": "officeTarget",
+      "passport": "logic.mux_float",
+      "x": 394,
+      "y": -160,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "officeHeatBand",
+      "passport": "logic.hysteresis",
+      "x": 788,
+      "y": -152,
+      "view": "text",
+      "params": {
+        "targetC": 21,
+        "lowerOffsetC": -0.5,
+        "upperOffsetC": 0.5,
+        "minTemperatureC": 5,
+        "maxTemperatureC": 45
+      }
+    },
+    {
+      "id": "officeHeatRelay",
+      "passport": "logic.relay",
+      "x": 1182,
+      "y": -216,
+      "view": "text",
+      "params": {
+        "pin": 2,
+        "activeLow": true
+      }
+    },
+    {
+      "id": "hotTarget",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": 304,
+      "view": "text",
+      "params": {
+        "value": 26
+      }
+    },
+    {
+      "id": "officeHot",
+      "passport": "logic.gt",
+      "x": 394,
+      "y": 48,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "officeFanRunOn",
+      "passport": "logic.tof",
+      "x": 788,
+      "y": 32,
+      "view": "text",
+      "params": {
+        "delayMs": 120000
+      }
+    },
+    {
+      "id": "officeFanRelay",
+      "passport": "logic.relay",
+      "x": 1182,
+      "y": 128,
+      "view": "text",
+      "params": {
+        "pin": 6,
+        "activeLow": true
+      }
+    },
+    {
+      "id": "officeWorkLamp",
+      "passport": "logic.or",
+      "x": 1182,
+      "y": -56,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "officeStatus",
+      "passport": "output.gpio",
+      "x": 1576,
+      "y": -48,
+      "view": "text",
+      "params": {
+        "pin": 15,
+        "activeLow": false
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "officeClimate.temperature",
+      "to": "officeHeatBand.temperature"
+    },
+    {
+      "from": "officeSchedule.q",
+      "to": "officeTarget.sel"
+    },
+    {
+      "from": "nightTarget.value",
+      "to": "officeTarget.a"
+    },
+    {
+      "from": "dayTarget.value",
+      "to": "officeTarget.b"
+    },
+    {
+      "from": "officeTarget.out",
+      "to": "officeHeatBand.target"
+    },
+    {
+      "from": "officeHeatBand.heat",
+      "to": "officeHeatRelay.in"
+    },
+    {
+      "from": "officeClimate.temperature",
+      "to": "officeHot.a"
+    },
+    {
+      "from": "hotTarget.value",
+      "to": "officeHot.b"
+    },
+    {
+      "from": "officeHot.q",
+      "to": "officeFanRunOn.in"
+    },
+    {
+      "from": "officeFanRunOn.q",
+      "to": "officeFanRelay.in"
+    },
+    {
+      "from": "officeHeatBand.heat",
+      "to": "officeWorkLamp.in1"
+    },
+    {
+      "from": "officeFanRunOn.q",
+      "to": "officeWorkLamp.in2"
+    },
+    {
+      "from": "officeWorkLamp.q",
+      "to": "officeStatus.value"
+    }
+  ]
+}

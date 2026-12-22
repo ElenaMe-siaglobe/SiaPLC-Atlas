@@ -1,0 +1,55 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "drive-ssr-heater",
+  "slug": "drive-ssr-heater",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Основы: SSR передаёт уставку 60 % нагревателю",
+    "en": "Basics: an SSR passes a 60% setpoint to a heater",
+    "zh": "基础：固态继电器把 60% 设定值传给加热器"
+  },
+  "summary": {
+    "ru": "Твердотельное реле получает число 60 и отдаёт его нагревателю: числовая модель мощности без реальной силовой цепи.",
+    "en": "A solid-state relay receives the number 60 and passes it to the heater: a numeric power model without a real mains circuit.",
+    "zh": "固态继电器接收数值 60 并传给加热器：没有真实强电回路的功率数值模型。"
+  },
+  "learn": {
+    "ru": [
+      "Подать константу 60 на вход control твердотельного реле.",
+      "Передать выход load на power нагревателя.",
+      "Обсудить силовую часть: 230 В, автомат, предохранитель, заземление и термозащита."
+    ],
+    "en": [
+      "Feed the constant 60 to the control input of the solid-state relay.",
+      "Pass the load output to the heater power input.",
+      "Discuss the mains side: 230 V, breaker, fuse, earth and thermal protection."
+    ],
+    "zh": [
+      "把常量 60 接到固态继电器的 control 输入。",
+      "把 load 输出接到加热器的 power 输入。",
+      "讨论强电部分：230 V、断路器、保险丝、接地与热保护。"
+    ]
+  },
+  "difficulty": "basic",
+  "relatedBlocks": [
+    "logic.constant",
+    "actuator.ssr",
+    "load.heater"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «Основы: SSR передаёт уставку 60 % нагревателю»: константа 60, твердотельное реле и нагреватель.",
+        "en": "FBD scheme “Basics: an SSR passes a 60% setpoint to a heater”: constant 60, solid-state relay and heater.",
+        "zh": "FBD 电路图“基础：固态继电器把 60% 设定值传给加热器”：常量 60、固态继电器与加热器。"
+      },
+      "caption": {
+        "ru": "Константа 60 → SSR → нагреватель 230 В / 1200 Вт (учебная модель).",
+        "en": "Constant 60 → SSR → 230 V / 1200 W heater (training model).",
+        "zh": "常量 60 → SSR → 230 V / 1200 W 加热器（教学模型）。"
+      }
+    }
+  ]
+}

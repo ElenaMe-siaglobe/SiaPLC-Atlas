@@ -1,0 +1,57 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "logic-random-dice",
+  "slug": "logic-random-dice",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Алгоритмы · Электронный кубик 1…6",
+    "en": "Algorithms · Electronic die 1–6",
+    "zh": "算法 · 电子骰子 1～6"
+  },
+  "summary": {
+    "ru": "Мигалка blink раз в секунду меняет уровень; RANDOM срабатывает по переднему фронту next и выбирает целое от 1 до 6 включительно. Значение дублируется на OLED через number_to_string и на TM1637 как число. Seed=42 делает последовательность воспроизводимой.",
+    "en": "The blink block toggles once per second; RANDOM fires on the rising edge of next and chooses an integer from 1 through 6 inclusive. The value is shown on the OLED through number_to_string and on TM1637 as a number. Seed 42 makes the sequence repeatable.",
+    "zh": "闪烁模块每秒翻转一次；RANDOM 在 next 的上升沿取 1～6（含两端）的整数。数值经 number_to_string 显示到 OLED，同时由 TM1637 用数字显示；seed=42 使序列可复现。"
+  },
+  "learn": {
+    "ru": [
+      "Дождитесь нескольких срабатываний и убедитесь, что диапазон не выходит за 1…6.",
+      "Измените seed и сравните последовательность.",
+      "Поменяйте max на 20 и проверьте, что число помещается на индикаторе."
+    ],
+    "en": [
+      "Wait for several rolls and confirm the range stays within 1–6.",
+      "Change seed and compare the sequences.",
+      "Set max to 20 and check whether the number fits the display."
+    ],
+    "zh": [
+      "等待几次触发，确认数值始终在 1～6。",
+      "修改 seed，比较序列。",
+      "把 max 改为 20，检查数字能否在显示范围内。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "display.oled_ssd1306",
+    "display.tm1637",
+    "logic.blink",
+    "logic.number_to_string",
+    "logic.random"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD «Алгоритмы · Электронный кубик 1…6»: блоки, заметка и соединения",
+        "en": "FBD diagram “Algorithms · Electronic die 1–6”: blocks, note and connections",
+        "zh": "FBD 图“算法 · 电子骰子 1～6”：模块、说明与连线"
+      },
+      "caption": {
+        "ru": "Учебная схема «Алгоритмы · Электронный кубик 1…6» на холсте SiaPLC-FBD-Mini.",
+        "en": "Learning diagram “Algorithms · Electronic die 1–6” on the SiaPLC-FBD-Mini canvas.",
+        "zh": "在 SiaPLC-FBD-Mini 画布上的学习示意图“算法 · 电子骰子 1～6”。"
+      }
+    }
+  ]
+}

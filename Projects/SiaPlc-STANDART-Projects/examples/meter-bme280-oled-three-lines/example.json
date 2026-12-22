@@ -1,0 +1,58 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "meter-bme280-oled-three-lines",
+  "slug": "meter-bme280-oled-three-lines",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Три величины BME280 на OLED: температура, влажность, давление",
+    "en": "Three BME280 values on OLED: temperature, humidity, pressure",
+    "zh": "OLED 显示 BME280 的三个量：温度、湿度、气压"
+  },
+  "summary": {
+    "ru": "Один BME280 даёт температуру, влажность и давление; три блока «Число → строка» с разной точностью выводят их тремя строками OLED.",
+    "en": "One BME280 provides temperature, humidity and pressure; three number-to-string blocks with different precision show them on three OLED lines.",
+    "zh": "一个 BME280 提供温度、湿度和气压；三个不同精度的“数字 → 字符串”块将它们显示在 OLED 的三行上。"
+  },
+  "learn": {
+    "ru": [
+      "Подключить BME280 по I2C (адрес 0x76).",
+      "Для температуры и влажности задать decimals = 1, для давления — 0.",
+      "Подключить три текста к line1, line2, line3 OLED SSD1306.",
+      "Понять, что 1013.2 гПа с decimals = 0 округляется до 1013."
+    ],
+    "en": [
+      "Connect the BME280 over I2C (address 0x76).",
+      "Use decimals = 1 for temperature and humidity and 0 for pressure.",
+      "Wire the three texts to line1, line2 and line3 of the SSD1306 OLED.",
+      "Note that 1013.2 hPa with decimals = 0 is rounded to 1013."
+    ],
+    "zh": [
+      "通过 I2C 连接 BME280（地址 0x76）。",
+      "温度和湿度用 decimals = 1，气压用 0。",
+      "将三段文本分别接到 SSD1306 OLED 的 line1、line2、line3。",
+      "注意：1013.2 hPa 在 decimals = 0 时会舍入为 1013。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "sensor.bme280",
+    "logic.number_to_string",
+    "display.oled_ssd1306"
+  ],
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD: Три величины BME280 на OLED: температура, влажность, давление",
+        "en": "FBD scheme: Three BME280 values on OLED: temperature, humidity, pressure",
+        "zh": "FBD 梯形图：OLED 显示 BME280 的三个量：温度、湿度、气压"
+      },
+      "caption": {
+        "ru": "Один BME280 даёт температуру, влажность и давление; три блока «Число → строка» с разной точностью выводят их тремя строками OLED.",
+        "en": "One BME280 provides temperature, humidity and pressure; three number-to-string blocks with different precision show them on three OLED lines.",
+        "zh": "一个 BME280 提供温度、湿度和气压；三个不同精度的“数字 → 字符串”块将它们显示在 OLED 的三行上。"
+      }
+    }
+  ],
+  "publication": "published"
+}

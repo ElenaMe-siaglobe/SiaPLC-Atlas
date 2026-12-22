@@ -1,0 +1,183 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 672,
+      "y": -568,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 218,
+        "text": "NTC 10 кОм B3950 с делителем 10 кОм на ADC GPIO 4 сглаживается filter(alpha=0.2) и подаётся в safety(maxTemperatureC=70) вместе с исходным ntc.valid. Кнопка «Пуск» на GPIO 5 взводит RS-защёлку, кнопка «Стоп» на GPIO 6 сбрасывает её (reset имеет приоритет). AND разрешает работу только при rs.q=true и safety.heaterEnable=true, то есть датчик валиден и температура не выше 70 °C. TOF с delayMs=120000 удерживает вентилятор после снятия разрешения: он остаётся включённым ещё две минуты. Реле вентилятора — GPIO 7; его фактическое состояние state подано на load.fan.on. При обрыве датчика или перегреве safety.fault=true включает независимую сирену load.alarm. Кнопки рассчитаны на замыкание на GND с подтяжкой. Для силовой части используйте реле/контактор и тепловую защиту двигателя.",
+        "textHidden": false,
+        "title": "Дом и ферма · Мастерская: самоблокировка вытяжки с тепловой защитой",
+        "width": 1280
+      }
+    },
+    {
+      "id": "shopNtc",
+      "passport": "sensor.ntc",
+      "x": 0,
+      "y": -272,
+      "view": "text",
+      "params": {
+        "pin": 4,
+        "r25": 10000,
+        "beta": 3950,
+        "dividerOhms": 10000
+      }
+    },
+    {
+      "id": "shopTempFiltered",
+      "passport": "logic.filter",
+      "x": 394,
+      "y": -136,
+      "view": "text",
+      "params": {
+        "alpha": 0.2
+      }
+    },
+    {
+      "id": "shopGuard",
+      "passport": "logic.safety",
+      "x": 788,
+      "y": -56,
+      "view": "text",
+      "params": {
+        "maxTemperatureC": 70,
+        "maxMilliamps": 9000
+      }
+    },
+    {
+      "id": "shopStart",
+      "passport": "input.button",
+      "x": 0,
+      "y": -80,
+      "view": "text",
+      "params": {
+        "pin": 5,
+        "activeLow": true,
+        "pullup": true,
+        "debounceMs": 30,
+        "longMs": 1000
+      }
+    },
+    {
+      "id": "shopStop",
+      "passport": "input.button",
+      "x": 0,
+      "y": 128,
+      "view": "text",
+      "params": {
+        "pin": 6,
+        "activeLow": true,
+        "pullup": true,
+        "debounceMs": 30,
+        "longMs": 1000
+      }
+    },
+    {
+      "id": "shopRunLatch",
+      "passport": "logic.rs",
+      "x": 394,
+      "y": 24,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "shopRunPermit",
+      "passport": "logic.and",
+      "x": 1182,
+      "y": 24,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "shopRunOut",
+      "passport": "logic.tof",
+      "x": 1576,
+      "y": -56,
+      "view": "text",
+      "params": {
+        "delayMs": 120000
+      }
+    },
+    {
+      "id": "shopFanRelay",
+      "passport": "logic.relay",
+      "x": 1970,
+      "y": -48,
+      "view": "text",
+      "params": {
+        "pin": 7,
+        "activeLow": true
+      }
+    },
+    {
+      "id": "shopFanLoad",
+      "passport": "load.fan",
+      "x": 2364,
+      "y": -48,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "shopFaultAlarm",
+      "passport": "load.alarm",
+      "x": 1182,
+      "y": -136,
+      "view": "text",
+      "params": {}
+    }
+  ],
+  "wires": [
+    {
+      "from": "shopNtc.celsius",
+      "to": "shopTempFiltered.in"
+    },
+    {
+      "from": "shopTempFiltered.out",
+      "to": "shopGuard.temperature"
+    },
+    {
+      "from": "shopNtc.valid",
+      "to": "shopGuard.sensorValid"
+    },
+    {
+      "from": "shopStart.pressed",
+      "to": "shopRunLatch.set"
+    },
+    {
+      "from": "shopStop.pressed",
+      "to": "shopRunLatch.reset"
+    },
+    {
+      "from": "shopRunLatch.q",
+      "to": "shopRunPermit.in1"
+    },
+    {
+      "from": "shopGuard.heaterEnable",
+      "to": "shopRunPermit.in2"
+    },
+    {
+      "from": "shopRunPermit.q",
+      "to": "shopRunOut.in"
+    },
+    {
+      "from": "shopRunOut.q",
+      "to": "shopFanRelay.in"
+    },
+    {
+      "from": "shopFanRelay.state",
+      "to": "shopFanLoad.on"
+    },
+    {
+      "from": "shopGuard.fault",
+      "to": "shopFaultAlarm.on"
+    }
+  ]
+}

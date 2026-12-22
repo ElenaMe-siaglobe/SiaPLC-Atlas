@@ -1,0 +1,201 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "noteTop",
+      "passport": "ui.note",
+      "x": 290,
+      "y": -198,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 130,
+        "text": "Аналоговый выход газового модуля подаётся на GPIO 10; io.adc (outMin 0, outMax 100) даёт условные единицы полной шкалы, а не ppm. Фильтр alpha = 0,3 сглаживает value и идёт на веб-шкалу gas_raw (условные %). GT сравнивает отфильтрованное значение > 40. TON с delayMs = 3000 подтверждает непрерывное превышение 3 с. SR-триггер (приоритет set) защёлкивает тревогу: кнопка gas_ack подаёт reset, но, пока газ выше порога, set удерживает q. Защёлка включает активный зуммер GPIO 17, лампу «Авария» и веб-индикатор gas_alarm. Порог учебный; реальная защита — калиброванный газоанализатор, клапан и независимая блокировка.",
+        "textHidden": false,
+        "title": "Газовая тревога · фильтр, порог 40, TON 3 с, SR-защёлка",
+        "width": 1400
+      }
+    },
+    {
+      "id": "gasAdc",
+      "passport": "io.adc",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "pin": 10,
+        "outMin": 0,
+        "outMax": 100
+      }
+    },
+    {
+      "id": "limit",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": 161,
+      "view": "text",
+      "params": {
+        "value": 40
+      }
+    },
+    {
+      "id": "server",
+      "passport": "web.server",
+      "x": 0,
+      "y": 297,
+      "view": "text",
+      "params": {
+        "port": 80,
+        "host": "example.local",
+        "refreshMs": 2000,
+        "simPin": ""
+      }
+    },
+    {
+      "id": "lp",
+      "passport": "logic.filter",
+      "x": 346,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "alpha": 0.3
+      }
+    },
+    {
+      "id": "gtGas",
+      "passport": "logic.gt",
+      "x": 692,
+      "y": 0,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "gasGauge",
+      "passport": "hmi.web_gauge",
+      "x": 692,
+      "y": 161,
+      "view": "text",
+      "params": {
+        "title": "Газ, условные единицы, %",
+        "key": "gas_raw",
+        "unit": "%"
+      }
+    },
+    {
+      "id": "confirm",
+      "passport": "logic.ton",
+      "x": 1038,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "delayMs": 3000,
+        "pt": 3000
+      }
+    },
+    {
+      "id": "ackBtn",
+      "passport": "hmi.web_button",
+      "x": 1038,
+      "y": 161,
+      "view": "text",
+      "params": {
+        "title": "Квитировать тревогу",
+        "key": "gas_ack"
+      }
+    },
+    {
+      "id": "latch",
+      "passport": "logic.sr",
+      "x": 1384,
+      "y": 0,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "buzzer",
+      "passport": "output.buzzer",
+      "x": 1730,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "type": "active",
+        "activeHigh": true,
+        "pin": 17
+      }
+    },
+    {
+      "id": "alarmLamp",
+      "passport": "load.alarm",
+      "x": 1730,
+      "y": 136,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "gasInd",
+      "passport": "hmi.web_indicator",
+      "x": 1730,
+      "y": 272,
+      "view": "text",
+      "params": {
+        "title": "ГАЗ: ТРЕВОГА",
+        "key": "gas_alarm"
+      }
+    },
+    {
+      "id": "webHeader",
+      "passport": "hmi.web_header",
+      "x": 1384,
+      "y": 161,
+      "view": "text",
+      "params": {
+        "title": "Газовая тревога с задержкой 3 с и защёлкой SR: фильтр, порог 40 %, квитирование и сирена",
+        "key": "header"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "gasAdc.value",
+      "to": "lp.in"
+    },
+    {
+      "from": "lp.out",
+      "to": "gtGas.a"
+    },
+    {
+      "from": "limit.value",
+      "to": "gtGas.b"
+    },
+    {
+      "from": "lp.out",
+      "to": "gasGauge.value"
+    },
+    {
+      "from": "gtGas.q",
+      "to": "confirm.in"
+    },
+    {
+      "from": "confirm.q",
+      "to": "latch.set"
+    },
+    {
+      "from": "ackBtn.value",
+      "to": "latch.reset"
+    },
+    {
+      "from": "latch.q",
+      "to": "buzzer.on"
+    },
+    {
+      "from": "latch.q",
+      "to": "alarmLamp.on"
+    },
+    {
+      "from": "latch.q",
+      "to": "gasInd.active"
+    }
+  ]
+}

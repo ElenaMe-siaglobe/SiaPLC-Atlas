@@ -1,0 +1,56 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "home-tank-low-level-pump",
+  "slug": "home-tank-low-level-pump",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Бак: насос включается при низком уровне",
+    "en": "Water tank: pump starts at a low level",
+    "zh": "水箱：低液位启动水泵"
+  },
+  "summary": {
+    "ru": "Дальномер HC-SR04 измеряет расстояние до поверхности воды: если оно больше 80 см, реле запускает насос.",
+    "en": "An HC-SR04 measures the distance to the water surface: above 80 cm the relay starts the pump.",
+    "zh": "HC-SR04 测量到水面的距离：大于 80 cm 时继电器启动水泵。"
+  },
+  "learn": {
+    "ru": [
+      "Установить HC-SR04 так, чтобы расстояние до воды увеличивалось при снижении уровня.",
+      "Сравнить distanceCm с уставкой 80 см компаратором GT.",
+      "Проверить реле насоса и понять, почему у порога желателен гистерезис или два датчика уровня."
+    ],
+    "en": [
+      "Mount the HC-SR04 so the distance to the surface increases as the tank empties.",
+      "Compare distanceCm with the 80 cm setpoint using a GT comparator.",
+      "Test the pump relay and explain why a real level controller needs hysteresis or two level sensors."
+    ],
+    "zh": [
+      "安装 HC-SR04，使水箱水位下降时测得的距离增大。",
+      "用 GT 比较器把 distanceCm 与 80 cm 设定值比较。",
+      "测试水泵继电器，并说明实际液位控制为何需要滞回或上下两个液位传感器。"
+    ]
+  },
+  "difficulty": "basic",
+  "relatedBlocks": [
+    "sensor.hcsr04",
+    "logic.constant",
+    "logic.gt",
+    "logic.relay"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Скриншот отрисованной FBD-схемы «Бак: насос включается при низком уровне»: все исполнимые блоки, провода и поясняющая заметка на тёмном холсте.",
+        "en": "Screenshot of the rendered FBD diagram “Water tank: pump starts at a low level”: all executable blocks, wires and an explanatory note on the dark canvas.",
+        "zh": "渲染后的 FBD 电路图“水箱：低液位启动水泵”截图：深色画布上的全部可执行模块、连线和说明。"
+      },
+      "caption": {
+        "ru": "Схема «Бак: насос включается при низком уровне»: 4 исполнимых блоков и поясняющая заметка.",
+        "en": "Diagram “Water tank: pump starts at a low level”: 4 executable blocks and an explanatory note.",
+        "zh": "“水箱：低液位启动水泵”电路图：4 个可执行模块及说明。"
+      }
+    }
+  ]
+}

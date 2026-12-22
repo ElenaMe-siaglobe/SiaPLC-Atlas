@@ -1,0 +1,120 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 280,
+      "y": -488,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 174,
+        "text": "BME280 (I2C, 0x76) измеряет температуру воздуха. Гистерезис с targetC=24 °C и смещениями −1/+1 °C формирует признак heat: он включается при 23 °C и ниже и снимается при 25 °C и выше. Логическое НЕ превращает его в команду проветривания. mux_float выбирает 15° (закрыто) или 80° (открыто), сервопривод подключён к GPIO 11. Не устанавливайте механические упоры внутри хода сервопривода; диапазон импульсов 500…2500 мкс соответствует типовому hobby-серво, проверьте его по паспорту конкретной модели.",
+        "textHidden": false,
+        "title": "Дом и ферма · Теплица: автоматическая фрамуга по температуре",
+        "width": 1280
+      }
+    },
+    {
+      "id": "roofClimate",
+      "passport": "sensor.bme280",
+      "x": 0,
+      "y": -232,
+      "view": "text",
+      "params": {
+        "address": "0x76"
+      }
+    },
+    {
+      "id": "ventBand",
+      "passport": "logic.hysteresis",
+      "x": 394,
+      "y": -56,
+      "view": "text",
+      "params": {
+        "targetC": 24,
+        "lowerOffsetC": -1,
+        "upperOffsetC": 1,
+        "minTemperatureC": -5,
+        "maxTemperatureC": 60
+      }
+    },
+    {
+      "id": "needVent",
+      "passport": "logic.not",
+      "x": 788,
+      "y": -48,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "closedAngle",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": -16,
+      "view": "text",
+      "params": {
+        "value": 15
+      }
+    },
+    {
+      "id": "openAngle",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": 144,
+      "view": "text",
+      "params": {
+        "value": 80
+      }
+    },
+    {
+      "id": "ventTargetAngle",
+      "passport": "logic.mux_float",
+      "x": 1182,
+      "y": -72,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "roofServo",
+      "passport": "io.servo",
+      "x": 1576,
+      "y": -48,
+      "view": "text",
+      "params": {
+        "pin": 11,
+        "minUs": 500,
+        "maxUs": 2500
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "roofClimate.temperature",
+      "to": "ventBand.temperature"
+    },
+    {
+      "from": "ventBand.heat",
+      "to": "needVent.in"
+    },
+    {
+      "from": "closedAngle.value",
+      "to": "ventTargetAngle.a"
+    },
+    {
+      "from": "openAngle.value",
+      "to": "ventTargetAngle.b"
+    },
+    {
+      "from": "needVent.q",
+      "to": "ventTargetAngle.sel"
+    },
+    {
+      "from": "ventTargetAngle.out",
+      "to": "roofServo.angle"
+    }
+  ]
+}

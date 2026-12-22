@@ -1,0 +1,56 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "drive-servo-web-angle",
+  "slug": "drive-servo-web-angle",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Основы: веб-ввод задаёт угол сервопривода",
+    "en": "Basics: a web number field sets the servo angle",
+    "zh": "基础：用网页数字输入设置舵机角度"
+  },
+  "summary": {
+    "ru": "Сервопривод получает угол 0–180° прямо из веб-поля «Угол серво»: один узел, один исполнительный механизм.",
+    "en": "The servo receives an angle 0–180° straight from the “Servo angle” web field: one node, one actuator.",
+    "zh": "舵机直接从“舵机角度”网页输入获得 0–180° 的角度：一个节点，一个执行机构。"
+  },
+  "learn": {
+    "ru": [
+      "Связать hmi.web_number с сервоприводом по входу angle.",
+      "Задать GPIO 11 и диапазон импульсов 500–2500 мкс.",
+      "Проверить реакцию на 0°, 90° и 180°; питание серво — отдельное 5 В."
+    ],
+    "en": [
+      "Connect hmi.web_number to the servo angle input.",
+      "Set GPIO 11 and the pulse range 500–2500 µs.",
+      "Try 0°, 90° and 180°; power the servo from a separate 5 V supply."
+    ],
+    "zh": [
+      "把 hmi.web_number 接到舵机的 angle 输入。",
+      "设置 GPIO 11 和 500–2500 µs 脉冲范围。",
+      "试 0°、90°、180°；舵机用独立 5 V 供电。"
+    ]
+  },
+  "difficulty": "basic",
+  "relatedBlocks": [
+    "web.server",
+    "hmi.web_number",
+    "io.servo",
+    "hmi.web_header"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «Основы: веб-ввод задаёт угол сервопривода»: веб-сервер, поле «Угол серво» и сервопривод.",
+        "en": "FBD scheme “Basics: a web number field sets the servo angle”: web server, the “Servo angle” field and the servo.",
+        "zh": "FBD 电路图“基础：用网页数字输入设置舵机角度”：网页服务器、“舵机角度”输入与舵机。"
+      },
+      "caption": {
+        "ru": "Веб-сервер, числовое поле «Угол серво» и io.servo.",
+        "en": "Web server, the “Servo angle” number field and io.servo.",
+        "zh": "网页服务器、“舵机角度”数字输入与 io.servo。"
+      }
+    }
+  ]
+}

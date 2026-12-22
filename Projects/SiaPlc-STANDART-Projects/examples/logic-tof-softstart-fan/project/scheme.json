@@ -1,0 +1,93 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 40,
+      "y": 20,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 132,
+        "text": "Пока кнопка GPIO 7 нажата, TOF держит разрешение, а Soft_start за 3 с плавно наращивает ШИМ GPIO 9 до 80 %. После отпускания TOF удерживает выход включённым ещё 5 с, затем плавно выключает его. Так делают вытяжку с послеработкой.",
+        "textHidden": false,
+        "title": "Таймеры · TOF и плавный пуск вентилятора",
+        "width": 1320
+      }
+    },
+    {
+      "id": "btn",
+      "passport": "input.button",
+      "x": 40,
+      "y": 180,
+      "view": "text",
+      "params": {
+        "pin": 7,
+        "activeLow": true,
+        "pullup": true
+      }
+    },
+    {
+      "id": "hold",
+      "passport": "logic.tof",
+      "x": 332,
+      "y": 192,
+      "view": "text",
+      "params": {
+        "delayMs": 5000,
+        "pt": 5000
+      }
+    },
+    {
+      "id": "ramp",
+      "passport": "logic.soft_start",
+      "x": 624,
+      "y": 180,
+      "view": "text",
+      "params": {
+        "rampMs": 3000
+      }
+    },
+    {
+      "id": "target",
+      "passport": "logic.constant",
+      "x": 624,
+      "y": 348,
+      "view": "text",
+      "params": {
+        "value": 80
+      }
+    },
+    {
+      "id": "pwm",
+      "passport": "io.pwm",
+      "x": 916,
+      "y": 205,
+      "view": "text",
+      "params": {
+        "pin": 9
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "btn.pressed",
+      "to": "hold.in"
+    },
+    {
+      "from": "hold.q",
+      "to": "ramp.enable"
+    },
+    {
+      "from": "target.value",
+      "to": "ramp.target"
+    },
+    {
+      "from": "ramp.out",
+      "to": "pwm.duty"
+    }
+  ]
+}

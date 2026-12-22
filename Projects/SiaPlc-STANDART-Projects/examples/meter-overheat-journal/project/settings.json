@@ -1,0 +1,5 @@
+{
+  "format": "siaplc/fbd-mini/settings/1",
+  "project": "meter-overheat-journal",
+  "title": "Журнал перегревов: счётчик эпизодов, метки времени RTC, OLED, часы на TM1637 и сигнализация"
+}

@@ -1,0 +1,58 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "drive-overheat-alarm",
+  "slug": "drive-overheat-alarm",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Практика: перегрев — симулятор, супервизор, лампа и зуммер",
+    "en": "Practice: overheat — simulator, safety supervisor, lamp and buzzer",
+    "zh": "实践：过热——热模型、安全监控器、报警灯与蜂鸣器"
+  },
+  "summary": {
+    "ru": "Имитатор теплового контура получает 80 %, гистерезис ведёт уставку 60 °C, а супервизор при 140 °C поднимает fault и включает аварийную лампу с зуммером.",
+    "en": "A thermal simulator gets 80%, hysteresis holds a 60 °C setpoint, and the supervisor raises fault at 140 °C to switch on the alarm lamp and buzzer.",
+    "zh": "热仿真器获得 80% 功率，迟滞环节维持 60 °C 设定值，监控器在 140 °C 时置 fault 并点亮报警灯与蜂鸣器。"
+  },
+  "learn": {
+    "ru": [
+      "Запустить logic.sim_thermal с мощностью 80 % и уставкой гистерезиса 60 °C.",
+      "Подать температуру и valid имитатора в logic.safety (maxTemperatureC 140).",
+      "Выход fault подключить к load.alarm и output.buzzer; убедиться, что это модель, а не реальный нагрев."
+    ],
+    "en": [
+      "Run logic.sim_thermal with 80% power and a 60 °C hysteresis setpoint.",
+      "Feed the simulator temperature and valid into logic.safety (maxTemperatureC 140).",
+      "Connect fault to load.alarm and output.buzzer; remember this is a model, not real heating."
+    ],
+    "zh": [
+      "以 80% 功率和 60 °C 迟滞设定值运行 logic.sim_thermal。",
+      "把仿真器的 temperature 和 valid 送入 logic.safety（maxTemperatureC 140）。",
+      "把 fault 接到 load.alarm 与 output.buzzer；记住这是模型，不是真实加热。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "logic.sim_thermal",
+    "logic.constant",
+    "logic.hysteresis",
+    "logic.safety",
+    "load.alarm",
+    "output.buzzer"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «Практика: перегрев — симулятор, супервизор, лампа и зуммер»: имитатор тепла, константы, гистерезис, супервизор, лампа и зуммер.",
+        "en": "FBD scheme “Practice: overheat — simulator, safety supervisor, lamp and buzzer”: thermal simulator, constants, hysteresis, supervisor, lamp and buzzer.",
+        "zh": "FBD 电路图“实践：过热——热模型、安全监控器、报警灯与蜂鸣器”：热仿真器、常量、迟滞、监控器、灯与蜂鸣器。"
+      },
+      "caption": {
+        "ru": "sim_thermal → hysteresis и safety; fault зажигает лампу «Авария» и зуммер.",
+        "en": "sim_thermal → hysteresis and safety; fault turns on the alarm lamp and buzzer.",
+        "zh": "sim_thermal → 迟滞与安全监控；fault 点亮报警灯与蜂鸣器。"
+      }
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 280,
+      "y": -464,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 152,
+        "text": "BME280 по I2C (адрес 0x76) отдаёт температуру, влажность и давление. Два компаратора GT проверяют temperature>28 °C и humidity>70 %; дизъюнкция ИЛИ запускает TOF с выдержкой 120000 мс. Вентилятор на GPIO 6 остаётся включённым ещё две минуты после того, как оба показателя вернулись в норму. BME280 чувствителен к самонагреву: размещайте его вдали от платы и источника тепла; пороги заданы учебными константами.",
+        "textHidden": false,
+        "title": "Дом и ферма · Серверная: вентилятор по температуре или влажности",
+        "width": 1280
+      }
+    },
+    {
+      "id": "roomClimate",
+      "passport": "sensor.bme280",
+      "x": 0,
+      "y": -232,
+      "view": "text",
+      "params": {
+        "address": "0x76"
+      }
+    },
+    {
+      "id": "tempLimit",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": -16,
+      "view": "text",
+      "params": {
+        "value": 28
+      }
+    },
+    {
+      "id": "rhLimit",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": 144,
+      "view": "text",
+      "params": {
+        "value": 70
+      }
+    },
+    {
+      "id": "tempHigh",
+      "passport": "logic.gt",
+      "x": 394,
+      "y": -152,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "rhHigh",
+      "passport": "logic.gt",
+      "x": 394,
+      "y": 32,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "climateAlarm",
+      "passport": "logic.or",
+      "x": 788,
+      "y": -56,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "purgeRunOn",
+      "passport": "logic.tof",
+      "x": 1182,
+      "y": -56,
+      "view": "text",
+      "params": {
+        "delayMs": 120000
+      }
+    },
+    {
+      "id": "fanRelay",
+      "passport": "logic.relay",
+      "x": 1576,
+      "y": -48,
+      "view": "text",
+      "params": {
+        "pin": 6,
+        "activeLow": true
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "roomClimate.temperature",
+      "to": "tempHigh.a"
+    },
+    {
+      "from": "tempLimit.value",
+      "to": "tempHigh.b"
+    },
+    {
+      "from": "roomClimate.humidity",
+      "to": "rhHigh.a"
+    },
+    {
+      "from": "rhLimit.value",
+      "to": "rhHigh.b"
+    },
+    {
+      "from": "tempHigh.q",
+      "to": "climateAlarm.in1"
+    },
+    {
+      "from": "rhHigh.q",
+      "to": "climateAlarm.in2"
+    },
+    {
+      "from": "climateAlarm.q",
+      "to": "purgeRunOn.in"
+    },
+    {
+      "from": "purgeRunOn.q",
+      "to": "fanRelay.in"
+    }
+  ]
+}

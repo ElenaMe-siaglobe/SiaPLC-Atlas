@@ -1,0 +1,76 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 0,
+      "y": -238,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 158,
+        "text": "Веб-переключатель «Лента» (ключ strip) включает и выключает адресную ленту WS2812B: 30 светодиодов, GPIO 16, предел питания 9000 мА. Ленту питайте отдельно, с общим GND. Цвет здесь не задаётся: лента горит своим текущим эффектом, пример показывает только включение.",
+        "textHidden": false,
+        "title": "Основы · Веб-переключатель и LED-лента",
+        "width": 650
+      }
+    },
+    {
+      "id": "web",
+      "passport": "web.server",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "port": 80,
+        "host": "example.local",
+        "refreshMs": 2000,
+        "simPin": ""
+      }
+    },
+    {
+      "id": "sw",
+      "passport": "hmi.web_switch",
+      "x": 0,
+      "y": 101,
+      "view": "text",
+      "params": {
+        "title": "Лента",
+        "key": "strip"
+      }
+    },
+    {
+      "id": "strip",
+      "passport": "output.ws2812b-strip",
+      "x": 330,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "count": 30,
+        "colorOrder": "GRB",
+        "maxMilliamps": 9000,
+        "pin": 16
+      }
+    },
+    {
+      "id": "header",
+      "passport": "hmi.web_header",
+      "x": 0,
+      "y": 224,
+      "view": "text",
+      "params": {
+        "title": "Веб-переключатель и LED-лента",
+        "key": "header"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "sw.value",
+      "to": "strip.power"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "home-irrigation-two-windows",
+  "slug": "home-irrigation-two-windows",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Теплица: утренний и вечерний полив по RTC",
+    "en": "Greenhouse: morning and evening RTC irrigation",
+    "zh": "温室：按 RTC 的早晚两次灌溉"
+  },
+  "summary": {
+    "ru": "DS3231 задаёт два ежедневных десятиминутных окна — с 07:00 и с 20:00; общий тумблер разрешает оба насоса, а часы и минуты включают каждый контур отдельно.",
+    "en": "A DS3231 defines two daily ten-minute windows starting at 07:00 and 20:00; one master toggle permits both pumps, while hours and minutes enable each circuit separately.",
+    "zh": "DS3231 设定每天两个十分钟时段（07:00、20:00）；总开关许可两路水泵，小时和分钟分别控制各回路。"
+  },
+  "learn": {
+    "ru": [
+      "Сравнить hour RTC с 7 и с 20 двумя компараторами EQ; общий LT проверяет minute<10 для обоих окон.",
+      "Собрать каждое окно из двух И и добавить третье И с общим разрешающим тумблером GPIO 7.",
+      "Управлять отдельными реле насосов GPIO 2 и GPIO 6 и проверить границы 07:09:59 и 20:09:59."
+    ],
+    "en": [
+      "Compare RTC hour with 7 and 20 using two EQ blocks; a shared LT checks minute<10 for both windows.",
+      "Build each window from two AND gates and add a third AND with the common GPIO 7 permit switch.",
+      "Drive separate pump relays on GPIO 2 and GPIO 6 and check the 07:09:59 and 20:09:59 boundaries."
+    ],
+    "zh": [
+      "用两个 EQ 把 RTC 的 hour 与 7、20 比较；共用的 LT 检查 minute<10。",
+      "每个时段用两个与门组成，再与 GPIO 7 的公共许可开关相与。",
+      "分别驱动 GPIO 2 和 GPIO 6 的两路水泵继电器，并检查 07:09:59 与 20:09:59 边界。"
+    ]
+  },
+  "difficulty": "project",
+  "relatedBlocks": [
+    "sensor.rtc_ds3231",
+    "logic.constant",
+    "logic.eq",
+    "logic.lt",
+    "io.digital_input",
+    "logic.and",
+    "logic.relay"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Скриншот отрисованной FBD-схемы «Теплица: утренний и вечерний полив по RTC»: все исполнимые блоки, провода и поясняющая заметка на тёмном холсте.",
+        "en": "Screenshot of the rendered FBD diagram “Greenhouse: morning and evening RTC irrigation”: all executable blocks, wires and an explanatory note on the dark canvas.",
+        "zh": "渲染后的 FBD 电路图“温室：按 RTC 的早晚两次灌溉”截图：深色画布上的全部可执行模块、连线和说明。"
+      },
+      "caption": {
+        "ru": "Схема «Теплица: утренний и вечерний полив по RTC»: 14 исполнимых блоков и поясняющая заметка.",
+        "en": "Diagram “Greenhouse: morning and evening RTC irrigation”: 14 executable blocks and an explanatory note.",
+        "zh": "“温室：按 RTC 的早晚两次灌溉”电路图：14 个可执行模块及说明。"
+      }
+    }
+  ]
+}

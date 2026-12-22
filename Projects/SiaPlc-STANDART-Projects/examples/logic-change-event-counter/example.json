@@ -1,0 +1,59 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "logic-change-event-counter",
+  "slug": "logic-change-event-counter",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Счётчики · Подсчёт изменений аналогового и дискретного сигнала",
+    "en": "Counters · Counting analog and digital changes",
+    "zh": "计数 · 统计模拟量与开关量的变化次数"
+  },
+  "summary": {
+    "ru": "Детектор change_number замечает изменение показания АЦП GPIO 10 больше чем на 0,5 и считает такие события счётчиком CTU1. change_bool считает каждое изменение кнопки GPIO 7 счётчиком CTU2. Сумматор складывает оба счётчика, TM1637 на GPIO 4/5 показывает общее число событий.",
+    "en": "The change_number detector notices changes of the GPIO 10 ADC reading larger than 0.5 and CTU1 counts them. change_bool counts every change of the GPIO 7 button with CTU2. An adder sums both counters and the TM1637 on GPIO 4/5 shows the total events.",
+    "zh": "change_number 检测 GPIO 10 的 ADC 读数变化是否超过 0.5，由 CTU1 计数；change_bool 用 CTU2 统计 GPIO 7 按钮的每次变化。加法器汇总两个计数，GPIO 4/5 的 TM1637 显示事件总数。"
+  },
+  "learn": {
+    "ru": [
+      "Медленно меняйте аналоговый вход и считайте скачки больше 0,5.",
+      "Нажимайте кнопку и наблюдайте рост второго слагаемого.",
+      "Проверьте, что счётчики независимы, а сумматор складывает именно их."
+    ],
+    "en": [
+      "Vary the analog input slowly and count steps above 0.5.",
+      "Press the button and watch the second term grow.",
+      "Confirm the counters are independent and the adder sums both."
+    ],
+    "zh": [
+      "缓慢改变模拟输入，统计超过 0.5 的跳变。",
+      "按动按钮，观察第二个计数增长。",
+      "确认两个计数器相互独立，加法器汇总二者。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "display.tm1637",
+    "input.button",
+    "io.adc",
+    "logic.add",
+    "logic.change_bool",
+    "logic.change_number",
+    "logic.ctu"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD «Счётчики · Подсчёт изменений аналогового и дискретного сигнала»: блоки, заметка и соединения",
+        "en": "FBD diagram “Counters · Counting analog and digital changes”: blocks, note and connections",
+        "zh": "FBD 图“计数 · 统计模拟量与开关量的变化次数”：模块、说明与连线"
+      },
+      "caption": {
+        "ru": "Учебная схема «Счётчики · Подсчёт изменений аналогового и дискретного сигнала» на холсте SiaPLC-FBD-Mini.",
+        "en": "Learning diagram “Counters · Counting analog and digital changes” on the SiaPLC-FBD-Mini canvas.",
+        "zh": "在 SiaPLC-FBD-Mini 画布上的学习示意图“计数 · 统计模拟量与开关量的变化次数”。"
+      }
+    }
+  ]
+}

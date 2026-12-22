@@ -1,0 +1,66 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "home-incubator-pid-heater",
+  "slug": "home-incubator-pid-heater",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Инкубатор: PID-обогрев через SSR с защитой",
+    "en": "Incubator: PID heater via SSR with safety supervision",
+    "zh": "孵化器：PID 经 SSR 加热并带安全监视"
+  },
+  "summary": {
+    "ru": "NTC через фильтр даёт температуру для PID-регулятора; PID формирует мощность 0…1 для SSR и ТЭНа, а супервизор запрещает нагрев при неисправном датчике или перегреве.",
+    "en": "An NTC through a filter feeds a PID controller; PID produces 0…1 power for the SSR and heater, while a supervisor blocks heat on sensor failure or overheat.",
+    "zh": "NTC 经滤波为 PID 提供温度；PID 输出 0…1 功率给 SSR 和加热器，监视器在传感器故障或过热时禁止加热。"
+  },
+  "learn": {
+    "ru": [
+      "Сгладить температуру NTC и передать её одновременно в PID.pv и в супервизор безопасности.",
+      "Разрешить PID только через И тумблера и heaterEnable; fault вывести на аварийный блок.",
+      "Понять нормировку 0…1: настроить PID.outMin/outMax=0…1, limit 0…1 и соединить SSR.load с heater.power.",
+      "Обсудить учебные коэффициенты PID и необходимость их подбора на реальном тепловом объекте."
+    ],
+    "en": [
+      "Filter NTC temperature and feed it to both PID.pv and the safety supervisor.",
+      "Allow PID only through the AND of a toggle and heaterEnable; route fault to the alarm block.",
+      "Understand 0…1 normalization: set PID outMin/outMax=0…1, limit 0…1, and wire SSR.load to heater.power.",
+      "Discuss why the educational PID gains must be tuned on the real thermal plant."
+    ],
+    "zh": [
+      "对 NTC 温度滤波，并同时送入 PID.pv 和安全监视器。",
+      "仅当开关与 heaterEnable 同时有效时经与门允许 PID 工作，并把 fault 接到报警模块。",
+      "理解 0…1 归一化：PID.outMin/outMax=0…1、limit 0…1，并把 SSR.load 接到 heater.power。",
+      "思考示例 PID 参数为何必须在真实热对象上整定。"
+    ]
+  },
+  "difficulty": "project",
+  "relatedBlocks": [
+    "sensor.ntc",
+    "logic.filter",
+    "logic.safety",
+    "io.digital_input",
+    "logic.and",
+    "logic.constant",
+    "logic.pid",
+    "logic.limit",
+    "actuator.ssr",
+    "load.heater",
+    "load.alarm"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Скриншот отрисованной FBD-схемы «Инкубатор: PID-обогрев через SSR с защитой»: все исполнимые блоки, провода и поясняющая заметка на тёмном холсте.",
+        "en": "Screenshot of the rendered FBD diagram “Incubator: PID heater via SSR with safety supervision”: all executable blocks, wires and an explanatory note on the dark canvas.",
+        "zh": "渲染后的 FBD 电路图“孵化器：PID 经 SSR 加热并带安全监视”截图：深色画布上的全部可执行模块、连线和说明。"
+      },
+      "caption": {
+        "ru": "Схема «Инкубатор: PID-обогрев через SSR с защитой»: 11 исполнимых блоков и поясняющая заметка.",
+        "en": "Diagram “Incubator: PID heater via SSR with safety supervision”: 11 executable blocks and an explanatory note.",
+        "zh": "“孵化器：PID 经 SSR 加热并带安全监视”电路图：11 个可执行模块及说明。"
+      }
+    }
+  ]
+}

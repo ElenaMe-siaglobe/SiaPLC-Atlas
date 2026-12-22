@@ -1,0 +1,66 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "drive-thermal-chamber",
+  "slug": "drive-thermal-chamber",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Проект: термокамера — замкнутый контур, супервизор, SSR и сигнализация",
+    "en": "Project: thermal chamber — closed loop, safety supervisor, SSR and alarm",
+    "zh": "项目：热箱——闭环、安全监控、固态继电器与报警"
+  },
+  "summary": {
+    "ru": "Имитатор температуры, гистерезис 80 °C, супервизор 110 °C, AND разрешения, мультиплексор, SSR и нагреватель; fault включает лампу и зуммер.",
+    "en": "A temperature simulator, 80 °C hysteresis, a 110 °C safety supervisor, an enable AND, a multiplexer, SSR and heater; fault turns on a lamp and buzzer.",
+    "zh": "温度仿真器、80 °C 迟滞、110 °C 安全监控、允许“与”门、多路选择器、SSR 与加热器；fault 点亮灯与蜂鸣器。"
+  },
+  "learn": {
+    "ru": [
+      "Запустить замкнутый контур: sim_thermal.temperature → hysteresis и safety → AND → mux → SSR → heater; выход mux через delay_float возвращается в sim.power.",
+      "Разобрать, как гистерезис удерживает уставку 80 °C, а супервизор отключает нагрев при 110 °C.",
+      "Проверить, что при fault гаснет разрешение нагрева и загораются лампа «Авария» и зуммер.",
+      "Обсудить границы модели: 230 В, реальный датчик и независимый термопредохранитель в модель не входят."
+    ],
+    "en": [
+      "Run the closed loop: sim_thermal.temperature → hysteresis and safety → AND → mux → SSR → heater; the mux output returns to sim.power through delay_float.",
+      "Study how hysteresis holds the 80 °C setpoint and the supervisor cuts heating at 110 °C.",
+      "Check that fault removes the heating permit and lights the alarm lamp and buzzer.",
+      "Discuss model limits: 230 V, a real sensor and an independent thermal fuse are not part of the model."
+    ],
+    "zh": [
+      "运行闭环：sim_thermal.temperature → 迟滞与 safety → AND → mux → SSR → heater；mux 输出经 delay_float 回到 sim.power。",
+      "分析迟滞如何维持 80 °C，以及监控器如何在 110 °C 切断加热。",
+      "验证 fault 时撤销加热许可并点亮报警灯与蜂鸣器。",
+      "讨论模型边界：230 V、真实传感器与独立热熔断器不在模型中。"
+    ]
+  },
+  "difficulty": "project",
+  "relatedBlocks": [
+    "logic.sim_thermal",
+    "logic.constant",
+    "logic.hysteresis",
+    "logic.safety",
+    "logic.and",
+    "logic.mux",
+    "logic.delay_float",
+    "actuator.ssr",
+    "load.heater",
+    "load.alarm",
+    "output.buzzer"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «Проект: термокамера — замкнутый контур, супервизор, SSR и сигнализация»: имитатор тепла, константы, гистерезис, супервизор, И, мультиплексор, delay_float, SSR, нагреватель, лампа и зуммер.",
+        "en": "FBD scheme “Project: thermal chamber — closed loop, safety supervisor, SSR and alarm”: thermal simulator, constants, hysteresis, supervisor, AND, multiplexer, delay_float, SSR, heater, lamp and buzzer.",
+        "zh": "FBD 电路图“项目：热箱——闭环、安全监控、固态继电器与报警”：热仿真器、常量、迟滞、监控器、与门、多路选择器、delay_float、SSR、加热器、灯与蜂鸣器。"
+      },
+      "caption": {
+        "ru": "Замкнутый контур: sim_thermal ↔ гистерезис/safety → AND → MUX → SSR → нагреватель; fault → лампа и зуммер.",
+        "en": "Closed loop: sim_thermal ↔ hysteresis/safety → AND → MUX → SSR → heater; fault → lamp and buzzer.",
+        "zh": "闭环：sim_thermal ↔ 迟滞/安全监控 → AND → MUX → SSR → 加热器；fault → 灯与蜂鸣器。"
+      }
+    }
+  ]
+}

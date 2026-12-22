@@ -1,0 +1,103 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 40,
+      "y": 20,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 132,
+        "text": "IN_RANGE проверяет, что условное показание АЦП GPIO 10 лежит внутри 20…80 включительно. Выход «в норме» инвертируется блоком НЕ и включает реле GPIO 2, когда показание ниже 20 или выше 80. Так строят контроль допустимого коридора.",
+        "textHidden": false,
+        "title": "Логические операции · Сигнализация выхода из окна 20…80",
+        "width": 1320
+      }
+    },
+    {
+      "id": "adc",
+      "passport": "io.adc",
+      "x": 40,
+      "y": 192,
+      "view": "text",
+      "params": {
+        "pin": 10,
+        "outMin": 0,
+        "outMax": 100
+      }
+    },
+    {
+      "id": "lo",
+      "passport": "logic.constant",
+      "x": 40,
+      "y": 348,
+      "view": "text",
+      "params": {
+        "value": 20
+      }
+    },
+    {
+      "id": "hi",
+      "passport": "logic.constant",
+      "x": 332,
+      "y": 348,
+      "view": "text",
+      "params": {
+        "value": 80
+      }
+    },
+    {
+      "id": "window",
+      "passport": "logic.in_range",
+      "x": 332,
+      "y": 180,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "invert",
+      "passport": "logic.not",
+      "x": 624,
+      "y": 205,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "relay",
+      "passport": "logic.relay",
+      "x": 916,
+      "y": 205,
+      "view": "text",
+      "params": {
+        "pin": 2,
+        "activeLow": false
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "adc.value",
+      "to": "window.x"
+    },
+    {
+      "from": "lo.value",
+      "to": "window.min"
+    },
+    {
+      "from": "hi.value",
+      "to": "window.max"
+    },
+    {
+      "from": "window.q",
+      "to": "invert.in"
+    },
+    {
+      "from": "invert.q",
+      "to": "relay.in"
+    }
+  ]
+}

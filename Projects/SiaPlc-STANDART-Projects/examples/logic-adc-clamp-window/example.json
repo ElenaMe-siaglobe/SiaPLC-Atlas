@@ -1,0 +1,58 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "logic-adc-clamp-window",
+  "slug": "logic-adc-clamp-window",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Расчёты · Ограничение сигнала окном 20…80",
+    "en": "Computing · Clamping a signal to 20–80",
+    "zh": "计算 · 把信号限幅在 20～80"
+  },
+  "summary": {
+    "ru": "MAX и MIN зажимают условное показание АЦП GPIO 10 в коридор 20…80: всё ниже становится 20, всё выше — 80. Затем GT сравнивает ограниченное значение с 50 и включает реле GPIO 2 в верхней половине разрешённого окна.",
+    "en": "MAX and MIN clamp the conventional ADC reading on GPIO 10 to the range 20–80: lower values become 20 and higher values become 80. GT then compares the clamped value with 50 and turns the relay on GPIO 2 on in the upper half of the permitted window.",
+    "zh": "MAX 与 MIN 把 GPIO 10 的约定 ADC 读数限制在 20～80：更低变为 20，更高变为 80。随后 GT 将限幅值与 50 比较，在允许窗口的上半区让 GPIO 2 的继电器吸合。"
+  },
+  "learn": {
+    "ru": [
+      "Проверьте три области: ниже 20, внутри окна, выше 80.",
+      "Объясните, почему после ограничения реле ведёт себя иначе на краях.",
+      "Замените границы окна и порог сравнения на свои."
+    ],
+    "en": [
+      "Test three regions: below 20, inside the window, and above 80.",
+      "Explain why clamping changes the relay behaviour at the extremes.",
+      "Replace the window limits and comparison threshold with your own."
+    ],
+    "zh": [
+      "测试三个区域：低于 20、窗口内、高于 80。",
+      "解释限幅后为什么两端的继电器行为发生变化。",
+      "把窗口上下限和比较阈值改成自己的值。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "io.adc",
+    "logic.constant",
+    "logic.gt",
+    "logic.max",
+    "logic.min",
+    "logic.relay"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD «Расчёты · Ограничение сигнала окном 20…80»: блоки, заметка и соединения",
+        "en": "FBD diagram “Computing · Clamping a signal to 20–80”: blocks, note and connections",
+        "zh": "FBD 图“计算 · 把信号限幅在 20～80”：模块、说明与连线"
+      },
+      "caption": {
+        "ru": "Учебная схема «Расчёты · Ограничение сигнала окном 20…80» на холсте SiaPLC-FBD-Mini.",
+        "en": "Learning diagram “Computing · Clamping a signal to 20–80” on the SiaPLC-FBD-Mini canvas.",
+        "zh": "在 SiaPLC-FBD-Mini 画布上的学习示意图“计算 · 把信号限幅在 20～80”。"
+      }
+    }
+  ]
+}

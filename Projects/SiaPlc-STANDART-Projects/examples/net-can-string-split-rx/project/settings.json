@@ -1,0 +1,5 @@
+{
+  "format": "siaplc/fbd-mini/settings/1",
+  "project": "net-can-string-split-rx",
+  "title": "CAN: приём строки из фрагментов и её показ на веб-панели"
+}

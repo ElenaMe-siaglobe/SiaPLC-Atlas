@@ -1,0 +1,5 @@
+{
+  "format": "siaplc/fbd-mini/settings/1",
+  "project": "meter-temp-threshold-alarm",
+  "title": "Порог температуры: авария при перегреве"
+}

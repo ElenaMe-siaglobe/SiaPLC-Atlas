@@ -1,0 +1,62 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "net-can-string-receive-check",
+  "slug": "net-can-string-receive-check",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "CAN: строка «42.0» из сырого кадра — проверка и реле",
+    "en": "CAN: the string “42.0” in a raw frame — compare and relay",
+    "zh": "CAN：原始帧中的字符串“42.0”——比较并吸合继电器"
+  },
+  "summary": {
+    "ru": "Сырой приёмник io.can_rx получает кадр ID 300, io.can_bytes_to_string собирает текст по length и первым нулевым байтам; после trim строка сравнивается с числом 42, отформатированным как 42.0, и при совпадении включается реле.",
+    "en": "Raw io.can_rx accepts ID 300; io.can_bytes_to_string assembles text using length and stops at the first zero byte; after trim the text is compared with 42 formatted as 42.0 and a match turns on the relay.",
+    "zh": "原始 io.can_rx 接收 ID 300；io.can_bytes_to_string 按 length 拼出文本并在首个零字节停止；trim 后与格式化为 42.0 的文本比较，相等则继电器吸合。"
+  },
+  "learn": {
+    "ru": [
+      "Подключать все data0…data7 и length сырого приёмника к сборщику строки.",
+      "Очищать пробелы и переводы строк блоком logic.string_trim.",
+      "Сравнивать строки одинакового формата: number_to_string с decimals=1 даёт 42.0.",
+      "Помнить, что длина в CAN считается в байтах UTF-8, а не в символах."
+    ],
+    "en": [
+      "Connect all data0…data7 and length of the raw receiver to the string builder.",
+      "Clean spaces and newlines with logic.string_trim.",
+      "Compare strings of the same format: number_to_string with decimals=1 gives 42.0.",
+      "CAN length counts UTF-8 bytes, not characters."
+    ],
+    "zh": [
+      "将原始接收块的全部 data0…data7 和 length 接到字符串组装块。",
+      "用 logic.string_trim 清除空格与换行。",
+      "比较相同格式的字符串：number_to_string 的 decimals=1 给出 42.0。",
+      "CAN 长度按 UTF-8 字节计数，而非字符数。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "io.can_rx",
+    "io.can_bytes_to_string",
+    "logic.string_trim",
+    "logic.constant",
+    "logic.number_to_string",
+    "logic.string_compare",
+    "logic.relay"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «CAN: строка «42.0» из сырого кадра — проверка и реле»: все блоки и провода на холсте редактора SiaPLC-FBD-Mini.",
+        "en": "FBD scheme “CAN: the string “42.0” in a raw frame — compare and relay”: all blocks and wires on the SiaPLC-FBD-Mini editor canvas.",
+        "zh": "FBD 电路图“CAN：原始帧中的字符串“42.0”——比较并吸合继电器”：SiaPLC-FBD-Mini 编辑器画布上的全部模块与导线。"
+      },
+      "caption": {
+        "ru": "Схема «CAN: строка «42.0» из сырого кадра — проверка и реле» в редакторе SiaPLC-FBD-Mini: видны вся схема, блоки и провода.",
+        "en": "The scheme “CAN: the string “42.0” in a raw frame — compare and relay” in SiaPLC-FBD-Mini: the whole scheme, blocks and wires are visible.",
+        "zh": "SiaPLC-FBD-Mini 中的电路图“CAN：原始帧中的字符串“42.0”——比较并吸合继电器”：完整显示电路、模块与导线。"
+      }
+    }
+  ]
+}

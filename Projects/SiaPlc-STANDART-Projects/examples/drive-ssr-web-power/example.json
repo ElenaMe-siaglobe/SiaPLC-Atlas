@@ -1,0 +1,60 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "drive-ssr-web-power",
+  "slug": "drive-ssr-web-power",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Практика: SSR — нагрев с веб-разрешением",
+    "en": "Practice: an SSR heater with a web permit",
+    "zh": "实践：带网页许可的固态继电器加热"
+  },
+  "summary": {
+    "ru": "Слайдер задаёт мощность 0–100 %, веб-переключатель через мультиплексор разрешает или обнуляет уставку SSR.",
+    "en": "The slider sets power 0–100%, and a web switch through a multiplexer allows or zeroes the SSR setpoint.",
+    "zh": "滑块设定 0–100% 功率，网页开关经多路选择器允许或把 SSR 设定值置零。"
+  },
+  "learn": {
+    "ru": [
+      "Подать слайдер (0–100 %) на вход b мультиплексора.",
+      "Подать на sel веб-переключатель «Разрешение нагрева», на a — константу 0.",
+      "Выход мультиплексора подать на control SSR и с load на power нагревателя."
+    ],
+    "en": [
+      "Feed the slider (0–100%) to mux input b.",
+      "Feed the “Heating enable” web switch to sel and a zero constant to a.",
+      "Feed the mux output to SSR control, and SSR load to the heater power input."
+    ],
+    "zh": [
+      "把滑块（0–100%）接到多路选择器的 b 输入。",
+      "把“允许加热”网页开关接到 sel，常量 0 接到 a。",
+      "多路选择器输出接 SSR 的 control，SSR 的 load 接加热器 power。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "web.server",
+    "hmi.web_slider",
+    "hmi.web_switch",
+    "logic.constant",
+    "logic.mux",
+    "actuator.ssr",
+    "load.heater",
+    "hmi.web_header"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «Практика: SSR — нагрев с веб-разрешением»: веб-сервер, шапка, слайдер, переключатель, ноль, мультиплексор, SSR и нагреватель.",
+        "en": "FBD scheme “Practice: an SSR heater with a web permit”: web server, header, slider, switch, zero, multiplexer, SSR and heater.",
+        "zh": "FBD 电路图“实践：带网页许可的固态继电器加热”：网页服务器、页眉、滑块、开关、零、多路选择器、SSR 与加热器。"
+      },
+      "caption": {
+        "ru": "Слайдер → MUX (разрешение) → SSR → нагреватель.",
+        "en": "Slider → MUX (permit) → SSR → heater.",
+        "zh": "滑块 → MUX（许可）→ SSR → 加热器。"
+      }
+    }
+  ]
+}

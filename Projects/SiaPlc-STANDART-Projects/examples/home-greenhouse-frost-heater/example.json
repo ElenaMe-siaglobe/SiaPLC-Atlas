@@ -1,0 +1,55 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "home-greenhouse-frost-heater",
+  "slug": "home-greenhouse-frost-heater",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Теплица: обогрев при заморозках",
+    "en": "Greenhouse: frost protection heating",
+    "zh": "温室：防冻加热"
+  },
+  "summary": {
+    "ru": "DS18B20 измеряет температуру, гистерезис включает обогрев ниже 4 °C и выключает после 6 °C.",
+    "en": "A DS18B20 measures temperature; hysteresis switches the heater on below 4 °C and off above 6 °C.",
+    "zh": "DS18B20 测量温度，滞回模块在低于 4 °C 时开启加热，高于 6 °C 时关闭。"
+  },
+  "learn": {
+    "ru": [
+      "Подключить DS18B20 к GPIO 12 и передать temperature на вход гистерезиса.",
+      "Настроить targetC=5, нижнее смещение −1 °C и верхнее +1 °C, получив коридор 4…6 °C.",
+      "Убедиться, что гистерезис защищает реле от дребезга у порога, и проверить работу с обогревателем."
+    ],
+    "en": [
+      "Connect a DS18B20 to GPIO 12 and feed temperature into hysteresis.",
+      "Set targetC=5 with −1 °C and +1 °C offsets to obtain a 4…6 °C band.",
+      "Confirm that hysteresis prevents relay chatter at the threshold and test the heater circuit."
+    ],
+    "zh": [
+      "将 DS18B20 接到 GPIO 12，并把 temperature 送入滞回模块。",
+      "设置 targetC=5、下偏差 −1 °C、上偏差 +1 °C，形成 4…6 °C 的滞回区间。",
+      "确认滞回可避免继电器在阈值附近抖动，并测试加热回路。"
+    ]
+  },
+  "difficulty": "basic",
+  "relatedBlocks": [
+    "sensor.ds18b20",
+    "logic.hysteresis",
+    "logic.relay"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Скриншот отрисованной FBD-схемы «Теплица: обогрев при заморозках»: все исполнимые блоки, провода и поясняющая заметка на тёмном холсте.",
+        "en": "Screenshot of the rendered FBD diagram “Greenhouse: frost protection heating”: all executable blocks, wires and an explanatory note on the dark canvas.",
+        "zh": "渲染后的 FBD 电路图“温室：防冻加热”截图：深色画布上的全部可执行模块、连线和说明。"
+      },
+      "caption": {
+        "ru": "Схема «Теплица: обогрев при заморозках»: 3 исполнимых блоков и поясняющая заметка.",
+        "en": "Diagram “Greenhouse: frost protection heating”: 3 executable blocks and an explanatory note.",
+        "zh": "“温室：防冻加热”电路图：3 个可执行模块及说明。"
+      }
+    }
+  ]
+}

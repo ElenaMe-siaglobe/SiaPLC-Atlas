@@ -1,0 +1,167 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 60,
+        "text": "Веб-переключатель canSend запускает передачу: его value идёт на send блока io.can_tx_data. Второй тумблер canFlag задаёт логический флаг на входе flag в том же кадре. Число с веб-поля setpointIn подаётся на floatValue и дублируется на табло setpointOut и шкалу setpointGauge — это уставка оператора, а не измерение. Константа 256 задаёт стандартный ID, payload=value упаковывает float32 и bool в 5 байт, intervalMs=1000 повторяет кадр каждую секунду, пока send=true. Выход valid зажигает индикатор canReady, когда драйвер TWAI поднят; sent/valid не являются подтверждением приёма удалённым узлом. Шина 500 кбит/с, TX GPIO4, RX GPIO5, нужны трансиверы, терминаторы и второй узел.",
+        "textHidden": false,
+        "title": "CAN-телеметрия · передатчик с веб-панелью",
+        "width": 1200
+      }
+    },
+    {
+      "id": "srv",
+      "passport": "web.server",
+      "x": 320,
+      "y": 244,
+      "view": "text",
+      "params": {
+        "host": "example.local",
+        "port": 80,
+        "refreshMs": 2000
+      }
+    },
+    {
+      "id": "hdr",
+      "passport": "hmi.web_header",
+      "x": 634,
+      "y": 208,
+      "view": "text",
+      "params": {
+        "title": "CAN-телеметрия TX",
+        "key": "header"
+      }
+    },
+    {
+      "id": "swSend",
+      "passport": "hmi.web_switch",
+      "x": 160,
+      "y": 392,
+      "view": "text",
+      "params": {
+        "title": "Отправка в CAN",
+        "key": "canSend"
+      }
+    },
+    {
+      "id": "swFlag",
+      "passport": "hmi.web_switch",
+      "x": 474,
+      "y": 392,
+      "view": "text",
+      "params": {
+        "title": "Флаг тревоги",
+        "key": "canFlag"
+      }
+    },
+    {
+      "id": "numTemp",
+      "passport": "hmi.web_number",
+      "x": 788,
+      "y": 392,
+      "view": "text",
+      "params": {
+        "title": "Уставка, °C",
+        "key": "setpointIn"
+      }
+    },
+    {
+      "id": "dispTemp",
+      "passport": "hmi.web_display",
+      "x": 320,
+      "y": 784,
+      "view": "text",
+      "params": {
+        "title": "Уставка, °C (задаёт оператор)",
+        "key": "setpointOut",
+        "default": "—"
+      }
+    },
+    {
+      "id": "gaTemp",
+      "passport": "hmi.web_gauge",
+      "x": 634,
+      "y": 796,
+      "view": "text",
+      "params": {
+        "title": "Уставка, °C (задаёт оператор)",
+        "key": "setpointGauge",
+        "unit": "°C"
+      }
+    },
+    {
+      "id": "constId",
+      "passport": "logic.constant",
+      "x": 160,
+      "y": 588,
+      "view": "text",
+      "params": {
+        "value": 256
+      }
+    },
+    {
+      "id": "tx",
+      "passport": "io.can_tx_data",
+      "x": 474,
+      "y": 524,
+      "view": "text",
+      "params": {
+        "payload": "value",
+        "baudKbps": 500,
+        "txPin": 4,
+        "rxPin": 5,
+        "intervalMs": 1000
+      }
+    },
+    {
+      "id": "indValid",
+      "passport": "hmi.web_indicator",
+      "x": 788,
+      "y": 588,
+      "view": "text",
+      "params": {
+        "title": "Драйвер TWAI активен",
+        "key": "canReady"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "swSend.value",
+      "to": "tx.send"
+    },
+    {
+      "from": "swFlag.value",
+      "to": "tx.flag"
+    },
+    {
+      "from": "numTemp.value",
+      "to": "tx.floatValue"
+    },
+    {
+      "from": "constId.value",
+      "to": "tx.id"
+    },
+    {
+      "from": "numTemp.value",
+      "to": "dispTemp.value"
+    },
+    {
+      "from": "numTemp.value",
+      "to": "gaTemp.value"
+    },
+    {
+      "from": "tx.valid",
+      "to": "indValid.active"
+    }
+  ]
+}

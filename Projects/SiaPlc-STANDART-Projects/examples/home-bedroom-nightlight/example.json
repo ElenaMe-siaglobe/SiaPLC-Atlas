@@ -1,0 +1,58 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "home-bedroom-nightlight",
+  "slug": "home-bedroom-nightlight",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Спальня: ночник с плавным розжигом по темноте",
+    "en": "Bedroom: nightlight with a soft twilight ramp",
+    "zh": "卧室：随环境变暗缓慢点亮的夜灯"
+  },
+  "summary": {
+    "ru": "BH1750 измеряет освещённость: чем темнее в комнате, тем ярче RGB-ночник; тумблер включает его, а цепочка SCALE–LIMIT–SOFT_START сглаживает яркость.",
+    "en": "A BH1750 measures light: the darker the room, the brighter the RGB nightlight; a toggle enables it and a SCALE–LIMIT–SOFT_START chain smooths brightness.",
+    "zh": "BH1750 测量照度：房间越暗，RGB 夜灯越亮；拨动开关启用，SCALE–LIMIT–SOFT_START 链路平滑亮度。"
+  },
+  "learn": {
+    "ru": [
+      "Отмасштабировать lux 0…100 в обратные доли 0.9…0.1 и ограничить их пределы 0.1…0.9.",
+      "Понять, что RGB-блок принимает уровни 0…1, а soft_start дополнительно ограничивает скорость нарастания.",
+      "Подать один уровень с soft_start на r, g и b для белого света и проверить включение тумблером GPIO 7."
+    ],
+    "en": [
+      "Scale 0…100 lux inversely to 0.9…0.1 and limit the result to 0.1…0.9.",
+      "Note that the RGB block takes 0…1 levels, while soft_start also limits how fast brightness changes.",
+      "Feed the same soft_start level into r, g and b for white light and test the GPIO 7 enable toggle."
+    ],
+    "zh": [
+      "将 0…100 lux 反向映射到 0.9…0.1，并限制在 0.1…0.9。",
+      "RGB 模块输入范围为 0…1，soft_start 还限制亮度变化速度。",
+      "把 soft_start 的同一输出送入 r、g、b 得到白光，并通过 GPIO 7 开关测试启用。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "sensor.bh1750",
+    "logic.scale",
+    "logic.limit",
+    "io.digital_input",
+    "logic.soft_start",
+    "output.rgb_led"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Скриншот отрисованной FBD-схемы «Спальня: ночник с плавным розжигом по темноте»: все исполнимые блоки, провода и поясняющая заметка на тёмном холсте.",
+        "en": "Screenshot of the rendered FBD diagram “Bedroom: nightlight with a soft twilight ramp”: all executable blocks, wires and an explanatory note on the dark canvas.",
+        "zh": "渲染后的 FBD 电路图“卧室：随环境变暗缓慢点亮的夜灯”截图：深色画布上的全部可执行模块、连线和说明。"
+      },
+      "caption": {
+        "ru": "Схема «Спальня: ночник с плавным розжигом по темноте»: 6 исполнимых блоков и поясняющая заметка.",
+        "en": "Diagram “Bedroom: nightlight with a soft twilight ramp”: 6 executable blocks and an explanatory note.",
+        "zh": "“卧室：随环境变暗缓慢点亮的夜灯”电路图：6 个可执行模块及说明。"
+      }
+    }
+  ]
+}

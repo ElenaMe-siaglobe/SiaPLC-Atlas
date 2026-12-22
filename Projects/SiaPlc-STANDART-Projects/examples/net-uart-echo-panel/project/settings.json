@@ -1,0 +1,5 @@
+{
+  "format": "siaplc/fbd-mini/settings/1",
+  "project": "net-uart-echo-panel",
+  "title": "UART: отправка числа по кнопке и показ принятого ответа"
+}

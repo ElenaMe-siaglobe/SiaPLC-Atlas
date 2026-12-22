@@ -1,0 +1,70 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "meter-pid-thermoregulator-pwm",
+  "slug": "meter-pid-thermoregulator-pwm",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Терморегулятор: DS18B20 → фильтр → PID → ШИМ, уставка со слайдера и защита от перегрева",
+    "en": "Thermoregulator: DS18B20 → filter → PID → PWM, slider setpoint and overheat protection",
+    "zh": "温控器：DS18B20 → 滤波 → PID → PWM，滑块设定值与过热保护"
+  },
+  "summary": {
+    "ru": "DS18B20 измеряет температуру, фильтр alpha = 0,2 сглаживает её, ПИД-регулятор сравнивает с уставкой веб-слайдера и выдаёт 0–100 % на ШИМ GPIO 9. Веб-шкалы показывают сглаженную температуру и расчётную мощность, GT выше 60 °C зажигает индикатор перегрева.",
+    "en": "A DS18B20 measures temperature, a filter with alpha 0.2 smooths it, and a PID controller compares it with the web-slider setpoint and outputs 0–100 % to PWM on GPIO 9. Web gauges show the smoothed temperature and the computed duty, and GT above 60 °C lights the overheat indicator.",
+    "zh": "DS18B20 测量温度，alpha 0.2 滤波器平滑温度，PID 调节器与网页滑块设定值比较并向 GPIO 9 的 PWM 输出 0–100 %。网页仪表显示平滑温度与计算占空比，GT 在 60 °C 以上点亮过热指示器。"
+  },
+  "learn": {
+    "ru": [
+      "Сгладить температуру фильтром alpha = 0,2 и подать её на pv ПИД-регулятора.",
+      "Задать уставку веб-слайдером, разрешить контур веб-переключателем.",
+      "Настроить PID (kp 4, ki 0,05, kd 0,2; выход 0…100 %) и вывести out на duty ШИМ GPIO 9.",
+      "Показывать pv и расчётный выход PID на веб-шкалах; GT > 60 °C → индикатор перегрева.",
+      "Помнить: мощность ШИМ — вычисленная величина, а не измерение; нагреватель подключается через силовой ключ."
+    ],
+    "en": [
+      "Smooth temperature with filter alpha = 0.2 and feed it to the PID pv input.",
+      "Set the setpoint with a web slider and enable the loop with a web switch.",
+      "Tune the PID (kp 4, ki 0.05, kd 0.2; output 0…100 %) and wire out to PWM duty on GPIO 9.",
+      "Show pv and the computed PID output on web gauges; GT > 60 °C → overheat indicator.",
+      "Remember: PWM duty is a calculated value, not a measurement; the heater is driven through a power stage."
+    ],
+    "zh": [
+      "用 alpha = 0.2 滤波器平滑温度并送入 PID 的 pv。",
+      "用网页滑块设定设定值，用网页开关使能回路。",
+      "整定 PID（kp 4、ki 0.05、kd 0.2；输出 0…100 %），将 out 接到 GPIO 9 的 PWM duty。",
+      "在网页仪表显示 pv 与计算出的 PID 输出；GT > 60 °C → 过热指示器。",
+      "记住：PWM 占空比是计算值而非测量；加热器需经功率级驱动。"
+    ]
+  },
+  "difficulty": "project",
+  "relatedBlocks": [
+    "sensor.ds18b20",
+    "hmi.web_slider",
+    "hmi.web_switch",
+    "logic.constant",
+    "logic.filter",
+    "logic.pid",
+    "logic.gt",
+    "hmi.web_gauge",
+    "io.pwm",
+    "hmi.web_indicator",
+    "web.server",
+    "hmi.web_header"
+  ],
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD: Терморегулятор: DS18B20 → фильтр → PID → ШИМ, уставка со слайдера и защита от перегрева",
+        "en": "FBD scheme: Thermoregulator: DS18B20 → filter → PID → PWM, slider setpoint and overheat protection",
+        "zh": "FBD 梯形图：温控器：DS18B20 → 滤波 → PID → PWM，滑块设定值与过热保护"
+      },
+      "caption": {
+        "ru": "DS18B20 измеряет температуру, фильтр alpha = 0,2 сглаживает её, ПИД-регулятор сравнивает с уставкой веб-слайдера и выдаёт 0–100 % на ШИМ GPIO 9. Веб-шкалы показывают сглаженную температуру и расчётную мощность, GT выше 60 °C зажигает индикатор перегрева.",
+        "en": "A DS18B20 measures temperature, a filter with alpha 0.2 smooths it, and a PID controller compares it with the web-slider setpoint and outputs 0–100 % to PWM on GPIO 9. Web gauges show the smoothed temperature and the computed duty, and GT above 60 °C lights the overheat indicator.",
+        "zh": "DS18B20 测量温度，alpha 0.2 滤波器平滑温度，PID 调节器与网页滑块设定值比较并向 GPIO 9 的 PWM 输出 0–100 %。网页仪表显示平滑温度与计算占空比，GT 在 60 °C 以上点亮过热指示器。"
+      }
+    }
+  ],
+  "publication": "published"
+}

@@ -1,0 +1,80 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 40,
+      "y": 20,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 132,
+        "text": "Блок string_list хранит команды «Пуск», «Норма», «Авария», а string_array_find ищет в массиве точное слово «Норма». При совпадении реле на GPIO 2 включается. Список и искомый текст можно заменить своими.",
+        "textHidden": false,
+        "title": "Данные · Поиск строки в списке",
+        "width": 1320
+      }
+    },
+    {
+      "id": "commands",
+      "passport": "logic.string_list",
+      "x": 40,
+      "y": 180,
+      "view": "text",
+      "params": {
+        "count": 3,
+        "item0": "Пуск",
+        "item1": "Норма",
+        "item2": "Авария"
+      }
+    },
+    {
+      "id": "find",
+      "passport": "logic.string_array_find",
+      "x": 332,
+      "y": 180,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "relay",
+      "passport": "logic.relay",
+      "x": 624,
+      "y": 192,
+      "view": "text",
+      "params": {
+        "pin": 2,
+        "activeLow": false
+      }
+    },
+    {
+      "id": "term",
+      "passport": "logic.string_at",
+      "x": 332,
+      "y": 323,
+      "view": "text",
+      "params": {}
+    }
+  ],
+  "wires": [
+    {
+      "from": "commands.items",
+      "to": "find.items"
+    },
+    {
+      "from": "commands.items",
+      "to": "term.items"
+    },
+    {
+      "from": "term.text",
+      "to": "find.text"
+    },
+    {
+      "from": "find.found",
+      "to": "relay.in"
+    }
+  ]
+}

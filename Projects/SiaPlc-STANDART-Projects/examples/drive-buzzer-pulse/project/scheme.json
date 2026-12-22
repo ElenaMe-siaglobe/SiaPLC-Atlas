@@ -1,0 +1,80 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 0,
+      "y": -217,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 137,
+        "text": "Пока кнопка на GPIO 7 нажата, мигалка с периодом 500 мс проходит через AND на зуммер (GPIO 17, активный тип). Отпустили — тишина. Активный зуммер подключают через транзисторный ключ; пассивному нужен tone, а не постоянное напряжение.",
+        "textHidden": false,
+        "title": "Основы · И: кнопка и мигалка для зуммера",
+        "width": 910
+      }
+    },
+    {
+      "id": "btn",
+      "passport": "input.button",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "pin": 7,
+        "activeLow": true,
+        "pullup": true,
+        "debounceMs": 30,
+        "longMs": 1000
+      }
+    },
+    {
+      "id": "blink",
+      "passport": "logic.blink",
+      "x": 0,
+      "y": 173,
+      "view": "text",
+      "params": {
+        "periodMs": 500
+      }
+    },
+    {
+      "id": "gate",
+      "passport": "logic.and",
+      "x": 330,
+      "y": 0,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "buzzer",
+      "passport": "output.buzzer",
+      "x": 660,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "type": "active",
+        "activeHigh": true,
+        "pin": 17
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "btn.pressed",
+      "to": "gate.in1"
+    },
+    {
+      "from": "blink.q",
+      "to": "gate.in2"
+    },
+    {
+      "from": "gate.q",
+      "to": "buzzer.on"
+    }
+  ]
+}

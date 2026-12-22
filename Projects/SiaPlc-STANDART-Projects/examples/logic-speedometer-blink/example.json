@@ -1,0 +1,56 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "logic-speedometer-blink",
+  "slug": "logic-speedometer-blink",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Измерения · Скоростной счётчик на имитаторе импульсов",
+    "en": "Measurement · A speed counter fed by a pulse simulator",
+    "zh": "测量 · 用脉冲模拟器驱动速度计数器"
+  },
+  "summary": {
+    "ru": "Мигалка с периодом 100 мс имитирует импульсы датчика: примерно 5 Гц. Speed_counter за окно 1 с считает частоту и обороты при 20 импульсах на оборот. Два форматчика показывают Гц и об/мин на OLED-дисплее (I2C, адрес 0x3C).",
+    "en": "A blink block with a 100 ms period simulates sensor pulses at about 5 Hz. Speed_counter measures frequency over a 1 s window and computes RPM for 20 pulses per revolution. Two number formatters show Hz and RPM on the 0x3C I2C OLED.",
+    "zh": "周期 100 毫秒的闪烁模块模拟约 5 Hz 的传感器脉冲。Speed_counter 在 1 秒窗口内测频，并按每转 20 个脉冲计算转速；两个数字格式化模块在地址 0x3C 的 I2C OLED 上显示 Hz 与 RPM。"
+  },
+  "learn": {
+    "ru": [
+      "Свяжите период мигалки с ожидаемой частотой импульсов.",
+      "Измените ppr и объясните, почему обороты меняются при той же частоте.",
+      "Посмотрите, как на дисплее обновляются два числовых формата."
+    ],
+    "en": [
+      "Relate the blink period to the expected pulse frequency.",
+      "Change ppr and explain why RPM changes at the same frequency.",
+      "Watch the two number formats update on the display."
+    ],
+    "zh": [
+      "把闪烁周期与预期脉冲频率对应起来。",
+      "修改 ppr，解释为什么相同频率下转速不同。",
+      "观察屏幕上两种数字格式的刷新。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "display.oled_ssd1306",
+    "logic.blink",
+    "logic.number_to_string",
+    "logic.speed_counter"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD «Измерения · Скоростной счётчик на имитаторе импульсов»: блоки, заметка и соединения",
+        "en": "FBD diagram “Measurement · A speed counter fed by a pulse simulator”: blocks, note and connections",
+        "zh": "FBD 图“测量 · 用脉冲模拟器驱动速度计数器”：模块、说明与连线"
+      },
+      "caption": {
+        "ru": "Учебная схема «Измерения · Скоростной счётчик на имитаторе импульсов» на холсте SiaPLC-FBD-Mini.",
+        "en": "Learning diagram “Measurement · A speed counter fed by a pulse simulator” on the SiaPLC-FBD-Mini canvas.",
+        "zh": "在 SiaPLC-FBD-Mini 画布上的学习示意图“测量 · 用脉冲模拟器驱动速度计数器”。"
+      }
+    }
+  ]
+}

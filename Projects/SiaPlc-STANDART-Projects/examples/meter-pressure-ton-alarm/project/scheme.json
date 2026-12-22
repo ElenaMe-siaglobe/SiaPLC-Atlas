@@ -1,0 +1,114 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "noteTop",
+      "passport": "ui.note",
+      "x": 0,
+      "y": -170,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 130,
+        "text": "BME280 (I2C 0x76) измеряет давление в гПа. GT сравнивает pressure > 1050. TON с delayMs = 10000 (10 с) пропускает сигнал на веб-индикатор p_hi_alarm только если превышение длится непрерывно не менее 10 секунд. Кратковременный всплеск тревогу не вызывает. Порог 1050 гПа — учебный пример; для помещения выберите его по реальным условиям.",
+        "textHidden": false,
+        "title": "Давление 1050 гПа · задержка TON 10 секунд",
+        "width": 1288
+      }
+    },
+    {
+      "id": "bme",
+      "passport": "sensor.bme280",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "address": "0x76"
+      }
+    },
+    {
+      "id": "limit",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": 186,
+      "view": "text",
+      "params": {
+        "value": 1050
+      }
+    },
+    {
+      "id": "gtHigh",
+      "passport": "logic.gt",
+      "x": 346,
+      "y": 0,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "confirm",
+      "passport": "logic.ton",
+      "x": 692,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "delayMs": 10000,
+        "pt": 10000
+      }
+    },
+    {
+      "id": "server",
+      "passport": "web.server",
+      "x": 1038,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "port": 80,
+        "host": "example.local",
+        "refreshMs": 2000,
+        "simPin": ""
+      }
+    },
+    {
+      "id": "hiInd",
+      "passport": "hmi.web_indicator",
+      "x": 1038,
+      "y": 155,
+      "view": "text",
+      "params": {
+        "title": "Давление: тревога",
+        "key": "p_hi_alarm"
+      }
+    },
+    {
+      "id": "webHeader",
+      "passport": "hmi.web_header",
+      "x": 692,
+      "y": 161,
+      "view": "text",
+      "params": {
+        "title": "Давление выше 1050 гПа дольше 10 секунд — тревога",
+        "key": "header"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "bme.pressure",
+      "to": "gtHigh.a"
+    },
+    {
+      "from": "limit.value",
+      "to": "gtHigh.b"
+    },
+    {
+      "from": "gtHigh.q",
+      "to": "confirm.in"
+    },
+    {
+      "from": "confirm.q",
+      "to": "hiInd.active"
+    }
+  ]
+}

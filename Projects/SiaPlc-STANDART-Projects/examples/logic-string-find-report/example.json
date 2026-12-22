@@ -1,0 +1,59 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "logic-string-find-report",
+  "slug": "logic-string-find-report",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Данные · Поиск подстроки и номер позиции",
+    "en": "Data · Finding a substring and its index",
+    "zh": "数据 · 查找子串并显示位置"
+  },
+  "summary": {
+    "ru": "В списке есть команды «LED ON», «LED» и «OFF». string_at выбирает первую строку как текст и вторую как искомое слово. string_find находит «LED» в позиции 0, number_to_string выводит номер позиции на OLED, а признак found включает реле GPIO 2.",
+    "en": "The list holds LED ON, LED and OFF. One string_at picks the first string as text and another picks the second as the needle. string_find finds LED at position 0; number_to_string shows the index on the OLED and found turns the relay on GPIO 2 on.",
+    "zh": "列表中保存 LED ON、LED 和 OFF。两个 string_at 分别取出待查找文本和关键词，string_find 在位置 0 找到 LED；number_to_string 将索引显示到 OLED，found 让 GPIO 2 的继电器吸合。"
+  },
+  "learn": {
+    "ru": [
+      "Проверьте, что позиция считается с нуля.",
+      "Поменяйте индекс второго string_at на 2: слово OFF не найдено, реле выключено.",
+      "Поменяйте порядок строк и проследите новую позицию."
+    ],
+    "en": [
+      "Confirm that positions are zero-based.",
+      "Change the second string_at index to 2: OFF is not found and the relay turns off.",
+      "Reorder the strings and follow the new index."
+    ],
+    "zh": [
+      "确认位置从 0 开始计数。",
+      "把第二个 string_at 的索引改为 2：找不到 OFF，继电器断开。",
+      "交换字符串顺序，观察新的位置。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "display.oled_ssd1306",
+    "logic.constant",
+    "logic.number_to_string",
+    "logic.relay",
+    "logic.string_at",
+    "logic.string_find",
+    "logic.string_list"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD «Данные · Поиск подстроки и номер позиции»: блоки, заметка и соединения",
+        "en": "FBD diagram “Data · Finding a substring and its index”: blocks, note and connections",
+        "zh": "FBD 图“数据 · 查找子串并显示位置”：模块、说明与连线"
+      },
+      "caption": {
+        "ru": "Учебная схема «Данные · Поиск подстроки и номер позиции» на холсте SiaPLC-FBD-Mini.",
+        "en": "Learning diagram “Data · Finding a substring and its index” on the SiaPLC-FBD-Mini canvas.",
+        "zh": "在 SiaPLC-FBD-Mini 画布上的学习示意图“数据 · 查找子串并显示位置”。"
+      }
+    }
+  ]
+}

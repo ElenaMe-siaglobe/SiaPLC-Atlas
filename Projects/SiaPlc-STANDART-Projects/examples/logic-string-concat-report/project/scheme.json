@@ -1,0 +1,103 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 40,
+      "y": 20,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 132,
+        "text": "Список задаёт префикс «Температура: ». Число 23.6 превращается в строку с одним знаком после запятой и склеивается с префиксом. Готовая фраза «Температура: 23.6» выводится на OLED-дисплей.",
+        "textHidden": false,
+        "title": "Данные · Сборка строки отчёта из частей",
+        "width": 1320
+      }
+    },
+    {
+      "id": "parts",
+      "passport": "logic.string_list",
+      "x": 40,
+      "y": 205,
+      "view": "text",
+      "params": {
+        "count": 1,
+        "item0": "Температура: "
+      }
+    },
+    {
+      "id": "prefix",
+      "passport": "logic.string_at",
+      "x": 332,
+      "y": 205,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "num",
+      "passport": "logic.constant",
+      "x": 332,
+      "y": 373,
+      "view": "text",
+      "params": {
+        "value": 23.6
+      }
+    },
+    {
+      "id": "fmt",
+      "passport": "logic.number_to_string",
+      "x": 624,
+      "y": 373,
+      "view": "text",
+      "params": {
+        "decimals": 1
+      }
+    },
+    {
+      "id": "join",
+      "passport": "logic.string_concat",
+      "x": 624,
+      "y": 205,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "oled",
+      "passport": "display.oled_ssd1306",
+      "x": 916,
+      "y": 180,
+      "view": "text",
+      "params": {
+        "address": 60,
+        "width": 128,
+        "height": 64
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "parts.items",
+      "to": "prefix.items"
+    },
+    {
+      "from": "num.value",
+      "to": "fmt.number"
+    },
+    {
+      "from": "prefix.text",
+      "to": "join.a"
+    },
+    {
+      "from": "fmt.text",
+      "to": "join.b"
+    },
+    {
+      "from": "join.out",
+      "to": "oled.line1"
+    }
+  ]
+}

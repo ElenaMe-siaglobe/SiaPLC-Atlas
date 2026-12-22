@@ -1,0 +1,61 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": -112,
+      "y": -280,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 152,
+        "text": "Нормально замкнутый геркон на двери замыкает GPIO 7 на GND в закрытом состоянии. Благодаря pullup=true и activeLow=true вход value=true, пока дверь закрыта. Логическое НЕ инвертирует сигнал: при открытии двери value=false превращается в q=true и включает аварийную сирену load.alarm. Выбирайте геркон именно с нормально замкнутым контактом либо поменяйте activeLow; проверьте состояние в стенде до подключения реальной сирены.",
+        "textHidden": false,
+        "title": "Дом и ферма · Дверь: сигнал открытия по геркону",
+        "width": 1280
+      }
+    },
+    {
+      "id": "doorReed",
+      "passport": "io.digital_input",
+      "x": 0,
+      "y": -48,
+      "view": "text",
+      "params": {
+        "pin": 7,
+        "activeLow": true,
+        "pullup": true,
+        "debounceMs": 30
+      }
+    },
+    {
+      "id": "doorIsOpen",
+      "passport": "logic.not",
+      "x": 394,
+      "y": -48,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "doorSiren",
+      "passport": "load.alarm",
+      "x": 788,
+      "y": -48,
+      "view": "text",
+      "params": {}
+    }
+  ],
+  "wires": [
+    {
+      "from": "doorReed.value",
+      "to": "doorIsOpen.in"
+    },
+    {
+      "from": "doorIsOpen.q",
+      "to": "doorSiren.on"
+    }
+  ]
+}

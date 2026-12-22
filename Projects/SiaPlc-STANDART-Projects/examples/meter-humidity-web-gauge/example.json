@@ -1,0 +1,59 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "meter-humidity-web-gauge",
+  "slug": "meter-humidity-web-gauge",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Влажность DHT22 на веб-шкале",
+    "en": "DHT22 humidity on a web gauge",
+    "zh": "DHT22 湿度显示在网页仪表上"
+  },
+  "summary": {
+    "ru": "DHT22 на GPIO 13 измеряет относительную влажность, а веб-шкала показывает её в процентах на странице, которую отдаёт web.server.",
+    "en": "A DHT22 on GPIO 13 measures relative humidity, and a web gauge shows it in percent on the page served by web.server.",
+    "zh": "GPIO 13 上的 DHT22 测量相对湿度，网页仪表在 web.server 提供的页面上以百分比显示。"
+  },
+  "learn": {
+    "ru": [
+      "Подключить DHT22 к GPIO 13.",
+      "Добавить web.server — он публикует страницу с виджетами.",
+      "Подключить humidity → hmi.web_gauge.value.",
+      "Задать ключ humidity, заголовок и единицу %RH; открыть страницу платы."
+    ],
+    "en": [
+      "Connect the DHT22 to GPIO 13.",
+      "Add web.server — it publishes the widget page.",
+      "Wire humidity → hmi.web_gauge.value.",
+      "Set the key humidity, title and unit %RH; open the board page."
+    ],
+    "zh": [
+      "将 DHT22 接到 GPIO 13。",
+      "添加 web.server，它负责发布控件页面。",
+      "将 humidity 接到 hmi.web_gauge.value。",
+      "设置键名 humidity、标题和单位 %RH，然后打开开发板页面。"
+    ]
+  },
+  "difficulty": "basic",
+  "relatedBlocks": [
+    "sensor.dht22",
+    "web.server",
+    "hmi.web_gauge",
+    "hmi.web_header"
+  ],
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD: Влажность DHT22 на веб-шкале",
+        "en": "FBD scheme: DHT22 humidity on a web gauge",
+        "zh": "FBD 梯形图：DHT22 湿度显示在网页仪表上"
+      },
+      "caption": {
+        "ru": "DHT22 на GPIO 13 измеряет относительную влажность, а веб-шкала показывает её в процентах на странице, которую отдаёт web.server.",
+        "en": "A DHT22 on GPIO 13 measures relative humidity, and a web gauge shows it in percent on the page served by web.server.",
+        "zh": "GPIO 13 上的 DHT22 测量相对湿度，网页仪表在 web.server 提供的页面上以百分比显示。"
+      }
+    }
+  ],
+  "publication": "published"
+}

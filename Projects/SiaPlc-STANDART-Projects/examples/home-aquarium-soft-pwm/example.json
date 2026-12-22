@@ -1,0 +1,58 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "home-aquarium-soft-pwm",
+  "slug": "home-aquarium-soft-pwm",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Аквариум: плавная регулировка света потенциометром",
+    "en": "Aquarium: smooth light control with a potentiometer",
+    "zh": "水族箱：用电位器平滑调节灯光"
+  },
+  "summary": {
+    "ru": "Потенциометр задаёт желаемую яркость, кнопка запускает плавный розжиг, а ШИМ управляет драйвером светодиодов.",
+    "en": "A potentiometer sets the requested brightness, a button starts the soft ramp, and PWM drives the LED dimmer.",
+    "zh": "电位器设定目标亮度，按钮启动缓启，PWM 驱动 LED 调光器。"
+  },
+  "learn": {
+    "ru": [
+      "Настроить io.adc на GPIO 10 с нормированным выходом 0…1 и ограничить уставку коридором 0.05…0.9.",
+      "Понять, что soft_start принимает target в долях 0…1 и нарастает за rampMs=4000 мс.",
+      "Перевести выход soft_start из 0…1 в проценты 0…100 блоком scale и подать на io.pwm GPIO 9."
+    ],
+    "en": [
+      "Configure io.adc on GPIO 10 with a normalized 0…1 output and limit the target to 0.05…0.9.",
+      "Understand that soft_start expects target in 0…1 fractions and ramps over rampMs=4000 ms.",
+      "Scale soft_start output from 0…1 to 0…100 percent and feed io.pwm on GPIO 9."
+    ],
+    "zh": [
+      "将 io.adc 的 GPIO 10 输出归一化为 0…1，并把目标限制在 0.05…0.9。",
+      "soft_start 的 target 取 0…1，斜坡时间为 rampMs=4000 ms。",
+      "用 scale 把 soft_start 输出从 0…1 换算为 0…100%，送入 GPIO 9 的 io.pwm。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "io.adc",
+    "logic.limit",
+    "input.button",
+    "logic.soft_start",
+    "logic.scale",
+    "io.pwm"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Скриншот отрисованной FBD-схемы «Аквариум: плавная регулировка света потенциометром»: все исполнимые блоки, провода и поясняющая заметка на тёмном холсте.",
+        "en": "Screenshot of the rendered FBD diagram “Aquarium: smooth light control with a potentiometer”: all executable blocks, wires and an explanatory note on the dark canvas.",
+        "zh": "渲染后的 FBD 电路图“水族箱：用电位器平滑调节灯光”截图：深色画布上的全部可执行模块、连线和说明。"
+      },
+      "caption": {
+        "ru": "Схема «Аквариум: плавная регулировка света потенциометром»: 6 исполнимых блоков и поясняющая заметка.",
+        "en": "Diagram “Aquarium: smooth light control with a potentiometer”: 6 executable blocks and an explanatory note.",
+        "zh": "“水族箱：用电位器平滑调节灯光”电路图：6 个可执行模块及说明。"
+      }
+    }
+  ]
+}

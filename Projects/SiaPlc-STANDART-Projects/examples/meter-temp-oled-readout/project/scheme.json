@@ -1,0 +1,65 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "noteTop",
+      "passport": "ui.note",
+      "x": 0,
+      "y": -170,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 130,
+        "text": "DS18B20 на GPIO 12 → number_to_string (decimals = 1) → OLED SSD1306 по I2C (адрес 60 / 0x3C), первая строка line1. Остальные строки OLED не подключены. На экране — измеренная температура, отформатированная как текст с одним знаком после запятой.",
+        "textHidden": false,
+        "title": "Температура на OLED · DS18B20 и число-строка",
+        "width": 942
+      }
+    },
+    {
+      "id": "dsTemp",
+      "passport": "sensor.ds18b20",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "pin": 12,
+        "index": 0
+      }
+    },
+    {
+      "id": "fmtTemp",
+      "passport": "logic.number_to_string",
+      "x": 346,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "decimals": 1
+      }
+    },
+    {
+      "id": "oled",
+      "passport": "display.oled_ssd1306",
+      "x": 692,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "address": 60,
+        "width": 128,
+        "height": 64
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "dsTemp.temperature",
+      "to": "fmtTemp.number"
+    },
+    {
+      "from": "fmtTemp.text",
+      "to": "oled.line1"
+    }
+  ]
+}

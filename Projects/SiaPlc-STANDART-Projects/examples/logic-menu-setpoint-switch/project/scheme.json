@@ -1,0 +1,192 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 40,
+      "y": 20,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 132,
+        "text": "Кнопки Up, Down и Enter на GPIO 7, 8, 9 управляют меню из четырёх пунктов с зацикливанием. Номер пункта index выбирает один из входов switch_case: 20, 40, 60 или 80. Компаратор GT сравнивает выбранную уставку с 50 и включает реле GPIO 2 только на пунктах «60» и «80». Схема разделяет навигацию по меню и выбор значения.",
+        "textHidden": false,
+        "title": "Автоматы · Меню из четырёх уставок и выбор SWITCH-CASE",
+        "width": 1320
+      }
+    },
+    {
+      "id": "btnUp",
+      "passport": "input.button",
+      "x": 40,
+      "y": 205,
+      "view": "text",
+      "params": {
+        "pin": 7,
+        "activeLow": true,
+        "pullup": true
+      }
+    },
+    {
+      "id": "menu",
+      "passport": "logic.menu",
+      "x": 332,
+      "y": 205,
+      "view": "text",
+      "params": {
+        "count": 4,
+        "wrap": true
+      }
+    },
+    {
+      "id": "route",
+      "passport": "logic.switch_case",
+      "x": 624,
+      "y": 180,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "cmp",
+      "passport": "logic.gt",
+      "x": 916,
+      "y": 218,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "relay",
+      "passport": "logic.relay",
+      "x": 1208,
+      "y": 230,
+      "view": "text",
+      "params": {
+        "pin": 2,
+        "activeLow": false
+      }
+    },
+    {
+      "id": "btnDown",
+      "passport": "input.button",
+      "x": 40,
+      "y": 398,
+      "view": "text",
+      "params": {
+        "pin": 8,
+        "activeLow": true,
+        "pullup": true
+      }
+    },
+    {
+      "id": "v0",
+      "passport": "logic.constant",
+      "x": 332,
+      "y": 423,
+      "view": "text",
+      "params": {
+        "value": 20
+      }
+    },
+    {
+      "id": "v1",
+      "passport": "logic.constant",
+      "x": 624,
+      "y": 423,
+      "view": "text",
+      "params": {
+        "value": 40
+      }
+    },
+    {
+      "id": "v2",
+      "passport": "logic.constant",
+      "x": 916,
+      "y": 423,
+      "view": "text",
+      "params": {
+        "value": 60
+      }
+    },
+    {
+      "id": "v3",
+      "passport": "logic.constant",
+      "x": 1208,
+      "y": 423,
+      "view": "text",
+      "params": {
+        "value": 80
+      }
+    },
+    {
+      "id": "btnEnter",
+      "passport": "input.button",
+      "x": 40,
+      "y": 566,
+      "view": "text",
+      "params": {
+        "pin": 9,
+        "activeLow": true,
+        "pullup": true
+      }
+    },
+    {
+      "id": "threshold",
+      "passport": "logic.constant",
+      "x": 916,
+      "y": 591,
+      "view": "text",
+      "params": {
+        "value": 50
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "btnUp.pressed",
+      "to": "menu.up"
+    },
+    {
+      "from": "btnDown.pressed",
+      "to": "menu.down"
+    },
+    {
+      "from": "btnEnter.pressed",
+      "to": "menu.enter"
+    },
+    {
+      "from": "menu.index",
+      "to": "route.sel"
+    },
+    {
+      "from": "v0.value",
+      "to": "route.in0"
+    },
+    {
+      "from": "v1.value",
+      "to": "route.in1"
+    },
+    {
+      "from": "v2.value",
+      "to": "route.in2"
+    },
+    {
+      "from": "v3.value",
+      "to": "route.in3"
+    },
+    {
+      "from": "route.out",
+      "to": "cmp.a"
+    },
+    {
+      "from": "threshold.value",
+      "to": "cmp.b"
+    },
+    {
+      "from": "cmp.q",
+      "to": "relay.in"
+    }
+  ]
+}

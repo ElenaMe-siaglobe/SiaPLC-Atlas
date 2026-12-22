@@ -1,0 +1,56 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "drive-night-lamp",
+  "slug": "drive-night-lamp",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Основы: сумеречная лампа по датчику BH1750",
+    "en": "Basics: a dusk lamp driven by a BH1750 sensor",
+    "zh": "基础：BH1750 光照传感器控制夜灯"
+  },
+  "summary": {
+    "ru": "Датчик освещённости и компаратор «меньше» включают лампу, когда люкс ниже порога 40. Один порог — один выход.",
+    "en": "A light sensor and a less-than comparator turn the lamp on when lux falls below the threshold of 40. One threshold, one output.",
+    "zh": "光照传感器与“小于”比较器在照度低于 40 lx 时点亮灯。一个阈值，一个输出。"
+  },
+  "learn": {
+    "ru": [
+      "Снять выход lux датчика BH1750 и подать его на вход a компаратора LT.",
+      "Задать порог 40 константой на входе b.",
+      "Подать q на load.lamp и проверить: света меньше порога — лампа горит, больше — гаснет."
+    ],
+    "en": [
+      "Take the lux output of the BH1750 and feed it to input a of the LT comparator.",
+      "Set the threshold 40 with a constant on input b.",
+      "Feed q to load.lamp: below the threshold the lamp is on, above it is off."
+    ],
+    "zh": [
+      "把 BH1750 的 lux 输出接到 LT 比较器的 a 输入。",
+      "用常量在 b 输入设置阈值 40。",
+      "把 q 接到 load.lamp：低于阈值灯亮，高于阈值灯灭。"
+    ]
+  },
+  "difficulty": "basic",
+  "relatedBlocks": [
+    "sensor.bh1750",
+    "logic.constant",
+    "logic.lt",
+    "load.lamp"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «Основы: сумеречная лампа по датчику BH1750»: датчик освещённости, константа 40, компаратор LT и лампа.",
+        "en": "FBD scheme “Basics: a dusk lamp driven by a BH1750 sensor”: a light sensor, constant 40, an LT comparator and a lamp.",
+        "zh": "FBD 电路图“基础：BH1750 光照传感器控制夜灯”：光照传感器、常量 40、LT 比较器与灯。"
+      },
+      "caption": {
+        "ru": "BH1750, порог 40 лк, компаратор LT и лампа.",
+        "en": "BH1750, threshold 40 lux, LT comparator and a lamp.",
+        "zh": "BH1750、40 lx 阈值、LT 比较器与灯。"
+      }
+    }
+  ]
+}

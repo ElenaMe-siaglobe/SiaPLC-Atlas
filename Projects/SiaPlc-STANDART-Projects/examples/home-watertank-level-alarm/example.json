@@ -1,0 +1,59 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "home-watertank-level-alarm",
+  "slug": "home-watertank-level-alarm",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Бак: контроль низкого уровня и перелива",
+    "en": "Water tank: low-level and flood alarm",
+    "zh": "水箱：低液位与溢流报警"
+  },
+  "summary": {
+    "ru": "HC-SR04 измеряет расстояние до воды через цифровой фильтр; при расстоянии больше 80 см или меньше 20 см звучит зуммер.",
+    "en": "An HC-SR04 measures the distance to the water through a digital filter; a buzzer sounds when it is above 80 cm or below 20 cm.",
+    "zh": "HC-SR04 经数字滤波测量到水面的距离；距离大于 80 cm 或小于 20 cm 时蜂鸣器鸣响。"
+  },
+  "learn": {
+    "ru": [
+      "Сгладить distanceCm фильтром с alpha=0.25, чтобы уменьшить влияние одиночных выбросов.",
+      "Проверить два условия: расстояние >80 см (низкий уровень) и <20 см (близко к переливу).",
+      "Объединить их через ИЛИ и включить зуммер GPIO 17; подумать, где в реальном баке нужен гистерезис."
+    ],
+    "en": [
+      "Smooth distanceCm with alpha=0.25 to reduce the effect of isolated outliers.",
+      "Check distance >80 cm (low level) and distance <20 cm (near overflow).",
+      "Combine them through OR and drive the GPIO 17 buzzer; consider where a real tank would need hysteresis."
+    ],
+    "zh": [
+      "用 alpha=0.25 的滤波器平滑 distanceCm，减少孤立跳变的影响。",
+      "检测两个条件：距离 >80 cm（低液位）和 <20 cm（接近溢流）。",
+      "用逻辑或合并并驱动 GPIO 17 的蜂鸣器；思考实际水箱何处需要滞回。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "sensor.hcsr04",
+    "logic.filter",
+    "logic.constant",
+    "logic.gt",
+    "logic.lt",
+    "logic.or",
+    "output.buzzer"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Скриншот отрисованной FBD-схемы «Бак: контроль низкого уровня и перелива»: все исполнимые блоки, провода и поясняющая заметка на тёмном холсте.",
+        "en": "Screenshot of the rendered FBD diagram “Water tank: low-level and flood alarm”: all executable blocks, wires and an explanatory note on the dark canvas.",
+        "zh": "渲染后的 FBD 电路图“水箱：低液位与溢流报警”截图：深色画布上的全部可执行模块、连线和说明。"
+      },
+      "caption": {
+        "ru": "Схема «Бак: контроль низкого уровня и перелива»: 8 исполнимых блоков и поясняющая заметка.",
+        "en": "Diagram “Water tank: low-level and flood alarm”: 8 executable blocks and an explanatory note.",
+        "zh": "“水箱：低液位与溢流报警”电路图：8 个可执行模块及说明。"
+      }
+    }
+  ]
+}

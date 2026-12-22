@@ -1,0 +1,60 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "meter-ads1115-voltage-monitor",
+  "slug": "meter-ads1115-voltage-monitor",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Монитор напряжений ADS1115: три канала на веб-панели",
+    "en": "ADS1115 voltage monitor: three channels on a web panel",
+    "zh": "ADS1115 电压监测：网页面板上的三个通道"
+  },
+  "summary": {
+    "ru": "Внешний 16-битный АЦП ADS1115 по I2C измеряет три напряжения; каналы ch0–ch2 выведены на две веб-шкалы и веб-табло в вольтах.",
+    "en": "An external 16-bit ADS1115 ADC measures three voltages over I2C; channels ch0–ch2 are shown on two web gauges and a web readout in volts.",
+    "zh": "外置 16 位 ADS1115 通过 I2C 测量三路电压；ch0–ch2 同时显示在两个网页仪表和一个网页数值牌上，单位为伏特。"
+  },
+  "learn": {
+    "ru": [
+      "Подключить ADS1115 по I2C (адрес 0x48 = 72), опрос 100 мс.",
+      "Понять: ch0…ch3 — напряжения относительно GND в диапазоне ±4,096 В.",
+      "Развести каналы по разным виджетам: шкала, шкала, табло.",
+      "Сравнить показания с мультиметром; вход не должен выходить за диапазон."
+    ],
+    "en": [
+      "Connect the ADS1115 over I2C (address 0x48 = 72), poll every 100 ms.",
+      "Know that ch0…ch3 are single-ended voltages versus GND in the ±4.096 V range.",
+      "Route the channels to separate widgets: gauge, gauge, readout.",
+      "Compare readings with a multimeter; keep inputs inside the range."
+    ],
+    "zh": [
+      "通过 I2C 连接 ADS1115（地址 0x48 = 72），每 100 ms 轮询。",
+      "了解 ch0…ch3 是相对 GND 的单端电压，量程 ±4.096 V。",
+      "将各通道分别接到不同控件：仪表、仪表、数值牌。",
+      "与万用表比对读数；输入不得超过量程。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "sensor.ads1115",
+    "hmi.web_gauge",
+    "hmi.web_display",
+    "web.server",
+    "hmi.web_header"
+  ],
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD: Монитор напряжений ADS1115: три канала на веб-панели",
+        "en": "FBD scheme: ADS1115 voltage monitor: three channels on a web panel",
+        "zh": "FBD 梯形图：ADS1115 电压监测：网页面板上的三个通道"
+      },
+      "caption": {
+        "ru": "Внешний 16-битный АЦП ADS1115 по I2C измеряет три напряжения; каналы ch0–ch2 выведены на две веб-шкалы и веб-табло в вольтах.",
+        "en": "An external 16-bit ADS1115 ADC measures three voltages over I2C; channels ch0–ch2 are shown on two web gauges and a web readout in volts.",
+        "zh": "外置 16 位 ADS1115 通过 I2C 测量三路电压；ch0–ch2 同时显示在两个网页仪表和一个网页数值牌上，单位为伏特。"
+      }
+    }
+  ],
+  "publication": "published"
+}

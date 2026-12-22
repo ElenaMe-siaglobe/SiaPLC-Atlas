@@ -1,0 +1,133 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 280,
+      "y": -464,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 174,
+        "text": "HC-SR04 с trig на GPIO 14 и echo на GPIO 15 измеряет расстояние до воды в сантиметрах; питание датчика обычно 5 В, согласуйте уровень echo с 3,3 В. Фильтр с alpha=0.25 сглаживает отдельные выбросы. При distanceCm>80 см (вода далеко, низкий уровень) или distanceCm<20 см (вода близко к датчику, риск перелива) блоки GT и LT поднимают соответствующие сигналы, ИЛИ включает активный зуммер на GPIO 17. Пороги зависят от высоты установки датчика; без гистерезиса около каждого порога возможен дребезг сигнала.",
+        "textHidden": false,
+        "title": "Дом и ферма · Бак: контроль низкого уровня и перелива",
+        "width": 1280
+      }
+    },
+    {
+      "id": "tankEcho",
+      "passport": "sensor.hcsr04",
+      "x": 0,
+      "y": -208,
+      "view": "text",
+      "params": {
+        "trigPin": 14,
+        "echoPin": 15
+      }
+    },
+    {
+      "id": "tankFilter",
+      "passport": "logic.filter",
+      "x": 394,
+      "y": -48,
+      "view": "text",
+      "params": {
+        "alpha": 0.25
+      }
+    },
+    {
+      "id": "emptyTankAt",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": -48,
+      "view": "text",
+      "params": {
+        "value": 80
+      }
+    },
+    {
+      "id": "floodAt",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": 120,
+      "view": "text",
+      "params": {
+        "value": 20
+      }
+    },
+    {
+      "id": "tankTooLow",
+      "passport": "logic.gt",
+      "x": 788,
+      "y": -152,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "tankNearFlood",
+      "passport": "logic.lt",
+      "x": 788,
+      "y": 32,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "levelAlarmOr",
+      "passport": "logic.or",
+      "x": 1182,
+      "y": -56,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "levelBuzzer",
+      "passport": "output.buzzer",
+      "x": 1576,
+      "y": -48,
+      "view": "text",
+      "params": {
+        "pin": 17,
+        "activeHigh": true,
+        "type": "active"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "tankEcho.distanceCm",
+      "to": "tankFilter.in"
+    },
+    {
+      "from": "tankFilter.out",
+      "to": "tankTooLow.a"
+    },
+    {
+      "from": "emptyTankAt.value",
+      "to": "tankTooLow.b"
+    },
+    {
+      "from": "tankFilter.out",
+      "to": "tankNearFlood.a"
+    },
+    {
+      "from": "floodAt.value",
+      "to": "tankNearFlood.b"
+    },
+    {
+      "from": "tankTooLow.q",
+      "to": "levelAlarmOr.in1"
+    },
+    {
+      "from": "tankNearFlood.q",
+      "to": "levelAlarmOr.in2"
+    },
+    {
+      "from": "levelAlarmOr.q",
+      "to": "levelBuzzer.on"
+    }
+  ]
+}

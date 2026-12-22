@@ -1,0 +1,72 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 0,
+      "y": -217,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 137,
+        "text": "BH1750 (I²C, адрес 0x23) измеряет освещённость. Компаратор LT сравнивает lux с константой 40: пока света меньше 40 лк, лампа включена. Порог меняйте в logic.constant. Для настоящей лампы нужен ключ или реле на её ток; датчик и лампа — разные цепи.",
+        "textHidden": false,
+        "title": "Основы · Сумеречная лампа",
+        "width": 910
+      }
+    },
+    {
+      "id": "lux",
+      "passport": "sensor.bh1750",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "address": "0x23"
+      }
+    },
+    {
+      "id": "threshold",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": 123,
+      "view": "text",
+      "params": {
+        "value": 40
+      }
+    },
+    {
+      "id": "cmp",
+      "passport": "logic.lt",
+      "x": 330,
+      "y": 0,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "lamp",
+      "passport": "load.lamp",
+      "x": 660,
+      "y": 0,
+      "view": "text",
+      "params": {}
+    }
+  ],
+  "wires": [
+    {
+      "from": "lux.lux",
+      "to": "cmp.a"
+    },
+    {
+      "from": "threshold.value",
+      "to": "cmp.b"
+    },
+    {
+      "from": "cmp.q",
+      "to": "lamp.on"
+    }
+  ]
+}

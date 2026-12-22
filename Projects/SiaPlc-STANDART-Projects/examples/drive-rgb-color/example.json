@@ -1,0 +1,54 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "drive-rgb-color",
+  "slug": "drive-rgb-color",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Основы: RGB-светодиод — три канала цветом",
+    "en": "Basics: an RGB LED set by three channel values",
+    "zh": "基础：RGB 发光二极管的三通道取色"
+  },
+  "summary": {
+    "ru": "Три числовые константы задают яркость каналов R, G и B (0–255): (255, 96, 0) даёт тёплый оранжевый.",
+    "en": "Three numeric constants set the R, G and B channels (0–255): (255, 96, 0) gives a warm orange.",
+    "zh": "三个数值常量设置 R、G、B 通道（0–255）：(255, 96, 0) 得到暖橙色。"
+  },
+  "learn": {
+    "ru": [
+      "Задать три константы для каналов R, G и B.",
+      "Передать их на r, g, b блока output.rgb_led.",
+      "Поменять значения и проверить итоговый цвет, помня о типе модуля (общий катод/анод)."
+    ],
+    "en": [
+      "Set three constants for the R, G and B channels.",
+      "Feed them to r, g and b of output.rgb_led.",
+      "Change the values and check the resulting colour, remembering the module type (common cathode/anode)."
+    ],
+    "zh": [
+      "为 R、G、B 通道设置三个常量。",
+      "把它们接到 output.rgb_led 的 r、g、b 输入。",
+      "修改数值并检查合成颜色，注意模块是共阴还是共阳。"
+    ]
+  },
+  "difficulty": "basic",
+  "relatedBlocks": [
+    "logic.constant",
+    "output.rgb_led"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «Основы: RGB-светодиод — три канала цветом»: три константы R, G, B и блок RGB-светодиода.",
+        "en": "FBD scheme “Basics: an RGB LED set by three channel values”: three constants R, G, B and an RGB LED block.",
+        "zh": "FBD 电路图“基础：RGB 发光二极管的三通道取色”：三个 R、G、B 常量与 RGB LED 模块。"
+      },
+      "caption": {
+        "ru": "Три константы (255, 96, 0) и RGB-светодиод: тёплый оранжевый.",
+        "en": "Three constants (255, 96, 0) and an RGB LED: warm orange.",
+        "zh": "三个常量 (255, 96, 0) 与 RGB LED：暖橙色。"
+      }
+    }
+  ]
+}

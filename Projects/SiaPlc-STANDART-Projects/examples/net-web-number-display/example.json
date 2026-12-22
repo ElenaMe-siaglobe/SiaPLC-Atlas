@@ -1,0 +1,59 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "net-web-number-display",
+  "slug": "net-web-number-display",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Веб-ввод числа и табло: точное значение на странице",
+    "en": "Web number input and display: an exact value on the page",
+    "zh": "网页数字输入与显示牌：在页面上显示精确数值"
+  },
+  "summary": {
+    "ru": "Поле hmi.web_number принимает точное число с клавиатуры, а веб-табло hmi.web_display показывает его на входе value.",
+    "en": "The web number field accepts an exact keyboard value; the web display shows it on the value input.",
+    "zh": "网页数字输入框接受键盘精确数值，网页显示牌在 value 输入端显示它。"
+  },
+  "learn": {
+    "ru": [
+      "Передавать выход value поля ввода числа на вход value веб-табло.",
+      "Использовать hmi.web_number для точной уставки, а hmi.web_slider — для грубой подстройки.",
+      "Разделять ключи setpointIn (поле ввода) и setpointOut (табло).",
+      "Выбирать вход табло по типу: число — value, строка — text."
+    ],
+    "en": [
+      "Connect the number field value output to the web display value input.",
+      "Use hmi.web_number for an exact setpoint and hmi.web_slider for coarse adjustment.",
+      "Keep separate keys setpointIn (input field) and setpointOut (display).",
+      "Choose the display input by type: value for a number, text for a string."
+    ],
+    "zh": [
+      "将数字输入框的 value 输出接到网页显示牌的 value 输入。",
+      "精确设定用 hmi.web_number，粗略调节用 hmi.web_slider。",
+      "分别使用 setpointIn（输入框）与 setpointOut（显示牌）键。",
+      "按类型选择显示牌输入：数值用 value，字符串用 text。"
+    ]
+  },
+  "difficulty": "basic",
+  "relatedBlocks": [
+    "web.server",
+    "hmi.web_header",
+    "hmi.web_number",
+    "hmi.web_display"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «Веб-ввод числа и табло: точное значение на странице»: все блоки и провода на холсте редактора SiaPLC-FBD-Mini.",
+        "en": "FBD scheme “Web number input and display: an exact value on the page”: all blocks and wires on the SiaPLC-FBD-Mini editor canvas.",
+        "zh": "FBD 电路图“网页数字输入与显示牌：在页面上显示精确数值”：SiaPLC-FBD-Mini 编辑器画布上的全部模块与导线。"
+      },
+      "caption": {
+        "ru": "Схема «Веб-ввод числа и табло: точное значение на странице» в редакторе SiaPLC-FBD-Mini: видны вся схема, блоки и провода.",
+        "en": "The scheme “Web number input and display: an exact value on the page” in SiaPLC-FBD-Mini: the whole scheme, blocks and wires are visible.",
+        "zh": "SiaPLC-FBD-Mini 中的电路图“网页数字输入与显示牌：在页面上显示精确数值”：完整显示电路、模块与导线。"
+      }
+    }
+  ]
+}

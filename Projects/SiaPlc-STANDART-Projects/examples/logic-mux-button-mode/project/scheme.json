@@ -1,0 +1,79 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 40,
+      "y": 20,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 132,
+        "text": "Мультиплексор bool выбирает вход A при Sel=false и вход B при Sel=true. Здесь A — кнопка на GPIO 7, B постоянно равен false, а Sel — кнопка на GPIO 8. Поэтому реле на GPIO 2 повторяет первую кнопку, только пока вторая кнопка-разрешение не нажата.",
+        "textHidden": false,
+        "title": "Логика · Мультиплексор: выбор сигнала кнопкой",
+        "width": 1320
+      }
+    },
+    {
+      "id": "btnA",
+      "passport": "input.button",
+      "x": 40,
+      "y": 180,
+      "view": "text",
+      "params": {
+        "pin": 7,
+        "activeLow": true,
+        "pullup": true
+      }
+    },
+    {
+      "id": "btnSel",
+      "passport": "input.button",
+      "x": 40,
+      "y": 348,
+      "view": "text",
+      "params": {
+        "pin": 8,
+        "activeLow": true,
+        "pullup": true
+      }
+    },
+    {
+      "id": "mux",
+      "passport": "logic.mux_bool",
+      "x": 332,
+      "y": 180,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "relay",
+      "passport": "logic.relay",
+      "x": 624,
+      "y": 205,
+      "view": "text",
+      "params": {
+        "pin": 2,
+        "activeLow": false
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "btnA.pressed",
+      "to": "mux.a"
+    },
+    {
+      "from": "btnSel.pressed",
+      "to": "mux.sel"
+    },
+    {
+      "from": "mux.out",
+      "to": "relay.in"
+    }
+  ]
+}

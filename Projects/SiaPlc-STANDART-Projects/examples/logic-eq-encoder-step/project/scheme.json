@@ -1,0 +1,78 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 40,
+      "y": 20,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 132,
+        "text": "Поворачивайте энкодер и следите за его целочисленной позицией. Компаратор EQ включает реле на GPIO 2, только когда position точно равна уставке 8. Любое соседнее значение снимает сигнал равенства.",
+        "textHidden": false,
+        "title": "Логика · Равенство EQ: позиция энкодера 8",
+        "width": 1320
+      }
+    },
+    {
+      "id": "enc",
+      "passport": "input.encoder",
+      "x": 40,
+      "y": 180,
+      "view": "text",
+      "params": {
+        "pinA": 4,
+        "pinB": 5,
+        "buttonPin": 6,
+        "debounceMs": 20
+      }
+    },
+    {
+      "id": "setpoint",
+      "passport": "logic.constant",
+      "x": 40,
+      "y": 348,
+      "view": "text",
+      "params": {
+        "value": 8
+      }
+    },
+    {
+      "id": "cmp",
+      "passport": "logic.eq",
+      "x": 332,
+      "y": 192,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "relay",
+      "passport": "logic.relay",
+      "x": 624,
+      "y": 205,
+      "view": "text",
+      "params": {
+        "pin": 2,
+        "activeLow": false
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "enc.position",
+      "to": "cmp.a"
+    },
+    {
+      "from": "setpoint.value",
+      "to": "cmp.b"
+    },
+    {
+      "from": "cmp.q",
+      "to": "relay.in"
+    }
+  ]
+}

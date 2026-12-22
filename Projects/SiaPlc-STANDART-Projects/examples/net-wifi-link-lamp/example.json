@@ -1,0 +1,59 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "net-wifi-link-lamp",
+  "slug": "net-wifi-link-lamp",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Wi-Fi STA/AP: лампа подключения на веб-панели",
+    "en": "Wi-Fi STA/AP: a connection lamp on the web panel",
+    "zh": "Wi-Fi STA/AP：网页面板上的连接指示灯"
+  },
+  "summary": {
+    "ru": "Блок net.wifi пытается подключиться к домашней сети (STA), а при неудаче поднимает резервную точку доступа; веб-индикатор показывает флаг staConnected.",
+    "en": "net.wifi joins the home network (STA) and falls back to its own access point; a web indicator shows staConnected.",
+    "zh": "net.wifi 连接家庭网络（STA），失败时启用备用接入点；网页指示灯显示 staConnected。"
+  },
+  "learn": {
+    "ru": [
+      "Связывать staConnected с active веб-индикатора.",
+      "Знать, что SSID и пароль домашней сети берутся из секретов проекта, а не из схемы.",
+      "Помнить про резервную точку доступа SiaPLC-Mini: она включается примерно через 15 секунд без соединения STA.",
+      "Размещать на панели виджет wifi_setup с тем же ключом wifi, что у блока сети."
+    ],
+    "en": [
+      "Connect staConnected to the web indicator active input.",
+      "SSID and password of the home network come from project secrets, not from the scheme.",
+      "Remember the SiaPLC-Mini fallback access point: it starts after about 15 seconds without a STA connection.",
+      "Put a wifi_setup widget on the panel with the same key wifi as the network block."
+    ],
+    "zh": [
+      "将 staConnected 连接到网页指示灯的 active 输入。",
+      "家庭网络的 SSID 和密码来自项目机密，而不是电路图。",
+      "记住备用接入点 SiaPLC-Mini：没有 STA 连接时约 15 秒后启用。",
+      "在面板上放置键为 wifi 的 wifi_setup 控件，与网络块一致。"
+    ]
+  },
+  "difficulty": "basic",
+  "relatedBlocks": [
+    "web.server",
+    "hmi.web_header",
+    "net.wifi",
+    "hmi.web_indicator"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «Wi-Fi STA/AP: лампа подключения на веб-панели»: все блоки и провода на холсте редактора SiaPLC-FBD-Mini.",
+        "en": "FBD scheme “Wi-Fi STA/AP: a connection lamp on the web panel”: all blocks and wires on the SiaPLC-FBD-Mini editor canvas.",
+        "zh": "FBD 电路图“Wi-Fi STA/AP：网页面板上的连接指示灯”：SiaPLC-FBD-Mini 编辑器画布上的全部模块与导线。"
+      },
+      "caption": {
+        "ru": "Схема «Wi-Fi STA/AP: лампа подключения на веб-панели» в редакторе SiaPLC-FBD-Mini: видны вся схема, блоки и провода.",
+        "en": "The scheme “Wi-Fi STA/AP: a connection lamp on the web panel” in SiaPLC-FBD-Mini: the whole scheme, blocks and wires are visible.",
+        "zh": "SiaPLC-FBD-Mini 中的电路图“Wi-Fi STA/AP：网页面板上的连接指示灯”：完整显示电路、模块与导线。"
+      }
+    }
+  ]
+}

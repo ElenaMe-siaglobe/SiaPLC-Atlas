@@ -1,0 +1,91 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 40,
+      "y": 20,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 132,
+        "text": "Список string_list содержит три команды с лишними пробелами. string_at выбирает первую строку, string_trim удаляет пробелы по краям, а string_case переводит текст в верхний регистр. Результат «ВКЛЮЧИТЬ СВЕТ» выводится в первой строке OLED-дисплея.",
+        "textHidden": false,
+        "title": "Данные · Нормализация текстовой команды",
+        "width": 1320
+      }
+    },
+    {
+      "id": "words",
+      "passport": "logic.string_list",
+      "x": 40,
+      "y": 205,
+      "view": "text",
+      "params": {
+        "count": 3,
+        "item0": "  включить свет  ",
+        "item1": "  выключить свет  ",
+        "item2": "  авария  "
+      }
+    },
+    {
+      "id": "pick",
+      "passport": "logic.string_at",
+      "x": 332,
+      "y": 205,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "trim",
+      "passport": "logic.string_trim",
+      "x": 624,
+      "y": 218,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "upper",
+      "passport": "logic.string_case",
+      "x": 916,
+      "y": 218,
+      "view": "text",
+      "params": {
+        "upper": true
+      }
+    },
+    {
+      "id": "oled",
+      "passport": "display.oled_ssd1306",
+      "x": 1208,
+      "y": 180,
+      "view": "text",
+      "params": {
+        "address": 60,
+        "width": 128,
+        "height": 64
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "words.items",
+      "to": "pick.items"
+    },
+    {
+      "from": "pick.text",
+      "to": "trim.text"
+    },
+    {
+      "from": "trim.result",
+      "to": "upper.text"
+    },
+    {
+      "from": "upper.result",
+      "to": "oled.line1"
+    }
+  ]
+}

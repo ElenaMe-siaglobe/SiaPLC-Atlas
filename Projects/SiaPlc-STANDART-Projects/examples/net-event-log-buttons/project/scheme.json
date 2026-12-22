@@ -1,0 +1,88 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 60,
+        "text": "hmi.web_button (ключ callBtn) при нажатии на 250 мс выставляет value=true и код event=2 («открыто кнопкой»). logic.event_log получает код на вход event и записывает событие по фронту в кольцо ёмкостью 20 записей в NVS. Выход count — число записей — идёт на вход value веб-табло eventCount. Когда в схеме есть event_log, веб-сервер отдаёт журнал странице под ключом log. На панели panel.json: шапка, кнопка callBtn и табло eventCount.",
+        "textHidden": false,
+        "title": "Журнал событий · веб-кнопка",
+        "width": 1200
+      }
+    },
+    {
+      "id": "srv",
+      "passport": "web.server",
+      "x": 320,
+      "y": 220,
+      "view": "text",
+      "params": {
+        "host": "example.local",
+        "port": 80,
+        "refreshMs": 2000
+      }
+    },
+    {
+      "id": "hdr",
+      "passport": "hmi.web_header",
+      "x": 634,
+      "y": 184,
+      "view": "text",
+      "params": {
+        "title": "Журнал событий",
+        "key": "header"
+      }
+    },
+    {
+      "id": "btn",
+      "passport": "hmi.web_button",
+      "x": 160,
+      "y": 444,
+      "view": "text",
+      "params": {
+        "title": "Нажатие посетителя",
+        "key": "callBtn"
+      }
+    },
+    {
+      "id": "log",
+      "passport": "logic.event_log",
+      "x": 474,
+      "y": 368,
+      "view": "text",
+      "params": {
+        "capacity": 20
+      }
+    },
+    {
+      "id": "disp",
+      "passport": "hmi.web_display",
+      "x": 788,
+      "y": 444,
+      "view": "text",
+      "params": {
+        "title": "Записей в журнале",
+        "key": "eventCount",
+        "default": "0"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "btn.event",
+      "to": "log.event"
+    },
+    {
+      "from": "log.count",
+      "to": "disp.value"
+    }
+  ]
+}

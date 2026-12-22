@@ -1,0 +1,72 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 0,
+      "y": -217,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 137,
+        "text": "DHT22 (GPIO 13) отдаёт температуру; компаратор GT сравнивает её с константой 30 °C и включает вентилятор. Однопороговое сравнение около границы может дребезжать — в реальной системе добавьте гистерезис, реле/ключ и отдельное питание вентилятора.",
+        "textHidden": false,
+        "title": "Основы · Вентилятор и порог",
+        "width": 910
+      }
+    },
+    {
+      "id": "dht",
+      "passport": "sensor.dht22",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "pin": 13
+      }
+    },
+    {
+      "id": "threshold",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": 148,
+      "view": "text",
+      "params": {
+        "value": 30
+      }
+    },
+    {
+      "id": "cmp",
+      "passport": "logic.gt",
+      "x": 330,
+      "y": 0,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "fan",
+      "passport": "load.fan",
+      "x": 660,
+      "y": 0,
+      "view": "text",
+      "params": {}
+    }
+  ],
+  "wires": [
+    {
+      "from": "dht.temperature",
+      "to": "cmp.a"
+    },
+    {
+      "from": "threshold.value",
+      "to": "cmp.b"
+    },
+    {
+      "from": "cmp.q",
+      "to": "fan.on"
+    }
+  ]
+}

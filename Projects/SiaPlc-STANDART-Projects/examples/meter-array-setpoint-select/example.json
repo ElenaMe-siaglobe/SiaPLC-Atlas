@@ -1,0 +1,62 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "meter-array-setpoint-select",
+  "slug": "meter-array-setpoint-select",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Выбор уставки из массива кнопками: меню и веб-табло",
+    "en": "Choosing a setpoint from an array with buttons: menu and web readout",
+    "zh": "按键从数组选择设定值：菜单与网页数值牌"
+  },
+  "summary": {
+    "ru": "Две кнопки листают меню из четырёх шагов; индекс меню выбирает элемент массива уставок 18, 20, 22, 24 °C, и выбранное значение показывается на веб-табло.",
+    "en": "Two buttons page through a four-step menu; the menu index selects an item from the setpoint array 18, 20, 22, 24 °C, and the chosen value is shown on a web readout.",
+    "zh": "两个按键翻动四步菜单；菜单索引从设定值数组 18、20、22、24 °C 中选取一项，所选值显示在网页数值牌上。"
+  },
+  "learn": {
+    "ru": [
+      "Создать buttons на GPIO 4 и 5; pressed идут на up и down меню.",
+      "Задать массив из четырёх уставок: 18, 20, 22, 24.",
+      "Соединить menu.index → array_get.index, items → array_get.items.",
+      "Вывести value на веб-табло; enter не подключён, selected не используется."
+    ],
+    "en": [
+      "Create buttons on GPIO 4 and 5; pressed feeds menu up and down.",
+      "Define an array of four setpoints: 18, 20, 22, 24.",
+      "Wire menu.index → array_get.index and items → array_get.items.",
+      "Show value on a web readout; enter is unwired and selected is unused."
+    ],
+    "zh": [
+      "在 GPIO 4 和 5 上创建按键；pressed 接到菜单的 up 和 down。",
+      "定义含四个设定值的数组：18、20、22、24。",
+      "将 menu.index 接到 array_get.index，items 接到 array_get.items。",
+      "把 value 显示在网页数值牌上；enter 未接线，selected 未使用。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "input.button",
+    "logic.menu",
+    "logic.array_values",
+    "logic.array_get",
+    "web.server",
+    "hmi.web_display",
+    "hmi.web_header"
+  ],
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD: Выбор уставки из массива кнопками: меню и веб-табло",
+        "en": "FBD scheme: Choosing a setpoint from an array with buttons: menu and web readout",
+        "zh": "FBD 梯形图：按键从数组选择设定值：菜单与网页数值牌"
+      },
+      "caption": {
+        "ru": "Две кнопки листают меню из четырёх шагов; индекс меню выбирает элемент массива уставок 18, 20, 22, 24 °C, и выбранное значение показывается на веб-табло.",
+        "en": "Two buttons page through a four-step menu; the menu index selects an item from the setpoint array 18, 20, 22, 24 °C, and the chosen value is shown on a web readout.",
+        "zh": "两个按键翻动四步菜单；菜单索引从设定值数组 18、20、22、24 °C 中选取一项，所选值显示在网页数值牌上。"
+      }
+    }
+  ],
+  "publication": "published"
+}

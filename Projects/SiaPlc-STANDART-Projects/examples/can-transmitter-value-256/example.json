@@ -1,0 +1,58 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "can-transmitter-value-256",
+  "slug": "can-transmitter-value-256",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "CAN: передатчик значения · ID 256",
+    "en": "CAN: value transmitter · ID 256",
+    "zh": "CAN：数值发送端 · ID 256"
+  },
+  "summary": {
+    "ru": "Передатчик для пары ESP32-S3 на шине CAN: раз в секунду отправляет кадр ID 256 с числом 24.0 и логическим флагом.",
+    "en": "Transmitter for a pair of ESP32-S3 boards on a CAN bus: once per second it sends ID 256 with the number 24.0 and a boolean flag.",
+    "zh": "用于一对 ESP32-S3 开发板 CAN 总线的发送端：每秒发送一次 ID 256 的数据帧，内容为数值 24.0 和布尔标志。"
+  },
+  "learn": {
+    "ru": [
+      "Связывать уставку и флаг мигалки с входами io.can_tx_data.",
+      "Выбирать раскладку value: float32 и bool в одном кадре.",
+      "Согласовывать ID, скорость и выводы с отдельным проектом-приёмником.",
+      "Понимать, что для реальной шины нужны две платы, CAN-трансиверы, общий провод и терминаторы."
+    ],
+    "en": [
+      "Connect a setpoint and a blink flag to the inputs of io.can_tx_data.",
+      "Use the value payload: float32 and bool in one frame.",
+      "Match the ID, bitrate and pins with the separate receiver project.",
+      "Understand that a real bus needs two boards, CAN transceivers, a common ground and terminators."
+    ],
+    "zh": [
+      "将设定值和闪烁标志连接到 io.can_tx_data 的输入端。",
+      "使用 value 数据布局：在同一帧中发送 float32 和 bool。",
+      "与独立的接收端项目匹配 ID、波特率和引脚。",
+      "了解真实总线需要两块开发板、CAN 收发器、公共地和终端电阻。"
+    ]
+  },
+  "difficulty": "project",
+  "relatedBlocks": [
+    "io.can_tx_data",
+    "logic.blink",
+    "logic.constant"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «CAN: передатчик значения · ID 256»: мигалка, две числовые уставки, передатчик CAN и пояснительная заметка.",
+        "en": "FBD scheme “CAN: value transmitter · ID 256”: a blink block, two numeric constants, a CAN transmitter and an explanatory note.",
+        "zh": "FBD 电路图“CAN：数值发送端 · ID 256”：闪烁模块、两个数值常量、CAN 发送模块和说明便签。"
+      },
+      "caption": {
+        "ru": "Мигалка, уставки 256 и 24 и передатчик CAN; четыре провода подключены к send, flag, id и floatValue.",
+        "en": "A blink block, constants 256 and 24 and a CAN transmitter; four wires connect to send, flag, id and floatValue.",
+        "zh": "闪烁模块、常量 256 和 24 以及 CAN 发送模块；四根导线分别接到 send、flag、id 和 floatValue。"
+      }
+    }
+  ]
+}

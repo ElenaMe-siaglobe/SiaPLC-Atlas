@@ -1,0 +1,57 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "net-web-client-poll",
+  "slug": "net-web-client-poll",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "HTTP-клиент: GET по таймеру и три выхода ответа",
+    "en": "HTTP client: a timed GET and three response outputs",
+    "zh": "HTTP 客户端：定时 GET 与三个响应输出"
+  },
+  "summary": {
+    "ru": "WebClient по фронту trigger выполняет HTTP GET адреса http://example.local/status и выдаёт status, ok и body (до 256 символов). Мигалка periodMs=2500 запускает опрос раз в 5 секунд.",
+    "en": "On a trigger edge WebClient performs HTTP GET for http://example.local/status and exposes status, ok and body (up to 256 chars). A 2500 ms blink starts it every 5 seconds.",
+    "zh": "WebClient 在 trigger 上升沿对 http://example.local/status 执行 HTTP GET，输出 status、ok 与 body（最多 256 字符）。2500 毫秒闪烁每 5 秒触发一次。"
+  },
+  "learn": {
+    "ru": [
+      "Запускать web_client.trigger по фронту, а не подавать высокий уровень постоянно.",
+      "Читать ok как быстрый признак успеха, status — как HTTP-код, body — как текст ответа.",
+      "Учитывать блокирующий вызов до timeoutMs: интервал опроса должен быть больше таймаута.",
+      "Помнить, что для работы нужен настроенный Wi-Fi; адрес задаётся параметром url."
+    ],
+    "en": [
+      "Trigger web_client.trigger by an edge, not with a constant high level.",
+      "Read ok as the quick success flag, status as the HTTP code, body as the response text.",
+      "The call blocks for up to timeoutMs: keep the poll interval longer than the timeout.",
+      "A configured Wi-Fi is required; the address is the url parameter."
+    ],
+    "zh": [
+      "用上升沿触发 web_client.trigger，不要一直保持高电平。",
+      "ok 是快速成功标志，status 是 HTTP 状态码，body 是响应文本。",
+      "调用最多阻塞 timeoutMs：轮询间隔应大于超时。",
+      "需要已配置的 Wi-Fi；地址由 url 参数给出。"
+    ]
+  },
+  "difficulty": "basic",
+  "relatedBlocks": [
+    "logic.blink",
+    "net.web_client"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «HTTP-клиент: GET по таймеру и три выхода ответа»: все блоки и провода на холсте редактора SiaPLC-FBD-Mini.",
+        "en": "FBD scheme “HTTP client: a timed GET and three response outputs”: all blocks and wires on the SiaPLC-FBD-Mini editor canvas.",
+        "zh": "FBD 电路图“HTTP 客户端：定时 GET 与三个响应输出”：SiaPLC-FBD-Mini 编辑器画布上的全部模块与导线。"
+      },
+      "caption": {
+        "ru": "Схема «HTTP-клиент: GET по таймеру и три выхода ответа» в редакторе SiaPLC-FBD-Mini: видны вся схема, блоки и провода.",
+        "en": "The scheme “HTTP client: a timed GET and three response outputs” in SiaPLC-FBD-Mini: the whole scheme, blocks and wires are visible.",
+        "zh": "SiaPLC-FBD-Mini 中的电路图“HTTP 客户端：定时 GET 与三个响应输出”：完整显示电路、模块与导线。"
+      }
+    }
+  ]
+}

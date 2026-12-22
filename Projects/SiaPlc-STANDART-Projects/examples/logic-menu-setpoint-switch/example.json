@@ -1,0 +1,58 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "logic-menu-setpoint-switch",
+  "slug": "logic-menu-setpoint-switch",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Автоматы · Меню из четырёх уставок и выбор SWITCH-CASE",
+    "en": "Automata · Four-setpoint menu with SWITCH-CASE",
+    "zh": "自动机 · 四项设定值菜单与 SWITCH-CASE 选择"
+  },
+  "summary": {
+    "ru": "Кнопки Up, Down и Enter на GPIO 7, 8, 9 управляют меню из четырёх пунктов с зацикливанием. Номер пункта index выбирает один из входов switch_case: 20, 40, 60 или 80. Компаратор GT сравнивает выбранную уставку с 50 и включает реле GPIO 2 только на пунктах «60» и «80». Схема разделяет навигацию по меню и выбор значения.",
+    "en": "Buttons Up, Down and Enter on GPIO 7, 8, 9 drive a wrapping four-item menu. Its index selects one of the switch_case inputs: 20, 40, 60 or 80. GT compares the selected setpoint with 50 and turns the relay on GPIO 2 on only for items 60 and 80. Menu navigation and value selection are separate blocks.",
+    "zh": "GPIO 7、8、9 的 Up、Down、Enter 按钮控制循环的四项菜单。index 选择 switch_case 的一个输入：20、40、60 或 80；GT 把所选设定值与 50 比较，只在 60、80 两项让 GPIO 2 的继电器吸合。该图把菜单导航与数值选择分开。"
+  },
+  "learn": {
+    "ru": [
+      "Пройдите все четыре пункта кнопкой Down и понаблюдайте за реле.",
+      "Проверьте зацикливание: после четвёртого пункта Down возвращает первый.",
+      "Поменяйте одну из констант так, чтобы реле вело себя иначе."
+    ],
+    "en": [
+      "Walk through all four items with Down and watch the relay.",
+      "Check wrap-around: Down from the fourth item returns to the first.",
+      "Change one constant so that the relay behaves differently."
+    ],
+    "zh": [
+      "用 Down 遍历四项并观察继电器。",
+      "检查循环：在第四项按 Down 会回到第一项。",
+      "修改其中一个常量，使继电器行为变化。"
+    ]
+  },
+  "difficulty": "project",
+  "relatedBlocks": [
+    "input.button",
+    "logic.constant",
+    "logic.gt",
+    "logic.menu",
+    "logic.relay",
+    "logic.switch_case"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD «Автоматы · Меню из четырёх уставок и выбор SWITCH-CASE»: блоки, заметка и соединения",
+        "en": "FBD diagram “Automata · Four-setpoint menu with SWITCH-CASE”: blocks, note and connections",
+        "zh": "FBD 图“自动机 · 四项设定值菜单与 SWITCH-CASE 选择”：模块、说明与连线"
+      },
+      "caption": {
+        "ru": "Учебная схема «Автоматы · Меню из четырёх уставок и выбор SWITCH-CASE» на холсте SiaPLC-FBD-Mini.",
+        "en": "Learning diagram “Automata · Four-setpoint menu with SWITCH-CASE” on the SiaPLC-FBD-Mini canvas.",
+        "zh": "在 SiaPLC-FBD-Mini 画布上的学习示意图“自动机 · 四项设定值菜单与 SWITCH-CASE 选择”。"
+      }
+    }
+  ]
+}

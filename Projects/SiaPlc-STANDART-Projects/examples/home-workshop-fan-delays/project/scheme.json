@@ -1,0 +1,95 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 80,
+      "y": -384,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 174,
+        "text": "Тумблер на GPIO 7 замыкает вход на GND; pullup=true и activeLow=true дают value=true во включённом положении. TON с delayMs=5000 включает q только после пяти секунд непрерывного запроса: короткие случайные нажатия вентилятор не запускают. Затем TOF с delayMs=120000 удерживает q ещё две минуты после снятия команды. Выход TOF.q идёт на реле вентилятора GPIO 2 и на дискретный выход GPIO 15 — внешний светодиод статуса через токоограничивающий резистор и транзистор. Не питайте светодиод или катушку реле напрямую от GPIO.",
+        "textHidden": false,
+        "title": "Дом и ферма · Мастерская: задержка пуска и выбег вентилятора",
+        "width": 1280
+      }
+    },
+    {
+      "id": "fanToggle",
+      "passport": "io.digital_input",
+      "x": 0,
+      "y": -48,
+      "view": "text",
+      "params": {
+        "pin": 7,
+        "activeLow": true,
+        "pullup": true,
+        "debounceMs": 30
+      }
+    },
+    {
+      "id": "startDelay",
+      "passport": "logic.ton",
+      "x": 394,
+      "y": -56,
+      "view": "text",
+      "params": {
+        "delayMs": 5000
+      }
+    },
+    {
+      "id": "runOnDelay",
+      "passport": "logic.tof",
+      "x": 788,
+      "y": -56,
+      "view": "text",
+      "params": {
+        "delayMs": 120000
+      }
+    },
+    {
+      "id": "fanRelayOut",
+      "passport": "logic.relay",
+      "x": 1182,
+      "y": -128,
+      "view": "text",
+      "params": {
+        "pin": 2,
+        "activeLow": true
+      }
+    },
+    {
+      "id": "fanStatusLed",
+      "passport": "output.gpio",
+      "x": 1182,
+      "y": 32,
+      "view": "text",
+      "params": {
+        "pin": 15,
+        "activeLow": false
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "fanToggle.value",
+      "to": "startDelay.in"
+    },
+    {
+      "from": "startDelay.q",
+      "to": "runOnDelay.in"
+    },
+    {
+      "from": "runOnDelay.q",
+      "to": "fanRelayOut.in"
+    },
+    {
+      "from": "runOnDelay.q",
+      "to": "fanStatusLed.value"
+    }
+  ]
+}

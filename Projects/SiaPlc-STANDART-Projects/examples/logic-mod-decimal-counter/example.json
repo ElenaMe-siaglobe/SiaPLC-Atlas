@@ -1,0 +1,57 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "logic-mod-decimal-counter",
+  "slug": "logic-mod-decimal-counter",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Счётчики · Счёт импульсов по модулю 10",
+    "en": "Counters · Counting pulses modulo 10",
+    "zh": "计数 · 对脉冲按模 10 计数"
+  },
+  "summary": {
+    "ru": "Мигалка с периодом 500 мс даёт примерно один импульс в секунду. CTU считает эти импульсы, а MOD берёт остаток от деления счётчика на 10. Четырёхразрядный индикатор TM1637 на GPIO 4/5 показывает последнюю цифру цикла 0…9.",
+    "en": "A blink block with a 500 ms period produces roughly one pulse per second. CTU counts the pulses and MOD takes the counter remainder modulo 10. The four-digit TM1637 display on GPIO 4/5 shows the last digit of the 0–9 cycle.",
+    "zh": "周期为 500 毫秒的闪烁模块大约每秒产生一个脉冲；CTU 对脉冲计数，MOD 对 10 取余。接 GPIO 4/5 的四位 TM1637 数码管显示 0～9 循环中的个位。"
+  },
+  "learn": {
+    "ru": [
+      "Объясните, почему blink добавляет один счёт за период, а не за половину.",
+      "Поменяйте делитель на 6 и получите другой цикл.",
+      "Проверьте, что после девятки индикатор снова показывает ноль."
+    ],
+    "en": [
+      "Explain why blink adds one count per period, not per half-period.",
+      "Change the divisor to 6 to obtain another cycle.",
+      "Check that the display returns to zero after nine."
+    ],
+    "zh": [
+      "解释为什么 blink 每个完整周期计一次，而不是每半周期计一次。",
+      "把除数改为 6，得到另一种循环。",
+      "确认显示到 9 之后又回到 0。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "display.tm1637",
+    "logic.blink",
+    "logic.constant",
+    "logic.ctu",
+    "logic.mod"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD «Счётчики · Счёт импульсов по модулю 10»: блоки, заметка и соединения",
+        "en": "FBD diagram “Counters · Counting pulses modulo 10”: blocks, note and connections",
+        "zh": "FBD 图“计数 · 对脉冲按模 10 计数”：模块、说明与连线"
+      },
+      "caption": {
+        "ru": "Учебная схема «Счётчики · Счёт импульсов по модулю 10» на холсте SiaPLC-FBD-Mini.",
+        "en": "Learning diagram “Counters · Counting pulses modulo 10” on the SiaPLC-FBD-Mini canvas.",
+        "zh": "在 SiaPLC-FBD-Mini 画布上的学习示意图“计数 · 对脉冲按模 10 计数”。"
+      }
+    }
+  ]
+}

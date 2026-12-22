@@ -1,0 +1,62 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "meter-pressure-ton-alarm",
+  "slug": "meter-pressure-ton-alarm",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Давление выше 1050 гПа дольше 10 секунд — тревога",
+    "en": "Pressure above 1050 hPa for 10 seconds — alarm",
+    "zh": "气压高于 1050 hPa 持续 10 秒——报警"
+  },
+  "summary": {
+    "ru": "BME280 измеряет давление; компаратор GT фиксирует превышение 1050 гПа, а таймер TON подтверждает его только после 10 секунд непрерывного превышения и включает веб-индикатор.",
+    "en": "A BME280 measures pressure; a GT comparator detects exceeding 1050 hPa, and a TON timer confirms it only after 10 seconds of continuous excess, lighting a web indicator.",
+    "zh": "BME280 测量气压；GT 比较器检测超过 1050 hPa，TON 定时器仅在连续超限 10 秒后确认并点亮网页指示器。"
+  },
+  "learn": {
+    "ru": [
+      "Подать bme.pressure на вход a компаратора GT, уставку 1050 — на b.",
+      "Соединить GT.q с входом in таймера TON, delayMs = 10000.",
+      "Подключить TON.q к веб-индикатору.",
+      "Проверить, что короткий всплеск давления не вызывает тревоги."
+    ],
+    "en": [
+      "Feed bme.pressure into GT input a and the 1050 setpoint into b.",
+      "Wire GT.q to the TON input with delayMs = 10000.",
+      "Connect TON.q to the web indicator.",
+      "Verify that a brief pressure spike does not raise the alarm."
+    ],
+    "zh": [
+      "将 bme.pressure 接到 GT 的 a，1050 设定值接到 b。",
+      "将 GT.q 接到 TON 的 in，delayMs = 10000。",
+      "把 TON.q 接到网页指示器。",
+      "验证短暂的气压尖峰不会触发报警。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "sensor.bme280",
+    "logic.constant",
+    "logic.gt",
+    "logic.ton",
+    "web.server",
+    "hmi.web_indicator",
+    "hmi.web_header"
+  ],
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD: Давление выше 1050 гПа дольше 10 секунд — тревога",
+        "en": "FBD scheme: Pressure above 1050 hPa for 10 seconds — alarm",
+        "zh": "FBD 梯形图：气压高于 1050 hPa 持续 10 秒——报警"
+      },
+      "caption": {
+        "ru": "BME280 измеряет давление; компаратор GT фиксирует превышение 1050 гПа, а таймер TON подтверждает его только после 10 секунд непрерывного превышения и включает веб-индикатор.",
+        "en": "A BME280 measures pressure; a GT comparator detects exceeding 1050 hPa, and a TON timer confirms it only after 10 seconds of continuous excess, lighting a web indicator.",
+        "zh": "BME280 测量气压；GT 比较器检测超过 1050 hPa，TON 定时器仅在连续超限 10 秒后确认并点亮网页指示器。"
+      }
+    }
+  ],
+  "publication": "published"
+}

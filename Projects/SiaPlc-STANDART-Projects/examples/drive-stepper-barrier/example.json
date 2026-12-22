@@ -1,0 +1,59 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "drive-stepper-barrier",
+  "slug": "drive-stepper-barrier",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Практика: шаговый стол с концевиком по расстоянию",
+    "en": "Practice: a stepper stage guarded by a distance sensor",
+    "zh": "实践：带距离防护的步进工作台"
+  },
+  "summary": {
+    "ru": "Энкодер задаёт цель, кнопка разрешает движение, а HC-SR04 запрещает его, пока препятствие ближе 10 см.",
+    "en": "The encoder sets the target, a button allows motion, and an HC-SR04 forbids it while an obstacle is closer than 10 cm.",
+    "zh": "编码器设定目标，按钮允许运动；障碍物近于 10 cm 时 HC-SR04 禁止运动。"
+  },
+  "learn": {
+    "ru": [
+      "Сравнить distanceCm с порогом 10 см компаратором LT.",
+      "Инвертировать запрет и объединить с кнопкой через AND.",
+      "Подать разрешение на enabled шагового мотора, target — из position энкодера."
+    ],
+    "en": [
+      "Compare distanceCm with the 10 cm threshold using LT.",
+      "Invert the prohibition and combine it with the button using AND.",
+      "Feed the permission to stepper enabled, target from encoder position."
+    ],
+    "zh": [
+      "用 LT 将 distanceCm 与 10 cm 阈值比较。",
+      "把禁止信号取反并与按钮通过 AND 合并。",
+      "把允许信号接到步进电机 enabled，target 来自编码器 position。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "input.encoder",
+    "input.button",
+    "sensor.hcsr04",
+    "logic.constant",
+    "logic.lt",
+    "logic.and",
+    "load.stepper"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «Практика: шаговый стол с концевиком по расстоянию»: энкодер, кнопка, HC-SR04, константа 10, LT, И и шаговый мотор.",
+        "en": "FBD scheme “Practice: a stepper stage guarded by a distance sensor”: encoder, button, HC-SR04, constant 10, LT, AND and stepper motor.",
+        "zh": "FBD 电路图“实践：带距离防护的步进工作台”：编码器、按钮、HC-SR04、常量 10、LT、“与”门与步进电机。"
+      },
+      "caption": {
+        "ru": "HC-SR04 → LT 10 см → И с кнопкой → разрешение шагового мотора.",
+        "en": "HC-SR04 → LT 10 cm → AND with the button → stepper enable.",
+        "zh": "HC-SR04 → LT 10 cm → 与按钮相与 → 步进电机允许。"
+      }
+    }
+  ]
+}

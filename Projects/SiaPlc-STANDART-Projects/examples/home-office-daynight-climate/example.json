@@ -1,0 +1,62 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "home-office-daynight-climate",
+  "slug": "home-office-daynight-climate",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Офис: день/ночь отопления и вентиляция перегрева",
+    "en": "Office: day/night heating and overheat ventilation",
+    "zh": "办公室：昼夜供暖切换与过热排风"
+  },
+  "summary": {
+    "ru": "NTP-расписание переключает уставку отопления между 17 и 21 °C; BME280 и гистерезис управляют теплом, а при температуре выше 26 °C включается вытяжка с выдержкой две минуты.",
+    "en": "An NTP schedule switches the heating setpoint between 17 and 21 °C; BME280 and hysteresis control heat, while above 26 °C an exhaust fan starts with a two-minute run-on.",
+    "zh": "NTP 定时在 17 与 21 °C 之间切换供暖设定；BME280 与滞回控制加热，高于 26 °C 时排风扇启动并延时两分钟。"
+  },
+  "learn": {
+    "ru": [
+      "Через mux_float выбрать ночную 17 °C или дневную 21 °C по q расписания 07:00–19:00.",
+      "Передать выбранную уставку на target гистерезиса и управлять реле отопления GPIO 2.",
+      "Сравнить температуру с 26 °C, задержать выключение вентилятора TOF на 120000 мс и вывести ИЛИ «тепло/вентилятор» на GPIO 15."
+    ],
+    "en": [
+      "Use mux_float to choose 17 °C at night or 21 °C by day from the 07:00–19:00 schedule.",
+      "Feed the selected setpoint to hysteresis target and drive the GPIO 2 heating relay.",
+      "Compare temperature with 26 °C, delay fan turn-off with TOF for 120000 ms, and output Heat OR Fan on GPIO 15."
+    ],
+    "zh": [
+      "用 mux_float 根据 07:00–19:00 定时输出在夜间 17 °C 与白天 21 °C 间选择。",
+      "把选中的设定送入滞回 target，并驱动 GPIO 2 供暖继电器。",
+      "把温度与 26 °C 比较，用 TOF 将风扇关闭延时 120000 ms，并在 GPIO 15 输出“加热或排风”状态。"
+    ]
+  },
+  "difficulty": "project",
+  "relatedBlocks": [
+    "sensor.bme280",
+    "system.ntp_schedule",
+    "logic.constant",
+    "logic.mux_float",
+    "logic.hysteresis",
+    "logic.relay",
+    "logic.gt",
+    "logic.tof",
+    "logic.or",
+    "output.gpio"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Скриншот отрисованной FBD-схемы «Офис: день/ночь отопления и вентиляция перегрева»: все исполнимые блоки, провода и поясняющая заметка на тёмном холсте.",
+        "en": "Screenshot of the rendered FBD diagram “Office: day/night heating and overheat ventilation”: all executable blocks, wires and an explanatory note on the dark canvas.",
+        "zh": "渲染后的 FBD 电路图“办公室：昼夜供暖切换与过热排风”截图：深色画布上的全部可执行模块、连线和说明。"
+      },
+      "caption": {
+        "ru": "Схема «Офис: день/ночь отопления и вентиляция перегрева»: 13 исполнимых блоков и поясняющая заметка.",
+        "en": "Diagram “Office: day/night heating and overheat ventilation”: 13 executable blocks and an explanatory note.",
+        "zh": "“办公室：昼夜供暖切换与过热排风”电路图：13 个可执行模块及说明。"
+      }
+    }
+  ]
+}

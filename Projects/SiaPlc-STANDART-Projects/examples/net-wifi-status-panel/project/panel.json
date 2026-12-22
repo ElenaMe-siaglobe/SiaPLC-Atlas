@@ -1,0 +1,416 @@
+{
+  "format": "sia-panel/2",
+  "name": "net-wifi-status-panel",
+  "mode": "phone",
+  "settings": {
+    "grid": true,
+    "snap": true,
+    "gridSize": 10,
+    "editMode": true,
+    "autoSave": false
+  },
+  "activePageId": "main",
+  "pageOrder": [
+    "main",
+    "wifi"
+  ],
+  "pages": {
+    "main": {
+      "id": "main",
+      "name": "Пульт",
+      "widgets": [
+        {
+          "id": "w_dIp",
+          "type": "info_value",
+          "props": {
+            "label": "IP-АДРЕС",
+            "value": "—",
+            "unit": "",
+            "hint": "",
+            "tone": "normal",
+            "bind": "ipText"
+          },
+          "layout": {
+            "tablet": {
+              "x": 20,
+              "y": 96,
+              "w": 480,
+              "h": 88
+            },
+            "phone": {
+              "x": 10,
+              "y": 76,
+              "w": 358,
+              "h": 80
+            },
+            "square": {
+              "x": 8,
+              "y": 64,
+              "w": 224,
+              "h": 88
+            }
+          }
+        },
+        {
+          "id": "w_dAp",
+          "type": "info_value",
+          "props": {
+            "label": "ИМЯ ТОЧКИ ДОСТУПА",
+            "value": "—",
+            "unit": "",
+            "hint": "",
+            "tone": "normal",
+            "bind": "apText"
+          },
+          "layout": {
+            "tablet": {
+              "x": 520,
+              "y": 96,
+              "w": 480,
+              "h": 88
+            },
+            "phone": {
+              "x": 10,
+              "y": 164,
+              "w": 358,
+              "h": 80
+            },
+            "square": {
+              "x": 240,
+              "y": 64,
+              "w": 224,
+              "h": 88
+            }
+          }
+        },
+        {
+          "id": "w_iSta",
+          "type": "status_lamp",
+          "props": {
+            "title": "STA ПОДКЛЮЧЕНА",
+            "on": false,
+            "colorOn": "#34d399",
+            "colorOff": "#334155",
+            "bind": "staOn"
+          },
+          "layout": {
+            "tablet": {
+              "x": 20,
+              "y": 196,
+              "w": 480,
+              "h": 88
+            },
+            "phone": {
+              "x": 10,
+              "y": 252,
+              "w": 358,
+              "h": 80
+            },
+            "square": {
+              "x": 8,
+              "y": 160,
+              "w": 224,
+              "h": 88
+            }
+          }
+        },
+        {
+          "id": "w_iAp",
+          "type": "status_lamp",
+          "props": {
+            "title": "AP АКТИВНА",
+            "on": false,
+            "colorOn": "#34d399",
+            "colorOff": "#334155",
+            "bind": "apOn"
+          },
+          "layout": {
+            "tablet": {
+              "x": 520,
+              "y": 196,
+              "w": 480,
+              "h": 88
+            },
+            "phone": {
+              "x": 10,
+              "y": 340,
+              "w": 358,
+              "h": 80
+            },
+            "square": {
+              "x": 240,
+              "y": 160,
+              "w": 224,
+              "h": 88
+            }
+          }
+        }
+      ]
+    },
+    "wifi": {
+      "id": "wifi",
+      "name": "Wi-Fi",
+      "widgets": [
+        {
+          "id": "wifi_setup",
+          "type": "wifi_setup",
+          "props": {
+            "title": "ДОМАШНЯЯ СЕТЬ",
+            "buttonSave": "Сохранить",
+            "buttonForget": "Забыть сеть",
+            "sensitive": true,
+            "bind": "wifi"
+          },
+          "layout": {
+            "tablet": {
+              "x": 202,
+              "y": 150,
+              "w": 620,
+              "h": 260
+            },
+            "phone": {
+              "x": 10,
+              "y": 120,
+              "w": 358,
+              "h": 230
+            },
+            "square": {
+              "x": 8,
+              "y": 96,
+              "w": 464,
+              "h": 288
+            }
+          }
+        }
+      ]
+    }
+  },
+  "sharedWidgets": [
+    {
+      "id": "header",
+      "type": "web_header",
+      "props": {
+        "title": "Wi-Fi статус",
+        "status": "",
+        "alarm": false,
+        "showClock": false,
+        "showModes": false,
+        "showSim": false,
+        "bind": "header"
+      },
+      "layout": {
+        "tablet": {
+          "x": 20,
+          "y": 20,
+          "w": 980,
+          "h": 56
+        },
+        "phone": {
+          "x": 10,
+          "y": 10,
+          "w": 358,
+          "h": 52
+        },
+        "square": {
+          "x": 8,
+          "y": 8,
+          "w": 464,
+          "h": 40
+        }
+      }
+    }
+  ],
+  "selectedId": null,
+  "widgets": [
+    {
+      "id": "header",
+      "type": "web_header",
+      "props": {
+        "title": "Wi-Fi статус",
+        "status": "",
+        "alarm": false,
+        "showClock": false,
+        "showModes": false,
+        "showSim": false,
+        "bind": "header"
+      },
+      "layout": {
+        "tablet": {
+          "x": 20,
+          "y": 20,
+          "w": 980,
+          "h": 56
+        },
+        "phone": {
+          "x": 10,
+          "y": 10,
+          "w": 358,
+          "h": 52
+        },
+        "square": {
+          "x": 8,
+          "y": 8,
+          "w": 464,
+          "h": 40
+        }
+      }
+    },
+    {
+      "id": "w_dIp",
+      "type": "info_value",
+      "props": {
+        "label": "IP-АДРЕС",
+        "value": "—",
+        "unit": "",
+        "hint": "",
+        "tone": "normal",
+        "bind": "ipText"
+      },
+      "layout": {
+        "tablet": {
+          "x": 20,
+          "y": 96,
+          "w": 480,
+          "h": 88
+        },
+        "phone": {
+          "x": 10,
+          "y": 76,
+          "w": 358,
+          "h": 80
+        },
+        "square": {
+          "x": 8,
+          "y": 64,
+          "w": 224,
+          "h": 88
+        }
+      }
+    },
+    {
+      "id": "w_dAp",
+      "type": "info_value",
+      "props": {
+        "label": "ИМЯ ТОЧКИ ДОСТУПА",
+        "value": "—",
+        "unit": "",
+        "hint": "",
+        "tone": "normal",
+        "bind": "apText"
+      },
+      "layout": {
+        "tablet": {
+          "x": 520,
+          "y": 96,
+          "w": 480,
+          "h": 88
+        },
+        "phone": {
+          "x": 10,
+          "y": 164,
+          "w": 358,
+          "h": 80
+        },
+        "square": {
+          "x": 240,
+          "y": 64,
+          "w": 224,
+          "h": 88
+        }
+      }
+    },
+    {
+      "id": "w_iSta",
+      "type": "status_lamp",
+      "props": {
+        "title": "STA ПОДКЛЮЧЕНА",
+        "on": false,
+        "colorOn": "#34d399",
+        "colorOff": "#334155",
+        "bind": "staOn"
+      },
+      "layout": {
+        "tablet": {
+          "x": 20,
+          "y": 196,
+          "w": 480,
+          "h": 88
+        },
+        "phone": {
+          "x": 10,
+          "y": 252,
+          "w": 358,
+          "h": 80
+        },
+        "square": {
+          "x": 8,
+          "y": 160,
+          "w": 224,
+          "h": 88
+        }
+      }
+    },
+    {
+      "id": "w_iAp",
+      "type": "status_lamp",
+      "props": {
+        "title": "AP АКТИВНА",
+        "on": false,
+        "colorOn": "#34d399",
+        "colorOff": "#334155",
+        "bind": "apOn"
+      },
+      "layout": {
+        "tablet": {
+          "x": 520,
+          "y": 196,
+          "w": 480,
+          "h": 88
+        },
+        "phone": {
+          "x": 10,
+          "y": 340,
+          "w": 358,
+          "h": 80
+        },
+        "square": {
+          "x": 240,
+          "y": 160,
+          "w": 224,
+          "h": 88
+        }
+      }
+    },
+    {
+      "id": "wifi_setup",
+      "type": "wifi_setup",
+      "props": {
+        "title": "ДОМАШНЯЯ СЕТЬ",
+        "buttonSave": "Сохранить",
+        "buttonForget": "Забыть сеть",
+        "sensitive": true,
+        "bind": "wifi"
+      },
+      "layout": {
+        "tablet": {
+          "x": 202,
+          "y": 150,
+          "w": 620,
+          "h": 260
+        },
+        "phone": {
+          "x": 10,
+          "y": 120,
+          "w": 358,
+          "h": 230
+        },
+        "square": {
+          "x": 8,
+          "y": 96,
+          "w": 464,
+          "h": 288
+        }
+      }
+    }
+  ]
+}

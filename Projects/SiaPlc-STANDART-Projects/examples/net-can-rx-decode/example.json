@@ -1,0 +1,58 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "net-can-rx-decode",
+  "slug": "net-can-rx-decode",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "CAN: сырой кадр → float32 и логический флаг",
+    "en": "CAN: raw frame → float32 and a boolean flag",
+    "zh": "CAN：原始帧 → float32 与布尔标志"
+  },
+  "summary": {
+    "ru": "Сырой приёмник io.can_rx принимает кадр ID 256 со скоростью 500 кбит/с; блоки-конвертеры собирают из байтов 0–3 число float32 и превращают байт 4 в bool.",
+    "en": "Raw receiver io.can_rx accepts ID 256 frames at 500 kbit/s; converters assemble float32 from bytes 0–3 and turn byte 4 into a bool.",
+    "zh": "原始接收块 io.can_rx 以 500 kbit/s 接收 ID 256 的帧；转换块用字节 0–3 组成 float32，并把字节 4 变为布尔值。"
+  },
+  "learn": {
+    "ru": [
+      "Настраивать filterId=256 и filterExtended=false для стандартного ID.",
+      "Подключать data0…data3 к io.can_bytes_to_float: data0 — младший байт little-endian.",
+      "Подключать data4 к io.can_byte_to_bool: ненулевой байт — true.",
+      "Помнить, что для шины нужны два узла, CAN-трансиверы и терминаторы 120 Ом."
+    ],
+    "en": [
+      "Set filterId=256 and filterExtended=false for a standard ID.",
+      "Connect data0…data3 to io.can_bytes_to_float: data0 is the little-endian low byte.",
+      "Connect data4 to io.can_byte_to_bool: any non-zero byte is true.",
+      "A live bus needs two nodes, CAN transceivers and 120 ohm terminators."
+    ],
+    "zh": [
+      "标准 ID 使用 filterId=256、filterExtended=false。",
+      "将 data0…data3 接到 io.can_bytes_to_float：data0 是小端低字节。",
+      "将 data4 接到 io.can_byte_to_bool：非零字节为 true。",
+      "真实总线需要两个节点、CAN 收发器以及 120 欧终端电阻。"
+    ]
+  },
+  "difficulty": "basic",
+  "relatedBlocks": [
+    "io.can_rx",
+    "io.can_bytes_to_float",
+    "io.can_byte_to_bool"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «CAN: сырой кадр → float32 и логический флаг»: все блоки и провода на холсте редактора SiaPLC-FBD-Mini.",
+        "en": "FBD scheme “CAN: raw frame → float32 and a boolean flag”: all blocks and wires on the SiaPLC-FBD-Mini editor canvas.",
+        "zh": "FBD 电路图“CAN：原始帧 → float32 与布尔标志”：SiaPLC-FBD-Mini 编辑器画布上的全部模块与导线。"
+      },
+      "caption": {
+        "ru": "Схема «CAN: сырой кадр → float32 и логический флаг» в редакторе SiaPLC-FBD-Mini: видны вся схема, блоки и провода.",
+        "en": "The scheme “CAN: raw frame → float32 and a boolean flag” in SiaPLC-FBD-Mini: the whole scheme, blocks and wires are visible.",
+        "zh": "SiaPLC-FBD-Mini 中的电路图“CAN：原始帧 → float32 与布尔标志”：完整显示电路、模块与导线。"
+      }
+    }
+  ]
+}

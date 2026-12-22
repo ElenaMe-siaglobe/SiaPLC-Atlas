@@ -1,0 +1,57 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "logic-string-normalize-command",
+  "slug": "logic-string-normalize-command",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Данные · Нормализация текстовой команды",
+    "en": "Data · Normalizing a text command",
+    "zh": "数据 · 规范化文本命令"
+  },
+  "summary": {
+    "ru": "Список string_list содержит три команды с лишними пробелами. string_at выбирает первую строку, string_trim удаляет пробелы по краям, а string_case переводит текст в верхний регистр. Результат «ВКЛЮЧИТЬ СВЕТ» выводится в первой строке OLED-дисплея.",
+    "en": "A string_list holds three commands with extra spaces. string_at selects the first string, string_trim removes leading and trailing spaces, and string_case converts it to upper case. The result ВКЛЮЧИТЬ СВЕТ is shown on the first OLED line.",
+    "zh": "string_list 保存三条带多余空格的命令，string_at 选出第一条，string_trim 删除首尾空格，string_case 转成大写；结果“ВКЛЮЧИТЬ СВЕТ”显示在 OLED 第一行。"
+  },
+  "learn": {
+    "ru": [
+      "Проследите исходную строку до и после trim и case.",
+      "Замените индекс string_at на 1 и 2, сравните результаты.",
+      "Поменяйте upper на false и объясните изменение."
+    ],
+    "en": [
+      "Trace the source string before and after trim and case.",
+      "Change string_at index to 1 and 2 and compare.",
+      "Set upper to false and explain the change."
+    ],
+    "zh": [
+      "跟踪源字符串经过 trim 和 case 前后的变化。",
+      "把 string_at 的索引改为 1 和 2，比较结果。",
+      "把 upper 改为 false，解释变化。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "display.oled_ssd1306",
+    "logic.string_at",
+    "logic.string_case",
+    "logic.string_list",
+    "logic.string_trim"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD «Данные · Нормализация текстовой команды»: блоки, заметка и соединения",
+        "en": "FBD diagram “Data · Normalizing a text command”: blocks, note and connections",
+        "zh": "FBD 图“数据 · 规范化文本命令”：模块、说明与连线"
+      },
+      "caption": {
+        "ru": "Учебная схема «Данные · Нормализация текстовой команды» на холсте SiaPLC-FBD-Mini.",
+        "en": "Learning diagram “Data · Normalizing a text command” on the SiaPLC-FBD-Mini canvas.",
+        "zh": "在 SiaPLC-FBD-Mini 画布上的学习示意图“数据 · 规范化文本命令”。"
+      }
+    }
+  ]
+}

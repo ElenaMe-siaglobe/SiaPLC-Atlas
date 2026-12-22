@@ -1,0 +1,220 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 40,
+      "y": 20,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 132,
+        "text": "record_make собирает запись из пяти полей: показание АЦП GPIO 10, уставка 25.5, счётчик нажатий CTU, флаг кнопки GPIO 7 и метка TEMP. record_split распаковывает её обратно. Три числа и метка выводятся на OLED, а восстановленный флаг включает реле GPIO 2 — так проверяется целостность упаковки.",
+        "textHidden": false,
+        "title": "Данные · Запись телеметрии: собрать и разобрать структуру",
+        "width": 1320
+      }
+    },
+    {
+      "id": "adc",
+      "passport": "io.adc",
+      "x": 40,
+      "y": 205,
+      "view": "text",
+      "params": {
+        "pin": 10,
+        "outMin": 0,
+        "outMax": 100
+      }
+    },
+    {
+      "id": "labels",
+      "passport": "logic.string_list",
+      "x": 332,
+      "y": 205,
+      "view": "text",
+      "params": {
+        "count": 1,
+        "item0": "TEMP"
+      }
+    },
+    {
+      "id": "label",
+      "passport": "logic.string_at",
+      "x": 624,
+      "y": 205,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "fmtA",
+      "passport": "logic.number_to_string",
+      "x": 916,
+      "y": 218,
+      "view": "text",
+      "params": {
+        "decimals": 1
+      }
+    },
+    {
+      "id": "oled",
+      "passport": "display.oled_ssd1306",
+      "x": 1208,
+      "y": 180,
+      "view": "text",
+      "params": {
+        "address": 60,
+        "width": 128,
+        "height": 64
+      }
+    },
+    {
+      "id": "btn",
+      "passport": "input.button",
+      "x": 40,
+      "y": 398,
+      "view": "text",
+      "params": {
+        "pin": 7,
+        "activeLow": true,
+        "pullup": true
+      }
+    },
+    {
+      "id": "count",
+      "passport": "logic.ctu",
+      "x": 332,
+      "y": 410,
+      "view": "text",
+      "params": {
+        "pv": 100
+      }
+    },
+    {
+      "id": "pack",
+      "passport": "logic.record_make",
+      "x": 624,
+      "y": 373,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "unpack",
+      "passport": "logic.record_split",
+      "x": 916,
+      "y": 373,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "fmtB",
+      "passport": "logic.number_to_string",
+      "x": 1208,
+      "y": 423,
+      "view": "text",
+      "params": {
+        "decimals": 1
+      }
+    },
+    {
+      "id": "setpointB",
+      "passport": "logic.constant",
+      "x": 332,
+      "y": 591,
+      "view": "text",
+      "params": {
+        "value": 25.5
+      }
+    },
+    {
+      "id": "fmtCount",
+      "passport": "logic.number_to_string",
+      "x": 916,
+      "y": 591,
+      "view": "text",
+      "params": {
+        "decimals": 0
+      }
+    },
+    {
+      "id": "relay",
+      "passport": "logic.relay",
+      "x": 1208,
+      "y": 591,
+      "view": "text",
+      "params": {
+        "pin": 2,
+        "activeLow": false
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "labels.items",
+      "to": "label.items"
+    },
+    {
+      "from": "adc.value",
+      "to": "pack.valueA"
+    },
+    {
+      "from": "setpointB.value",
+      "to": "pack.valueB"
+    },
+    {
+      "from": "count.cv",
+      "to": "pack.count"
+    },
+    {
+      "from": "btn.pressed",
+      "to": "count.cu"
+    },
+    {
+      "from": "btn.pressed",
+      "to": "pack.flag"
+    },
+    {
+      "from": "label.text",
+      "to": "pack.label"
+    },
+    {
+      "from": "pack.record",
+      "to": "unpack.record"
+    },
+    {
+      "from": "unpack.valueA",
+      "to": "fmtA.number"
+    },
+    {
+      "from": "fmtA.text",
+      "to": "oled.line1"
+    },
+    {
+      "from": "unpack.valueB",
+      "to": "fmtB.number"
+    },
+    {
+      "from": "fmtB.text",
+      "to": "oled.line2"
+    },
+    {
+      "from": "unpack.label",
+      "to": "oled.line3"
+    },
+    {
+      "from": "unpack.count",
+      "to": "fmtCount.number"
+    },
+    {
+      "from": "fmtCount.text",
+      "to": "oled.line4"
+    },
+    {
+      "from": "unpack.flag",
+      "to": "relay.in"
+    }
+  ]
+}

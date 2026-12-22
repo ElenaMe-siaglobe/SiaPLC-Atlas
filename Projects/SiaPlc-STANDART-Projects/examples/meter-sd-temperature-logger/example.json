@@ -1,0 +1,60 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "meter-sd-temperature-logger",
+  "slug": "meter-sd-temperature-logger",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Логгер температуры на SD: запись раз в секунду и счётчик записей на OLED",
+    "en": "SD temperature logger: one record per second and a record counter on OLED",
+    "zh": "SD 温度记录仪：每秒一条记录，OLED 显示记录数"
+  },
+  "summary": {
+    "ru": "DS18B20 измеряет температуру; по фронту мигалки 500 мс SD-карта дописывает строку «мс;значение», а счётчик записей выводится на OLED.",
+    "en": "A DS18B20 measures temperature; on each rising edge of a 500 ms blinker the SD card appends a 'ms;value' row, and the record counter is shown on an OLED.",
+    "zh": "DS18B20 测量温度；每 500 ms 闪烁块的上升沿，SD 卡追加一行“ms;值”，记录计数显示在 OLED 上。"
+  },
+  "learn": {
+    "ru": [
+      "Подключить DS18B20 (GPIO 12) и SD-карту (CS GPIO 10).",
+      "Задать blink periodMs = 500: фронты q идут раз в 1 с и запускают запись.",
+      "Подать temperature на value, blink.q — на log.",
+      "Вывести sd.count через number_to_string на строку OLED; помнить про задержку записи на карту."
+    ],
+    "en": [
+      "Connect the DS18B20 (GPIO 12) and the SD card (CS GPIO 10).",
+      "Set blink periodMs = 500: rising edges occur once per second and trigger a record.",
+      "Feed temperature to value and blink.q to log.",
+      "Show sd.count via number_to_string on an OLED line; mind the card write latency."
+    ],
+    "zh": [
+      "连接 DS18B20（GPIO 12）和 SD 卡（CS GPIO 10）。",
+      "设置 blink periodMs = 500：上升沿每秒一次并触发记录。",
+      "将 temperature 接到 value，blink.q 接到 log。",
+      "通过 number_to_string 在 OLED 行上显示 sd.count；注意写卡延迟。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "sensor.ds18b20",
+    "logic.blink",
+    "storage.sd",
+    "logic.number_to_string",
+    "display.oled_ssd1306"
+  ],
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD: Логгер температуры на SD: запись раз в секунду и счётчик записей на OLED",
+        "en": "FBD scheme: SD temperature logger: one record per second and a record counter on OLED",
+        "zh": "FBD 梯形图：SD 温度记录仪：每秒一条记录，OLED 显示记录数"
+      },
+      "caption": {
+        "ru": "DS18B20 измеряет температуру; по фронту мигалки 500 мс SD-карта дописывает строку «мс;значение», а счётчик записей выводится на OLED.",
+        "en": "A DS18B20 measures temperature; on each rising edge of a 500 ms blinker the SD card appends a 'ms;value' row, and the record counter is shown on an OLED.",
+        "zh": "DS18B20 测量温度；每 500 ms 闪烁块的上升沿，SD 卡追加一行“ms;值”，记录计数显示在 OLED 上。"
+      }
+    }
+  ],
+  "publication": "published"
+}

@@ -1,0 +1,65 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 60,
+        "text": "Мигалка periodMs=500 переключает q каждые 500 мс, поэтому фронт (0→1) бывает раз в секунду и запускает отправку UART. Константа 42 подключена к value: блок пишет в порт 1 строку «42» с переводом строки. Параметры UART: 9600 бод, 8N1, RX GPIO16, TX GPIO17. Порт 0 занят USB-журналом, поэтому выбран аппаратный UART1.",
+        "textHidden": false,
+        "title": "UART · периодическая отправка",
+        "width": 1200
+      }
+    },
+    {
+      "id": "blink",
+      "passport": "logic.blink",
+      "x": 320,
+      "y": 164,
+      "view": "text",
+      "params": {
+        "periodMs": 500
+      }
+    },
+    {
+      "id": "c",
+      "passport": "logic.constant",
+      "x": 634,
+      "y": 164,
+      "view": "text",
+      "params": {
+        "value": 42
+      }
+    },
+    {
+      "id": "uart",
+      "passport": "logic.uart",
+      "x": 476,
+      "y": 300,
+      "view": "text",
+      "params": {
+        "port": 1,
+        "baud": 9600,
+        "rxPin": 16,
+        "txPin": 17
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "blink.q",
+      "to": "uart.send"
+    },
+    {
+      "from": "c.value",
+      "to": "uart.value"
+    }
+  ]
+}

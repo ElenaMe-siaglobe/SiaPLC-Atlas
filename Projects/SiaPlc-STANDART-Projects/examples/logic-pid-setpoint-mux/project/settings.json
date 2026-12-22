@@ -1,0 +1,5 @@
+{
+  "format": "siaplc/fbd-mini/settings/1",
+  "project": "logic-pid-setpoint-mux",
+  "title": "Автоматы · PID-регулятор с переключением уставки 45/65 °C"
+}

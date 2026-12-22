@@ -1,0 +1,111 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 40,
+      "y": 20,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 132,
+        "text": "Дискретный вход GPIO 6 проходит через Bounce с окном 30 мс. R-триггер превращает устойчивый фронт в импульс на один скан, CTU считает импульсы, а TM1637 на GPIO 4/5 показывает число. Долгое нажатие кнопки на GPIO 7 служит отдельным сбросом счётчика.",
+        "textHidden": false,
+        "title": "Счётчики · Антидребезг и подсчёт нажатий",
+        "width": 1320
+      }
+    },
+    {
+      "id": "din",
+      "passport": "io.digital_input",
+      "x": 40,
+      "y": 192,
+      "view": "text",
+      "params": {
+        "pin": 6,
+        "activeLow": true,
+        "pullup": true,
+        "debounceMs": 10
+      }
+    },
+    {
+      "id": "bounce",
+      "passport": "logic.bounce",
+      "x": 332,
+      "y": 192,
+      "view": "text",
+      "params": {
+        "debounceMs": 30
+      }
+    },
+    {
+      "id": "edge",
+      "passport": "logic.r_trig",
+      "x": 624,
+      "y": 192,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "cnt",
+      "passport": "logic.ctu",
+      "x": 916,
+      "y": 180,
+      "view": "text",
+      "params": {
+        "pv": 1000
+      }
+    },
+    {
+      "id": "tm",
+      "passport": "display.tm1637",
+      "x": 1208,
+      "y": 180,
+      "view": "text",
+      "params": {
+        "clk": 4,
+        "dio": 5,
+        "brightness": 3,
+        "leadingZeros": false
+      }
+    },
+    {
+      "id": "resetBtn",
+      "passport": "input.button",
+      "x": 916,
+      "y": 323,
+      "view": "text",
+      "params": {
+        "pin": 7,
+        "activeLow": true,
+        "pullup": true,
+        "longMs": 1000
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "din.value",
+      "to": "bounce.in"
+    },
+    {
+      "from": "bounce.out",
+      "to": "edge.in"
+    },
+    {
+      "from": "edge.q",
+      "to": "cnt.cu"
+    },
+    {
+      "from": "resetBtn.longPress",
+      "to": "cnt.reset"
+    },
+    {
+      "from": "cnt.cv",
+      "to": "tm.value"
+    }
+  ]
+}

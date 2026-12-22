@@ -1,0 +1,156 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 40,
+      "y": 20,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 132,
+        "text": "Кнопка Push на GPIO 7 кладёт число 7 в кольцевой буфер ёмкостью 4, кнопка Pop на GPIO 8 извлекает самый старый элемент. Последнее извлечённое значение выводится на OLED, признак hasData держит реле GPIO 2, а CTU и TM1637 на GPIO 4/5 считают все нажатия Push. Очередь работает по принципу FIFO.",
+        "textHidden": false,
+        "title": "Данные · Кольцевая очередь: запись, чтение и счётчик",
+        "width": 1320
+      }
+    },
+    {
+      "id": "btnPush",
+      "passport": "input.button",
+      "x": 40,
+      "y": 192,
+      "view": "text",
+      "params": {
+        "pin": 7,
+        "activeLow": true,
+        "pullup": true
+      }
+    },
+    {
+      "id": "ring",
+      "passport": "logic.ring_buffer",
+      "x": 332,
+      "y": 192,
+      "view": "text",
+      "params": {
+        "capacity": 4
+      }
+    },
+    {
+      "id": "fmt",
+      "passport": "logic.number_to_string",
+      "x": 624,
+      "y": 218,
+      "view": "text",
+      "params": {
+        "decimals": 0
+      }
+    },
+    {
+      "id": "oled",
+      "passport": "display.oled_ssd1306",
+      "x": 916,
+      "y": 180,
+      "view": "text",
+      "params": {
+        "address": 60,
+        "width": 128,
+        "height": 64
+      }
+    },
+    {
+      "id": "btnPop",
+      "passport": "input.button",
+      "x": 40,
+      "y": 373,
+      "view": "text",
+      "params": {
+        "pin": 8,
+        "activeLow": true,
+        "pullup": true
+      }
+    },
+    {
+      "id": "value",
+      "passport": "logic.constant",
+      "x": 332,
+      "y": 398,
+      "view": "text",
+      "params": {
+        "value": 7
+      }
+    },
+    {
+      "id": "count",
+      "passport": "logic.ctu",
+      "x": 624,
+      "y": 386,
+      "view": "text",
+      "params": {
+        "pv": 1000
+      }
+    },
+    {
+      "id": "tm",
+      "passport": "display.tm1637",
+      "x": 916,
+      "y": 386,
+      "view": "text",
+      "params": {
+        "clk": 4,
+        "dio": 5,
+        "brightness": 3,
+        "leadingZeros": false
+      }
+    },
+    {
+      "id": "relay",
+      "passport": "logic.relay",
+      "x": 1208,
+      "y": 398,
+      "view": "text",
+      "params": {
+        "pin": 2,
+        "activeLow": false
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "btnPush.pressed",
+      "to": "ring.push"
+    },
+    {
+      "from": "value.value",
+      "to": "ring.value"
+    },
+    {
+      "from": "btnPop.pressed",
+      "to": "ring.pop"
+    },
+    {
+      "from": "ring.out",
+      "to": "fmt.number"
+    },
+    {
+      "from": "fmt.text",
+      "to": "oled.line1"
+    },
+    {
+      "from": "ring.hasData",
+      "to": "relay.in"
+    },
+    {
+      "from": "btnPush.pressed",
+      "to": "count.cu"
+    },
+    {
+      "from": "count.cv",
+      "to": "tm.value"
+    }
+  ]
+}

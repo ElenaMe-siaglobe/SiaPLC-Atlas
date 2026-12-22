@@ -1,0 +1,5 @@
+{
+  "format": "siaplc/fbd-mini/settings/1",
+  "project": "meter-temp-oled-readout",
+  "title": "Температура на OLED: DS18B20 и число-строка"
+}

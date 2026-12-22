@@ -1,0 +1,59 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "net-web-switch-lamp",
+  "slug": "net-web-switch-lamp",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Веб-кубики: тумблер и лампа состояния",
+    "en": "Web cubes: a switch and a status lamp",
+    "zh": "Web 组件：开关与状态指示灯"
+  },
+  "summary": {
+    "ru": "Веб-переключатель hmi.web_switch задаёт логический выход value, а веб-индикатор hmi.web_indicator показывает его на странице: минимальная пара «экран → схема → экран».",
+    "en": "A web switch sets a boolean value and a web indicator shows it on the page: the smallest screen-to-scheme-to-screen pair.",
+    "zh": "网页开关输出布尔值，网页指示灯在页面上显示该值：最小的“屏幕→电路→屏幕”组合。"
+  },
+  "learn": {
+    "ru": [
+      "Связывать выход value переключателя с входом active индикатора.",
+      "Совпадать ключами: key=run у тумблера и key=lamp у индикатора связывают блоки с виджетами панели.",
+      "Помнить, что web.server и hmi.web_header — обязательная системная пара для страницы с веб-сервером.",
+      "Проверить на панели: включили тумблер — лампа загорелась, выключили — погасла."
+    ],
+    "en": [
+      "Connect the switch value output to the indicator active input.",
+      "Match the keys: key=run on the switch and key=lamp on the indicator link blocks to panel widgets.",
+      "Remember that web.server and hmi.web_header are the required system pair for a page with a web server.",
+      "Check on the panel: turn the switch on — the lamp lights; turn it off — the lamp goes out."
+    ],
+    "zh": [
+      "将开关的 value 输出连接到指示灯的 active 输入。",
+      "匹配键名：开关 key=run、指示灯 key=lamp 将模块与面板控件关联。",
+      "记住 web.server 与 hmi.web_header 是带网页服务器的页面必需的系统组合。",
+      "在面板上验证：打开开关灯亮，关闭开关灯灭。"
+    ]
+  },
+  "difficulty": "basic",
+  "relatedBlocks": [
+    "web.server",
+    "hmi.web_header",
+    "hmi.web_switch",
+    "hmi.web_indicator"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «Веб-кубики: тумблер и лампа состояния»: все блоки и провода на холсте редактора SiaPLC-FBD-Mini.",
+        "en": "FBD scheme “Web cubes: a switch and a status lamp”: all blocks and wires on the SiaPLC-FBD-Mini editor canvas.",
+        "zh": "FBD 电路图“Web 组件：开关与状态指示灯”：SiaPLC-FBD-Mini 编辑器画布上的全部模块与导线。"
+      },
+      "caption": {
+        "ru": "Схема «Веб-кубики: тумблер и лампа состояния» в редакторе SiaPLC-FBD-Mini: видны вся схема, блоки и провода.",
+        "en": "The scheme “Web cubes: a switch and a status lamp” in SiaPLC-FBD-Mini: the whole scheme, blocks and wires are visible.",
+        "zh": "SiaPLC-FBD-Mini 中的电路图“Web 组件：开关与状态指示灯”：完整显示电路、模块与导线。"
+      }
+    }
+  ]
+}

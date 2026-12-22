@@ -1,0 +1,79 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 40,
+      "y": 20,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 132,
+        "text": "Нажатие «Пуск» запоминает включение, нажатие «Стоп» сбрасывает его. Если обе кнопки нажаты одновременно, RS-триггер выбирает сброс. Пуск — GPIO 7, Стоп — GPIO 8, реле — GPIO 2: защёлка с безопасным приоритетом останова.",
+        "textHidden": false,
+        "title": "Логика · RS-триггер: останов имеет приоритет",
+        "width": 1320
+      }
+    },
+    {
+      "id": "btnStart",
+      "passport": "input.button",
+      "x": 40,
+      "y": 180,
+      "view": "text",
+      "params": {
+        "pin": 7,
+        "activeLow": true,
+        "pullup": true
+      }
+    },
+    {
+      "id": "btnStop",
+      "passport": "input.button",
+      "x": 40,
+      "y": 348,
+      "view": "text",
+      "params": {
+        "pin": 8,
+        "activeLow": true,
+        "pullup": true
+      }
+    },
+    {
+      "id": "latch",
+      "passport": "logic.rs",
+      "x": 332,
+      "y": 192,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "relay",
+      "passport": "logic.relay",
+      "x": 624,
+      "y": 205,
+      "view": "text",
+      "params": {
+        "pin": 2,
+        "activeLow": false
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "btnStart.pressed",
+      "to": "latch.set"
+    },
+    {
+      "from": "btnStop.pressed",
+      "to": "latch.reset"
+    },
+    {
+      "from": "latch.q",
+      "to": "relay.in"
+    }
+  ]
+}

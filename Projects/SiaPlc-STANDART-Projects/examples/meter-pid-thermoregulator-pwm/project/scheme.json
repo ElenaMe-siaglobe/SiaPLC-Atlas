@@ -1,0 +1,211 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "noteTop",
+      "passport": "ui.note",
+      "x": 117,
+      "y": -177,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 130,
+        "text": "DS18B20 (GPIO 12) → filter alpha = 0,2 → pid.pv. Веб-слайдер (key tc_sp) задаёт уставку pid.sp, веб-переключатель (key tc_enable) разрешает контур. PID: kp 4, ki 0,05, kd 0,2, выход 0…100 %. Выход PID идёт на io.pwm (GPIO 9, 1000 Гц, 10 бит) и на веб-шкалу расчётной мощности tc_pwm (%); сглаженная температура показана на шкале tc_pv (°C). GT сравнивает её с 60 °C и зажигает веб-индикатор tc_over. Мощность ШИМ — расчётный управляющий сигнал, не измерение; плата не коммутирует нагреватель напрямую.",
+        "textHidden": false,
+        "title": "Терморегулятор · фильтр + PID + ШИМ, уставка с веб-панели",
+        "width": 1400
+      }
+    },
+    {
+      "id": "dsTemp",
+      "passport": "sensor.ds18b20",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "pin": 12,
+        "index": 0
+      }
+    },
+    {
+      "id": "spSlider",
+      "passport": "hmi.web_slider",
+      "x": 0,
+      "y": 136,
+      "view": "text",
+      "params": {
+        "title": "Уставка, °C",
+        "key": "tc_sp"
+      }
+    },
+    {
+      "id": "runSwitch",
+      "passport": "hmi.web_switch",
+      "x": 0,
+      "y": 299,
+      "view": "text",
+      "params": {
+        "title": "Контур включён",
+        "key": "tc_enable"
+      }
+    },
+    {
+      "id": "hotLimit",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": 462,
+      "view": "text",
+      "params": {
+        "value": 60
+      }
+    },
+    {
+      "id": "lp",
+      "passport": "logic.filter",
+      "x": 346,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "alpha": 0.2
+      }
+    },
+    {
+      "id": "pid",
+      "passport": "logic.pid",
+      "x": 692,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "kp": 4,
+        "ki": 0.05,
+        "kd": 0.2,
+        "outMin": 0,
+        "outMax": 100
+      }
+    },
+    {
+      "id": "gtHot",
+      "passport": "logic.gt",
+      "x": 692,
+      "y": 186,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "pvGauge",
+      "passport": "hmi.web_gauge",
+      "x": 692,
+      "y": 347,
+      "view": "text",
+      "params": {
+        "title": "Температура (фильтр), °C",
+        "key": "tc_pv",
+        "unit": "°C"
+      }
+    },
+    {
+      "id": "pwm",
+      "passport": "io.pwm",
+      "x": 1038,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "pin": 9,
+        "channel": 0,
+        "frequency": 1000,
+        "resolution": 10
+      }
+    },
+    {
+      "id": "pwmGauge",
+      "passport": "hmi.web_gauge",
+      "x": 1038,
+      "y": 136,
+      "view": "text",
+      "params": {
+        "title": "Мощность ШИМ (расчёт PID), %",
+        "key": "tc_pwm",
+        "unit": "%"
+      }
+    },
+    {
+      "id": "overInd",
+      "passport": "hmi.web_indicator",
+      "x": 1038,
+      "y": 299,
+      "view": "text",
+      "params": {
+        "title": "Перегрев > 60 °C",
+        "key": "tc_over"
+      }
+    },
+    {
+      "id": "server",
+      "passport": "web.server",
+      "x": 1384,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "port": 80,
+        "host": "example.local",
+        "refreshMs": 2000,
+        "simPin": ""
+      }
+    },
+    {
+      "id": "webHeader",
+      "passport": "hmi.web_header",
+      "x": 1384,
+      "y": 155,
+      "view": "text",
+      "params": {
+        "title": "Терморегулятор: DS18B20 → фильтр → PID → ШИМ, уставка со слайдера и защита от перегрева",
+        "key": "header"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "dsTemp.temperature",
+      "to": "lp.in"
+    },
+    {
+      "from": "lp.out",
+      "to": "pid.pv"
+    },
+    {
+      "from": "spSlider.number",
+      "to": "pid.sp"
+    },
+    {
+      "from": "runSwitch.value",
+      "to": "pid.enable"
+    },
+    {
+      "from": "pid.out",
+      "to": "pwm.duty"
+    },
+    {
+      "from": "pid.out",
+      "to": "pwmGauge.value"
+    },
+    {
+      "from": "lp.out",
+      "to": "pvGauge.value"
+    },
+    {
+      "from": "lp.out",
+      "to": "gtHot.a"
+    },
+    {
+      "from": "hotLimit.value",
+      "to": "gtHot.b"
+    },
+    {
+      "from": "gtHot.q",
+      "to": "overInd.active"
+    }
+  ]
+}

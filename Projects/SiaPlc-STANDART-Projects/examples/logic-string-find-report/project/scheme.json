@@ -1,0 +1,136 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 40,
+      "y": 20,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 132,
+        "text": "В списке есть команды «LED ON», «LED» и «OFF». string_at выбирает первую строку как текст и вторую как искомое слово. string_find находит «LED» в позиции 0, number_to_string выводит номер позиции на OLED, а признак found включает реле GPIO 2.",
+        "textHidden": false,
+        "title": "Данные · Поиск подстроки и номер позиции",
+        "width": 1320
+      }
+    },
+    {
+      "id": "words",
+      "passport": "logic.string_list",
+      "x": 40,
+      "y": 205,
+      "view": "text",
+      "params": {
+        "count": 3,
+        "item0": "LED ON",
+        "item1": "LED",
+        "item2": "OFF"
+      }
+    },
+    {
+      "id": "hay",
+      "passport": "logic.string_at",
+      "x": 332,
+      "y": 205,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "needle",
+      "passport": "logic.string_at",
+      "x": 332,
+      "y": 373,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "find",
+      "passport": "logic.string_find",
+      "x": 624,
+      "y": 205,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "fmt",
+      "passport": "logic.number_to_string",
+      "x": 916,
+      "y": 218,
+      "view": "text",
+      "params": {
+        "decimals": 0
+      }
+    },
+    {
+      "id": "oled",
+      "passport": "display.oled_ssd1306",
+      "x": 1208,
+      "y": 180,
+      "view": "text",
+      "params": {
+        "address": 60,
+        "width": 128,
+        "height": 64
+      }
+    },
+    {
+      "id": "relay",
+      "passport": "logic.relay",
+      "x": 916,
+      "y": 386,
+      "view": "text",
+      "params": {
+        "pin": 2,
+        "activeLow": false
+      }
+    },
+    {
+      "id": "indexOne",
+      "passport": "logic.constant",
+      "x": 624,
+      "y": 386,
+      "view": "text",
+      "params": {
+        "value": 1
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "words.items",
+      "to": "hay.items"
+    },
+    {
+      "from": "words.items",
+      "to": "needle.items"
+    },
+    {
+      "from": "hay.text",
+      "to": "find.text"
+    },
+    {
+      "from": "needle.text",
+      "to": "find.needle"
+    },
+    {
+      "from": "indexOne.value",
+      "to": "needle.index"
+    },
+    {
+      "from": "find.position",
+      "to": "fmt.number"
+    },
+    {
+      "from": "fmt.text",
+      "to": "oled.line1"
+    },
+    {
+      "from": "find.found",
+      "to": "relay.in"
+    }
+  ]
+}

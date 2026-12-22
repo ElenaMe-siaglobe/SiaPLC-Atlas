@@ -1,0 +1,188 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 872,
+      "y": -496,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 196,
+        "text": "NTC 10 кОм B3950 с делителем 10 кОм на ADC GPIO 4 даёт температуру; она сглаживается filter(alpha=0.2). Тот же сигнал идёт в safety(maxTemperatureC=55) вместе с ntc.valid; при обрыве, NaN или перегреве heaterEnable=false, fault=true и включается аварийный блок. Тумблер на GPIO 5 даёт разрешение. PID с уставкой 37,5 °C настроен как учебный контур: kp=0,18, ki=0,02, kd=0,03, outMin=0, outMax=1. Нормированная мощность 0…1 проходит limit 0…1 и попадает на actuator.ssr.control; выход SSR.load (0…1) подключён к load.heater.power. Это соответствует шаблонам PID, SSR и нагревателя. Коэффициенты нужно подбирать под теплоёмкость инкубатора; SSR 25 А устанавливают на радиатор, силовой ТЭН 230 В — через защиту.",
+        "textHidden": false,
+        "title": "Дом и ферма · Инкубатор: PID-обогрев через SSR с защитой",
+        "width": 1280
+      }
+    },
+    {
+      "id": "hatchNtc",
+      "passport": "sensor.ntc",
+      "x": 0,
+      "y": -216,
+      "view": "text",
+      "params": {
+        "pin": 4,
+        "r25": 10000,
+        "beta": 3950,
+        "dividerOhms": 10000
+      }
+    },
+    {
+      "id": "hatchTempFiltered",
+      "passport": "logic.filter",
+      "x": 394,
+      "y": -48,
+      "view": "text",
+      "params": {
+        "alpha": 0.2
+      }
+    },
+    {
+      "id": "hatchGuard",
+      "passport": "logic.safety",
+      "x": 788,
+      "y": -56,
+      "view": "text",
+      "params": {
+        "maxTemperatureC": 55,
+        "maxMilliamps": 9000
+      }
+    },
+    {
+      "id": "hatchPermit",
+      "passport": "io.digital_input",
+      "x": 0,
+      "y": -32,
+      "view": "text",
+      "params": {
+        "pin": 5,
+        "activeLow": true,
+        "pullup": true,
+        "debounceMs": 30
+      }
+    },
+    {
+      "id": "hatchDriveAllow",
+      "passport": "logic.and",
+      "x": 1182,
+      "y": 24,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "hatchSetpoint",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": 128,
+      "view": "text",
+      "params": {
+        "value": 37.5
+      }
+    },
+    {
+      "id": "hatchPid",
+      "passport": "logic.pid",
+      "x": 1576,
+      "y": -72,
+      "view": "text",
+      "params": {
+        "kp": 0.18,
+        "ki": 0.02,
+        "kd": 0.03,
+        "outMin": 0,
+        "outMax": 1
+      }
+    },
+    {
+      "id": "hatchPowerLimit",
+      "passport": "logic.limit",
+      "x": 1970,
+      "y": -48,
+      "view": "text",
+      "params": {
+        "min": 0,
+        "max": 1
+      }
+    },
+    {
+      "id": "hatchSsr",
+      "passport": "actuator.ssr",
+      "x": 2364,
+      "y": -48,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "hatchHeater",
+      "passport": "load.heater",
+      "x": 2758,
+      "y": -48,
+      "view": "text",
+      "params": {
+        "voltage": 230
+      }
+    },
+    {
+      "id": "hatchFaultAlarm",
+      "passport": "load.alarm",
+      "x": 1182,
+      "y": -136,
+      "view": "text",
+      "params": {}
+    }
+  ],
+  "wires": [
+    {
+      "from": "hatchNtc.celsius",
+      "to": "hatchTempFiltered.in"
+    },
+    {
+      "from": "hatchTempFiltered.out",
+      "to": "hatchGuard.temperature"
+    },
+    {
+      "from": "hatchNtc.valid",
+      "to": "hatchGuard.sensorValid"
+    },
+    {
+      "from": "hatchPermit.value",
+      "to": "hatchDriveAllow.in1"
+    },
+    {
+      "from": "hatchGuard.heaterEnable",
+      "to": "hatchDriveAllow.in2"
+    },
+    {
+      "from": "hatchDriveAllow.q",
+      "to": "hatchPid.enable"
+    },
+    {
+      "from": "hatchTempFiltered.out",
+      "to": "hatchPid.pv"
+    },
+    {
+      "from": "hatchSetpoint.value",
+      "to": "hatchPid.sp"
+    },
+    {
+      "from": "hatchPid.out",
+      "to": "hatchPowerLimit.in"
+    },
+    {
+      "from": "hatchPowerLimit.out",
+      "to": "hatchSsr.control"
+    },
+    {
+      "from": "hatchSsr.load",
+      "to": "hatchHeater.power"
+    },
+    {
+      "from": "hatchGuard.fault",
+      "to": "hatchFaultAlarm.on"
+    }
+  ]
+}

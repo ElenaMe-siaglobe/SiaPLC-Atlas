@@ -1,0 +1,60 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "logic-ring-buffer-queue",
+  "slug": "logic-ring-buffer-queue",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Данные · Кольцевая очередь: запись, чтение и счётчик",
+    "en": "Data · Ring-buffer queue: writing, reading and counting",
+    "zh": "数据 · 环形队列：入队、出队与计数"
+  },
+  "summary": {
+    "ru": "Кнопка Push на GPIO 7 кладёт число 7 в кольцевой буфер ёмкостью 4, кнопка Pop на GPIO 8 извлекает самый старый элемент. Последнее извлечённое значение выводится на OLED, признак hasData держит реле GPIO 2, а CTU и TM1637 на GPIO 4/5 считают все нажатия Push. Очередь работает по принципу FIFO.",
+    "en": "Push on GPIO 7 stores the number 7 in a four-slot ring buffer, Pop on GPIO 8 removes the oldest item. The last removed value is shown on the OLED, hasData holds the relay on GPIO 2 on, and CTU plus TM1637 on GPIO 4/5 count all Push presses. The queue is FIFO.",
+    "zh": "GPIO 7 的 Push 按钮把数字 7 写入容量为 4 的环形缓冲区，GPIO 8 的 Pop 按钮取出最早的元素。最近取出的值显示在 OLED，hasData 让 GPIO 2 的继电器保持吸合，CTU 与 GPIO 4/5 的 TM1637 统计 Push 按下总次数；队列为先进先出。"
+  },
+  "learn": {
+    "ru": [
+      "Нажмите Push три раза, затем Pop: первым должен выйти элемент, записанный раньше всех.",
+      "Опустошите очередь и проверьте, что hasData выключает реле.",
+      "Переполните буфер более чем четырьмя записями и объясните, какие данные сохранились."
+    ],
+    "en": [
+      "Press Push three times, then Pop: the oldest item must come out first.",
+      "Empty the queue and check that hasData turns the relay off.",
+      "Overfill the buffer beyond four entries and explain which data survives."
+    ],
+    "zh": [
+      "按三次 Push 再按 Pop：最先写入的元素应先出队。",
+      "清空队列，确认 hasData 让继电器断开。",
+      "写入超过四项使缓冲区溢出，解释哪些数据保留下来。"
+    ]
+  },
+  "difficulty": "project",
+  "relatedBlocks": [
+    "display.oled_ssd1306",
+    "display.tm1637",
+    "input.button",
+    "logic.constant",
+    "logic.ctu",
+    "logic.number_to_string",
+    "logic.relay",
+    "logic.ring_buffer"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD «Данные · Кольцевая очередь: запись, чтение и счётчик»: блоки, заметка и соединения",
+        "en": "FBD diagram “Data · Ring-buffer queue: writing, reading and counting”: blocks, note and connections",
+        "zh": "FBD 图“数据 · 环形队列：入队、出队与计数”：模块、说明与连线"
+      },
+      "caption": {
+        "ru": "Учебная схема «Данные · Кольцевая очередь: запись, чтение и счётчик» на холсте SiaPLC-FBD-Mini.",
+        "en": "Learning diagram “Data · Ring-buffer queue: writing, reading and counting” on the SiaPLC-FBD-Mini canvas.",
+        "zh": "在 SiaPLC-FBD-Mini 画布上的学习示意图“数据 · 环形队列：入队、出队与计数”。"
+      }
+    }
+  ]
+}

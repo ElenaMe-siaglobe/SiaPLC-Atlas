@@ -1,0 +1,58 @@
+{
+  "format": "sia-panel/2",
+  "name": "Счётчик и 74HC595",
+  "mode": "tablet",
+  "settings": {
+    "grid": true,
+    "snap": true,
+    "gridSize": 10,
+    "editMode": false,
+    "autoSave": false,
+    "header": {
+      "show": true,
+      "showClock": false,
+      "showStatus": true
+    }
+  },
+  "activePageId": "main",
+  "pageOrder": [
+    "main"
+  ],
+  "pages": {
+    "main": {
+      "id": "main",
+      "name": "Главная",
+      "widgets": []
+    }
+  },
+  "sharedWidgets": [
+    {
+      "id": "header",
+      "type": "web_header",
+      "props": {
+        "title": "Счётчик и 74HC595",
+        "status": "",
+        "alarm": false,
+        "showClock": false,
+        "showModes": true,
+        "showSim": false,
+        "bind": "header"
+      },
+      "layout": {
+        "tablet": {
+          "x": 20,
+          "y": 16,
+          "w": 984,
+          "h": 56
+        },
+        "phone": {
+          "x": 10,
+          "y": 10,
+          "w": 358,
+          "h": 52
+        }
+      }
+    }
+  ],
+  "widgets": []
+}

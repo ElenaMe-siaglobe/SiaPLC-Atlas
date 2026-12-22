@@ -1,0 +1,58 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "meter-ntc-calibrated-595",
+  "slug": "meter-ntc-calibrated-595",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Калибровка NTC и вывод на 74HC595",
+    "en": "NTC calibration and 74HC595 readout",
+    "zh": "NTC 校准并用 74HC595 显示"
+  },
+  "summary": {
+    "ru": "Термистор NTC на GPIO 1 измеряет температуру; блок калибровки добавляет поправку +1.0 °C, а сдвиговый регистр 74HC595 выводит результат на четырёхзначный индикатор.",
+    "en": "An NTC thermistor on GPIO 1 measures temperature; the calibration block adds a +1.0 °C correction, and a 74HC595 shift register drives a four-digit display.",
+    "zh": "GPIO 1 上的 NTC 热敏电阻测量温度，校准块加上 +1.0 °C 修正，74HC595 移位寄存器驱动四位显示。"
+  },
+  "learn": {
+    "ru": [
+      "Указать параметры NTC: R25 10 кОм, β 3950, делитель 10 кОм, GPIO 1.",
+      "Подать celsius на блок «Калибровка» с offsetC = +1.0.",
+      "Подключить выход калибровки к value 74HC595 (DATA 15, CLOCK 16, LATCH 17).",
+      "Понять: смещение — поправка, её подбирают по эталонному термометру."
+    ],
+    "en": [
+      "Set the NTC parameters: R25 10 kOhm, beta 3950, divider 10 kOhm, GPIO 1.",
+      "Feed celsius into the Calibration block with offsetC = +1.0.",
+      "Wire the calibrated output to the 74HC595 value (DATA 15, CLOCK 16, LATCH 17).",
+      "Understand that the offset is a correction to be justified against a reference thermometer."
+    ],
+    "zh": [
+      "设置 NTC 参数：R25 10 kΩ、β 3950、分压电阻 10 kΩ、GPIO 1。",
+      "将 celsius 送入“校准”块，offsetC = +1.0。",
+      "把校准输出接到 74HC595 的 value（DATA 15、CLOCK 16、LATCH 17）。",
+      "理解该偏移是修正量，应以标准温度计为依据确定。"
+    ]
+  },
+  "difficulty": "basic",
+  "relatedBlocks": [
+    "sensor.ntc",
+    "logic.calibration",
+    "display.seg_595"
+  ],
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD: Калибровка NTC и вывод на 74HC595",
+        "en": "FBD scheme: NTC calibration and 74HC595 readout",
+        "zh": "FBD 梯形图：NTC 校准并用 74HC595 显示"
+      },
+      "caption": {
+        "ru": "Термистор NTC на GPIO 1 измеряет температуру; блок калибровки добавляет поправку +1.0 °C, а сдвиговый регистр 74HC595 выводит результат на четырёхзначный индикатор.",
+        "en": "An NTC thermistor on GPIO 1 measures temperature; the calibration block adds a +1.0 °C correction, and a 74HC595 shift register drives a four-digit display.",
+        "zh": "GPIO 1 上的 NTC 热敏电阻测量温度，校准块加上 +1.0 °C 修正，74HC595 移位寄存器驱动四位显示。"
+      }
+    }
+  ],
+  "publication": "published"
+}

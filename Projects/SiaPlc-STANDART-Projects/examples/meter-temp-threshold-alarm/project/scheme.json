@@ -1,0 +1,73 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "noteTop",
+      "passport": "ui.note",
+      "x": 0,
+      "y": -177,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 130,
+        "text": "DS18B20 на GPIO 12 измеряет температуру и подаёт её на вход a компаратора GT. Уставка 30 °C подаётся на вход b. При температуре выше 30 °C выход GT.q становится true и включает лампу/сирену «Авария». Это простой порог без гистерезиса: для управления нагревателем добавьте гистерезис и независимую защиту.",
+        "textHidden": false,
+        "title": "Порог температуры · авария при перегреве",
+        "width": 942
+      }
+    },
+    {
+      "id": "dsTemp",
+      "passport": "sensor.ds18b20",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "pin": 12,
+        "index": 0
+      }
+    },
+    {
+      "id": "setpoint",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": 136,
+      "view": "text",
+      "params": {
+        "value": 30
+      }
+    },
+    {
+      "id": "gtOver",
+      "passport": "logic.gt",
+      "x": 346,
+      "y": 0,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "alarmLamp",
+      "passport": "load.alarm",
+      "x": 692,
+      "y": 0,
+      "view": "text",
+      "params": {}
+    }
+  ],
+  "wires": [
+    {
+      "from": "dsTemp.temperature",
+      "to": "gtOver.a"
+    },
+    {
+      "from": "setpoint.value",
+      "to": "gtOver.b"
+    },
+    {
+      "from": "gtOver.q",
+      "to": "alarmLamp.on"
+    }
+  ]
+}

@@ -41,7 +41,8 @@ FBD_PICTURES = os.path.dirname(FBD_GALLERY)
 HELP = os.path.join(PROJECT, "content", "help.json")
 HELP_IMAGES = os.path.join(PROJECT, "content", "images")
 LIBS = os.path.join(FBD, "libs")
-EXAMPLES = os.path.join(FBD, "Projects", "SiaPlc-STANDART-Projects", "examples")
+# Стандартная библиотека примеров живёт в самом Атласе; FBD её больше не носит.
+EXAMPLES = os.path.join(PROJECT, "Projects", "SiaPlc-STANDART-Projects", "examples")
 # Примеры пользователей — только явно отобранные куратором реальные проекты.
 # Это не автоматическое сканирование всех папок: User_DEMO и тестовые дубли
 # никогда не попадают в публичный список.
@@ -975,14 +976,14 @@ def build_examples(blocks_doc):
     items = []
     source_files = []
     if not os.path.isdir(EXAMPLES):
-        DIAG["warnings"].append("FBD examples: каталог Projects/SiaPlc-STANDART-Projects/examples ещё отсутствует")
+        DIAG["warnings"].append("Atlas examples: каталог Projects/SiaPlc-STANDART-Projects/examples ещё отсутствует")
         return {"meta": {"id": "examples", "title": t("Примеры схем", "Examples", "示例"),
                          "desc": t("Канонический каталог примеров FBD пока не найден.",
                                    "The canonical FBD examples catalogue is not present yet.",
                                    "尚未找到 FBD 标准示例目录。"),
                          "built_at": BUILT_AT, "updated_at": "", "freshness": "snapshot",
-                         "source_path": "SiaPLC-FBD-Mini/Projects/SiaPlc-STANDART-Projects/examples",
-                         "source_program": "SiaPLC-FBD-Mini", "source_version": FBD_VERSION,
+                         "source_path": "Projects/SiaPlc-STANDART-Projects/examples",
+                         "source_program": "SiaPLC-Atlas", "source_version": ATLAS_VERSION,
                          "source_exists": False, "count": 0, "status": "not_present"}, "kind": "examples",
                 "items": []}, known, []
     for slug in sorted(os.listdir(EXAMPLES)):
@@ -993,27 +994,27 @@ def build_examples(blocks_doc):
         scheme_path = os.path.join(folder, "project", "scheme.json")
         settings_path = os.path.join(folder, "project", "settings.json")
         if not os.path.isfile(example_path) or not os.path.isfile(scheme_path):
-            problem(f"FBD examples: {slug}: нет example.json или project/scheme.json")
+            problem(f"Atlas examples: {slug}: нет example.json или project/scheme.json")
             continue
         try:
             ex = load_json(example_path)
             scheme = load_json(scheme_path)
             settings = load_json(settings_path) if os.path.isfile(settings_path) else None
         except (ValueError, OSError) as error:
-            problem(f"FBD examples: битый {slug}: {error}")
+            problem(f"Atlas examples: битый {slug}: {error}")
             continue
         if ex.get("publication") != "published":
-            DIAG["warnings"].append(f"FBD examples: {slug} не published — не включён")
+            DIAG["warnings"].append(f"Atlas examples: {slug} не published — не включён")
             continue
         block_ids = collect_block_ids(scheme)
         if not block_ids:
-            problem(f"FBD examples: {slug}: в scheme.json не найдены blocks[].passport")
+            problem(f"Atlas examples: {slug}: в scheme.json не найдены blocks[].passport")
         unknown = [bid for bid in block_ids if bid not in known and bid not in VISUAL_ONLY]
         if unknown:
-            DIAG["warnings"].append(f"FBD examples: {slug}: неизвестные passport id: {', '.join(unknown)}")
-        files = [(example_path, FBD), (scheme_path, FBD)]
+            DIAG["warnings"].append(f"Atlas examples: {slug}: неизвестные passport id: {', '.join(unknown)}")
+        files = [(example_path, PROJECT), (scheme_path, PROJECT)]
         if settings_path and os.path.isfile(settings_path):
-            files.append((settings_path, FBD))
+            files.append((settings_path, PROJECT))
         # Новый контракт: example.json -> screenshots[0].src = "media/scheme.png".
         # Разрешаем только относительный безопасный PNG под media/ папки примера.
         declared = ex.get("screenshots")
@@ -1046,7 +1047,7 @@ def build_examples(blocks_doc):
 
         if screenshot_problem:
             screenshot = {"exists": False, "url": "", "source_path": "", "declared_src": declared_src, "reason": screenshot_problem}
-            DIAG["warnings"].append(f"FBD examples: {slug}: {screenshot_problem}")
+            DIAG["warnings"].append(f"Atlas examples: {slug}: {screenshot_problem}")
         elif not screenshot_src:
             screenshot = {"exists": False, "url": "", "source_path": "",
                           "reason": "screenshots[] отсутствует или пуст; старый screenshots/media/scheme.png тоже не найден"}
@@ -1057,19 +1058,19 @@ def build_examples(blocks_doc):
             if not screenshot_path.startswith(example_root + os.sep):
                 screenshot = {"exists": False, "url": "", "source_path": screenshot_source,
                               "reason": "путь скриншота выходит за папку примера"}
-                DIAG["warnings"].append(f"FBD examples: {slug}: путь скриншота выходит за папку примера")
+                DIAG["warnings"].append(f"Atlas examples: {slug}: путь скриншота выходит за папку примера")
             elif not os.path.isfile(screenshot_path):
                 screenshot = {"exists": False, "url": "", "source_path": screenshot_source,
                               "reason": screenshot_src + " отсутствует"}
-                DIAG["warnings"].append(f"FBD examples: {slug}: заявленный {screenshot_src} отсутствует")
+                DIAG["warnings"].append(f"Atlas examples: {slug}: заявленный {screenshot_src} отсутствует")
             else:
                 screen_info, screen_error = inspect_png(screenshot_path)
                 if screen_info is None:
                     screenshot = {"exists": False, "url": "", "source_path": screenshot_source,
                                   "reason": screenshot_src + " не открывается: " + screen_error}
-                    problem(f"FBD examples: {slug}: {screenshot_src} не открывается: {screen_error}")
+                    problem(f"Atlas examples: {slug}: {screenshot_src} не открывается: {screen_error}")
                 else:
-                    files.append((screenshot_path, FBD))
+                    files.append((screenshot_path, PROJECT))
                     screen_sha = sha256_of(screenshot_path)
                     safe_slug = re.sub(r"[^A-Za-z0-9._-]+", "_", slug).strip("._") or "example"
                     target = os.path.join(IMAGES, "examples", safe_slug, *screenshot_parts)
@@ -1107,11 +1108,11 @@ def build_examples(blocks_doc):
             "blocks_source": "project/scheme.json blocks[].passport",
             "source_path": "Projects/SiaPlc-STANDART-Projects/examples/" + slug + "/example.json",
             "source_exists": True,
-            "source_files": [rel(path, FBD) for path, _ in files],
+            "source_files": [rel(path, PROJECT) for path, _ in files],
             "source_sha256": {"example.json": sha256_of(example_path), "project/scheme.json": sha256_of(scheme_path)},
             "source_mtime": max(mtime_of(path) for path, _ in files),
-            "source_program": "SiaPLC-FBD-Mini",
-            "source_version": FBD_VERSION,
+            "source_program": "SiaPLC-Atlas",
+            "source_version": ATLAS_VERSION,
             "learn_kind": type(ex.get("learn")).__name__,
         }
         if settings is not None:
@@ -1137,8 +1138,8 @@ def build_examples(blocks_doc):
                   "已发布的 FBD 标准示例。模块链接来自 scheme.json 的 blocks[].passport。"),
         "built_at": BUILT_AT,
         "updated_at": datetime.fromtimestamp(latest_example_mtime).astimezone().isoformat(timespec="seconds") if latest_example_mtime else "",
-        "source_path": "SiaPLC-FBD-Mini/Projects/SiaPlc-STANDART-Projects/examples",
-        "source_program": "SiaPLC-FBD-Mini", "source_version": FBD_VERSION, "source_exists": True,
+        "source_path": "Projects/SiaPlc-STANDART-Projects/examples",
+        "source_program": "SiaPLC-Atlas", "source_version": ATLAS_VERSION, "source_exists": True,
         "source_files": len(source_files), "source_fingerprint": fingerprint(source_files) if source_files else "",
         "freshness": "snapshot", "count": len(items), "block_ids_with_examples": len(by_block),
         "unresolved_block_links": sum(len(ex["unresolved_blocks"]) for ex in items),

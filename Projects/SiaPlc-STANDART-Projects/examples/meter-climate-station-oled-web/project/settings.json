@@ -1,0 +1,5 @@
+{
+  "format": "siaplc/fbd-mini/settings/1",
+  "project": "meter-climate-station-oled-web",
+  "title": "Метеостанция: BME280 и BH1750, OLED на четыре строки, веб-шкала и тревога перегрева"
+}

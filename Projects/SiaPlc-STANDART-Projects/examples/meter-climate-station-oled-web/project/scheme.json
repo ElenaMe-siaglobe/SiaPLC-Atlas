@@ -1,0 +1,223 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "noteTop",
+      "passport": "ui.note",
+      "x": 117,
+      "y": -177,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 130,
+        "text": "BME280 (I2C 0x76) измеряет температуру, влажность и давление; BH1750 (I2C 0x23) — освещённость. Фильтр alpha = 0,2 сглаживает температуру. Четыре блока number_to_string выводят на OLED (I2C 0x3C) строки: температура (1 знак), влажность (1 знак), давление (0 знаков), освещённость (0 знаков). Сглаженная температура идёт также на веб-шкалу clim_t (°C) и на GT: выше 35 °C зажигается веб-индикатор clim_hot. Все четыре величины — измерения датчиков; фильтр лишь сглаживает температуру.",
+        "textHidden": false,
+        "title": "Метеостанция · BME280 + BH1750 → OLED, веб-шкала, тревога",
+        "width": 1400
+      }
+    },
+    {
+      "id": "bme",
+      "passport": "sensor.bme280",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "address": "0x76"
+      }
+    },
+    {
+      "id": "lux",
+      "passport": "sensor.bh1750",
+      "x": 0,
+      "y": 186,
+      "view": "text",
+      "params": {
+        "address": "0x23"
+      }
+    },
+    {
+      "id": "hotSet",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": 322,
+      "view": "text",
+      "params": {
+        "value": 35
+      }
+    },
+    {
+      "id": "lp",
+      "passport": "logic.filter",
+      "x": 346,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "alpha": 0.2
+      }
+    },
+    {
+      "id": "gtHot",
+      "passport": "logic.gt",
+      "x": 692,
+      "y": 0,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "fmtT",
+      "passport": "logic.number_to_string",
+      "x": 692,
+      "y": 161,
+      "view": "text",
+      "params": {
+        "decimals": 1
+      }
+    },
+    {
+      "id": "fmtH",
+      "passport": "logic.number_to_string",
+      "x": 692,
+      "y": 297,
+      "view": "text",
+      "params": {
+        "decimals": 1
+      }
+    },
+    {
+      "id": "fmtP",
+      "passport": "logic.number_to_string",
+      "x": 692,
+      "y": 433,
+      "view": "text",
+      "params": {
+        "decimals": 0
+      }
+    },
+    {
+      "id": "fmtL",
+      "passport": "logic.number_to_string",
+      "x": 692,
+      "y": 569,
+      "view": "text",
+      "params": {
+        "decimals": 0
+      }
+    },
+    {
+      "id": "oled",
+      "passport": "display.oled_ssd1306",
+      "x": 1038,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "address": 60,
+        "width": 128,
+        "height": 64
+      }
+    },
+    {
+      "id": "tGauge",
+      "passport": "hmi.web_gauge",
+      "x": 1038,
+      "y": 211,
+      "view": "text",
+      "params": {
+        "title": "Температура (фильтр), °C",
+        "key": "clim_t",
+        "unit": "°C"
+      }
+    },
+    {
+      "id": "server",
+      "passport": "web.server",
+      "x": 1384,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "port": 80,
+        "host": "example.local",
+        "refreshMs": 2000,
+        "simPin": ""
+      }
+    },
+    {
+      "id": "hotInd",
+      "passport": "hmi.web_indicator",
+      "x": 1384,
+      "y": 155,
+      "view": "text",
+      "params": {
+        "title": "Перегрев > 35 °C",
+        "key": "clim_hot"
+      }
+    },
+    {
+      "id": "webHeader",
+      "passport": "hmi.web_header",
+      "x": 346,
+      "y": 136,
+      "view": "text",
+      "params": {
+        "title": "Метеостанция: BME280 и BH1750, OLED на четыре строки, веб-шкала и тревога перегрева",
+        "key": "header"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "bme.temperature",
+      "to": "lp.in"
+    },
+    {
+      "from": "lp.out",
+      "to": "gtHot.a"
+    },
+    {
+      "from": "hotSet.value",
+      "to": "gtHot.b"
+    },
+    {
+      "from": "lp.out",
+      "to": "fmtT.number"
+    },
+    {
+      "from": "bme.humidity",
+      "to": "fmtH.number"
+    },
+    {
+      "from": "bme.pressure",
+      "to": "fmtP.number"
+    },
+    {
+      "from": "lux.lux",
+      "to": "fmtL.number"
+    },
+    {
+      "from": "fmtT.text",
+      "to": "oled.line1"
+    },
+    {
+      "from": "fmtH.text",
+      "to": "oled.line2"
+    },
+    {
+      "from": "fmtP.text",
+      "to": "oled.line3"
+    },
+    {
+      "from": "fmtL.text",
+      "to": "oled.line4"
+    },
+    {
+      "from": "lp.out",
+      "to": "tGauge.value"
+    },
+    {
+      "from": "gtHot.q",
+      "to": "hotInd.active"
+    }
+  ]
+}

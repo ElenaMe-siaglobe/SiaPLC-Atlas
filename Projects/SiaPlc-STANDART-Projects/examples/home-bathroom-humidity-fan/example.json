@@ -1,0 +1,57 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "home-bathroom-humidity-fan",
+  "slug": "home-bathroom-humidity-fan",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Ванная: вытяжка по влажности с выдержкой",
+    "en": "Bathroom: humidity-controlled extractor with run-on",
+    "zh": "浴室：湿度控制排风并延时关闭"
+  },
+  "summary": {
+    "ru": "DHT22 измеряет влажность: выше 65 % включается вентилятор, после снижения влажности он работает ещё три минуты.",
+    "en": "A DHT22 measures humidity: above 65 % the fan starts, and after humidity drops it keeps running for three more minutes.",
+    "zh": "DHT22 测量湿度：高于 65 % 时启动排风扇，湿度下降后仍继续运行三分钟。"
+  },
+  "learn": {
+    "ru": [
+      "Снять влажность DHT22 и сравнить её с уставкой 65 % компаратором GT.",
+      "Подать результат на TOF с delayMs=180000, чтобы вентилятор работал после снижения влажности.",
+      "Проверить, что реле на GPIO 6 включается только по превышению порога и выключается после выбега."
+    ],
+    "en": [
+      "Read DHT22 humidity and compare it with 65 % using a GT comparator.",
+      "Feed the result into a TOF with delayMs=180000 to keep the fan running after humidity falls.",
+      "Verify that the GPIO 6 relay starts only above the threshold and stops after the run-on time."
+    ],
+    "zh": [
+      "读取 DHT22 湿度，并用 GT 比较器与 65 % 设定值比较。",
+      "将结果送入 delayMs=180000 的 TOF，使湿度下降后风扇仍继续运行。",
+      "确认 GPIO 6 继电器只在超阈值时启动，并在延时结束后关闭。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "sensor.dht22",
+    "logic.constant",
+    "logic.gt",
+    "logic.tof",
+    "logic.relay"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Скриншот отрисованной FBD-схемы «Ванная: вытяжка по влажности с выдержкой»: все исполнимые блоки, провода и поясняющая заметка на тёмном холсте.",
+        "en": "Screenshot of the rendered FBD diagram “Bathroom: humidity-controlled extractor with run-on”: all executable blocks, wires and an explanatory note on the dark canvas.",
+        "zh": "渲染后的 FBD 电路图“浴室：湿度控制排风并延时关闭”截图：深色画布上的全部可执行模块、连线和说明。"
+      },
+      "caption": {
+        "ru": "Схема «Ванная: вытяжка по влажности с выдержкой»: 5 исполнимых блоков и поясняющая заметка.",
+        "en": "Diagram “Bathroom: humidity-controlled extractor with run-on”: 5 executable blocks and an explanatory note.",
+        "zh": "“浴室：湿度控制排风并延时关闭”电路图：5 个可执行模块及说明。"
+      }
+    }
+  ]
+}

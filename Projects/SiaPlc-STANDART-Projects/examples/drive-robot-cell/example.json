@@ -1,0 +1,68 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "drive-robot-cell",
+  "slug": "drive-robot-cell",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Проект: учебная робоячейка — каретка, захват и защита",
+    "en": "Project: a training robot cell — carriage, gripper and safety",
+    "zh": "项目：教学机器人工作站——滑台、夹爪与安全防护"
+  },
+  "summary": {
+    "ru": "Шаговый мотор везёт каретку к позиции энкодера, сервопривод закрывает захват по веб-переключателю; при препятствии ближе 8 см И блокирует движение и зажигает лампу.",
+    "en": "A stepper drives the carriage to the encoder position, a servo closes the gripper by a web switch; an obstacle closer than 8 cm makes AND block motion and lights a lamp.",
+    "zh": "步进电机把滑台送往编码器位置，舵机按网页开关闭合夹爪；障碍近于 8 cm 时 AND 阻断运动并点亮灯。"
+  },
+  "learn": {
+    "ru": [
+      "Собрать разрешение шагового мотора: кнопка AND (расстояние > 8 см) → enabled.",
+      "Подать position энкодера на target, настроить STEP/DIR/EN и скорость.",
+      "Переключателем захвата выбрать через SELECT угол 20° или 120° для сервопривода.",
+      "Проверить, что при препятствии каретка стоит и горит лампа «Авария»."
+    ],
+    "en": [
+      "Build the stepper permit: button AND (distance > 8 cm) → enabled.",
+      "Feed encoder position to target; set STEP/DIR/EN and speed.",
+      "Use the gripper switch with SELECT to choose 20° or 120° for the servo.",
+      "Check that with an obstacle the carriage stops and the alarm lamp is on."
+    ],
+    "zh": [
+      "构建步进电机许可：按钮 AND（距离 > 8 cm）→ enabled。",
+      "把编码器 position 接到 target；设置 STEP/DIR/EN 与速度。",
+      "用夹爪开关经 SELECT 为舵机选择 20° 或 120°。",
+      "验证有障碍时滑台停止且报警灯点亮。"
+    ]
+  },
+  "difficulty": "project",
+  "relatedBlocks": [
+    "input.encoder",
+    "input.button",
+    "sensor.hcsr04",
+    "logic.constant",
+    "logic.gt",
+    "logic.and",
+    "load.stepper",
+    "web.server",
+    "hmi.web_switch",
+    "logic.select",
+    "io.servo",
+    "load.alarm",
+    "hmi.web_header"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «Проект: учебная робоячейка — каретка, захват и защита»: энкодер, кнопка, HC-SR04, константы, GT, И, шаговый мотор, веб-сервер, переключатель захвата, SELECT, сервопривод и лампа «Авария».",
+        "en": "FBD scheme “Project: a training robot cell — carriage, gripper and safety”: encoder, button, HC-SR04, constants, GT, AND, stepper, web server, gripper switch, SELECT, servo and alarm lamp.",
+        "zh": "FBD 电路图“项目：教学机器人工作站——滑台、夹爪与安全防护”：编码器、按钮、HC-SR04、常量、GT、AND、步进电机、网页服务器、夹爪开关、SELECT、舵机与报警灯。"
+      },
+      "caption": {
+        "ru": "Каретка: энкодер → шаговый мотор с разрешением через И; захват: SELECT 20°/120° → серво; препятствие → «Авария».",
+        "en": "Carriage: encoder → stepper enabled through AND; gripper: SELECT 20°/120° → servo; obstacle → alarm.",
+        "zh": "滑台：编码器 → 经 AND 允许的步进电机；夹爪：SELECT 20°/120° → 舵机；障碍 → 报警。"
+      }
+    }
+  ]
+}

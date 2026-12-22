@@ -1,0 +1,57 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "logic-window-alarm",
+  "slug": "logic-window-alarm",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Логические операции · Сигнализация выхода из окна 20…80",
+    "en": "Logic · Alarm outside the 20–80 window",
+    "zh": "逻辑 · 超出 20～80 窗口报警"
+  },
+  "summary": {
+    "ru": "IN_RANGE проверяет, что условное показание АЦП GPIO 10 лежит внутри 20…80 включительно. Выход «в норме» инвертируется блоком НЕ и включает реле GPIO 2, когда показание ниже 20 или выше 80. Так строят контроль допустимого коридора.",
+    "en": "IN_RANGE checks that the conventional ADC reading on GPIO 10 lies within 20–80 inclusive. Its in-range output is inverted by NOT, turning the relay on GPIO 2 on when the reading is below 20 or above 80. This is a permissible-window monitor.",
+    "zh": "IN_RANGE 检查 GPIO 10 的约定 ADC 读数是否在 20～80（含边界）之内；正常输出经非门反相，当读数低于 20 或高于 80 时让 GPIO 2 的继电器吸合，用于监控允许范围。"
+  },
+  "learn": {
+    "ru": [
+      "Проверьте границы 20 и 80: внутри окна реле выключено.",
+      "Подайте значения ниже 20 и выше 80 — реле должно включиться.",
+      "Поменяйте местами min и max и объясните, что изменится."
+    ],
+    "en": [
+      "Check boundaries 20 and 80: inside the window the relay is off.",
+      "Apply values below 20 and above 80: the relay should turn on.",
+      "Swap min and max and explain what changes."
+    ],
+    "zh": [
+      "检查边界 20 和 80：窗口内继电器断开。",
+      "输入低于 20 或高于 80：继电器应吸合。",
+      "交换 min 与 max，解释会发生什么。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "io.adc",
+    "logic.constant",
+    "logic.in_range",
+    "logic.not",
+    "logic.relay"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD «Логические операции · Сигнализация выхода из окна 20…80»: блоки, заметка и соединения",
+        "en": "FBD diagram “Logic · Alarm outside the 20–80 window”: blocks, note and connections",
+        "zh": "FBD 图“逻辑 · 超出 20～80 窗口报警”：模块、说明与连线"
+      },
+      "caption": {
+        "ru": "Учебная схема «Логические операции · Сигнализация выхода из окна 20…80» на холсте SiaPLC-FBD-Mini.",
+        "en": "Learning diagram “Logic · Alarm outside the 20–80 window” on the SiaPLC-FBD-Mini canvas.",
+        "zh": "在 SiaPLC-FBD-Mini 画布上的学习示意图“逻辑 · 超出 20～80 窗口报警”。"
+      }
+    }
+  ]
+}

@@ -1,0 +1,210 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 672,
+      "y": -880,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 218,
+        "text": "Энкодер подключён к GPIO 4 (A), GPIO 5 (B) и GPIO 6 (кнопка энкодера, здесь не используется), активные уровни по умолчанию. position может быть отрицательной, поэтому ABS делает значение неотрицательным, а mod 4 зацикливает индекс 0…3 в обе стороны. switch_case выбирает уставку 0, 0.15, 0.55 или 1.0 из четырёх констант. Кнопка включения на GPIO 7 с подтяжкой и activeLow=true удерживается: пока она нажата, soft_start за 2500 мс плавно ведёт выход к цели; при отпускании выход становится 0. SoftStart работает в долях 0…1; scale переводит их в проценты 0…100 для io.pwm на GPIO 9 (канал 0, 1 кГц, 10 бит). Выход ШИМ рассчитан на драйвер/MOSFET светодиодной подсветки, а не на прямое питание мощной ленты. Проверьте питание энкодера и подтяжки линий A/B согласно его типу.",
+        "textHidden": false,
+        "title": "Дом и ферма · Спальня: четыре сцены яркости с энкодером",
+        "width": 1280
+      }
+    },
+    {
+      "id": "sceneEncoder",
+      "passport": "input.encoder",
+      "x": 0,
+      "y": -584,
+      "view": "text",
+      "params": {
+        "pinA": 4,
+        "pinB": 5,
+        "buttonPin": 6,
+        "invert": false,
+        "debounceMs": 30
+      }
+    },
+    {
+      "id": "sceneAbsPos",
+      "passport": "logic.abs",
+      "x": 394,
+      "y": -48,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "sceneModBase",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": -368,
+      "view": "text",
+      "params": {
+        "value": 4
+      }
+    },
+    {
+      "id": "sceneIndex",
+      "passport": "logic.mod",
+      "x": 788,
+      "y": -56,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "scenePick",
+      "passport": "logic.switch_case",
+      "x": 1182,
+      "y": -96,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "scene0",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": -208,
+      "view": "text",
+      "params": {
+        "value": 0
+      }
+    },
+    {
+      "id": "scene1",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": -48,
+      "view": "text",
+      "params": {
+        "value": 0.15
+      }
+    },
+    {
+      "id": "scene2",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": 120,
+      "view": "text",
+      "params": {
+        "value": 0.55
+      }
+    },
+    {
+      "id": "scene3",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": 280,
+      "view": "text",
+      "params": {
+        "value": 1
+      }
+    },
+    {
+      "id": "sceneEnable",
+      "passport": "input.button",
+      "x": 0,
+      "y": 440,
+      "view": "text",
+      "params": {
+        "pin": 7,
+        "activeLow": true,
+        "pullup": true,
+        "debounceMs": 30,
+        "longMs": 1000
+      }
+    },
+    {
+      "id": "sceneRamp",
+      "passport": "logic.soft_start",
+      "x": 1576,
+      "y": -72,
+      "view": "text",
+      "params": {
+        "rampMs": 2500
+      }
+    },
+    {
+      "id": "scenePercent",
+      "passport": "logic.scale",
+      "x": 1970,
+      "y": -48,
+      "view": "text",
+      "params": {
+        "inMin": 0,
+        "inMax": 1,
+        "outMin": 0,
+        "outMax": 100
+      }
+    },
+    {
+      "id": "scenePwm",
+      "passport": "io.pwm",
+      "x": 2364,
+      "y": -48,
+      "view": "text",
+      "params": {
+        "pin": 9,
+        "channel": 0,
+        "frequency": 1000,
+        "resolution": 10
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "sceneEncoder.position",
+      "to": "sceneAbsPos.in"
+    },
+    {
+      "from": "sceneAbsPos.out",
+      "to": "sceneIndex.a"
+    },
+    {
+      "from": "sceneModBase.value",
+      "to": "sceneIndex.b"
+    },
+    {
+      "from": "sceneIndex.out",
+      "to": "scenePick.sel"
+    },
+    {
+      "from": "scene0.value",
+      "to": "scenePick.in0"
+    },
+    {
+      "from": "scene1.value",
+      "to": "scenePick.in1"
+    },
+    {
+      "from": "scene2.value",
+      "to": "scenePick.in2"
+    },
+    {
+      "from": "scene3.value",
+      "to": "scenePick.in3"
+    },
+    {
+      "from": "scenePick.out",
+      "to": "sceneRamp.target"
+    },
+    {
+      "from": "sceneEnable.pressed",
+      "to": "sceneRamp.enable"
+    },
+    {
+      "from": "sceneRamp.out",
+      "to": "scenePercent.in"
+    },
+    {
+      "from": "scenePercent.out",
+      "to": "scenePwm.duty"
+    }
+  ]
+}

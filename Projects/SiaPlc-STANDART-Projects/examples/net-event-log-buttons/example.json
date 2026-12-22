@@ -1,0 +1,60 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "net-event-log-buttons",
+  "slug": "net-event-log-buttons",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Журнал событий: нажатие веб-кнопки и счётчик записей",
+    "en": "Event log: a web button press and the record counter",
+    "zh": "事件日志：网页按钮按下与记录计数"
+  },
+  "summary": {
+    "ru": "Веб-кнопка при нажатии выставляет код события 2; logic.event_log записывает его по фронту в кольцо на 20 записей, а счётчик count выводится на веб-табло. Веб-сервер отдаёт журнал странице под ключом log.",
+    "en": "A web button sets event code 2 on press; logic.event_log records it on the rising edge in a 20-entry ring, and count is shown on a web display. The web server exposes the log to the page under the key log.",
+    "zh": "网页按钮按下时给出事件码 2；logic.event_log 在上升沿将其写入 20 条环形日志，count 显示在网页显示牌；Web 服务器以键 log 向页面提供日志。"
+  },
+  "learn": {
+    "ru": [
+      "Соединять web_button.event с event_log.event: код 2 означает «открыто кнопкой».",
+      "Выводить event_log.count на табло.value, чтобы видеть число записей.",
+      "Помнить, что журнал хранится в NVS и переживает перезагрузку (в пределах capacity).",
+      "Использовать ключ log на странице веб-сервера для чтения журнала."
+    ],
+    "en": [
+      "Connect web_button.event to event_log.event: code 2 means “opened by button”.",
+      "Show event_log.count on display.value to see the number of records.",
+      "The log is kept in NVS and survives a reboot (within capacity).",
+      "Use the key log on the web server page to read the log."
+    ],
+    "zh": [
+      "将 web_button.event 接到 event_log.event：代码 2 表示“按钮开启”。",
+      "将 event_log.count 接到显示牌 value，以查看记录数。",
+      "日志保存在 NVS 中，重启后仍存在（不超过 capacity）。",
+      "在网页服务器页面使用键 log 读取日志。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "web.server",
+    "hmi.web_header",
+    "hmi.web_button",
+    "logic.event_log",
+    "hmi.web_display"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «Журнал событий: нажатие веб-кнопки и счётчик записей»: все блоки и провода на холсте редактора SiaPLC-FBD-Mini.",
+        "en": "FBD scheme “Event log: a web button press and the record counter”: all blocks and wires on the SiaPLC-FBD-Mini editor canvas.",
+        "zh": "FBD 电路图“事件日志：网页按钮按下与记录计数”：SiaPLC-FBD-Mini 编辑器画布上的全部模块与导线。"
+      },
+      "caption": {
+        "ru": "Схема «Журнал событий: нажатие веб-кнопки и счётчик записей» в редакторе SiaPLC-FBD-Mini: видны вся схема, блоки и провода.",
+        "en": "The scheme “Event log: a web button press and the record counter” in SiaPLC-FBD-Mini: the whole scheme, blocks and wires are visible.",
+        "zh": "SiaPLC-FBD-Mini 中的电路图“事件日志：网页按钮按下与记录计数”：完整显示电路、模块与导线。"
+      }
+    }
+  ]
+}

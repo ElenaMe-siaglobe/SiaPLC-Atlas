@@ -1,0 +1,60 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "net-can-raw-tx-float-flag",
+  "slug": "net-can-raw-tx-float-flag",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "CAN: сырой кадр 5 байт — float32 и bool вручную",
+    "en": "CAN: a raw 5-byte frame — float32 and bool by hand",
+    "zh": "CAN：手工组装 5 字节原始帧——float32 与布尔值"
+  },
+  "summary": {
+    "ru": "Мигалка periodMs=1000 раз в 2 секунды запускает отправку сырого кадра ID 256: константы задают длину 5 и значение 36, блоки преобразования раскладывают float32 на байты 0–3 и bool — в байт 4.",
+    "en": "A 1000 ms blink triggers a raw ID 256 frame every 2 seconds: constants set length 5 and value 36; converters split float32 into bytes 0–3 and bool into byte 4.",
+    "zh": "1000 毫秒闪烁每 2 秒发送一次 ID 256 原始帧：常数给出长度 5 和值 36，转换块把 float32 拆到字节 0–3，把布尔值放入字节 4。"
+  },
+  "learn": {
+    "ru": [
+      "Собирать кадр из io.can_float_to_bytes, io.can_bool_to_byte и io.can_tx вручную.",
+      "Задавать length=5: четыре байта float32 плюс один байт флага.",
+      "Помнить порядок little-endian: data0 — младший байт float32.",
+      "Отличать сырой кадр io.can_tx от типизированного io.can_tx_data с payload=value."
+    ],
+    "en": [
+      "Assemble the frame by hand from io.can_float_to_bytes, io.can_bool_to_byte and io.can_tx.",
+      "Set length=5: four float32 bytes plus one flag byte.",
+      "Keep little-endian order: data0 is the float32 low byte.",
+      "Distinguish raw io.can_tx from typed io.can_tx_data with payload=value."
+    ],
+    "zh": [
+      "用 io.can_float_to_bytes、io.can_bool_to_byte 和 io.can_tx 手工组装帧。",
+      "设置 length=5：四个 float32 字节加一个标志字节。",
+      "注意小端顺序：data0 是 float32 的低字节。",
+      "区分原始 io.can_tx 与 payload=value 的类型化 io.can_tx_data。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "logic.blink",
+    "logic.constant",
+    "io.can_float_to_bytes",
+    "io.can_bool_to_byte",
+    "io.can_tx"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «CAN: сырой кадр 5 байт — float32 и bool вручную»: все блоки и провода на холсте редактора SiaPLC-FBD-Mini.",
+        "en": "FBD scheme “CAN: a raw 5-byte frame — float32 and bool by hand”: all blocks and wires on the SiaPLC-FBD-Mini editor canvas.",
+        "zh": "FBD 电路图“CAN：手工组装 5 字节原始帧——float32 与布尔值”：SiaPLC-FBD-Mini 编辑器画布上的全部模块与导线。"
+      },
+      "caption": {
+        "ru": "Схема «CAN: сырой кадр 5 байт — float32 и bool вручную» в редакторе SiaPLC-FBD-Mini: видны вся схема, блоки и провода.",
+        "en": "The scheme “CAN: a raw 5-byte frame — float32 and bool by hand” in SiaPLC-FBD-Mini: the whole scheme, blocks and wires are visible.",
+        "zh": "SiaPLC-FBD-Mini 中的电路图“CAN：手工组装 5 字节原始帧——float32 与布尔值”：完整显示电路、模块与导线。"
+      }
+    }
+  ]
+}

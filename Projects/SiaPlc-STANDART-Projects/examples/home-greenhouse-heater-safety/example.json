@@ -1,0 +1,59 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "home-greenhouse-heater-safety",
+  "slug": "home-greenhouse-heater-safety",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Теплица: обогрев с тепловой защитой",
+    "en": "Greenhouse: guarded heating with thermal protection",
+    "zh": "温室：带过热保护的加热控制"
+  },
+  "summary": {
+    "ru": "NTC через фильтр контролирует температуру; пуск нагрева разрешается кнопкой только при исправном датчике и без перегрева, а авария включает сирену.",
+    "en": "An NTC through a filter monitors temperature; heating is allowed by a button only with a valid sensor and no overheat, while a fault sounds the alarm.",
+    "zh": "NTC 经滤波后监测温度；仅在传感器有效且未过热时，按钮才允许加热；故障时触发警报。"
+  },
+  "learn": {
+    "ru": [
+      "Подключить NTC на GPIO 4 и сгладить celsius фильтром с alpha=0.2.",
+      "Подать температуру и valid NTC в супервизор безопасности с пределом 70 °C.",
+      "Разрешить нагрев через И только при нажатой кнопке и heaterEnable; fault вывести на сирену."
+    ],
+    "en": [
+      "Connect the NTC to GPIO 4 and smooth celsius with a filter at alpha=0.2.",
+      "Feed temperature and NTC valid into the safety supervisor with a 70 °C limit.",
+      "Allow heating through AND only while the button is held and heaterEnable is true; route fault to the siren."
+    ],
+    "zh": [
+      "将 NTC 接到 GPIO 4，并用 alpha=0.2 的滤波器平滑 celsius。",
+      "把温度和 NTC 的 valid 送入上限为 70 °C 的安全监视模块。",
+      "仅在按钮按下且 heaterEnable 有效时经与门允许加热；把 fault 接到警报器。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "sensor.ntc",
+    "logic.filter",
+    "logic.safety",
+    "input.button",
+    "logic.and",
+    "logic.relay",
+    "load.alarm"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Скриншот отрисованной FBD-схемы «Теплица: обогрев с тепловой защитой»: все исполнимые блоки, провода и поясняющая заметка на тёмном холсте.",
+        "en": "Screenshot of the rendered FBD diagram “Greenhouse: guarded heating with thermal protection”: all executable blocks, wires and an explanatory note on the dark canvas.",
+        "zh": "渲染后的 FBD 电路图“温室：带过热保护的加热控制”截图：深色画布上的全部可执行模块、连线和说明。"
+      },
+      "caption": {
+        "ru": "Схема «Теплица: обогрев с тепловой защитой»: 7 исполнимых блоков и поясняющая заметка.",
+        "en": "Diagram “Greenhouse: guarded heating with thermal protection”: 7 executable blocks and an explanatory note.",
+        "zh": "“温室：带过热保护的加热控制”电路图：7 个可执行模块及说明。"
+      }
+    }
+  ]
+}

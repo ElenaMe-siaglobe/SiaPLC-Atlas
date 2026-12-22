@@ -1,0 +1,130 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 0,
+      "y": -217,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 137,
+        "text": "Веб-переключатель «Связь» управляет входом connected встроенного RGB-светодиода (GPIO 48), «Точка доступа» — входом ap. Сигнал «Связь» дублирует веб-индикатор «Связь», а инвертированный сигнал зажигает «Нет связи». Это индикация, а не настоящая проверка сети: состояния задаёт оператор.",
+        "textHidden": false,
+        "title": "Практика · Встроенный RGB и веб-индикаторы",
+        "width": 910
+      }
+    },
+    {
+      "id": "web",
+      "passport": "web.server",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "port": 80,
+        "host": "example.local",
+        "refreshMs": 2000,
+        "simPin": ""
+      }
+    },
+    {
+      "id": "swLink",
+      "passport": "hmi.web_switch",
+      "x": 0,
+      "y": 101,
+      "view": "text",
+      "params": {
+        "title": "Связь",
+        "key": "link_ok"
+      }
+    },
+    {
+      "id": "swAp",
+      "passport": "hmi.web_switch",
+      "x": 0,
+      "y": 224,
+      "view": "text",
+      "params": {
+        "title": "Точка доступа",
+        "key": "ap_on"
+      }
+    },
+    {
+      "id": "led",
+      "passport": "status.rgb_led",
+      "x": 330,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "pin": 48
+      }
+    },
+    {
+      "id": "indLink",
+      "passport": "hmi.web_indicator",
+      "x": 330,
+      "y": 175,
+      "view": "text",
+      "params": {
+        "title": "Связь",
+        "key": "ind_link"
+      }
+    },
+    {
+      "id": "inv",
+      "passport": "logic.not",
+      "x": 330,
+      "y": 298,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "indDown",
+      "passport": "hmi.web_indicator",
+      "x": 660,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "title": "Нет связи",
+        "key": "ind_no_link"
+      }
+    },
+    {
+      "id": "header",
+      "passport": "hmi.web_header",
+      "x": 0,
+      "y": 347,
+      "view": "text",
+      "params": {
+        "title": "Встроенный RGB и веб-индикаторы",
+        "key": "header"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "swLink.value",
+      "to": "led.connected"
+    },
+    {
+      "from": "swAp.value",
+      "to": "led.ap"
+    },
+    {
+      "from": "swLink.value",
+      "to": "indLink.active"
+    },
+    {
+      "from": "swLink.value",
+      "to": "inv.in"
+    },
+    {
+      "from": "inv.q",
+      "to": "indDown.active"
+    }
+  ]
+}

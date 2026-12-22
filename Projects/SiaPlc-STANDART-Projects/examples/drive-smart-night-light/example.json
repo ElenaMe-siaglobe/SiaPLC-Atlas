@@ -1,0 +1,68 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "drive-smart-night-light",
+  "slug": "drive-smart-night-light",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Проект: умный ночник — BH1750, реле, лампа и LED-лента",
+    "en": "Project: smart night light — BH1750, relay, lamp and LED strip",
+    "zh": "项目：智能夜灯——BH1750、继电器、灯光与 LED 灯带"
+  },
+  "summary": {
+    "ru": "При освещённости ниже 60 лк и включённом веб-режиме AND запускает адресную ленту и реле с лампой; веб-шкала показывает lux, индикаторы — выбранный режим.",
+    "en": "Below 60 lux with the web mode enabled, AND starts the addressable strip and a relay with a lamp; the web gauge shows lux and indicators show the selected mode.",
+    "zh": "照度低于 60 lx 且网页模式开启时，AND 启动可寻址灯带与带灯的继电器；网页仪表显示 lux，指示器显示所选模式。"
+  },
+  "learn": {
+    "ru": [
+      "Сравнить lux BH1750 с порогом 60 блоком LT и объединить с веб-переключателем через AND.",
+      "Подать разрешение на power ленты WS2812B и command реле; on реле включает лампу.",
+      "Вывести lux на веб-шкалу, а режим — на два веб-индикатора (через НЕ для «дневного»).",
+      "Проверить порог в симуляторе или на столе; силовую часть не собирать без защиты."
+    ],
+    "en": [
+      "Compare the BH1750 lux with 60 using LT and combine it with the web switch through AND.",
+      "Feed the permission to the WS2812B strip power and the relay command; relay on drives the lamp.",
+      "Show lux on the web gauge and the mode on two web indicators (through NOT for day mode).",
+      "Check the threshold in a simulator or on a bench; do not build the mains side without protection."
+    ],
+    "zh": [
+      "用 LT 把 BH1750 的 lux 与 60 比较，并经 AND 与网页开关合并。",
+      "把许可接到 WS2812B 灯带 power 与继电器 command；继电器 on 驱动灯。",
+      "lux 显示在网页仪表，两个网页指示器显示模式（日间经 NOT）。",
+      "在仿真器或实验台检查阈值；没有防护不要搭建强电部分。"
+    ]
+  },
+  "difficulty": "project",
+  "relatedBlocks": [
+    "sensor.bh1750",
+    "logic.constant",
+    "logic.lt",
+    "web.server",
+    "hmi.web_switch",
+    "logic.and",
+    "output.ws2812b-strip",
+    "actuator.relay",
+    "load.lamp",
+    "hmi.web_indicator",
+    "logic.not",
+    "hmi.web_gauge",
+    "hmi.web_header"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «Проект: умный ночник — BH1750, реле, лампа и LED-лента»: BH1750, константа 60, LT, веб-сервер, переключатель «Ночной режим», И, WS2812B, реле, лампа, два индикатора, НЕ и шкала.",
+        "en": "FBD scheme “Project: smart night light — BH1750, relay, lamp and LED strip”: BH1750, constant 60, LT, web server, “Night mode” switch, AND, WS2812B, relay, lamp, two indicators, NOT and gauge.",
+        "zh": "FBD 电路图“项目：智能夜灯——BH1750、继电器、灯光与 LED 灯带”：BH1750、常量 60、LT、网页服务器、“夜间模式”开关、AND、WS2812B、继电器、灯、两个指示器、NOT 与仪表。"
+      },
+      "caption": {
+        "ru": "BH1750 lux < 60 AND «Ночной режим» → LED-лента, реле → лампа; шкала lux и индикаторы режима.",
+        "en": "BH1750 lux < 60 AND “Night mode” → LED strip, relay → lamp; lux gauge and mode indicators.",
+        "zh": "BH1750 lux < 60 AND“夜间模式”→ LED 灯带、继电器 → 灯；lux 仪表与模式指示器。"
+      }
+    }
+  ]
+}

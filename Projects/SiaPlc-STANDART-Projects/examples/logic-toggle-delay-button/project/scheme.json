@@ -1,0 +1,91 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 40,
+      "y": 20,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 132,
+        "text": "R-триггер превращает каждое нажатие кнопки GPIO 7 в один импульс. XOR складывает импульс с прошлым состоянием выхода, а delay_bool возвращает это состояние на следующий скан. Получается T-защёлка: одно нажатие включает реле GPIO 2, следующее — выключает.",
+        "textHidden": false,
+        "title": "Триггеры · Кнопка-переключатель на задержке и XOR",
+        "width": 1320
+      }
+    },
+    {
+      "id": "btn",
+      "passport": "input.button",
+      "x": 40,
+      "y": 180,
+      "view": "text",
+      "params": {
+        "pin": 7,
+        "activeLow": true,
+        "pullup": true
+      }
+    },
+    {
+      "id": "edge",
+      "passport": "logic.r_trig",
+      "x": 332,
+      "y": 205,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "mix",
+      "passport": "logic.xor",
+      "x": 624,
+      "y": 192,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "relay",
+      "passport": "logic.relay",
+      "x": 916,
+      "y": 205,
+      "view": "text",
+      "params": {
+        "pin": 2,
+        "activeLow": false
+      }
+    },
+    {
+      "id": "remember",
+      "passport": "logic.delay_bool",
+      "x": 624,
+      "y": 348,
+      "view": "text",
+      "params": {}
+    }
+  ],
+  "wires": [
+    {
+      "from": "btn.pressed",
+      "to": "edge.in"
+    },
+    {
+      "from": "edge.q",
+      "to": "mix.in1"
+    },
+    {
+      "from": "remember.out",
+      "to": "mix.in2"
+    },
+    {
+      "from": "mix.q",
+      "to": "relay.in"
+    },
+    {
+      "from": "mix.q",
+      "to": "remember.in"
+    }
+  ]
+}

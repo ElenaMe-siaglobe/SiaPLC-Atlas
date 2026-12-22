@@ -1,0 +1,56 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "logic-gt-adc-limit",
+  "slug": "logic-gt-adc-limit",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Логика · Порог GT: аналоговый сигнал выше 80",
+    "en": "Logic · GT threshold: analog signal above 80",
+    "zh": "逻辑 · GT 阈值：模拟信号高于 80"
+  },
+  "summary": {
+    "ru": "АЦП на GPIO 10 преобразует вход в условное значение 0…100. Компаратор GT включает реле на GPIO 2, если показание строго больше уставки 80. При 80 или ниже выход false; это учебная шкала, а не физический датчик.",
+    "en": "The ADC on GPIO 10 maps its input to a conventional 0–100 value. The GT comparator turns the relay on GPIO 2 on only when the reading is strictly greater than the setpoint 80. At 80 or below the output is false; the scale is a classroom model, not a physical sensor.",
+    "zh": "GPIO 10 上的 ADC 把输入换算为 0～100 的约定值。GT 比较器仅在读数严格大于 80 时让 GPIO 2 的继电器吸合；等于或低于 80 时输出 false。这是教学刻度，不是物理传感器。"
+  },
+  "learn": {
+    "ru": [
+      "Подайте на вход значение ниже 80, затем выше 80.",
+      "Проверьте границу: ровно 80 ещё не включает реле.",
+      "Измените уставку constant.value и объясните результат."
+    ],
+    "en": [
+      "Apply a value below 80, then above 80 to the input.",
+      "Check the boundary: 80 itself does not turn the relay on.",
+      "Change constant.value and explain the result."
+    ],
+    "zh": [
+      "先给输入低于 80，再高于 80。",
+      "检查边界：恰好 80 时继电器仍不吸合。",
+      "修改 constant.value 的设定值并解释结果。"
+    ]
+  },
+  "difficulty": "basic",
+  "relatedBlocks": [
+    "io.adc",
+    "logic.constant",
+    "logic.gt",
+    "logic.relay"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD «Логика · Порог GT: аналоговый сигнал выше 80»: блоки, заметка и соединения",
+        "en": "FBD diagram “Logic · GT threshold: analog signal above 80”: blocks, note and connections",
+        "zh": "FBD 图“逻辑 · GT 阈值：模拟信号高于 80”：模块、说明与连线"
+      },
+      "caption": {
+        "ru": "Учебная схема «Логика · Порог GT: аналоговый сигнал выше 80» на холсте SiaPLC-FBD-Mini.",
+        "en": "Learning diagram “Logic · GT threshold: analog signal above 80” on the SiaPLC-FBD-Mini canvas.",
+        "zh": "在 SiaPLC-FBD-Mini 画布上的学习示意图“逻辑 · GT 阈值：模拟信号高于 80”。"
+      }
+    }
+  ]
+}

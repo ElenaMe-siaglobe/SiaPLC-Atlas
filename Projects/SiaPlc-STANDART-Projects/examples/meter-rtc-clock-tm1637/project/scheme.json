@@ -1,0 +1,76 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "noteTop",
+      "passport": "ui.note",
+      "x": 0,
+      "y": -170,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 130,
+        "text": "DS3231 (I2C 0x68, адрес 104) → logic.clock_display (hour, minute, second) → TM1637 (CLK GPIO 4, DIO GPIO 5): value и colon. Индикатор показывает часы и минуты, двоеточие мигает по секундам. Батарейка CR1220 на плате RTC сохраняет время при отключении питания.",
+        "textHidden": false,
+        "title": "Часы DS3231 → TM1637",
+        "width": 942
+      }
+    },
+    {
+      "id": "rtc",
+      "passport": "sensor.rtc_ds3231",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "address": 104,
+        "pollMs": 1000
+      }
+    },
+    {
+      "id": "clock",
+      "passport": "logic.clock_display",
+      "x": 346,
+      "y": 0,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "tm",
+      "passport": "display.tm1637",
+      "x": 692,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "clk": 4,
+        "dio": 5,
+        "brightness": 3,
+        "leadingZeros": true
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "rtc.hour",
+      "to": "clock.hour"
+    },
+    {
+      "from": "rtc.minute",
+      "to": "clock.minute"
+    },
+    {
+      "from": "rtc.second",
+      "to": "clock.second"
+    },
+    {
+      "from": "clock.value",
+      "to": "tm.value"
+    },
+    {
+      "from": "clock.colon",
+      "to": "tm.colon"
+    }
+  ]
+}

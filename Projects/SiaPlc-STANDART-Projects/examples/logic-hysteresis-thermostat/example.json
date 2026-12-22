@@ -1,0 +1,56 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "logic-hysteresis-thermostat",
+  "slug": "logic-hysteresis-thermostat",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Логика · Гистерезис: термостат с коридором",
+    "en": "Logic · Hysteresis: a thermostat with a dead band",
+    "zh": "逻辑 · 滞回：带死区的温控器"
+  },
+  "summary": {
+    "ru": "Условная температура 0…100 приходит с АЦП GPIO 10, уставка задана числом 40. Гистерезис включает нагрев при 39 и ниже и выключает при 41 и выше; между порогами состояние сохраняется. Это защищает реле GPIO 2 от дребезга у уставки.",
+    "en": "A conventional 0–100 temperature comes from the ADC on GPIO 10 and the setpoint is 40. Hysteresis turns heating on at 39 or below and off at 41 or above; between the limits the state is kept, preventing relay chatter on GPIO 2.",
+    "zh": "GPIO 10 的 ADC 给出 0～100 的约定温度，设定值为 40。滞回在 39 及以下开启加热，在 41 及以上关闭；中间区间保持原状态，从而避免 GPIO 2 的继电器在设定点附近抖动。"
+  },
+  "learn": {
+    "ru": [
+      "Проверьте включение при 39 и ниже.",
+      "Проверьте выключение при 41 и выше.",
+      "Подержите температуру между порогами и убедитесь, что выход не меняется."
+    ],
+    "en": [
+      "Check that heating turns on at 39 or below.",
+      "Check that it turns off at 41 or above.",
+      "Hold the temperature between the thresholds and confirm the output does not change."
+    ],
+    "zh": [
+      "确认 39 及以下时开启加热。",
+      "确认 41 及以上时关闭加热。",
+      "把温度保持在两个阈值之间，确认输出保持不变。"
+    ]
+  },
+  "difficulty": "basic",
+  "relatedBlocks": [
+    "io.adc",
+    "logic.constant",
+    "logic.hysteresis",
+    "logic.relay"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD «Логика · Гистерезис: термостат с коридором»: блоки, заметка и соединения",
+        "en": "FBD diagram “Logic · Hysteresis: a thermostat with a dead band”: blocks, note and connections",
+        "zh": "FBD 图“逻辑 · 滞回：带死区的温控器”：模块、说明与连线"
+      },
+      "caption": {
+        "ru": "Учебная схема «Логика · Гистерезис: термостат с коридором» на холсте SiaPLC-FBD-Mini.",
+        "en": "Learning diagram “Logic · Hysteresis: a thermostat with a dead band” on the SiaPLC-FBD-Mini canvas.",
+        "zh": "在 SiaPLC-FBD-Mini 画布上的学习示意图“逻辑 · 滞回：带死区的温控器”。"
+      }
+    }
+  ]
+}

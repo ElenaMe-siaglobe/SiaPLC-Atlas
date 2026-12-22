@@ -1,0 +1,58 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "meter-lux-meter-tm1637",
+  "slug": "meter-lux-meter-tm1637",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Люксметр на TM1637: шкала BH1750 в 0–100",
+    "en": "Lux meter on TM1637: BH1750 scaled to 0–100",
+    "zh": "TM1637 照度计：BH1750 量程映射到 0–100"
+  },
+  "summary": {
+    "ru": "BH1750 измеряет освещённость (0–65535 лк) по I2C; SCALE переводит её в 0–100 %, а TM1637 показывает результат.",
+    "en": "The BH1750 measures illuminance (0–65535 lx) over I2C; SCALE maps it to 0–100 %, and the TM1637 displays the result.",
+    "zh": "BH1750 通过 I2C 测量照度（0–65535 lx），SCALE 将其映射到 0–100 %，TM1637 显示结果。"
+  },
+  "learn": {
+    "ru": [
+      "Подключить BH1750 по I2C (адрес 0x23) и взять выход lux.",
+      "Настроить SCALE: вход 0–65535 лк, выход 0–100 %.",
+      "Передать масштабированное значение на вход value TM1637 (CLK 4, DIO 5).",
+      "Помнить: дисплей показывает проценты диапазона, а не сами люксы."
+    ],
+    "en": [
+      "Connect the BH1750 over I2C (address 0x23) and take its lux output.",
+      "Configure SCALE: input 0–65535 lx, output 0–100 %.",
+      "Feed the scaled value to the TM1637 value input (CLK 4, DIO 5).",
+      "Remember: the display shows percent of range, not raw lux."
+    ],
+    "zh": [
+      "通过 I2C 连接 BH1750（地址 0x23），取 lux 输出。",
+      "设置 SCALE：输入 0–65535 lx，输出 0–100 %。",
+      "将缩放后的值送到 TM1637 的 value 输入（CLK 4，DIO 5）。",
+      "注意：显示的是量程百分比，不是原始勒克斯值。"
+    ]
+  },
+  "difficulty": "basic",
+  "relatedBlocks": [
+    "sensor.bh1750",
+    "logic.scale",
+    "display.tm1637"
+  ],
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD: Люксметр на TM1637: шкала BH1750 в 0–100",
+        "en": "FBD scheme: Lux meter on TM1637: BH1750 scaled to 0–100",
+        "zh": "FBD 梯形图：TM1637 照度计：BH1750 量程映射到 0–100"
+      },
+      "caption": {
+        "ru": "BH1750 измеряет освещённость (0–65535 лк) по I2C; SCALE переводит её в 0–100 %, а TM1637 показывает результат.",
+        "en": "The BH1750 measures illuminance (0–65535 lx) over I2C; SCALE maps it to 0–100 %, and the TM1637 displays the result.",
+        "zh": "BH1750 通过 I2C 测量照度（0–65535 lx），SCALE 将其映射到 0–100 %，TM1637 显示结果。"
+      }
+    }
+  ],
+  "publication": "published"
+}

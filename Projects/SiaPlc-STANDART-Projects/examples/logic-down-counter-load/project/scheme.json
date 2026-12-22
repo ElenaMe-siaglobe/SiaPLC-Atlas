@@ -1,0 +1,110 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 40,
+      "y": 20,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 132,
+        "text": "Кратковременное нажатие кнопки GPIO 7 через R-триггер загружает в CTD предустановку 5. Каждое нажатие кнопки GPIO 8 уменьшает счётчик на единицу; текущее значение показывает TM1637 на GPIO 4/5. Когда счётчик дошёл до нуля, выход q включает реле готовности GPIO 2.",
+        "textHidden": false,
+        "title": "Счётчики · CTD: обратный отсчёт с загрузкой",
+        "width": 1320
+      }
+    },
+    {
+      "id": "btnLoad",
+      "passport": "input.button",
+      "x": 40,
+      "y": 180,
+      "view": "text",
+      "params": {
+        "pin": 7,
+        "activeLow": true,
+        "pullup": true
+      }
+    },
+    {
+      "id": "pulse",
+      "passport": "logic.r_trig",
+      "x": 332,
+      "y": 205,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "btnDown",
+      "passport": "input.button",
+      "x": 624,
+      "y": 180,
+      "view": "text",
+      "params": {
+        "pin": 8,
+        "activeLow": true,
+        "pullup": true
+      }
+    },
+    {
+      "id": "cnt",
+      "passport": "logic.ctd",
+      "x": 916,
+      "y": 192,
+      "view": "text",
+      "params": {
+        "pv": 5
+      }
+    },
+    {
+      "id": "tm",
+      "passport": "display.tm1637",
+      "x": 1208,
+      "y": 192,
+      "view": "text",
+      "params": {
+        "clk": 4,
+        "dio": 5,
+        "brightness": 3,
+        "leadingZeros": false
+      }
+    },
+    {
+      "id": "relay",
+      "passport": "logic.relay",
+      "x": 916,
+      "y": 348,
+      "view": "text",
+      "params": {
+        "pin": 2,
+        "activeLow": false
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "btnLoad.pressed",
+      "to": "pulse.in"
+    },
+    {
+      "from": "pulse.q",
+      "to": "cnt.load"
+    },
+    {
+      "from": "btnDown.pressed",
+      "to": "cnt.cd"
+    },
+    {
+      "from": "cnt.cv",
+      "to": "tm.value"
+    },
+    {
+      "from": "cnt.q",
+      "to": "relay.in"
+    }
+  ]
+}

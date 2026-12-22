@@ -1,0 +1,132 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 0,
+      "y": -217,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 137,
+        "text": "Имитатор теплового контура (timeScale 60) получает 80 % мощности; гистерезис с уставкой 60 °C и супервизор с порогом 140 °C включены параллельно. Выход fault супервизора зажигает лампу «Авария» и активный зуммер. Выход heaterEnable в этом примере намеренно не подключён: полный контур с нагревом смотрите в проекте. Всё это числовая модель, а не реальный тепловой объект.",
+        "textHidden": false,
+        "title": "Практика · Перегрев и супервизор",
+        "width": 1240
+      }
+    },
+    {
+      "id": "sim",
+      "passport": "logic.sim_thermal",
+      "x": 330,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "roomC": 25,
+        "heatRateCPerSec": 3,
+        "coolTauSec": 600,
+        "minC": -40,
+        "maxC": 200,
+        "timeScale": 60
+      }
+    },
+    {
+      "id": "power",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "value": 80
+      }
+    },
+    {
+      "id": "setpoint",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": 123,
+      "view": "text",
+      "params": {
+        "value": 60
+      }
+    },
+    {
+      "id": "hyst",
+      "passport": "logic.hysteresis",
+      "x": 660,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "targetC": 60,
+        "lowerOffsetC": -1,
+        "upperOffsetC": 1,
+        "minTemperatureC": -5,
+        "maxTemperatureC": 150
+      }
+    },
+    {
+      "id": "safety",
+      "passport": "logic.safety",
+      "x": 660,
+      "y": 148,
+      "view": "text",
+      "params": {
+        "maxTemperatureC": 140,
+        "maxMilliamps": 9000
+      }
+    },
+    {
+      "id": "alarm",
+      "passport": "load.alarm",
+      "x": 990,
+      "y": 0,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "buzzer",
+      "passport": "output.buzzer",
+      "x": 990,
+      "y": 123,
+      "view": "text",
+      "params": {
+        "type": "active",
+        "activeHigh": true,
+        "pin": 17
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "power.value",
+      "to": "sim.power"
+    },
+    {
+      "from": "sim.temperature",
+      "to": "hyst.temperature"
+    },
+    {
+      "from": "setpoint.value",
+      "to": "hyst.target"
+    },
+    {
+      "from": "sim.temperature",
+      "to": "safety.temperature"
+    },
+    {
+      "from": "sim.valid",
+      "to": "safety.sensorValid"
+    },
+    {
+      "from": "safety.fault",
+      "to": "alarm.on"
+    },
+    {
+      "from": "safety.fault",
+      "to": "buzzer.on"
+    }
+  ]
+}

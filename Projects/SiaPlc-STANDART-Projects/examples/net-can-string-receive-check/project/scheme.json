@@ -1,0 +1,149 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 60,
+        "text": "io.can_rx принимает стандартные кадры ID 300 на 500 кбит/с. io.can_bytes_to_string получает все data0…data7 и length, собирает строку и останавливается на первом нулевом байте. logic.string_trim убирает пробелы и переводы строк по краям, затем logic.string_compare сравнивает результат с эталоном: константа 42 через number_to_string (decimals=1) даёт строку «42.0». При равенстве выход eq включает реле GPIO 2. Отправитель должен слать ровно 4 байта ASCII «42.0» (например, io.can_tx_data с payload=text).",
+        "textHidden": false,
+        "title": "CAN · проверка принятой строки",
+        "width": 1200
+      }
+    },
+    {
+      "id": "rx",
+      "passport": "io.can_rx",
+      "x": 160,
+      "y": 184,
+      "view": "text",
+      "params": {
+        "baudKbps": 500,
+        "filterId": 300,
+        "filterExtended": false,
+        "txPin": 4,
+        "rxPin": 5
+      }
+    },
+    {
+      "id": "b2s",
+      "passport": "io.can_bytes_to_string",
+      "x": 474,
+      "y": 236,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "trim",
+      "passport": "logic.string_trim",
+      "x": 788,
+      "y": 336,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "c42",
+      "passport": "logic.constant",
+      "x": 4,
+      "y": 632,
+      "view": "text",
+      "params": {
+        "value": 42
+      }
+    },
+    {
+      "id": "n2s",
+      "passport": "logic.number_to_string",
+      "x": 318,
+      "y": 632,
+      "view": "text",
+      "params": {
+        "decimals": 1
+      }
+    },
+    {
+      "id": "cmp",
+      "passport": "logic.string_compare",
+      "x": 632,
+      "y": 620,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "relay",
+      "passport": "logic.relay",
+      "x": 946,
+      "y": 632,
+      "view": "text",
+      "params": {
+        "pin": 2,
+        "activeLow": false
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "rx.length",
+      "to": "b2s.length"
+    },
+    {
+      "from": "rx.data0",
+      "to": "b2s.data0"
+    },
+    {
+      "from": "rx.data1",
+      "to": "b2s.data1"
+    },
+    {
+      "from": "rx.data2",
+      "to": "b2s.data2"
+    },
+    {
+      "from": "rx.data3",
+      "to": "b2s.data3"
+    },
+    {
+      "from": "rx.data4",
+      "to": "b2s.data4"
+    },
+    {
+      "from": "rx.data5",
+      "to": "b2s.data5"
+    },
+    {
+      "from": "rx.data6",
+      "to": "b2s.data6"
+    },
+    {
+      "from": "rx.data7",
+      "to": "b2s.data7"
+    },
+    {
+      "from": "b2s.text",
+      "to": "trim.text"
+    },
+    {
+      "from": "trim.result",
+      "to": "cmp.a"
+    },
+    {
+      "from": "c42.value",
+      "to": "n2s.number"
+    },
+    {
+      "from": "n2s.text",
+      "to": "cmp.b"
+    },
+    {
+      "from": "cmp.eq",
+      "to": "relay.in"
+    }
+  ]
+}

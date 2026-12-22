@@ -1,0 +1,58 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "home-server-climate-fan",
+  "slug": "home-server-climate-fan",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Серверная: вентилятор по температуре или влажности",
+    "en": "Server room: fan on high temperature or humidity",
+    "zh": "机房：温度或湿度过高时启动排风"
+  },
+  "summary": {
+    "ru": "BME280 контролирует микроклимат: если температура выше 28 °C или влажность выше 70 %, реле включает вентилятор и удерживает его ещё две минуты.",
+    "en": "A BME280 monitors the room: if temperature exceeds 28 °C or humidity exceeds 70 %, the relay starts the fan and keeps it on for two more minutes.",
+    "zh": "BME280 监测环境：温度高于 28 °C 或湿度高于 70 % 时继电器启动风扇，并继续运行两分钟。"
+  },
+  "learn": {
+    "ru": [
+      "Сравнить temperature и humidity BME280 с двумя независимыми уставками.",
+      "Объединить условия через ИЛИ и подать результат на TOF с выдержкой 120000 мс.",
+      "Убедиться, что либо один, либо другой превышающий фактор запускает вентилятор, и что выбег сохраняется после нормализации."
+    ],
+    "en": [
+      "Compare BME280 temperature and humidity with two independent setpoints.",
+      "Combine both conditions with OR and feed TOF configured for 120000 ms.",
+      "Verify that either exceedance starts the fan and the run-on continues after both values recover."
+    ],
+    "zh": [
+      "将 BME280 的温度和湿度分别与两个独立设定值比较。",
+      "用逻辑或合并两个条件，并送入延时 120000 ms 的 TOF。",
+      "确认任一指标超限都会启动风扇，且指标恢复后仍保持两分钟运行。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "sensor.bme280",
+    "logic.constant",
+    "logic.gt",
+    "logic.or",
+    "logic.tof",
+    "logic.relay"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Скриншот отрисованной FBD-схемы «Серверная: вентилятор по температуре или влажности»: все исполнимые блоки, провода и поясняющая заметка на тёмном холсте.",
+        "en": "Screenshot of the rendered FBD diagram “Server room: fan on high temperature or humidity”: all executable blocks, wires and an explanatory note on the dark canvas.",
+        "zh": "渲染后的 FBD 电路图“机房：温度或湿度过高时启动排风”截图：深色画布上的全部可执行模块、连线和说明。"
+      },
+      "caption": {
+        "ru": "Схема «Серверная: вентилятор по температуре или влажности»: 8 исполнимых блоков и поясняющая заметка.",
+        "en": "Diagram “Server room: fan on high temperature or humidity”: 8 executable blocks and an explanatory note.",
+        "zh": "“机房：温度或湿度过高时启动排风”电路图：8 个可执行模块及说明。"
+      }
+    }
+  ]
+}

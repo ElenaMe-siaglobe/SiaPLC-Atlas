@@ -1,0 +1,74 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 60,
+        "text": "io.can_rx слушает шину 500 кбит/с (TX GPIO4, RX GPIO5) и принимает стандартные кадры ID 256. Блок io.can_bytes_to_float собирает из data0…data3 IEEE-754 float32 (data0 — младший байт). Блок io.can_byte_to_bool превращает data4 в bool: ноль — false, любой ненулевой байт — true. Остальные байты кадра в примере не используются. Для реальной шины нужны CAN-трансиверы, общий провод и терминаторы 120 Ом на концах.",
+        "textHidden": false,
+        "title": "CAN · декодирование сырого кадра",
+        "width": 1200
+      }
+    },
+    {
+      "id": "rx",
+      "passport": "io.can_rx",
+      "x": 160,
+      "y": 184,
+      "view": "text",
+      "params": {
+        "baudKbps": 500,
+        "filterId": 256,
+        "filterExtended": false,
+        "txPin": 4,
+        "rxPin": 5
+      }
+    },
+    {
+      "id": "b2f",
+      "passport": "io.can_bytes_to_float",
+      "x": 474,
+      "y": 296,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "b2b",
+      "passport": "io.can_byte_to_bool",
+      "x": 788,
+      "y": 336,
+      "view": "text",
+      "params": {}
+    }
+  ],
+  "wires": [
+    {
+      "from": "rx.data0",
+      "to": "b2f.data0"
+    },
+    {
+      "from": "rx.data1",
+      "to": "b2f.data1"
+    },
+    {
+      "from": "rx.data2",
+      "to": "b2f.data2"
+    },
+    {
+      "from": "rx.data3",
+      "to": "b2f.data3"
+    },
+    {
+      "from": "rx.data4",
+      "to": "b2b.byte"
+    }
+  ]
+}

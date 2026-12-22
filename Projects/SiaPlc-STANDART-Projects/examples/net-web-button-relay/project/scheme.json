@@ -1,0 +1,73 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 60,
+        "text": "Веб-кнопка «Импульс» (ключ pulseBtn) при нажатии выдаёт value=true на 250 мс, затем false. Логическое реле на GPIO 2 повторяет вход in, поэтому включено только во время импульса. Чтобы реле оставалось включённым, добавьте RS-триггер или используйте Веб-переключатель. На плате нужен исправный модуль реле; панель panel.json содержит кнопку и шапку.",
+        "textHidden": false,
+        "title": "Веб-кнопка · импульс на реле",
+        "width": 1200
+      }
+    },
+    {
+      "id": "srv",
+      "passport": "web.server",
+      "x": 320,
+      "y": 220,
+      "view": "text",
+      "params": {
+        "host": "example.local",
+        "port": 80,
+        "refreshMs": 2000
+      }
+    },
+    {
+      "id": "hdr",
+      "passport": "hmi.web_header",
+      "x": 634,
+      "y": 184,
+      "view": "text",
+      "params": {
+        "title": "Кнопка и реле",
+        "key": "header"
+      }
+    },
+    {
+      "id": "btn",
+      "passport": "hmi.web_button",
+      "x": 320,
+      "y": 368,
+      "view": "text",
+      "params": {
+        "title": "Импульс",
+        "key": "pulseBtn"
+      }
+    },
+    {
+      "id": "relay",
+      "passport": "logic.relay",
+      "x": 634,
+      "y": 380,
+      "view": "text",
+      "params": {
+        "pin": 2,
+        "activeLow": false
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "btn.value",
+      "to": "relay.in"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "logic-lt-encoder-zero",
+  "slug": "logic-lt-encoder-zero",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Логика · LT: энкодер ушёл ниже нуля",
+    "en": "Logic · LT: encoder below zero",
+    "zh": "逻辑 · LT：编码器低于零"
+  },
+  "summary": {
+    "ru": "Реле на GPIO 2 сигнализирует, что позиция энкодера строго меньше нуля. При положении 0 сравнение уже ложно: это помогает увидеть разницу между «строго меньше» и «меньше или равно».",
+    "en": "The relay on GPIO 2 signals that the encoder position is strictly less than zero. At position 0 the comparison is already false, which highlights the difference between less-than and less-than-or-equal.",
+    "zh": "GPIO 2 的继电器用于指示编码器位置严格小于零。位置为 0 时比较已为假，这有助于区分“小于”和“小于或等于”。"
+  },
+  "learn": {
+    "ru": [
+      "Поверните энкодер в отрицательную область и вернитесь к нулю.",
+      "Проверьте, что при нуле реле уже выключено.",
+      "Сравните поведение LT и LE на одной и той же границе."
+    ],
+    "en": [
+      "Turn the encoder into negative positions and return to zero.",
+      "Check that the relay is already off at zero.",
+      "Compare LT and LE behaviour at the same boundary."
+    ],
+    "zh": [
+      "把编码器转到负位置，再回到零。",
+      "确认在零位置时继电器已经断开。",
+      "在同一边界上比较 LT 与 LE 的行为。"
+    ]
+  },
+  "difficulty": "basic",
+  "relatedBlocks": [
+    "input.encoder",
+    "logic.constant",
+    "logic.lt",
+    "logic.relay"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD «Логика · LT: энкодер ушёл ниже нуля»: блоки, заметка и соединения",
+        "en": "FBD diagram “Logic · LT: encoder below zero”: blocks, note and connections",
+        "zh": "FBD 图“逻辑 · LT：编码器低于零”：模块、说明与连线"
+      },
+      "caption": {
+        "ru": "Учебная схема «Логика · LT: энкодер ушёл ниже нуля» на холсте SiaPLC-FBD-Mini.",
+        "en": "Learning diagram “Logic · LT: encoder below zero” on the SiaPLC-FBD-Mini canvas.",
+        "zh": "在 SiaPLC-FBD-Mini 画布上的学习示意图“逻辑 · LT：编码器低于零”。"
+      }
+    }
+  ]
+}

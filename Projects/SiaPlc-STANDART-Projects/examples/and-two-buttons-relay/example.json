@@ -1,0 +1,58 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "and-two-buttons-relay",
+  "slug": "and-two-buttons-relay",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Основы: И — две кнопки и реле",
+    "en": "Basics: AND — two buttons and a relay",
+    "zh": "基础：与门——两个按钮和一个继电器"
+  },
+  "summary": {
+    "ru": "Реле включается только тогда, когда одновременно нажаты обе кнопки: простейшая блокировка пуска через логическое И.",
+    "en": "The relay turns on only while both buttons are pressed at the same time: the simplest two-hand enable using logical AND.",
+    "zh": "只有两个按钮同时按下时继电器才吸合：用逻辑与实现最简单的双手启动联锁。"
+  },
+  "learn": {
+    "ru": [
+      "Подключать два дискретных входа с подтяжкой к логическому блоку И.",
+      "Читать таблицу истинности И: на выходе true только при двух true.",
+      "Связывать логический выход с управлением реле.",
+      "Проверять в симуляторе или на стенде: отпустили одну кнопку — реле выключилось."
+    ],
+    "en": [
+      "Connect two pulled-up discrete inputs to an AND block.",
+      "Read the AND truth table: the output is true only when both inputs are true.",
+      "Connect the logical output to relay control.",
+      "Check in the simulator or on a bench: release either button and the relay turns off."
+    ],
+    "zh": [
+      "将两个带上拉的数字输入连接到与门模块。",
+      "理解与门真值表：只有两个输入都为 true 时输出才为 true。",
+      "将逻辑输出连接到继电器控制端。",
+      "在仿真器或实验台上验证：松开任意一个按钮，继电器就断开。"
+    ]
+  },
+  "difficulty": "basic",
+  "relatedBlocks": [
+    "logic.and",
+    "input.button",
+    "logic.relay"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «Основы: И — две кнопки и реле»: кнопка 1, кнопка 2, логическое И, реле и пояснительная заметка.",
+        "en": "FBD scheme “Basics: AND — two buttons and a relay”: Button 1, Button 2, logical AND, a relay and an explanatory note.",
+        "zh": "FBD 电路图“基础：与门——两个按钮和一个继电器”：按钮 1、按钮 2、逻辑“与”门、继电器和说明便签。"
+      },
+      "caption": {
+        "ru": "Две кнопки, логическое И и реле; оба входа И соединены с кнопками.",
+        "en": "Two buttons, a logical AND and a relay; both AND inputs are wired to the buttons.",
+        "zh": "两个按钮、逻辑“与”门和继电器；两个按钮分别接到“与”门的两个输入。"
+      }
+    }
+  ]
+}

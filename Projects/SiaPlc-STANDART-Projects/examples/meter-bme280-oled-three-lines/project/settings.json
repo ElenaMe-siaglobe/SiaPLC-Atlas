@@ -1,0 +1,5 @@
+{
+  "format": "siaplc/fbd-mini/settings/1",
+  "project": "meter-bme280-oled-three-lines",
+  "title": "Три величины BME280 на OLED: температура, влажность, давление"
+}

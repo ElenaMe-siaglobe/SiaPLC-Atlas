@@ -1,0 +1,61 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 0,
+      "y": -217,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 137,
+        "text": "Твердотельное реле SSR получает уставку 60 и передаёт её нагревателю 230 В / 1200 Вт. Это числовая учебная модель. Монтаж 230 В выполняет квалифицированный электрик: автомат, предохранитель, заземление, термопредохранитель и защитный кожух. В стенде силовой нагрев должен быть заблокирован.",
+        "textHidden": false,
+        "title": "Основы · SSR и нагреватель",
+        "width": 910
+      }
+    },
+    {
+      "id": "power",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "value": 60
+      }
+    },
+    {
+      "id": "ssr",
+      "passport": "actuator.ssr",
+      "x": 330,
+      "y": 0,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "heater",
+      "passport": "load.heater",
+      "x": 660,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "voltage": 230,
+        "powerW": 1200
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "power.value",
+      "to": "ssr.control"
+    },
+    {
+      "from": "ssr.load",
+      "to": "heater.power"
+    }
+  ]
+}

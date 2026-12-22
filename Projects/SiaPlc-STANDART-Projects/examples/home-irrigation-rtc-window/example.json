@@ -1,0 +1,58 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "home-irrigation-rtc-window",
+  "slug": "home-irrigation-rtc-window",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Полив по часам: окно с 7:00 до 9:00",
+    "en": "Clock-based irrigation: the 07:00–09:00 window",
+    "zh": "定时灌溉：07:00 至 09:00 时段"
+  },
+  "summary": {
+    "ru": "RTC DS3231 выдаёт часы: два сравнения и логическое И включают насос ежедневно с 07:00 до 08:59.",
+    "en": "A DS3231 RTC supplies the hour: two comparisons and an AND gate start the pump every day from 07:00 through 08:59.",
+    "zh": "DS3231 实时时钟提供小时数：两个比较器和与门每天 07:00 至 08:59 启动水泵。"
+  },
+  "learn": {
+    "ru": [
+      "Использовать выход hour RTC как целое число часов 0…23.",
+      "Проверить два условия: hour ≥ 7 и hour < 9, затем объединить их логическим И.",
+      "Подать результат на реле насоса GPIO 12 и проверить границы окна в стенде."
+    ],
+    "en": [
+      "Use the RTC hour output as an integer from 0 to 23.",
+      "Check both hour ≥ 7 and hour < 9, then combine them with AND.",
+      "Drive the irrigation relay on GPIO 12 and test both window boundaries in the simulator."
+    ],
+    "zh": [
+      "使用 RTC 的 hour 输出，它是 0…23 的整数小时。",
+      "检查 hour ≥ 7 与 hour < 9，再用逻辑与合并。",
+      "用结果驱动 GPIO 12 上的灌溉继电器，并在仿真器中测试时间边界。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "sensor.rtc_ds3231",
+    "logic.constant",
+    "logic.ge",
+    "logic.lt",
+    "logic.and",
+    "logic.relay"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Скриншот отрисованной FBD-схемы «Полив по часам: окно с 7:00 до 9:00»: все исполнимые блоки, провода и поясняющая заметка на тёмном холсте.",
+        "en": "Screenshot of the rendered FBD diagram “Clock-based irrigation: the 07:00–09:00 window”: all executable blocks, wires and an explanatory note on the dark canvas.",
+        "zh": "渲染后的 FBD 电路图“定时灌溉：07:00 至 09:00 时段”截图：深色画布上的全部可执行模块、连线和说明。"
+      },
+      "caption": {
+        "ru": "Схема «Полив по часам: окно с 7:00 до 9:00»: 7 исполнимых блоков и поясняющая заметка.",
+        "en": "Diagram “Clock-based irrigation: the 07:00–09:00 window”: 7 executable blocks and an explanatory note.",
+        "zh": "“定时灌溉：07:00 至 09:00 时段”电路图：7 个可执行模块及说明。"
+      }
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 40,
+      "y": 20,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 132,
+        "text": "АЦП на GPIO 10 преобразует вход в условное значение 0…100. Компаратор GT включает реле на GPIO 2, если показание строго больше уставки 80. При 80 или ниже выход false; это учебная шкала, а не физический датчик.",
+        "textHidden": false,
+        "title": "Логика · Порог GT: аналоговый сигнал выше 80",
+        "width": 1320
+      }
+    },
+    {
+      "id": "adc",
+      "passport": "io.adc",
+      "x": 40,
+      "y": 180,
+      "view": "text",
+      "params": {
+        "pin": 10,
+        "outMin": 0,
+        "outMax": 100
+      }
+    },
+    {
+      "id": "setpoint",
+      "passport": "logic.constant",
+      "x": 40,
+      "y": 323,
+      "view": "text",
+      "params": {
+        "value": 80
+      }
+    },
+    {
+      "id": "cmp",
+      "passport": "logic.gt",
+      "x": 332,
+      "y": 180,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "relay",
+      "passport": "logic.relay",
+      "x": 624,
+      "y": 192,
+      "view": "text",
+      "params": {
+        "pin": 2,
+        "activeLow": false
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "adc.value",
+      "to": "cmp.a"
+    },
+    {
+      "from": "setpoint.value",
+      "to": "cmp.b"
+    },
+    {
+      "from": "cmp.q",
+      "to": "relay.in"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "noteAnd",
+      "passport": "ui.note",
+      "x": -40,
+      "y": -280,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 135,
+        "text": "Учебный пример «И»: реле на GPIO 2 включается, только когда одновременно нажаты обе кнопки. Кнопки подключены к GPIO 4 и GPIO 5 с подтяжкой; активный уровень низкий. Отпустите любую кнопку — выход И станет false и реле выключится. Схему можно проверить в стенде или на ESP32-S3 с кнопками и модулем реле.",
+        "textHidden": false,
+        "title": "Основы · И: две кнопки включают реле вместе",
+        "width": 780
+      }
+    },
+    {
+      "id": "button1",
+      "passport": "input.button",
+      "x": -40,
+      "y": -80,
+      "view": "text",
+      "params": {
+        "activeLow": true,
+        "pullup": true,
+        "debounceMs": 30,
+        "longMs": 1000,
+        "pin": 4
+      }
+    },
+    {
+      "id": "button2",
+      "passport": "input.button",
+      "x": -40,
+      "y": 100,
+      "view": "text",
+      "params": {
+        "activeLow": true,
+        "pullup": true,
+        "debounceMs": 30,
+        "longMs": 1000,
+        "pin": 5
+      }
+    },
+    {
+      "id": "and1",
+      "passport": "logic.and",
+      "x": 320,
+      "y": 4,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "relay1",
+      "passport": "logic.relay",
+      "x": 580,
+      "y": 4,
+      "view": "text",
+      "params": {
+        "activeLow": false,
+        "pin": 2
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "button1.pressed",
+      "to": "and1.in1"
+    },
+    {
+      "from": "button2.pressed",
+      "to": "and1.in2"
+    },
+    {
+      "from": "and1.q",
+      "to": "relay1.in"
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "noteTop",
+      "passport": "ui.note",
+      "x": 0,
+      "y": -177,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 130,
+        "text": "Веб-слайдер (key temp_sp_set) задаёт порог; его значение number поступает на value блока NVS-уставки с ключом temp_sp. Блок хранит float во внутренней flash (запись примерно через 1,5 с после изменения) и выдаёт сохранённое значение на вход b компаратора GE. DHT22 (GPIO 13) подаёт измеренную температуру на вход a. GE.q = true при температуре ≥ уставки → веб-индикатор temp_over. Порог — заданная оператором величина, а не измерение.",
+        "textHidden": false,
+        "title": "Уставка в NVS · DHT22 сравнивается с порогом",
+        "width": 1288
+      }
+    },
+    {
+      "id": "dht",
+      "passport": "sensor.dht22",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "pin": 13
+      }
+    },
+    {
+      "id": "spSlider",
+      "passport": "hmi.web_slider",
+      "x": 0,
+      "y": 161,
+      "view": "text",
+      "params": {
+        "title": "Уставка, °C",
+        "key": "temp_sp_set"
+      }
+    },
+    {
+      "id": "spNvs",
+      "passport": "system.nvs_value",
+      "x": 346,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "key": "temp_sp"
+      }
+    },
+    {
+      "id": "overGe",
+      "passport": "logic.ge",
+      "x": 692,
+      "y": 0,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "server",
+      "passport": "web.server",
+      "x": 1038,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "port": 80,
+        "host": "example.local",
+        "refreshMs": 2000,
+        "simPin": ""
+      }
+    },
+    {
+      "id": "overInd",
+      "passport": "hmi.web_indicator",
+      "x": 1038,
+      "y": 155,
+      "view": "text",
+      "params": {
+        "title": "Температура выше уставки",
+        "key": "temp_over"
+      }
+    },
+    {
+      "id": "webHeader",
+      "passport": "hmi.web_header",
+      "x": 692,
+      "y": 161,
+      "view": "text",
+      "params": {
+        "title": "Уставка в NVS: температура сравнивается с сохранённым порогом",
+        "key": "header"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "spSlider.number",
+      "to": "spNvs.value"
+    },
+    {
+      "from": "spNvs.value",
+      "to": "overGe.b"
+    },
+    {
+      "from": "dht.temperature",
+      "to": "overGe.a"
+    },
+    {
+      "from": "overGe.q",
+      "to": "overInd.active"
+    }
+  ]
+}

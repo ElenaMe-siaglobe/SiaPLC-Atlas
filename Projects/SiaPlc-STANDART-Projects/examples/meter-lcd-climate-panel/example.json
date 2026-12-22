@@ -1,0 +1,60 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "meter-lcd-climate-panel",
+  "slug": "meter-lcd-climate-panel",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Панель LCD 16×2: формирователь строк температуры и статуса",
+    "en": "LCD 16×2 panel: a formatter for temperature and status lines",
+    "zh": "LCD 16×2 面板：温度与状态行的格式化器"
+  },
+  "summary": {
+    "ru": "BME280 даёт температуру; логический формирователь собирает строку «T: 23.4C HEAT» и строку статуса с таймером 90 с, а LCD 16×2 выводит обе строки.",
+    "en": "A BME280 provides temperature; the logic formatter builds the line 'T: 23.4C HEAT' and a status line with a 90-second timer, and the LCD 16×2 displays both.",
+    "zh": "BME280 提供温度；逻辑格式化器生成“T: 23.4C HEAT”行和带 90 秒计时器的状态行，LCD 16×2 显示两行。"
+  },
+  "learn": {
+    "ru": [
+      "Подать bme.temperature на вход temperature формирователя LCD.",
+      "Задать timer = 90 с константой; GT с порогом 25 °C управляет признаком heating.",
+      "Подключить line1 и line2 к LCD1602 по I2C (адрес 0x27).",
+      "Прочитать формат: line1 — температура и HEAT/----, line2 — статус и ММ:СС."
+    ],
+    "en": [
+      "Feed bme.temperature into the LCD formatter temperature input.",
+      "Set timer = 90 s with a constant; GT with a 25 °C threshold drives heating.",
+      "Wire line1 and line2 to the LCD1602 over I2C (address 0x27).",
+      "Read the format: line1 is temperature and HEAT/----, line2 is status and MM:SS."
+    ],
+    "zh": [
+      "将 bme.temperature 送入 LCD 格式化器的 temperature。",
+      "用常数设定 timer = 90 s；GT 以 25 °C 为阈值驱动 heating。",
+      "将 line1、line2 接到 I2C 的 LCD1602（地址 0x27）。",
+      "读取格式：line1 为温度与 HEAT/----，line2 为状态与 MM:SS。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "sensor.bme280",
+    "logic.constant",
+    "logic.gt",
+    "logic.lcd",
+    "display.lcd1602_i2c"
+  ],
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD: Панель LCD 16×2: формирователь строк температуры и статуса",
+        "en": "FBD scheme: LCD 16×2 panel: a formatter for temperature and status lines",
+        "zh": "FBD 梯形图：LCD 16×2 面板：温度与状态行的格式化器"
+      },
+      "caption": {
+        "ru": "BME280 даёт температуру; логический формирователь собирает строку «T: 23.4C HEAT» и строку статуса с таймером 90 с, а LCD 16×2 выводит обе строки.",
+        "en": "A BME280 provides temperature; the logic formatter builds the line 'T: 23.4C HEAT' and a status line with a 90-second timer, and the LCD 16×2 displays both.",
+        "zh": "BME280 提供温度；逻辑格式化器生成“T: 23.4C HEAT”行和带 90 秒计时器的状态行，LCD 16×2 显示两行。"
+      }
+    }
+  ],
+  "publication": "published"
+}

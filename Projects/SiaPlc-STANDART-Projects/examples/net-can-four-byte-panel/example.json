@@ -1,0 +1,66 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "net-can-four-byte-panel",
+  "slug": "net-can-four-byte-panel",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "CAN TWAI: 4-байтовый кадр — float по кнопке и приём на веб-шкалу",
+    "en": "CAN TWAI: a 4-byte frame — float by button and reception on a web gauge",
+    "zh": "CAN TWAI：4 字节帧——按钮发送 float 并用网页仪表接收"
+  },
+  "summary": {
+    "ru": "Упрощённый блок io.can отправляет по фронту send 4 байта (float32 25.0, ID 256), а принятые rx0…rx3 декодируются в float32 через io.can_bytes_to_float. Кнопка на веб-странице запускает отправку; принятое значение выводится на табло и шкалу, индикатор показывает valid драйвера.",
+    "en": "The simple io.can block sends 4 bytes on a send edge (float32 25.0, ID 256); received rx0…rx3 are decoded to float32 via io.can_bytes_to_float. A web button triggers sending; the received value goes to a display and gauge, while an indicator shows the driver valid flag.",
+    "zh": "简化块 io.can 在 send 上升沿发送 4 字节（float32 25.0，ID 256）；接收的 rx0…rx3 经 io.can_bytes_to_float 解码。网页按钮触发发送；接收值送到显示牌和仪表，指示灯显示驱动 valid。"
+  },
+  "learn": {
+    "ru": [
+      "Упаковывать константу 25 в float32 четырьмя байтами io.can_float_to_bytes и подавать их на d0…d3 блока io.can.",
+      "Запускать отправку импульсом web_button на входе send и задавать ID 256 константой.",
+      "Декодировать принятые rx0…rx3 через io.can_bytes_to_float и выводить на шкалу и в number_to_string → табло.",
+      "Не смешивать упрощённый 4-байтовый io.can с 8-байтовыми io.can_tx/io.can_rx в одной схеме."
+    ],
+    "en": [
+      "Pack constant 25 into float32 with io.can_float_to_bytes and feed d0…d3 of io.can.",
+      "Trigger sending with a web_button pulse on send and set ID 256 from a constant.",
+      "Decode received rx0…rx3 through io.can_bytes_to_float to the gauge and number_to_string → display.",
+      "Do not mix the simplified 4-byte io.can with 8-byte io.can_tx/io.can_rx in one scheme."
+    ],
+    "zh": [
+      "用 io.can_float_to_bytes 将常数 25 打包为 float32，送入 io.can 的 d0…d3。",
+      "用 web_button 脉冲驱动 send 触发发送，ID 256 由常数给出。",
+      "将接收的 rx0…rx3 经 io.can_bytes_to_float 解码，送到仪表与 number_to_string → 显示牌。",
+      "不要在同一电路中混用简化 4 字节 io.can 与 8 字节 io.can_tx/io.can_rx。"
+    ]
+  },
+  "difficulty": "project",
+  "relatedBlocks": [
+    "web.server",
+    "hmi.web_header",
+    "io.can",
+    "logic.constant",
+    "io.can_float_to_bytes",
+    "hmi.web_button",
+    "io.can_bytes_to_float",
+    "logic.number_to_string",
+    "hmi.web_display",
+    "hmi.web_gauge",
+    "hmi.web_indicator"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «CAN TWAI: 4-байтовый кадр — float по кнопке и приём на веб-шкалу»: все блоки и провода на холсте редактора SiaPLC-FBD-Mini.",
+        "en": "FBD scheme “CAN TWAI: a 4-byte frame — float by button and reception on a web gauge”: all blocks and wires on the SiaPLC-FBD-Mini editor canvas.",
+        "zh": "FBD 电路图“CAN TWAI：4 字节帧——按钮发送 float 并用网页仪表接收”：SiaPLC-FBD-Mini 编辑器画布上的全部模块与导线。"
+      },
+      "caption": {
+        "ru": "Схема «CAN TWAI: 4-байтовый кадр — float по кнопке и приём на веб-шкалу» в редакторе SiaPLC-FBD-Mini: видны вся схема, блоки и провода.",
+        "en": "The scheme “CAN TWAI: a 4-byte frame — float by button and reception on a web gauge” in SiaPLC-FBD-Mini: the whole scheme, blocks and wires are visible.",
+        "zh": "SiaPLC-FBD-Mini 中的电路图“CAN TWAI：4 字节帧——按钮发送 float 并用网页仪表接收”：完整显示电路、模块与导线。"
+      }
+    }
+  ]
+}

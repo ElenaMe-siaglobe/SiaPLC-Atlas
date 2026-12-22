@@ -1,0 +1,67 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": -112,
+      "y": -304,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 152,
+        "text": "Кнопка на GPIO 4 с подтяжкой и активным низким уровнем запускает таймер TOF с уставкой 300000 мс. Пока кнопка нажата, q=1; после отпускания q остаётся включённым ещё пять минут и затем снимается. Выход q управляет реле вентилятора на GPIO 6. Для вентилятора 230 В используйте подходящий модуль реле; здесь показана только логическая часть.",
+        "textHidden": false,
+        "title": "Дом и ферма · Санузел: вытяжка с выбегом 5 минут",
+        "width": 1280
+      }
+    },
+    {
+      "id": "fanButton",
+      "passport": "input.button",
+      "x": 0,
+      "y": -72,
+      "view": "text",
+      "params": {
+        "pin": 4,
+        "activeLow": true,
+        "pullup": true,
+        "debounceMs": 30,
+        "longMs": 1000
+      }
+    },
+    {
+      "id": "fanRunOn",
+      "passport": "logic.tof",
+      "x": 394,
+      "y": -56,
+      "view": "text",
+      "params": {
+        "delayMs": 300000
+      }
+    },
+    {
+      "id": "fanRelay",
+      "passport": "logic.relay",
+      "x": 788,
+      "y": -48,
+      "view": "text",
+      "params": {
+        "pin": 6,
+        "activeLow": true
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "fanButton.pressed",
+      "to": "fanRunOn.in"
+    },
+    {
+      "from": "fanRunOn.q",
+      "to": "fanRelay.in"
+    }
+  ]
+}

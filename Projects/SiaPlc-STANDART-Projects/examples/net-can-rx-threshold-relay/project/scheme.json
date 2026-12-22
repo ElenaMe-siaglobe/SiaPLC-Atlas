@@ -1,0 +1,108 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 60,
+        "text": "io.can_rx_data слушает шину 500 кбит/с с payload=value и filterId=256: байты 0…3 — float32, байт 4 — bool. Выход floatValue идёт на вход a компаратора GT, константа 30 — на вход b. Выход flag проходит через логическое НЕ. Логическое И включает реле GPIO 2, только когда значение строго больше 30 и флаг снят (flag=false). При кадре короче 5 байт приёмник отдаёт 0 и false. Реле управляется логическим блоком logic.relay (активный высокий уровень).",
+        "textHidden": false,
+        "title": "CAN · приём с порогом и реле",
+        "width": 1200
+      }
+    },
+    {
+      "id": "rx",
+      "passport": "io.can_rx_data",
+      "x": 160,
+      "y": 184,
+      "view": "text",
+      "params": {
+        "payload": "value",
+        "filterId": 256,
+        "filterExtended": false,
+        "baudKbps": 500,
+        "txPin": 4,
+        "rxPin": 5
+      }
+    },
+    {
+      "id": "c30",
+      "passport": "logic.constant",
+      "x": 474,
+      "y": 272,
+      "view": "text",
+      "params": {
+        "value": 30
+      }
+    },
+    {
+      "id": "gt",
+      "passport": "logic.gt",
+      "x": 788,
+      "y": 260,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "nf",
+      "passport": "logic.not",
+      "x": 160,
+      "y": 508,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "an",
+      "passport": "logic.and",
+      "x": 474,
+      "y": 496,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "relay",
+      "passport": "logic.relay",
+      "x": 788,
+      "y": 508,
+      "view": "text",
+      "params": {
+        "pin": 2,
+        "activeLow": false
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "rx.floatValue",
+      "to": "gt.a"
+    },
+    {
+      "from": "c30.value",
+      "to": "gt.b"
+    },
+    {
+      "from": "rx.flag",
+      "to": "nf.in"
+    },
+    {
+      "from": "gt.q",
+      "to": "an.in1"
+    },
+    {
+      "from": "nf.q",
+      "to": "an.in2"
+    },
+    {
+      "from": "an.q",
+      "to": "relay.in"
+    }
+  ]
+}

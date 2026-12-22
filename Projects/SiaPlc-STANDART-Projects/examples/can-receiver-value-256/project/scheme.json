@@ -1,0 +1,53 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "noteRx",
+      "passport": "ui.note",
+      "x": -40,
+      "y": -250,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 140,
+        "text": "Приёмник для второй ESP32-S3. Слушает ту же шину CAN на скорости 500 кбит/с, принимает стандартные кадры с ID 256 и раскладкой value: float32 и bool. Передатчик — отдельный проект can-transmitter-value-256. Для реальной работы нужны CAN-трансиверы, общий провод и терминаторы 120 Ом.",
+        "textHidden": false,
+        "title": "CAN · приёмник значения, ID 256",
+        "width": 740
+      }
+    },
+    {
+      "id": "canRx",
+      "passport": "io.can_rx_data",
+      "x": 20,
+      "y": -60,
+      "view": "text",
+      "params": {
+        "baudKbps": 500,
+        "filterExtended": false,
+        "filterId": 256,
+        "payload": "value",
+        "rxPin": 5,
+        "txPin": 4
+      }
+    },
+    {
+      "id": "toText",
+      "passport": "logic.number_to_string",
+      "x": 380,
+      "y": -30,
+      "view": "text",
+      "params": {
+        "decimals": 1
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "canRx.floatValue",
+      "to": "toText.number"
+    }
+  ]
+}

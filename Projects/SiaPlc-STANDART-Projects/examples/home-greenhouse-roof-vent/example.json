@@ -1,0 +1,58 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "home-greenhouse-roof-vent",
+  "slug": "home-greenhouse-roof-vent",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Теплица: автоматическая фрамуга по температуре",
+    "en": "Greenhouse: automatic roof vent driven by temperature",
+    "zh": "温室：按温度自动开关天窗"
+  },
+  "summary": {
+    "ru": "BME280 и гистерезис управляют сервоприводом фрамуги: при перегреве окно открывается на 80°, при похолодании закрывается на 15°.",
+    "en": "A BME280 and hysteresis drive a roof-vent servo: when it is too warm the vent opens to 80°, when it cools it closes to 15°.",
+    "zh": "BME280 与滞回模块控制天窗舵机：过热时开至 80°，降温后关至 15°。"
+  },
+  "learn": {
+    "ru": [
+      "Передать temperature BME280 на вход гистерезиса с targetC=24 и коридором ±1 °C.",
+      "Инвертировать выход heat: блоку нужен сигнал открытия, когда обогрев уже не требуется.",
+      "Через mux_float выбрать угол 15° или 80° и подать его на сервопривод GPIO 11."
+    ],
+    "en": [
+      "Feed BME280 temperature into hysteresis with targetC=24 and a ±1 °C band.",
+      "Invert heat because the vent must open when heating is no longer required.",
+      "Use mux_float to select 15° or 80° and drive the servo on GPIO 11."
+    ],
+    "zh": [
+      "将 BME280 温度送入设定 targetC=24、带宽 ±1 °C 的滞回模块。",
+      "对 heat 取反，因为不再需要加热时才应打开天窗。",
+      "用 mux_float 选择 15° 或 80°，再驱动 GPIO 11 上的舵机。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "sensor.bme280",
+    "logic.hysteresis",
+    "logic.not",
+    "logic.constant",
+    "logic.mux_float",
+    "io.servo"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Скриншот отрисованной FBD-схемы «Теплица: автоматическая фрамуга по температуре»: все исполнимые блоки, провода и поясняющая заметка на тёмном холсте.",
+        "en": "Screenshot of the rendered FBD diagram “Greenhouse: automatic roof vent driven by temperature”: all executable blocks, wires and an explanatory note on the dark canvas.",
+        "zh": "渲染后的 FBD 电路图“温室：按温度自动开关天窗”截图：深色画布上的全部可执行模块、连线和说明。"
+      },
+      "caption": {
+        "ru": "Схема «Теплица: автоматическая фрамуга по температуре»: 7 исполнимых блоков и поясняющая заметка.",
+        "en": "Diagram “Greenhouse: automatic roof vent driven by temperature”: 7 executable blocks and an explanatory note.",
+        "zh": "“温室：按温度自动开关天窗”电路图：7 个可执行模块及说明。"
+      }
+    }
+  ]
+}

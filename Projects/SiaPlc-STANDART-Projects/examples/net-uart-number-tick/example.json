@@ -1,0 +1,58 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "net-uart-number-tick",
+  "slug": "net-uart-number-tick",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "UART: число 42 уходит в линию раз в секунду",
+    "en": "UART: the number 42 goes on the line once per second",
+    "zh": "UART：数字 42 每秒发送一次"
+  },
+  "summary": {
+    "ru": "Мигалка с периодом 500 мс даёт фронт раз в секунду на вход send блока UART, а константа 42 подаётся на вход value и отправляется строкой с переводом строки.",
+    "en": "A 500 ms blink gives a rising edge once per second to UART send; constant 42 is sent as a text line with a newline.",
+    "zh": "500 毫秒闪烁每秒产生一次上升沿送到 UART 的 send；常数 42 作为带换行的文本行发送。"
+  },
+  "learn": {
+    "ru": [
+      "Использовать фронт send как событие отправки, а не постоянный уровень.",
+      "Помнить, что logic.uart отправляет значение value числом-строкой с символом перевода строки.",
+      "Выбирать аппаратный порт 1 или 2 и не занимать порт 0 (USB-журнал).",
+      "Проверять передачу на терминале 9600 бод, 8N1, RX GPIO16, TX GPIO17."
+    ],
+    "en": [
+      "Use the send rising edge as the transmit event, not a constant level.",
+      "logic.uart sends value as a decimal string followed by a newline.",
+      "Choose hardware UART 1 or 2 and do not occupy port 0 (USB log).",
+      "Check transmission in a terminal at 9600 baud, 8N1, RX GPIO16, TX GPIO17."
+    ],
+    "zh": [
+      "以 send 的上升沿作为发送事件，而不是恒定电平。",
+      "logic.uart 将 value 作为十进制字符串加换行发送。",
+      "选择硬件串口 1 或 2，不要占用端口 0（USB 日志）。",
+      "用 9600 波特、8N1、RX GPIO16、TX GPIO17 的终端检查发送。"
+    ]
+  },
+  "difficulty": "basic",
+  "relatedBlocks": [
+    "logic.blink",
+    "logic.constant",
+    "logic.uart"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «UART: число 42 уходит в линию раз в секунду»: все блоки и провода на холсте редактора SiaPLC-FBD-Mini.",
+        "en": "FBD scheme “UART: the number 42 goes on the line once per second”: all blocks and wires on the SiaPLC-FBD-Mini editor canvas.",
+        "zh": "FBD 电路图“UART：数字 42 每秒发送一次”：SiaPLC-FBD-Mini 编辑器画布上的全部模块与导线。"
+      },
+      "caption": {
+        "ru": "Схема «UART: число 42 уходит в линию раз в секунду» в редакторе SiaPLC-FBD-Mini: видны вся схема, блоки и провода.",
+        "en": "The scheme “UART: the number 42 goes on the line once per second” in SiaPLC-FBD-Mini: the whole scheme, blocks and wires are visible.",
+        "zh": "SiaPLC-FBD-Mini 中的电路图“UART：数字 42 每秒发送一次”：完整显示电路、模块与导线。"
+      }
+    }
+  ]
+}

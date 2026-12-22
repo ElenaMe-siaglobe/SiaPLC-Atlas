@@ -1,0 +1,144 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 0,
+      "y": -217,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 137,
+        "text": "Веб-слайдер «Тяга» 0–100 % масштабируется в 0…1 и через soft_start (2,5 с) плавно подаётся на speed DC-мотора: ШИМ GPIO 7 (20 кГц, 8 бит), направление GPIO 15. Вход enabled разрешает веб-переключатель «Пуск мотора», а веб-шкала «Выход ШИМ» показывает расчётный выход. Питайте мотор от драйвера L298N/TB6612 с отдельным источником и общим GND; реверса и контроля тока здесь нет.",
+        "textHidden": false,
+        "title": "Практика · DC-мотор: плавный разгон",
+        "width": 1240
+      }
+    },
+    {
+      "id": "web",
+      "passport": "web.server",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "port": 80,
+        "host": "example.local",
+        "refreshMs": 2000,
+        "simPin": ""
+      }
+    },
+    {
+      "id": "run",
+      "passport": "hmi.web_switch",
+      "x": 0,
+      "y": 101,
+      "view": "text",
+      "params": {
+        "title": "Пуск мотора",
+        "key": "motor_run"
+      }
+    },
+    {
+      "id": "slider",
+      "passport": "hmi.web_slider",
+      "x": 0,
+      "y": 224,
+      "view": "text",
+      "params": {
+        "title": "Тяга, %",
+        "key": "motor_speed"
+      }
+    },
+    {
+      "id": "unit",
+      "passport": "logic.scale",
+      "x": 330,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "inMin": 0,
+        "inMax": 100,
+        "outMin": 0,
+        "outMax": 1
+      }
+    },
+    {
+      "id": "soft",
+      "passport": "logic.soft_start",
+      "x": 660,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "rampMs": 2500
+      }
+    },
+    {
+      "id": "motor",
+      "passport": "load.dc_motor",
+      "x": 990,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "pwmPin": 7,
+        "channel": 0,
+        "frequency": 20000,
+        "resolution": 8,
+        "dirPin": 15,
+        "invertDir": false
+      }
+    },
+    {
+      "id": "gauge",
+      "passport": "hmi.web_gauge",
+      "x": 990,
+      "y": 148,
+      "view": "text",
+      "params": {
+        "title": "Выход ШИМ, %",
+        "key": "motor_out",
+        "unit": "%"
+      }
+    },
+    {
+      "id": "header",
+      "passport": "hmi.web_header",
+      "x": 0,
+      "y": 347,
+      "view": "text",
+      "params": {
+        "title": "DC-мотор: плавный разгон",
+        "key": "header"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "run.value",
+      "to": "soft.enable"
+    },
+    {
+      "from": "run.value",
+      "to": "motor.enabled"
+    },
+    {
+      "from": "slider.number",
+      "to": "unit.in"
+    },
+    {
+      "from": "unit.out",
+      "to": "soft.target"
+    },
+    {
+      "from": "soft.out",
+      "to": "motor.speed"
+    },
+    {
+      "from": "soft.out",
+      "to": "gauge.value"
+    }
+  ]
+}

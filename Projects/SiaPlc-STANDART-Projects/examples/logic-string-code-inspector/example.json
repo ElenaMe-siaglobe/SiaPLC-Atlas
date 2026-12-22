@@ -1,0 +1,59 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "logic-string-code-inspector",
+  "slug": "logic-string-code-inspector",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Данные · Инспектор кода: первый символ и длина",
+    "en": "Data · Code inspector: first character and length",
+    "zh": "数据 · 编码检查：首字符与长度"
+  },
+  "summary": {
+    "ru": "Строка «A42» выбирается из списка. string_char_at берёт символ с индексом 0 и выдаёт «A» для первой строки OLED, string_length считает длину 3 и через number_to_string выводит её во второй строке. Признак valid подтверждает, что индекс 0 существует, и включает реле GPIO 2.",
+    "en": "The string A42 is selected from a list. string_char_at takes index 0 and returns A for the first OLED line; string_length counts 3 characters and shows it on line two through number_to_string. valid confirms that index 0 exists and turns the relay on GPIO 2 on.",
+    "zh": "从列表中取出字符串 A42：string_char_at 取索引 0 得到 A，显示在 OLED 第一行；string_length 计算长度 3，经 number_to_string 显示在第二行；valid 确认索引 0 有效，并让 GPIO 2 的继电器吸合。"
+  },
+  "learn": {
+    "ru": [
+      "Сравните символ с исходной строкой и проверьте длину 3.",
+      "Поменяйте индекс char_at на 9: valid станет false, реле выключится.",
+      "Добавьте ещё одну строку в список и выберите её."
+    ],
+    "en": [
+      "Compare the character with the source and check the length 3.",
+      "Set char_at index to 9: valid becomes false and the relay turns off.",
+      "Add another string to the list and select it."
+    ],
+    "zh": [
+      "把字符与源字符串比较，并核对长度 3。",
+      "把 char_at 的索引改为 9：valid 变为 false，继电器断开。",
+      "向列表添加另一条字符串并选中它。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "display.oled_ssd1306",
+    "logic.number_to_string",
+    "logic.relay",
+    "logic.string_at",
+    "logic.string_char_at",
+    "logic.string_length",
+    "logic.string_list"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD «Данные · Инспектор кода: первый символ и длина»: блоки, заметка и соединения",
+        "en": "FBD diagram “Data · Code inspector: first character and length”: blocks, note and connections",
+        "zh": "FBD 图“数据 · 编码检查：首字符与长度”：模块、说明与连线"
+      },
+      "caption": {
+        "ru": "Учебная схема «Данные · Инспектор кода: первый символ и длина» на холсте SiaPLC-FBD-Mini.",
+        "en": "Learning diagram “Data · Code inspector: first character and length” on the SiaPLC-FBD-Mini canvas.",
+        "zh": "在 SiaPLC-FBD-Mini 画布上的学习示意图“数据 · 编码检查：首字符与长度”。"
+      }
+    }
+  ]
+}

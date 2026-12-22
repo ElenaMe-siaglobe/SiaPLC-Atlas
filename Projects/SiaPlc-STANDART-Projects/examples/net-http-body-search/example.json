@@ -1,0 +1,63 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "net-http-body-search",
+  "slug": "net-http-body-search",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "HTTP-клиент: поиск «200» в теле ответа и веб-индикатор",
+    "en": "HTTP client: searching for “200” in the response body",
+    "zh": "HTTP 客户端：在响应体中查找“200”并点亮网页指示灯"
+  },
+  "summary": {
+    "ru": "Мигалка periodMs=2500 раз в 5 секунд запускает GET; тело ответа ищется блоком string_find, где искомая строка «200» получена из числа 200 через number_to_string. При находке загорается веб-индикатор.",
+    "en": "A 2500 ms blink triggers GET every 5 seconds; string_find searches the body for “200” produced from the number 200 via number_to_string. A match lights the web indicator.",
+    "zh": "2500 毫秒闪烁每 5 秒触发 GET；string_find 在响应体中查找由数值 200 经 number_to_string 生成的“200”，命中则点亮网页指示灯。"
+  },
+  "learn": {
+    "ru": [
+      "Передавать body в string_find.text, а искомую строку — в needle.",
+      "Готовить needle через number_to_string с decimals=0.",
+      "Ставить период мигалки больше timeoutMs, чтобы блокирующий GET не наслаивался.",
+      "Помнить, что body ограничен 256 символами, а Wi-Fi должен быть настроен в проекте."
+    ],
+    "en": [
+      "Feed body to string_find.text and the searched string to needle.",
+      "Produce needle through number_to_string with decimals=0.",
+      "Make the blink period longer than timeoutMs so the blocking GET calls do not overlap.",
+      "body is limited to 256 characters, and Wi-Fi must be configured in the project."
+    ],
+    "zh": [
+      "将 body 送入 string_find.text，将目标字符串送入 needle。",
+      "通过 decimals=0 的 number_to_string 生成 needle。",
+      "闪烁周期应大于 timeoutMs，避免阻塞的 GET 叠加。",
+      "body 最多 256 个字符，项目必须已配置 Wi-Fi。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "logic.blink",
+    "net.web_client",
+    "logic.constant",
+    "logic.number_to_string",
+    "logic.string_find",
+    "web.server",
+    "hmi.web_header",
+    "hmi.web_indicator"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «HTTP-клиент: поиск «200» в теле ответа и веб-индикатор»: все блоки и провода на холсте редактора SiaPLC-FBD-Mini.",
+        "en": "FBD scheme “HTTP client: searching for “200” in the response body”: all blocks and wires on the SiaPLC-FBD-Mini editor canvas.",
+        "zh": "FBD 电路图“HTTP 客户端：在响应体中查找“200”并点亮网页指示灯”：SiaPLC-FBD-Mini 编辑器画布上的全部模块与导线。"
+      },
+      "caption": {
+        "ru": "Схема «HTTP-клиент: поиск «200» в теле ответа и веб-индикатор» в редакторе SiaPLC-FBD-Mini: видны вся схема, блоки и провода.",
+        "en": "The scheme “HTTP client: searching for “200” in the response body” in SiaPLC-FBD-Mini: the whole scheme, blocks and wires are visible.",
+        "zh": "SiaPLC-FBD-Mini 中的电路图“HTTP 客户端：在响应体中查找“200”并点亮网页指示灯”：完整显示电路、模块与导线。"
+      }
+    }
+  ]
+}

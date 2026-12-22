@@ -1,0 +1,63 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 40,
+      "y": 20,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 132,
+        "text": "Кнопка на GPIO 7 подаёт true, пока нажата. Блок НЕ инвертирует сигнал, поэтому реле на GPIO 2 включено в покое и выключается при нажатии. Это упражнение на инверсию, а не схема аварийной защиты.",
+        "textHidden": false,
+        "title": "Логика · НЕ: инверсия сигнала кнопки",
+        "width": 1320
+      }
+    },
+    {
+      "id": "btn",
+      "passport": "input.button",
+      "x": 40,
+      "y": 180,
+      "view": "text",
+      "params": {
+        "pin": 7,
+        "activeLow": true,
+        "pullup": true
+      }
+    },
+    {
+      "id": "inv",
+      "passport": "logic.not",
+      "x": 332,
+      "y": 205,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "relay",
+      "passport": "logic.relay",
+      "x": 624,
+      "y": 205,
+      "view": "text",
+      "params": {
+        "pin": 2,
+        "activeLow": false
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "btn.pressed",
+      "to": "inv.in"
+    },
+    {
+      "from": "inv.q",
+      "to": "relay.in"
+    }
+  ]
+}

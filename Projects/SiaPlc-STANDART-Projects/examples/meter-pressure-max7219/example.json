@@ -1,0 +1,57 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "meter-pressure-max7219",
+  "slug": "meter-pressure-max7219",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Давление BME280 на MAX7219",
+    "en": "BME280 pressure on MAX7219",
+    "zh": "BME280 气压显示在 MAX7219 上"
+  },
+  "summary": {
+    "ru": "BME280 выдаёт атмосферное давление в гектопаскалях; четырёхразрядный MAX7219 показывает его по SPI без промежуточных преобразований.",
+    "en": "The BME280 provides atmospheric pressure in hectopascals; a four-digit MAX7219 displays it over SPI without intermediate conversions.",
+    "zh": "BME280 输出以百帕为单位的大气压力，四位 MAX7219 通过 SPI 直接显示。"
+  },
+  "learn": {
+    "ru": [
+      "Прочитать pressure BME280 (I2C 0x76).",
+      "Подключить MAX7219: DIN 11, CLK 12, CS 13, 4 разряда.",
+      "Соединить pressure → value и выключить ведущие нули.",
+      "Сравнить показание с ожидаемым давлением около 1013 гПа."
+    ],
+    "en": [
+      "Read the BME280 pressure (I2C 0x76).",
+      "Connect the MAX7219: DIN 11, CLK 12, CS 13, 4 digits.",
+      "Wire pressure → value and turn leading zeros off.",
+      "Compare the reading with the expected pressure near 1013 hPa."
+    ],
+    "zh": [
+      "读取 BME280 的气压（I2C 0x76）。",
+      "连接 MAX7219：DIN 11、CLK 12、CS 13，四位显示。",
+      "将 pressure 接到 value，并关闭前导零。",
+      "与约 1013 hPa 的预期气压比较。"
+    ]
+  },
+  "difficulty": "basic",
+  "relatedBlocks": [
+    "sensor.bme280",
+    "display.max7219"
+  ],
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD: Давление BME280 на MAX7219",
+        "en": "FBD scheme: BME280 pressure on MAX7219",
+        "zh": "FBD 梯形图：BME280 气压显示在 MAX7219 上"
+      },
+      "caption": {
+        "ru": "BME280 выдаёт атмосферное давление в гектопаскалях; четырёхразрядный MAX7219 показывает его по SPI без промежуточных преобразований.",
+        "en": "The BME280 provides atmospheric pressure in hectopascals; a four-digit MAX7219 displays it over SPI without intermediate conversions.",
+        "zh": "BME280 输出以百帕为单位的大气压力，四位 MAX7219 通过 SPI 直接显示。"
+      }
+    }
+  ],
+  "publication": "published"
+}

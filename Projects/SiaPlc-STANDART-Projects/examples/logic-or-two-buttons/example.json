@@ -1,0 +1,55 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "logic-or-two-buttons",
+  "slug": "logic-or-two-buttons",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Логика · ИЛИ: кнопка с двух мест",
+    "en": "Logic · OR: a button from two places",
+    "zh": "逻辑 · 或：两处按钮均可启动"
+  },
+  "summary": {
+    "ru": "Реле включается, если нажата хотя бы одна из двух кнопок. Схема показывает логическое ИЛИ и разрешает управление одним выходом с двух постов: кнопка 1 — GPIO 7, кнопка 2 — GPIO 8, реле — GPIO 2. Отпустите обе кнопки, и выход ИЛИ станет false.",
+    "en": "The relay turns on while either of two buttons is pressed. The logic OR block lets two posts control one output: button 1 on GPIO 7, button 2 on GPIO 8, relay on GPIO 2. Release both buttons and OR becomes false.",
+    "zh": "按下两个按钮中的任意一个，继电器就吸合。逻辑或模块让两个位置控制同一个输出：按钮 1 接 GPIO 7，按钮 2 接 GPIO 8，继电器接 GPIO 2；两个都松开后输出为 false。"
+  },
+  "learn": {
+    "ru": [
+      "Соберите таблицу истинности ИЛИ, нажимая кнопки по очереди.",
+      "Убедитесь, что при отпущенных кнопках реле выключается.",
+      "Измените назначение GPIO в своей копии и повторите опыт."
+    ],
+    "en": [
+      "Build the two-input OR truth table by pressing the buttons in turn.",
+      "Check that releasing both buttons turns the relay off.",
+      "Change the GPIO assignment in your copy and repeat the test."
+    ],
+    "zh": [
+      "逐一按下按钮，列出两输入或门的真值表。",
+      "确认两个按钮都松开时继电器断开。",
+      "在自己的副本中修改 GPIO 分配并重新验证。"
+    ]
+  },
+  "difficulty": "basic",
+  "relatedBlocks": [
+    "input.button",
+    "logic.or",
+    "logic.relay"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD «Логика · ИЛИ: кнопка с двух мест»: блоки, заметка и соединения",
+        "en": "FBD diagram “Logic · OR: a button from two places”: blocks, note and connections",
+        "zh": "FBD 图“逻辑 · 或：两处按钮均可启动”：模块、说明与连线"
+      },
+      "caption": {
+        "ru": "Учебная схема «Логика · ИЛИ: кнопка с двух мест» на холсте SiaPLC-FBD-Mini.",
+        "en": "Learning diagram “Logic · OR: a button from two places” on the SiaPLC-FBD-Mini canvas.",
+        "zh": "在 SiaPLC-FBD-Mini 画布上的学习示意图“逻辑 · 或：两处按钮均可启动”。"
+      }
+    }
+  ]
+}

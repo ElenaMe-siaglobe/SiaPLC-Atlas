@@ -1,0 +1,58 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "logic-debounce-release-counter",
+  "slug": "logic-debounce-release-counter",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Счётчики · Антидребезг и подсчёт нажатий",
+    "en": "Counters · Debouncing and counting presses",
+    "zh": "计数 · 消抖并统计按下次数"
+  },
+  "summary": {
+    "ru": "Дискретный вход GPIO 6 проходит через Bounce с окном 30 мс. R-триггер превращает устойчивый фронт в импульс на один скан, CTU считает импульсы, а TM1637 на GPIO 4/5 показывает число. Долгое нажатие кнопки на GPIO 7 служит отдельным сбросом счётчика.",
+    "en": "A discrete input on GPIO 6 passes through Bounce with a 30 ms window. An R trigger converts the stable rising edge into a one-scan pulse, CTU counts pulses and TM1637 on GPIO 4/5 displays the count. A long press on the button at GPIO 7 resets the counter.",
+    "zh": "GPIO 6 的数字输入先经过 30 毫秒消抖，R 触发器把稳定的上升沿变为单周期脉冲，CTU 计数，GPIO 4/5 的 TM1637 显示结果；长按 GPIO 7 的按钮单独复位计数器。"
+  },
+  "learn": {
+    "ru": [
+      "Понажимайте вход и убедитесь, что дребезг не добавляет лишних единиц.",
+      "Нажмите и удерживайте кнопку сброса — счёт вернётся к нулю.",
+      "Попробуйте увеличить debounceMs и сравните отклик."
+    ],
+    "en": [
+      "Press the input and confirm that contact bounce adds no extra counts.",
+      "Press and hold the reset button: the count returns to zero.",
+      "Increase debounceMs and compare the response."
+    ],
+    "zh": [
+      "按动输入，确认触点抖动不会多计数。",
+      "按住复位按钮，计数回到零。",
+      "增大 debounceMs，比较响应。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "display.tm1637",
+    "input.button",
+    "io.digital_input",
+    "logic.bounce",
+    "logic.ctu",
+    "logic.r_trig"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD «Счётчики · Антидребезг и подсчёт нажатий»: блоки, заметка и соединения",
+        "en": "FBD diagram “Counters · Debouncing and counting presses”: blocks, note and connections",
+        "zh": "FBD 图“计数 · 消抖并统计按下次数”：模块、说明与连线"
+      },
+      "caption": {
+        "ru": "Учебная схема «Счётчики · Антидребезг и подсчёт нажатий» на холсте SiaPLC-FBD-Mini.",
+        "en": "Learning diagram “Counters · Debouncing and counting presses” on the SiaPLC-FBD-Mini canvas.",
+        "zh": "在 SiaPLC-FBD-Mini 画布上的学习示意图“计数 · 消抖并统计按下次数”。"
+      }
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 40,
+      "y": 20,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 132,
+        "text": "Список содержит три строки: «СТОП», «СТОП», «ПУСК». Два блока string_at выбирают первую и вторую строки, string_compare сравнивает их. Так как обе равны «СТОП», выход eq истинен и реле GPIO 2 включено; замена одной строки снимает совпадение.",
+        "textHidden": false,
+        "title": "Данные · Сравнение команд на точное совпадение",
+        "width": 1320
+      }
+    },
+    {
+      "id": "texts",
+      "passport": "logic.string_list",
+      "x": 40,
+      "y": 180,
+      "view": "text",
+      "params": {
+        "count": 3,
+        "item0": "СТОП",
+        "item1": "СТОП",
+        "item2": "ПУСК"
+      }
+    },
+    {
+      "id": "left",
+      "passport": "logic.string_at",
+      "x": 332,
+      "y": 180,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "right",
+      "passport": "logic.string_at",
+      "x": 624,
+      "y": 180,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "cmp",
+      "passport": "logic.string_compare",
+      "x": 916,
+      "y": 180,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "relay",
+      "passport": "logic.relay",
+      "x": 1208,
+      "y": 192,
+      "view": "text",
+      "params": {
+        "pin": 2,
+        "activeLow": false
+      }
+    },
+    {
+      "id": "indexOne",
+      "passport": "logic.constant",
+      "x": 624,
+      "y": 323,
+      "view": "text",
+      "params": {
+        "value": 1
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "texts.items",
+      "to": "left.items"
+    },
+    {
+      "from": "texts.items",
+      "to": "right.items"
+    },
+    {
+      "from": "left.text",
+      "to": "cmp.a"
+    },
+    {
+      "from": "right.text",
+      "to": "cmp.b"
+    },
+    {
+      "from": "indexOne.value",
+      "to": "right.index"
+    },
+    {
+      "from": "cmp.eq",
+      "to": "relay.in"
+    }
+  ]
+}

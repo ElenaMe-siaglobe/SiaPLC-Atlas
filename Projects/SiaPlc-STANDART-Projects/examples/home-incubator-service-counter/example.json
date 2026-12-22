@@ -1,0 +1,57 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "home-incubator-service-counter",
+  "slug": "home-incubator-service-counter",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Инкубатор: напоминание о трёх открытиях дверцы",
+    "en": "Incubator: reminder after three door openings",
+    "zh": "孵化器：门被打开三次后提醒检查"
+  },
+  "summary": {
+    "ru": "Геркон двери считает открытия; после третьего загорается лампа «Нагрев / Работа» как напоминание о проверке, счёт сбрасывается кнопкой.",
+    "en": "A door reed counts openings; after the third one the Heat / Work lamp turns on as a service reminder, and a button resets the count.",
+    "zh": "门磁计数器记录开门次数；第三次后“加热/运行”指示灯点亮提醒检查，按钮可清零。"
+  },
+  "learn": {
+    "ru": [
+      "Настроить дискретный вход GPIO 7 как активный высокий (activeLow=false) с подтяжкой: открытая дверь даёт true.",
+      "Детектором переднего фронта считать именно открытия, а не длительность открытой двери.",
+      "Счётчиком CTU с pv=3 включить лампу, а кнопку GPIO 5 назначить на reset счётчика."
+    ],
+    "en": [
+      "Configure digital input GPIO 7 as active-high (activeLow=false) with pull-up: an open door gives true.",
+      "Count actual openings with a rising-edge detector, not the time the door stays open.",
+      "Use CTU with pv=3 to turn the lamp on and assign the GPIO 5 button to counter reset."
+    ],
+    "zh": [
+      "把 GPIO 7 数字输入配置为上拉、高电平有效（activeLow=false）：门打开时为 true。",
+      "用上升沿检测只统计开门事件，而不是门打开的持续时间。",
+      "用 pv=3 的 CTU 点亮指示灯，并让 GPIO 5 按钮复位计数器。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "io.digital_input",
+    "logic.r_trig",
+    "logic.ctu",
+    "input.button",
+    "load.lamp"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Скриншот отрисованной FBD-схемы «Инкубатор: напоминание о трёх открытиях дверцы»: все исполнимые блоки, провода и поясняющая заметка на тёмном холсте.",
+        "en": "Screenshot of the rendered FBD diagram “Incubator: reminder after three door openings”: all executable blocks, wires and an explanatory note on the dark canvas.",
+        "zh": "渲染后的 FBD 电路图“孵化器：门被打开三次后提醒检查”截图：深色画布上的全部可执行模块、连线和说明。"
+      },
+      "caption": {
+        "ru": "Схема «Инкубатор: напоминание о трёх открытиях дверцы»: 5 исполнимых блоков и поясняющая заметка.",
+        "en": "Diagram “Incubator: reminder after three door openings”: 5 executable blocks and an explanatory note.",
+        "zh": "“孵化器：门被打开三次后提醒检查”电路图：5 个可执行模块及说明。"
+      }
+    }
+  ]
+}

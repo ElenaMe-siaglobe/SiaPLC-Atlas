@@ -1,0 +1,83 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 40,
+      "y": 20,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 132,
+        "text": "Реле включается, если нажата хотя бы одна из двух кнопок. Схема показывает логическое ИЛИ и разрешает управление одним выходом с двух постов: кнопка 1 — GPIO 7, кнопка 2 — GPIO 8, реле — GPIO 2. Отпустите обе кнопки, и выход ИЛИ станет false.",
+        "textHidden": false,
+        "title": "Логика · ИЛИ: кнопка с двух мест",
+        "width": 1320
+      }
+    },
+    {
+      "id": "btn1",
+      "passport": "input.button",
+      "x": 40,
+      "y": 180,
+      "view": "text",
+      "params": {
+        "pin": 7,
+        "activeLow": true,
+        "pullup": true,
+        "debounceMs": 30,
+        "longMs": 1000
+      }
+    },
+    {
+      "id": "btn2",
+      "passport": "input.button",
+      "x": 40,
+      "y": 348,
+      "view": "text",
+      "params": {
+        "pin": 8,
+        "activeLow": true,
+        "pullup": true,
+        "debounceMs": 30,
+        "longMs": 1000
+      }
+    },
+    {
+      "id": "gate",
+      "passport": "logic.or",
+      "x": 332,
+      "y": 192,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "relay",
+      "passport": "logic.relay",
+      "x": 624,
+      "y": 205,
+      "view": "text",
+      "params": {
+        "pin": 2,
+        "activeLow": false
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "btn1.pressed",
+      "to": "gate.in1"
+    },
+    {
+      "from": "btn2.pressed",
+      "to": "gate.in2"
+    },
+    {
+      "from": "gate.q",
+      "to": "relay.in"
+    }
+  ]
+}

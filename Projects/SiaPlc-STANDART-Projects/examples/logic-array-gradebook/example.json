@@ -1,0 +1,62 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "logic-array-gradebook",
+  "slug": "logic-array-gradebook",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Данные · Массив оценок: сумма, выборка и поиск",
+    "en": "Data · Grade array: sum, lookup and search",
+    "zh": "数据 · 成绩数组：求和、取值与查找"
+  },
+  "summary": {
+    "ru": "Массив из четырёх оценок [5, 6, 8, 7] хранится в array_values. Кнопка GPIO 7 добавляет в копию массива оценку 7 через array_push. array_sum считает сумму, array_get берёт элемент с индексом 1, array_find ищет первую 8. OLED показывает три числа, а признак found включает реле GPIO 2.",
+    "en": "array_values stores four grades [5, 6, 8, 7]. The GPIO 7 button appends grade 7 to a copy of the array via array_push. array_sum totals it, array_get returns index 1, and array_find searches for the first 8. The OLED shows the three numbers and found turns the relay on GPIO 2 on.",
+    "zh": "array_values 保存四个成绩 [5, 6, 8, 7]；GPIO 7 的按钮通过 array_push 向数组副本追加 7。array_sum 求和，array_get 取索引 1，array_find 查找第一个 8；OLED 显示三个数，found 让 GPIO 2 的继电器吸合。"
+  },
+  "learn": {
+    "ru": [
+      "Сверьте начальные сумму 26 и элемент с индексом 1 вручную.",
+      "Нажмите кнопку добавления: сумма и длина массива должны измениться.",
+      "Поменяйте искомое число на отсутствующее и проверьте реле и индекс."
+    ],
+    "en": [
+      "Verify the initial sum 26 and the element at index 1 by hand.",
+      "Press the add button: the sum and array length should change.",
+      "Search for a missing value and check the relay and index."
+    ],
+    "zh": [
+      "手动核对初始总和 26 和索引 1 的元素。",
+      "按追加按钮：总和与数组长度应改变。",
+      "改查不存在的值，检查继电器与索引。"
+    ]
+  },
+  "difficulty": "project",
+  "relatedBlocks": [
+    "display.oled_ssd1306",
+    "input.button",
+    "logic.array_find",
+    "logic.array_get",
+    "logic.array_push",
+    "logic.array_sum",
+    "logic.array_values",
+    "logic.constant",
+    "logic.number_to_string",
+    "logic.relay"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD «Данные · Массив оценок: сумма, выборка и поиск»: блоки, заметка и соединения",
+        "en": "FBD diagram “Data · Grade array: sum, lookup and search”: blocks, note and connections",
+        "zh": "FBD 图“数据 · 成绩数组：求和、取值与查找”：模块、说明与连线"
+      },
+      "caption": {
+        "ru": "Учебная схема «Данные · Массив оценок: сумма, выборка и поиск» на холсте SiaPLC-FBD-Mini.",
+        "en": "Learning diagram “Data · Grade array: sum, lookup and search” on the SiaPLC-FBD-Mini canvas.",
+        "zh": "在 SiaPLC-FBD-Mini 画布上的学习示意图“数据 · 成绩数组：求和、取值与查找”。"
+      }
+    }
+  ]
+}

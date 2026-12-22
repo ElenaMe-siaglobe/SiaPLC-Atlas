@@ -1,0 +1,202 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 40,
+      "y": 20,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 132,
+        "text": "Каждое нажатие кнопки GPIO 7 увеличивает CTU, а MOD считает номер канала 0…3. DEMUX направляет вход 100 только в выбранный канал, остальные выходы равны нулю. Сумматор собирает каналы обратно, MUL применяет поправку 0,9, и ШИМ GPIO 9 получает 90 % только в одном из четырёх шагов.",
+        "textHidden": false,
+        "title": "Алгоритмы · Демультиплексор: поочерёдная подача на четыре канала",
+        "width": 1320
+      }
+    },
+    {
+      "id": "btn",
+      "passport": "input.button",
+      "x": 40,
+      "y": 192,
+      "view": "text",
+      "params": {
+        "pin": 7,
+        "activeLow": true,
+        "pullup": true
+      }
+    },
+    {
+      "id": "edge",
+      "passport": "logic.r_trig",
+      "x": 332,
+      "y": 218,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "counter",
+      "passport": "logic.ctu",
+      "x": 624,
+      "y": 205,
+      "view": "text",
+      "params": {
+        "pv": 1000
+      }
+    },
+    {
+      "id": "mod",
+      "passport": "logic.mod",
+      "x": 916,
+      "y": 205,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "demux",
+      "passport": "logic.demux",
+      "x": 1208,
+      "y": 180,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "four",
+      "passport": "logic.constant",
+      "x": 624,
+      "y": 386,
+      "view": "text",
+      "params": {
+        "value": 4
+      }
+    },
+    {
+      "id": "hundred",
+      "passport": "logic.constant",
+      "x": 916,
+      "y": 386,
+      "view": "text",
+      "params": {
+        "value": 100
+      }
+    },
+    {
+      "id": "pair0",
+      "passport": "logic.add",
+      "x": 1500,
+      "y": 373,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "pair1",
+      "passport": "logic.add",
+      "x": 1500,
+      "y": 516,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "all",
+      "passport": "logic.add",
+      "x": 1792,
+      "y": 516,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "gain",
+      "passport": "logic.constant",
+      "x": 1500,
+      "y": 672,
+      "view": "text",
+      "params": {
+        "value": 0.9
+      }
+    },
+    {
+      "id": "scale",
+      "passport": "logic.mul",
+      "x": 1792,
+      "y": 659,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "pwm",
+      "passport": "io.pwm",
+      "x": 2084,
+      "y": 672,
+      "view": "text",
+      "params": {
+        "pin": 9
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "btn.pressed",
+      "to": "edge.in"
+    },
+    {
+      "from": "edge.q",
+      "to": "counter.cu"
+    },
+    {
+      "from": "counter.cv",
+      "to": "mod.a"
+    },
+    {
+      "from": "four.value",
+      "to": "mod.b"
+    },
+    {
+      "from": "mod.out",
+      "to": "demux.sel"
+    },
+    {
+      "from": "hundred.value",
+      "to": "demux.in"
+    },
+    {
+      "from": "demux.out0",
+      "to": "pair0.a"
+    },
+    {
+      "from": "demux.out1",
+      "to": "pair0.b"
+    },
+    {
+      "from": "demux.out2",
+      "to": "pair1.a"
+    },
+    {
+      "from": "demux.out3",
+      "to": "pair1.b"
+    },
+    {
+      "from": "pair0.out",
+      "to": "all.a"
+    },
+    {
+      "from": "pair1.out",
+      "to": "all.b"
+    },
+    {
+      "from": "all.out",
+      "to": "scale.a"
+    },
+    {
+      "from": "gain.value",
+      "to": "scale.b"
+    },
+    {
+      "from": "scale.out",
+      "to": "pwm.duty"
+    }
+  ]
+}

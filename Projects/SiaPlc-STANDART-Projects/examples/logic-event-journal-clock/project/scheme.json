@@ -1,0 +1,233 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 40,
+      "y": 20,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 132,
+        "text": "Сеть NTP даёт epoch. time.split раскладывает его на часы, минуты и секунды для clock_display и TM1637 (формат ЧЧММ). Каждое нажатие кнопки GPIO 7 нумеруется CTU и записывается в event_log вместе с epoch; OLED показывает время, последний код и число записей. Расписание 08:00–20:00 удерживает реле GPIO 2, пока часы синхронизированы.",
+        "textHidden": false,
+        "title": "Время · Часы NTP, журнал событий и дневное расписание",
+        "width": 1320
+      }
+    },
+    {
+      "id": "ntp",
+      "passport": "net.ntp",
+      "x": 40,
+      "y": 242,
+      "view": "text",
+      "params": {
+        "server": "pool.ntp.org"
+      }
+    },
+    {
+      "id": "split",
+      "passport": "time.split",
+      "x": 332,
+      "y": 180,
+      "view": "text",
+      "params": {
+        "gmtOffset": 10800
+      }
+    },
+    {
+      "id": "clock",
+      "passport": "logic.clock_display",
+      "x": 624,
+      "y": 263,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "tm",
+      "passport": "display.tm1637",
+      "x": 916,
+      "y": 276,
+      "view": "text",
+      "params": {
+        "clk": 4,
+        "dio": 5,
+        "brightness": 3,
+        "leadingZeros": true
+      }
+    },
+    {
+      "id": "schedule",
+      "passport": "system.ntp_schedule",
+      "x": 40,
+      "y": 552,
+      "view": "text",
+      "params": {
+        "onHour": 8,
+        "onMinute": 0,
+        "offHour": 20,
+        "offMinute": 0
+      }
+    },
+    {
+      "id": "relay",
+      "passport": "logic.relay",
+      "x": 332,
+      "y": 552,
+      "view": "text",
+      "params": {
+        "pin": 2,
+        "activeLow": false
+      }
+    },
+    {
+      "id": "oled",
+      "passport": "display.oled_ssd1306",
+      "x": 916,
+      "y": 514,
+      "view": "text",
+      "params": {
+        "address": 60,
+        "width": 128,
+        "height": 64
+      }
+    },
+    {
+      "id": "btn",
+      "passport": "input.button",
+      "x": 40,
+      "y": 707,
+      "view": "text",
+      "params": {
+        "pin": 7,
+        "activeLow": true,
+        "pullup": true
+      }
+    },
+    {
+      "id": "edge",
+      "passport": "logic.r_trig",
+      "x": 332,
+      "y": 732,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "counter",
+      "passport": "logic.ctu",
+      "x": 624,
+      "y": 720,
+      "view": "text",
+      "params": {
+        "pv": 20
+      }
+    },
+    {
+      "id": "journal",
+      "passport": "logic.event_log",
+      "x": 624,
+      "y": 875,
+      "view": "text",
+      "params": {
+        "capacity": 16
+      }
+    },
+    {
+      "id": "fmtEvent",
+      "passport": "logic.number_to_string",
+      "x": 916,
+      "y": 962,
+      "view": "text",
+      "params": {
+        "decimals": 0
+      }
+    },
+    {
+      "id": "fmtCount",
+      "passport": "logic.number_to_string",
+      "x": 1208,
+      "y": 962,
+      "view": "text",
+      "params": {
+        "decimals": 0
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "ntp.epoch",
+      "to": "split.epoch"
+    },
+    {
+      "from": "ntp.epoch",
+      "to": "journal.clock"
+    },
+    {
+      "from": "split.hour",
+      "to": "clock.hour"
+    },
+    {
+      "from": "split.minute",
+      "to": "clock.minute"
+    },
+    {
+      "from": "split.second",
+      "to": "clock.second"
+    },
+    {
+      "from": "clock.value",
+      "to": "tm.value"
+    },
+    {
+      "from": "clock.colon",
+      "to": "tm.colon"
+    },
+    {
+      "from": "btn.pressed",
+      "to": "edge.in"
+    },
+    {
+      "from": "edge.q",
+      "to": "counter.cu"
+    },
+    {
+      "from": "btn.longPress",
+      "to": "counter.reset"
+    },
+    {
+      "from": "counter.cv",
+      "to": "journal.event"
+    },
+    {
+      "from": "journal.lastEvent",
+      "to": "fmtEvent.number"
+    },
+    {
+      "from": "journal.count",
+      "to": "fmtCount.number"
+    },
+    {
+      "from": "split.time",
+      "to": "oled.line1"
+    },
+    {
+      "from": "fmtEvent.text",
+      "to": "oled.line2"
+    },
+    {
+      "from": "fmtCount.text",
+      "to": "oled.line3"
+    },
+    {
+      "from": "ntp.synced",
+      "to": "schedule.enable"
+    },
+    {
+      "from": "schedule.q",
+      "to": "relay.in"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "noteTop",
+      "passport": "ui.note",
+      "x": 0,
+      "y": -177,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 130,
+        "text": "NTC: R25 10 кОм, β 3950, делитель 10 кОм, GPIO 1. Блок «Калибровка» с offsetC = +1.0 °C прибавляет поправку к измерению. 74HC595: DATA GPIO 15, CLOCK GPIO 16, LATCH GPIO 17, 4 разряда, общий катод, ведущие нули отключены. Поправка должна быть обоснована сравнением с эталоном, а не выдумана.",
+        "textHidden": false,
+        "title": "NTC · калибровка +1.0 °C → 74HC595",
+        "width": 942
+      }
+    },
+    {
+      "id": "ntc",
+      "passport": "sensor.ntc",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "pin": 1,
+        "r25": 10000,
+        "beta": 3950,
+        "dividerOhms": 10000
+      }
+    },
+    {
+      "id": "cal",
+      "passport": "logic.calibration",
+      "x": 346,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "offsetC": 1
+      }
+    },
+    {
+      "id": "seg595",
+      "passport": "display.seg_595",
+      "x": 692,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "data": 15,
+        "clock": 16,
+        "latch": 17,
+        "digits": 4,
+        "commonAnode": false,
+        "leadingZeros": false
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "ntc.celsius",
+      "to": "cal.in"
+    },
+    {
+      "from": "cal.out",
+      "to": "seg595.value"
+    }
+  ]
+}

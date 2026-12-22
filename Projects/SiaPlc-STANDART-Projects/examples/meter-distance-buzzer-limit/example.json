@@ -1,0 +1,59 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "meter-distance-buzzer-limit",
+  "slug": "meter-distance-buzzer-limit",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Препятствие ближе 15 см: зуммер",
+    "en": "Obstacle closer than 15 cm: buzzer",
+    "zh": "障碍物近于 15 厘米：蜂鸣器"
+  },
+  "summary": {
+    "ru": "Ультразвуковой дальномер HC-SR04 измеряет расстояние; при расстоянии меньше 15 см компаратор LT включает активный зуммер.",
+    "en": "An HC-SR04 ultrasonic sensor measures distance; when it is less than 15 cm, an LT comparator turns on an active buzzer.",
+    "zh": "HC-SR04 超声波传感器测量距离；小于 15 厘米时，LT 比较器打开有源蜂鸣器。"
+  },
+  "learn": {
+    "ru": [
+      "Подключить HC-SR04: TRIG GPIO 14, ECHO GPIO 15.",
+      "Задать порог 15 см константой.",
+      "Соединить distanceCm → LT.a, константу → LT.b.",
+      "Услышать зуммер на GPIO 17, когда расстояние станет меньше 15 см."
+    ],
+    "en": [
+      "Connect the HC-SR04: TRIG GPIO 14, ECHO GPIO 15.",
+      "Set the 15 cm threshold with a Constant block.",
+      "Wire distanceCm → LT.a and the constant → LT.b.",
+      "Hear the buzzer on GPIO 17 when distance drops below 15 cm."
+    ],
+    "zh": [
+      "连接 HC-SR04：TRIG 接 GPIO 14，ECHO 接 GPIO 15。",
+      "用常数设定 15 厘米阈值。",
+      "将 distanceCm 接到 LT.a，常数接到 LT.b。",
+      "距离小于 15 厘米时，GPIO 17 上的蜂鸣器发声。"
+    ]
+  },
+  "difficulty": "basic",
+  "relatedBlocks": [
+    "sensor.hcsr04",
+    "logic.constant",
+    "logic.lt",
+    "output.buzzer"
+  ],
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "Схема FBD: Препятствие ближе 15 см: зуммер",
+        "en": "FBD scheme: Obstacle closer than 15 cm: buzzer",
+        "zh": "FBD 梯形图：障碍物近于 15 厘米：蜂鸣器"
+      },
+      "caption": {
+        "ru": "Ультразвуковой дальномер HC-SR04 измеряет расстояние; при расстоянии меньше 15 см компаратор LT включает активный зуммер.",
+        "en": "An HC-SR04 ultrasonic sensor measures distance; when it is less than 15 cm, an LT comparator turns on an active buzzer.",
+        "zh": "HC-SR04 超声波传感器测量距离；小于 15 厘米时，LT 比较器打开有源蜂鸣器。"
+      }
+    }
+  ],
+  "publication": "published"
+}

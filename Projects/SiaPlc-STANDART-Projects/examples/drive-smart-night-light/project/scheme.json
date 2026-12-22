@@ -1,0 +1,215 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 0,
+      "y": -217,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 137,
+        "text": "BH1750 (I²C 0x23) измеряет освещённость; при lux < 60 и включённом веб-переключателе «Ночной режим» AND запускает адресную ленту WS2812B (24 светодиода, GPIO 16) и реле (GPIO 2), контакт которого включает лампу. Веб-шкала показывает измеренную освещённость, веб-индикаторы — ночной и дневной режим. Для силовой лампы нужно подходящее реле и защита, лента питается отдельно с общим GND.",
+        "textHidden": false,
+        "title": "Проект · Умный ночник",
+        "width": 1400
+      }
+    },
+    {
+      "id": "lux",
+      "passport": "sensor.bh1750",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "address": "0x23"
+      }
+    },
+    {
+      "id": "threshold",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": 123,
+      "view": "text",
+      "params": {
+        "value": 60
+      }
+    },
+    {
+      "id": "dark",
+      "passport": "logic.lt",
+      "x": 330,
+      "y": 0,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "web",
+      "passport": "web.server",
+      "x": 0,
+      "y": 246,
+      "view": "text",
+      "params": {
+        "port": 80,
+        "host": "example.local",
+        "refreshMs": 2000,
+        "simPin": ""
+      }
+    },
+    {
+      "id": "nightSw",
+      "passport": "hmi.web_switch",
+      "x": 0,
+      "y": 347,
+      "view": "text",
+      "params": {
+        "title": "Ночной режим",
+        "key": "night_enable"
+      }
+    },
+    {
+      "id": "gate",
+      "passport": "logic.and",
+      "x": 660,
+      "y": 0,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "strip",
+      "passport": "output.ws2812b-strip",
+      "x": 990,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "count": 24,
+        "colorOrder": "GRB",
+        "maxMilliamps": 3000,
+        "pin": 16
+      }
+    },
+    {
+      "id": "relay",
+      "passport": "actuator.relay",
+      "x": 990,
+      "y": 123,
+      "view": "text",
+      "params": {
+        "pin": 2,
+        "activeLow": true,
+        "maxCurrentA": 10,
+        "safeState": "off"
+      }
+    },
+    {
+      "id": "lamp",
+      "passport": "load.lamp",
+      "x": 1320,
+      "y": 0,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "indNight",
+      "passport": "hmi.web_indicator",
+      "x": 990,
+      "y": 246,
+      "view": "text",
+      "params": {
+        "title": "Ночной свет включён",
+        "key": "night_ind"
+      }
+    },
+    {
+      "id": "inv",
+      "passport": "logic.not",
+      "x": 990,
+      "y": 369,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "indDay",
+      "passport": "hmi.web_indicator",
+      "x": 1320,
+      "y": 123,
+      "view": "text",
+      "params": {
+        "title": "Дневной режим",
+        "key": "day_ind"
+      }
+    },
+    {
+      "id": "gauge",
+      "passport": "hmi.web_gauge",
+      "x": 330,
+      "y": 148,
+      "view": "text",
+      "params": {
+        "title": "Освещённость, лк",
+        "key": "bh1750_lux",
+        "unit": "лк"
+      }
+    },
+    {
+      "id": "header",
+      "passport": "hmi.web_header",
+      "x": 0,
+      "y": 470,
+      "view": "text",
+      "params": {
+        "title": "Умный ночник",
+        "key": "header"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "lux.lux",
+      "to": "dark.a"
+    },
+    {
+      "from": "threshold.value",
+      "to": "dark.b"
+    },
+    {
+      "from": "dark.q",
+      "to": "gate.in1"
+    },
+    {
+      "from": "nightSw.value",
+      "to": "gate.in2"
+    },
+    {
+      "from": "gate.q",
+      "to": "strip.power"
+    },
+    {
+      "from": "gate.q",
+      "to": "relay.command"
+    },
+    {
+      "from": "relay.on",
+      "to": "lamp.on"
+    },
+    {
+      "from": "gate.q",
+      "to": "indNight.active"
+    },
+    {
+      "from": "gate.q",
+      "to": "inv.in"
+    },
+    {
+      "from": "inv.q",
+      "to": "indDay.active"
+    },
+    {
+      "from": "lux.lux",
+      "to": "gauge.value"
+    }
+  ]
+}

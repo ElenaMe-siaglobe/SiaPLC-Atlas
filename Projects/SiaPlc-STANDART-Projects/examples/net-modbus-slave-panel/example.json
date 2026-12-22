@@ -1,0 +1,62 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "net-modbus-slave-panel",
+  "slug": "net-modbus-slave-panel",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Modbus RTU slave: уставка со слайдера и катушка с веб-переключателя",
+    "en": "Modbus RTU slave: setpoint from a slider and a coil from a web switch",
+    "zh": "Modbus RTU 从站：滑块设定值与网页开关线圈"
+  },
+  "summary": {
+    "ru": "Ведомый узел slaveId=1 (9600 бод, UART1, TX17/RX16) отдаёт мастеру input-регистр in0 со слайдера и катушку coil0 с веб-переключателя; holding-регистр out0 показывается на табло, coilOut0 — на индикаторе.",
+    "en": "Slave node slaveId=1 (9600 baud, UART1, TX17/RX16) exposes input register in0 from a slider and coil0 from a web switch; holding register out0 is shown on a display, coilOut0 on an indicator.",
+    "zh": "从站 slaveId=1（9600 波特，UART1，TX17/RX16）把滑块的 in0 输入寄存器与网页开关的 coil0 线圈提供给主站；保持寄存器 out0 显示在显示牌，coilOut0 显示在指示灯。"
+  },
+  "learn": {
+    "ru": [
+      "Связывать slider.number с slave.in0 — значение попадёт в input-регистр с масштабом ×10.",
+      "Подавать web_switch.value на slave.coil0 и показывать coilOut0 на индикаторе.",
+      "Выводить holding-регистр out0 (его пишет мастер функциями 06/16) на веб-табло.",
+      "Помнить, что slaveId должен совпадать с master.slaveId, а RS-485 требует трансивер с управлением DE/RE."
+    ],
+    "en": [
+      "Connect slider.number to slave.in0 — the value enters the input register with ×10 scaling.",
+      "Feed web_switch.value to slave.coil0 and show coilOut0 on an indicator.",
+      "Show holding register out0 (written by the master with functions 06/16) on a web display.",
+      "slaveId must match master.slaveId; RS-485 needs a transceiver with DE/RE control."
+    ],
+    "zh": [
+      "将 slider.number 接到 slave.in0——数值以 ×10 缩放进入输入寄存器。",
+      "将 web_switch.value 接到 slave.coil0，并用指示灯显示 coilOut0。",
+      "在网页显示牌上显示保持寄存器 out0（由主站用 06/16 功能写入）。",
+      "slaveId 必须与 master.slaveId 一致；RS-485 需要带 DE/RE 控制的收发器。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "web.server",
+    "hmi.web_header",
+    "logic.modbus_slave",
+    "hmi.web_slider",
+    "hmi.web_switch",
+    "hmi.web_display",
+    "hmi.web_indicator"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «Modbus RTU slave: уставка со слайдера и катушка с веб-переключателя»: все блоки и провода на холсте редактора SiaPLC-FBD-Mini.",
+        "en": "FBD scheme “Modbus RTU slave: setpoint from a slider and a coil from a web switch”: all blocks and wires on the SiaPLC-FBD-Mini editor canvas.",
+        "zh": "FBD 电路图“Modbus RTU 从站：滑块设定值与网页开关线圈”：SiaPLC-FBD-Mini 编辑器画布上的全部模块与导线。"
+      },
+      "caption": {
+        "ru": "Схема «Modbus RTU slave: уставка со слайдера и катушка с веб-переключателя» в редакторе SiaPLC-FBD-Mini: видны вся схема, блоки и провода.",
+        "en": "The scheme “Modbus RTU slave: setpoint from a slider and a coil from a web switch” in SiaPLC-FBD-Mini: the whole scheme, blocks and wires are visible.",
+        "zh": "SiaPLC-FBD-Mini 中的电路图“Modbus RTU 从站：滑块设定值与网页开关线圈”：完整显示电路、模块与导线。"
+      }
+    }
+  ]
+}

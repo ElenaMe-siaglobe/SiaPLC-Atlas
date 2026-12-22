@@ -1,0 +1,53 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": -312,
+      "y": -304,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 152,
+        "text": "Кнопка подключена между GPIO 4 и GND; внутренняя подтяжка удерживает вход высоким, нажатие даёт LOW. Реле стоит на GPIO 2 и включает лампу через свои контакты; activeLow=true означает, что катушка реле срабатывает при низком уровне на GPIO. Силовую часть 230 В подключайте только через согласованный модуль реле и с соблюдением электробезопасности.",
+        "textHidden": false,
+        "title": "Дом и ферма · Прихожая: кнопка включает свет",
+        "width": 1280
+      }
+    },
+    {
+      "id": "hallButton",
+      "passport": "input.button",
+      "x": 0,
+      "y": -72,
+      "view": "text",
+      "params": {
+        "pin": 4,
+        "activeLow": true,
+        "pullup": true,
+        "debounceMs": 30,
+        "longMs": 1000
+      }
+    },
+    {
+      "id": "lightRelay",
+      "passport": "logic.relay",
+      "x": 394,
+      "y": -48,
+      "view": "text",
+      "params": {
+        "pin": 2,
+        "activeLow": true
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "hallButton.pressed",
+      "to": "lightRelay.in"
+    }
+  ]
+}

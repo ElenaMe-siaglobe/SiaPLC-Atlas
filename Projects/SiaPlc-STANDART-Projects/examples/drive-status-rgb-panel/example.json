@@ -1,0 +1,58 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "drive-status-rgb-panel",
+  "slug": "drive-status-rgb-panel",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Практика: панель состояния — встроенный RGB и веб-индикаторы",
+    "en": "Practice: a status panel with the onboard RGB LED and web indicators",
+    "zh": "实践：板载 RGB 状态灯与网页指示灯面板"
+  },
+  "summary": {
+    "ru": "Два веб-переключателя задают «связь» и «точку доступа» для встроенного RGB (GPIO 48); веб-индикатор «Связь» дублирует состояние, «Нет связи» загорается при его отсутствии.",
+    "en": "Two web switches set “link” and “access point” for the onboard RGB LED (GPIO 48); the “Link” indicator mirrors it and “No link” lights when it is absent.",
+    "zh": "两个网页开关为板载 RGB（GPIO 48）设定“链路”和“接入点”；“链路”网页指示器复现状态，“无链路”在无链路时点亮。"
+  },
+  "learn": {
+    "ru": [
+      "Подать веб-переключатели на connected и ap встроенного RGB-светодиода.",
+      "Отразить состояние «Связь» веб-индикатором.",
+      "Инвертировать «связь» блоком НЕ и зажечь индикатор «Нет связи»."
+    ],
+    "en": [
+      "Feed the web switches to connected and ap of the onboard RGB LED.",
+      "Mirror the “Link” state with a web indicator.",
+      "Invert the link with NOT and light the “No link” indicator."
+    ],
+    "zh": [
+      "把两个网页开关分别接到板载 RGB 的 connected 与 ap。",
+      "用网页指示器复现“链路”状态。",
+      "用 NOT 反相链路信号并点亮“无链路”指示。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "web.server",
+    "hmi.web_switch",
+    "status.rgb_led",
+    "hmi.web_indicator",
+    "logic.not",
+    "hmi.web_header"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «Практика: панель состояния — встроенный RGB и веб-индикаторы»: веб-сервер, шапка, два переключателя, встроенный RGB, два индикатора и НЕ.",
+        "en": "FBD scheme “Practice: a status panel with the onboard RGB LED and web indicators”: web server, header, two switches, onboard RGB LED, two indicators and NOT.",
+        "zh": "FBD 电路图“实践：板载 RGB 状态灯与网页指示灯面板”：网页服务器、页眉、两个开关、板载 RGB、两个指示器与 NOT。"
+      },
+      "caption": {
+        "ru": "Переключатели «Связь» и «Точка доступа» → RGB GPIO 48, индикаторы «Связь» и «Нет связи».",
+        "en": "“Link” and “Access point” switches → RGB GPIO 48, “Link” and “No link” indicators.",
+        "zh": "“链路”与“接入点”开关 → RGB GPIO 48、“链路”与“无链路”指示器。"
+      }
+    }
+  ]
+}

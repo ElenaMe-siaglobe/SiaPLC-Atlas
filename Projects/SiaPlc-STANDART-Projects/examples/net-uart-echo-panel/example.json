@@ -1,0 +1,63 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "net-uart-echo-panel",
+  "slug": "net-uart-echo-panel",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "UART: отправка числа по кнопке и показ принятого ответа",
+    "en": "UART: send a number by button and show the received reply",
+    "zh": "UART：按钮发送数字并显示收到的应答"
+  },
+  "summary": {
+    "ru": "Веб-кнопка даёт импульс на send UART1 (9600 бод, RX16/TX17), константа 42 уходит строкой «42» с переводом строки. Принятая строка парсится в число received, выводится через number_to_string на веб-табло; hasData зажигает индикатор.",
+    "en": "A web button pulses UART1 send (9600 baud, RX16/TX17); constant 42 is sent as “42” with a newline. A received line is parsed into received, shown via number_to_string on a web display; hasData lights the indicator.",
+    "zh": "网页按钮向 UART1 的 send 发脉冲（9600 波特，RX16/TX17），常数 42 以带换行的“42”发送。接收的行解析为 received，经 number_to_string 显示在网页显示牌；hasData 点亮指示灯。"
+  },
+  "learn": {
+    "ru": [
+      "Запускать отправку импульсом hmi.web_button.value на logic.uart.send.",
+      "Подключать received к number_to_string.number, а текст результата — к табло.text.",
+      "Знать, что приёмник UART разбирает строку как целое число до перевода строки.",
+      "Для проверки замкните TX17 на RX16 или подключите второй UART-терминал."
+    ],
+    "en": [
+      "Start transmission with a hmi.web_button.value pulse on logic.uart.send.",
+      "Connect received to number_to_string.number and the resulting text to display.text.",
+      "The UART receiver parses a line as an integer up to the newline.",
+      "For a test connect TX17 to RX16 or attach a second UART terminal."
+    ],
+    "zh": [
+      "用 hmi.web_button.value 脉冲触发 logic.uart.send。",
+      "将 received 接到 number_to_string.number，结果文本送到显示牌的 text。",
+      "UART 接收器把换行前的行解析为整数。",
+      "测试时可把 TX17 与 RX16 短接，或接第二个 UART 终端。"
+    ]
+  },
+  "difficulty": "practice",
+  "relatedBlocks": [
+    "web.server",
+    "hmi.web_header",
+    "hmi.web_button",
+    "logic.constant",
+    "logic.uart",
+    "logic.number_to_string",
+    "hmi.web_display",
+    "hmi.web_indicator"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «UART: отправка числа по кнопке и показ принятого ответа»: все блоки и провода на холсте редактора SiaPLC-FBD-Mini.",
+        "en": "FBD scheme “UART: send a number by button and show the received reply”: all blocks and wires on the SiaPLC-FBD-Mini editor canvas.",
+        "zh": "FBD 电路图“UART：按钮发送数字并显示收到的应答”：SiaPLC-FBD-Mini 编辑器画布上的全部模块与导线。"
+      },
+      "caption": {
+        "ru": "Схема «UART: отправка числа по кнопке и показ принятого ответа» в редакторе SiaPLC-FBD-Mini: видны вся схема, блоки и провода.",
+        "en": "The scheme “UART: send a number by button and show the received reply” in SiaPLC-FBD-Mini: the whole scheme, blocks and wires are visible.",
+        "zh": "SiaPLC-FBD-Mini 中的电路图“UART：按钮发送数字并显示收到的应答”：完整显示电路、模块与导线。"
+      }
+    }
+  ]
+}

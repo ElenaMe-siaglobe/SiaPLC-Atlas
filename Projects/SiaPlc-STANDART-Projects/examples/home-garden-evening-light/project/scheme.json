@@ -1,0 +1,180 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 672,
+      "y": -640,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 196,
+        "text": "system.ntp_schedule вызывает configTime и сравнивает локальное время с окном; окно 20:00–06:00 переходит через полночь. До синхронизации NTP (epoch < 1,6e9) выход q=false. BH1750 (I2C, 0x23) измеряет освещённость; LT сравнивает lux<30, мастер-тумблер на GPIO 7 с подтяжкой и activeLow=true даёт разрешение. Два И включают soft_start только при расписании, темноте и разрешении. Выход soft_start нормирован 0…1; scale переводит его в 0…100 %, а io.pwm (GPIO 9, канал 0, 1 кГц, 10 бит) управляет затвором MOSFET/драйвером светильника. Цель 0.72 задаёт 72 % по окончании розжига 3000 мс. Для NTP нужны сеть и синхронизированное время платы.",
+        "textHidden": false,
+        "title": "Дом и ферма · Сад: вечерняя подсветка с плавным розжигом",
+        "width": 1280
+      }
+    },
+    {
+      "id": "gardenSchedule",
+      "passport": "system.ntp_schedule",
+      "x": 0,
+      "y": -368,
+      "view": "text",
+      "params": {
+        "onHour": 20,
+        "onMinute": 0,
+        "offHour": 6,
+        "offMinute": 0
+      }
+    },
+    {
+      "id": "gardenLux",
+      "passport": "sensor.bh1750",
+      "x": 0,
+      "y": -208,
+      "view": "text",
+      "params": {
+        "address": "0x23"
+      }
+    },
+    {
+      "id": "gardenLuxAtDusk",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": -48,
+      "view": "text",
+      "params": {
+        "value": 30
+      }
+    },
+    {
+      "id": "gardenDark",
+      "passport": "logic.lt",
+      "x": 394,
+      "y": -56,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "gardenPermit",
+      "passport": "io.digital_input",
+      "x": 0,
+      "y": 120,
+      "view": "text",
+      "params": {
+        "pin": 7,
+        "activeLow": true,
+        "pullup": true,
+        "debounceMs": 30
+      }
+    },
+    {
+      "id": "gardenConditions",
+      "passport": "logic.and",
+      "x": 788,
+      "y": -56,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "gardenEnabled",
+      "passport": "logic.and",
+      "x": 1182,
+      "y": -56,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "gardenLevel",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": 280,
+      "view": "text",
+      "params": {
+        "value": 0.72
+      }
+    },
+    {
+      "id": "gardenRamp",
+      "passport": "logic.soft_start",
+      "x": 1576,
+      "y": -72,
+      "view": "text",
+      "params": {
+        "rampMs": 3000
+      }
+    },
+    {
+      "id": "gardenPercent",
+      "passport": "logic.scale",
+      "x": 1970,
+      "y": -48,
+      "view": "text",
+      "params": {
+        "inMin": 0,
+        "inMax": 1,
+        "outMin": 0,
+        "outMax": 100
+      }
+    },
+    {
+      "id": "gardenPwm",
+      "passport": "io.pwm",
+      "x": 2364,
+      "y": -48,
+      "view": "text",
+      "params": {
+        "pin": 9,
+        "channel": 0,
+        "frequency": 1000,
+        "resolution": 10
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "gardenLux.lux",
+      "to": "gardenDark.a"
+    },
+    {
+      "from": "gardenLuxAtDusk.value",
+      "to": "gardenDark.b"
+    },
+    {
+      "from": "gardenSchedule.q",
+      "to": "gardenConditions.in1"
+    },
+    {
+      "from": "gardenDark.q",
+      "to": "gardenConditions.in2"
+    },
+    {
+      "from": "gardenConditions.q",
+      "to": "gardenEnabled.in1"
+    },
+    {
+      "from": "gardenPermit.value",
+      "to": "gardenEnabled.in2"
+    },
+    {
+      "from": "gardenEnabled.q",
+      "to": "gardenRamp.enable"
+    },
+    {
+      "from": "gardenLevel.value",
+      "to": "gardenRamp.target"
+    },
+    {
+      "from": "gardenRamp.out",
+      "to": "gardenPercent.in"
+    },
+    {
+      "from": "gardenPercent.out",
+      "to": "gardenPwm.duty"
+    }
+  ]
+}

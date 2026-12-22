@@ -1,0 +1,63 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "net-can-string-split-tx",
+  "slug": "net-can-string-split-tx",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "CAN: длинная строка двумя фрагментами — typed-кадр и сырые байты",
+    "en": "CAN: a long string in two fragments — a typed frame and raw bytes",
+    "zh": "CAN：用两个分片发送长字符串——类型化帧与原始字节"
+  },
+  "summary": {
+    "ru": "Из списка строк выбираются ALARM и TEMP. io.can_text_part формирует «1ALARM» и «2TEMP»; первый фрагмент уходит через io.can_tx_data (payload=text), второй — через io.can_string_to_bytes и сырой io.can_tx (length=5). Оба кадра ID 300 отправляются раз в секунду; приёмник собирает «ALARMTEMP».",
+    "en": "ALARM and TEMP are selected from a string list. io.can_text_part makes “1ALARM” and “2TEMP”; the first fragment goes via io.can_tx_data (payload=text), the second via io.can_string_to_bytes and raw io.can_tx (length=5). Both ID 300 frames are sent once per second; the receiver assembles “ALARMTEMP”.",
+    "zh": "从字符串列表选出 ALARM 与 TEMP。io.can_text_part 生成“1ALARM”和“2TEMP”；第一分片经 io.can_tx_data（payload=text）发送，第二分片经 io.can_string_to_bytes 与原始 io.can_tx（length=5）发送。两帧均为 ID 300，每秒发送；接收端拼成“ALARMTEMP”。"
+  },
+  "learn": {
+    "ru": [
+      "Выбирать элементы списка по индексам 0 и 1 и формировать из них два фрагмента io.can_text_part.",
+      "Отправлять первый фрагмент типизированно (io.can_tx_data, payload=text), второй — сырым кадром через io.can_string_to_bytes и io.can_tx.",
+      "Подключать к io.can_tx все восемь data и length от string_to_bytes; для второго фрагмента length=5.",
+      "Согласовывать ID 300, скорость и раскладку с отдельным примером-приёмником net-can-string-split-rx."
+    ],
+    "en": [
+      "Pick list items at indexes 0 and 1 and build two io.can_text_part fragments.",
+      "Send the first fragment typed (io.can_tx_data, payload=text) and the second raw via io.can_string_to_bytes and io.can_tx.",
+      "Connect all eight data outputs and length of string_to_bytes to io.can_tx; length is 5 for the second fragment.",
+      "Match ID 300, bitrate and payload with the separate receiver example net-can-string-split-rx."
+    ],
+    "zh": [
+      "按索引 0 和 1 取列表项，形成两个 io.can_text_part 分片。",
+      "第一分片用类型化帧（io.can_tx_data，payload=text），第二分片经 io.can_string_to_bytes 与 io.can_tx 用原始帧发送。",
+      "把 string_to_bytes 的八个 data 输出与 length 全部接到 io.can_tx；第二分片 length=5。",
+      "与独立接收示例 net-can-string-split-rx 匹配 ID 300、速率和载荷。"
+    ]
+  },
+  "difficulty": "project",
+  "relatedBlocks": [
+    "logic.blink",
+    "logic.string_list",
+    "logic.constant",
+    "logic.string_at",
+    "io.can_text_part",
+    "io.can_tx_data",
+    "io.can_string_to_bytes",
+    "io.can_tx"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «CAN: длинная строка двумя фрагментами — typed-кадр и сырые байты»: все блоки и провода на холсте редактора SiaPLC-FBD-Mini.",
+        "en": "FBD scheme “CAN: a long string in two fragments — a typed frame and raw bytes”: all blocks and wires on the SiaPLC-FBD-Mini editor canvas.",
+        "zh": "FBD 电路图“CAN：用两个分片发送长字符串——类型化帧与原始字节”：SiaPLC-FBD-Mini 编辑器画布上的全部模块与导线。"
+      },
+      "caption": {
+        "ru": "Схема «CAN: длинная строка двумя фрагментами — typed-кадр и сырые байты» в редакторе SiaPLC-FBD-Mini: видны вся схема, блоки и провода.",
+        "en": "The scheme “CAN: a long string in two fragments — a typed frame and raw bytes” in SiaPLC-FBD-Mini: the whole scheme, blocks and wires are visible.",
+        "zh": "SiaPLC-FBD-Mini 中的电路图“CAN：用两个分片发送长字符串——类型化帧与原始字节”：完整显示电路、模块与导线。"
+      }
+    }
+  ]
+}

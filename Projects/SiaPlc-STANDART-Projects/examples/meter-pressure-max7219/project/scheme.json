@@ -1,0 +1,53 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "noteTop",
+      "passport": "ui.note",
+      "x": -92,
+      "y": -177,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 130,
+        "text": "BME280 (I2C 0x76) → MAX7219 (DIN 11, CLK 12, CS 13; 4 разряда, яркость 8). Давление в гПа (например, 1013) помещается в четыре цифры; ведущие нули отключены. Это самый короткий пример серии: датчик и индикатор, без промежуточной математики.",
+        "textHidden": false,
+        "title": "Давление на MAX7219 · два блока",
+        "width": 780
+      }
+    },
+    {
+      "id": "bme",
+      "passport": "sensor.bme280",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "address": "0x76"
+      }
+    },
+    {
+      "id": "segMax",
+      "passport": "display.max7219",
+      "x": 346,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "din": 11,
+        "clk": 12,
+        "cs": 13,
+        "brightness": 8,
+        "digits": 4,
+        "leadingZeros": false
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "bme.pressure",
+      "to": "segMax.value"
+    }
+  ]
+}

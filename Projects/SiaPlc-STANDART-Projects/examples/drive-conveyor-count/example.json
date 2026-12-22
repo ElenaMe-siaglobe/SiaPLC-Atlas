@@ -1,0 +1,69 @@
+{
+  "schema": "siaplc/fbd-mini/example/1",
+  "id": "drive-conveyor-count",
+  "slug": "drive-conveyor-count",
+  "contentVersion": "1.0.0",
+  "title": {
+    "ru": "Проект: конвейер — счёт деталей, остановка партии и индикация",
+    "en": "Project: conveyor — counting parts, batch stop and indication",
+    "zh": "项目：输送线——计件、批次停机与指示"
+  },
+  "summary": {
+    "ru": "HC-SR04 считает проходящие детали: LT 10 см → R_TRIG → CTU (5). По достижении пяти счётчик останавливает мотор, зажигает лампу и зуммер, код счёта выводится на 74HC595.",
+    "en": "An HC-SR04 counts passing parts: LT 10 cm → R_TRIG → CTU (5). At five the counter stops the motor, lights the lamp and buzzer, and the count code goes to a 74HC595.",
+    "zh": "HC-SR04 对经过的零件计数：LT 10 cm → R_TRIG → CTU(5)。计满 5 时停止电机，点亮灯与蜂鸣器，计数值送往 74HC595。"
+  },
+  "learn": {
+    "ru": [
+      "Снять передний фронт с компаратора расстояния (R_TRIG) и подать на cu счётчика CTU с pv 5.",
+      "Инвертировать q счётчика и разрешить motor.enabled до достижения пяти; скорость задать константой.",
+      "Код cv вывести на 74HC595, а q — на лампу и зуммер; сброс — кнопкой.",
+      "Проверить по шкале расстояния, что каждое пересечение порога считается один раз."
+    ],
+    "en": [
+      "Take the rising edge of the distance comparator (R_TRIG) into cu of CTU with pv 5.",
+      "Invert the counter q and enable motor.enabled until five is reached; set speed with a constant.",
+      "Output cv to the 74HC595 and q to the lamp and buzzer; reset by a button.",
+      "Verify on the distance gauge that each threshold crossing is counted once."
+    ],
+    "zh": [
+      "取距离比较器的上升沿（R_TRIG）送入 CTU 的 cu，pv 5。",
+      "对计数器 q 取反，在未满五之前允许 motor.enabled；速度由常量给出。",
+      "cv 输出到 74HC595，q 接灯与蜂鸣器；按钮复位。",
+      "结合距离仪表验证每次越过阈值只计一次。"
+    ]
+  },
+  "difficulty": "project",
+  "relatedBlocks": [
+    "sensor.hcsr04",
+    "logic.constant",
+    "logic.lt",
+    "logic.r_trig",
+    "logic.ctu",
+    "logic.not",
+    "load.dc_motor",
+    "io.expander_74hc595",
+    "input.button",
+    "load.lamp",
+    "web.server",
+    "hmi.web_gauge",
+    "output.buzzer",
+    "hmi.web_header"
+  ],
+  "publication": "published",
+  "screenshots": [
+    {
+      "src": "media/scheme.png",
+      "alt": {
+        "ru": "FBD-схема «Проект: конвейер — счёт деталей, остановка партии и индикация»: HC-SR04, константа 10, LT, R_TRIG, CTU, НЕ, константа 1, DC-мотор, 74HC595, кнопка сброса, лампа, веб-сервер, веб-шапка, шкала и зуммер.",
+        "en": "FBD scheme “Project: conveyor — counting parts, batch stop and indication”: HC-SR04, constant 10, LT, R_TRIG, CTU, NOT, constant 0.6, DC motor, 74HC595, reset button, lamp, web server, web header, gauge and buzzer.",
+        "zh": "FBD 电路图“项目：输送线——计件、批次停机与指示”：HC-SR04、常量 10、LT、R_TRIG、CTU、NOT、常量 0.6、直流电机、74HC595、复位按钮、灯、网页服务器、网页页眉、仪表与蜂鸣器。"
+      },
+      "caption": {
+        "ru": "Деталь → HC-SR04 → LT 10 см → R_TRIG → CTU 5; cv на 74HC595, q → стоп мотора, лампа и зуммер.",
+        "en": "Part → HC-SR04 → LT 10 cm → R_TRIG → CTU 5; cv to 74HC595, q → motor stop, lamp and buzzer.",
+        "zh": "零件 → HC-SR04 → LT 10 cm → R_TRIG → CTU 5；cv 送 74HC595，q → 停电机、灯与蜂鸣器。"
+      }
+    }
+  ]
+}

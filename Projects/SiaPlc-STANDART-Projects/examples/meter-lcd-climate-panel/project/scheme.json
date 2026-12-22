@@ -1,0 +1,110 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "noteTop",
+      "passport": "ui.note",
+      "x": 0,
+      "y": -177,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 130,
+        "text": "BME280 (I2C 0x76) даёт температуру на вход temperature формирователя logic.lcd. Константа 90 подаётся на timer (секунды), константа 25 и компаратор GT формируют heating: при температуре выше 25 °C в строке будет HEAT, иначе ----. line1 = «T: 23.4C HEAT/----», line2 = «статус ММ:СС»; status не подключён и пуст. Обе строки идут на LCD1602 по I2C с адресом 0x27.",
+        "textHidden": false,
+        "title": "LCD 16×2 · формирователь строк T и статуса",
+        "width": 942
+      }
+    },
+    {
+      "id": "bme",
+      "passport": "sensor.bme280",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "address": "0x76"
+      }
+    },
+    {
+      "id": "timerSet",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": 186,
+      "view": "text",
+      "params": {
+        "value": 90
+      }
+    },
+    {
+      "id": "heatSet",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": 322,
+      "view": "text",
+      "params": {
+        "value": 25
+      }
+    },
+    {
+      "id": "heatCmp",
+      "passport": "logic.gt",
+      "x": 346,
+      "y": 0,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "formatter",
+      "passport": "logic.lcd",
+      "x": 346,
+      "y": 161,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "lcd",
+      "passport": "display.lcd1602_i2c",
+      "x": 692,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "address": "0x27",
+        "columns": 16,
+        "rows": 2
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "bme.temperature",
+      "to": "formatter.temperature"
+    },
+    {
+      "from": "timerSet.value",
+      "to": "formatter.timer"
+    },
+    {
+      "from": "bme.temperature",
+      "to": "heatCmp.a"
+    },
+    {
+      "from": "heatSet.value",
+      "to": "heatCmp.b"
+    },
+    {
+      "from": "heatCmp.q",
+      "to": "formatter.heating"
+    },
+    {
+      "from": "formatter.line1",
+      "to": "lcd.line1"
+    },
+    {
+      "from": "formatter.line2",
+      "to": "lcd.line2"
+    }
+  ]
+}

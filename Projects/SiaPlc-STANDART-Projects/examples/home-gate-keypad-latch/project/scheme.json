@@ -1,0 +1,141 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 472,
+      "y": -504,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 174,
+        "text": "Матричная клавиатура 4×4 занимает строки GPIO 7,15,16,17 и столбцы GPIO 18,21,38,39; key — индекс нажатой клавиши 0…15 (строка×4+столбец), а не ASCII-код. Клавиша 14 — предпоследняя в нижнем ряду; при key=14 и pressed=true срабатывает И, передний фронт взводит RS-защёлку. Замок остаётся открыт, пока кнопка «Выход» на GPIO 4 не сбросит защёлку; реле замка — GPIO 2. Это простая учебная защёлка с одной служебной клавишей, не многозначный PIN и не средство защиты от перебора; для реальной калитки нужны отдельные меры безопасности.",
+        "textHidden": false,
+        "title": "Дом и ферма · Калитка: электрозамок по служебной клавише 4×4",
+        "width": 1280
+      }
+    },
+    {
+      "id": "gateKeys",
+      "passport": "input.keypad",
+      "x": 0,
+      "y": -248,
+      "view": "text",
+      "params": {
+        "row1": 7,
+        "row2": 15,
+        "row3": 16,
+        "row4": 17,
+        "col1": 18,
+        "col2": 21,
+        "col3": 38,
+        "col4": 39,
+        "scanMs": 10
+      }
+    },
+    {
+      "id": "serviceKey",
+      "passport": "logic.constant",
+      "x": 0,
+      "y": -56,
+      "view": "text",
+      "params": {
+        "value": 14
+      }
+    },
+    {
+      "id": "isServiceKey",
+      "passport": "logic.eq",
+      "x": 394,
+      "y": -56,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "validKeyDown",
+      "passport": "logic.and",
+      "x": 788,
+      "y": -56,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "openEdge",
+      "passport": "logic.r_trig",
+      "x": 1182,
+      "y": -48,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "lockLatch",
+      "passport": "logic.rs",
+      "x": 1576,
+      "y": -56,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "exitButton",
+      "passport": "input.button",
+      "x": 0,
+      "y": 104,
+      "view": "text",
+      "params": {
+        "pin": 4,
+        "activeLow": true,
+        "pullup": true,
+        "debounceMs": 30,
+        "longMs": 1000
+      }
+    },
+    {
+      "id": "lockRelay",
+      "passport": "logic.relay",
+      "x": 1970,
+      "y": -48,
+      "view": "text",
+      "params": {
+        "pin": 2,
+        "activeLow": true
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "gateKeys.key",
+      "to": "isServiceKey.a"
+    },
+    {
+      "from": "serviceKey.value",
+      "to": "isServiceKey.b"
+    },
+    {
+      "from": "isServiceKey.q",
+      "to": "validKeyDown.in1"
+    },
+    {
+      "from": "gateKeys.pressed",
+      "to": "validKeyDown.in2"
+    },
+    {
+      "from": "validKeyDown.q",
+      "to": "openEdge.in"
+    },
+    {
+      "from": "openEdge.q",
+      "to": "lockLatch.set"
+    },
+    {
+      "from": "exitButton.pressed",
+      "to": "lockLatch.reset"
+    },
+    {
+      "from": "lockLatch.q",
+      "to": "lockRelay.in"
+    }
+  ]
+}

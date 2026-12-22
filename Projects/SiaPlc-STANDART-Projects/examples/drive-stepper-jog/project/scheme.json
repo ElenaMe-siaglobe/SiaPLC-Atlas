@@ -1,0 +1,75 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 0,
+      "y": -238,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 158,
+        "text": "Энкодер (A 16, B 17, кнопка 18) даёт количество шагов в position — оно идёт в target шагового мотора. Кнопка на GPIO 7 разрешает движение (enabled). STEP 4, DIR 5, EN 6, 200 шагов/об, скорость 400 Гц. Драйвер и мотор питайте отдельно; для реального станка добавьте концевики и аварийный останов.",
+        "textHidden": false,
+        "title": "Основы · Шаговый мотор и энкодер",
+        "width": 650
+      }
+    },
+    {
+      "id": "enc",
+      "passport": "input.encoder",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "pinA": 16,
+        "pinB": 17,
+        "buttonPin": 18,
+        "invert": false,
+        "debounceMs": 30
+      }
+    },
+    {
+      "id": "btn",
+      "passport": "input.button",
+      "x": 0,
+      "y": 173,
+      "view": "text",
+      "params": {
+        "pin": 7,
+        "activeLow": true,
+        "pullup": true,
+        "debounceMs": 30,
+        "longMs": 1000
+      }
+    },
+    {
+      "id": "stepper",
+      "passport": "load.stepper",
+      "x": 330,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "stepPin": 4,
+        "dirPin": 5,
+        "enablePin": 6,
+        "invertDir": false,
+        "enableActiveLow": true,
+        "stepsPerRev": 200
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "enc.position",
+      "to": "stepper.target"
+    },
+    {
+      "from": "btn.pressed",
+      "to": "stepper.enabled"
+    }
+  ]
+}

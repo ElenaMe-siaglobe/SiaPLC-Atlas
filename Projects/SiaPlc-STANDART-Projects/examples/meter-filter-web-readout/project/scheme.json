@@ -1,0 +1,104 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "noteTop",
+      "passport": "ui.note",
+      "x": 0,
+      "y": -177,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 130,
+        "text": "DHT22 (GPIO 13) даёт temperature. Цифровой фильтр с alpha = 0,2: out += 0,2·(in − out), первое значение равно входу. Сырое temperature сразу идёт на веб-табло (key t_raw), сглаженное filter.out — на веб-шкалу (key t_filtered, °C). Чем меньше alpha, тем сильнее сглаживание и тем медленнее отклик на реальное изменение температуры.",
+        "textHidden": false,
+        "title": "Фильтр · сырое и сглаженное значение DHT22",
+        "width": 942
+      }
+    },
+    {
+      "id": "dht",
+      "passport": "sensor.dht22",
+      "x": 0,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "pin": 13
+      }
+    },
+    {
+      "id": "lp",
+      "passport": "logic.filter",
+      "x": 346,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "alpha": 0.2
+      }
+    },
+    {
+      "id": "rawReadout",
+      "passport": "hmi.web_display",
+      "x": 346,
+      "y": 136,
+      "view": "text",
+      "params": {
+        "title": "Температура (сырое), °C",
+        "key": "t_raw",
+        "default": "—"
+      }
+    },
+    {
+      "id": "smoothGauge",
+      "passport": "hmi.web_gauge",
+      "x": 692,
+      "y": 0,
+      "view": "text",
+      "params": {
+        "title": "Температура (фильтр), °C",
+        "key": "t_filtered",
+        "unit": "°C"
+      }
+    },
+    {
+      "id": "server",
+      "passport": "web.server",
+      "x": 692,
+      "y": 163,
+      "view": "text",
+      "params": {
+        "port": 80,
+        "host": "example.local",
+        "refreshMs": 2000,
+        "simPin": ""
+      }
+    },
+    {
+      "id": "webHeader",
+      "passport": "hmi.web_header",
+      "x": 0,
+      "y": 161,
+      "view": "text",
+      "params": {
+        "title": "Фильтр температуры: сырое и сглаженное значение на веб-панели",
+        "key": "header"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": "dht.temperature",
+      "to": "lp.in"
+    },
+    {
+      "from": "lp.out",
+      "to": "smoothGauge.value"
+    },
+    {
+      "from": "dht.temperature",
+      "to": "rawReadout.value"
+    }
+  ]
+}

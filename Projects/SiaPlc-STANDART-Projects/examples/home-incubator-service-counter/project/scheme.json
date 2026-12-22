@@ -1,0 +1,93 @@
+{
+  "format": "siaplc/fbd-mini/1",
+  "board": "esp32-s3-devkitc-1",
+  "blocks": [
+    {
+      "id": "note",
+      "passport": "ui.note",
+      "x": 80,
+      "y": -408,
+      "view": "text",
+      "params": {
+        "collapsed": false,
+        "fontSize": 14,
+        "height": 174,
+        "text": "Геркон двери замыкает GPIO 7 на GND: при подтяжке вход LOW в закрытом состоянии и HIGH в открытом, поэтому activeLow=false даёт value=true при открытии. Передний фронт r_trig считает каждое открытие, даже если дверь остаётся открыта долго. CTU с pv=3 после третьего события поднимает q и включает блок индикации нагрузки «Лампа нагрева» (load.lamp), например как лампу «Работа» с напоминанием проверить влажность. Кнопка на GPIO 5 сбрасывает счётчик. Учтите, что load.lamp в прошивке пишет события в Serial; для физической лампы добавьте реле или GPIO-выход.",
+        "textHidden": false,
+        "title": "Дом и ферма · Инкубатор: напоминание о трёх открытиях дверцы",
+        "width": 1280
+      }
+    },
+    {
+      "id": "doorReedOpen",
+      "passport": "io.digital_input",
+      "x": 0,
+      "y": -152,
+      "view": "text",
+      "params": {
+        "pin": 7,
+        "activeLow": false,
+        "pullup": true,
+        "debounceMs": 30
+      }
+    },
+    {
+      "id": "doorOpenedEdge",
+      "passport": "logic.r_trig",
+      "x": 394,
+      "y": -48,
+      "view": "text",
+      "params": {}
+    },
+    {
+      "id": "openingsCount",
+      "passport": "logic.ctu",
+      "x": 788,
+      "y": -56,
+      "view": "text",
+      "params": {
+        "pv": 3
+      }
+    },
+    {
+      "id": "resetCounter",
+      "passport": "input.button",
+      "x": 0,
+      "y": 8,
+      "view": "text",
+      "params": {
+        "pin": 5,
+        "activeLow": true,
+        "pullup": true,
+        "debounceMs": 30,
+        "longMs": 1000
+      }
+    },
+    {
+      "id": "serviceLamp",
+      "passport": "load.lamp",
+      "x": 1182,
+      "y": -48,
+      "view": "text",
+      "params": {}
+    }
+  ],
+  "wires": [
+    {
+      "from": "doorReedOpen.value",
+      "to": "doorOpenedEdge.in"
+    },
+    {
+      "from": "doorOpenedEdge.q",
+      "to": "openingsCount.cu"
+    },
+    {
+      "from": "resetCounter.pressed",
+      "to": "openingsCount.reset"
+    },
+    {
+      "from": "openingsCount.q",
+      "to": "serviceLamp.on"
+    }
+  ]
+}
