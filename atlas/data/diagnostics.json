@@ -1,54 +1,64 @@
 {
  "schema": "siaplc/atlas/diagnostics/1",
- "built_at": "2026-12-23T00:05:22+10:00",
+ "built_at": "2026-12-23T21:10:05+10:00",
  "sources": {
   "SiaPLC-FBD-Mini": {
-   "version": "0.5.419",
+   "version": "0.5.466",
    "version_source": "SiaPLC-FBD-Mini.csproj",
    "root": "RELEASE/SiaPLC-FBD-Mini",
-   "passports": 197,
-   "functional": 187,
+   "passports": 198,
+   "functional": 188,
    "visual": 10,
-   "templates": 162
+   "templates": 163
   },
   "SiaPLC-HMI-Mini": {
-   "version": "0.1.79",
+   "version": "0.1.93",
    "version_source": "SiaPLC-HMI-Mini.csproj",
    "root": "RELEASE/SiaPLC-HMI-Mini",
-   "widgets": 112
+   "widgets": 51
   }
  },
  "counts": {
-  "blocks": 187,
+  "blocks": 188,
   "visual": 10,
-  "blocks_total": 197,
+  "blocks_total": 198,
   "help": 9,
-  "widgets": 112,
-  "libraries": 176,
-  "standards": 1032,
+  "widgets": 51,
+  "libraries": 177,
+  "standards": 672,
   "examples": 176,
   "user-examples": 7
  },
- "blocks_total": 197,
- "blocks_functional": 187,
+ "blocks_total": 198,
+ "blocks_functional": 188,
  "blocks_visual": 10,
- "translation_fallback_blocks": 178,
+ "translation_fallback_blocks": 6,
  "template_missing_blocks": 0,
  "passports_without_codegen_template": 22,
  "example_block_links": 160,
  "example_unresolved_links": 0,
  "images": {
-  "blocks_ready": 197,
-  "blocks_total": 197,
-  "blocks_functional_ready": 187,
+  "blocks_ready": 198,
+  "blocks_total": 198,
+  "blocks_functional_ready": 188,
   "blocks_visual_ready": 10,
-  "widgets_ready": 112,
-  "widgets_total": 112,
+  "widgets_ready": 51,
+  "widgets_total": 51,
   "missing_blocks": [],
   "missing_widgets": [],
   "missing_images": [],
-  "duplicate_images": []
+  "duplicate_images": [
+   {
+    "sha256": "ca486b2cbb94f5f2724b1e460afd140b2ebe5d26856e90fbb286a40208beb20c",
+    "ids": [
+     "logic.clock_face",
+     "logic.clock_face_io"
+    ]
+   }
+  ]
  },
  "errors": [],
- "warnings": []
+ "warnings": [
+  "одинаковый PNG у разных id: logic.clock_face, logic.clock_face_io"
+ ]
 }

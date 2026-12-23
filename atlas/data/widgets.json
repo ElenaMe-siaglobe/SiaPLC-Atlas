@@ -11,26 +11,26 @@
    "en": "Live SiaPLC-HMI-Mini widget catalogue. Only canonical preview.png files from the widget folders are shown.",
    "zh": "实时 SiaPLC-HMI-Mini 组件目录。仅显示组件文件夹中的标准 preview.png。"
   },
-  "built_at": "2026-12-23T00:05:22+10:00",
-  "updated_at": "2026-12-22T22:12:59+10:00",
+  "built_at": "2026-12-23T21:10:05+10:00",
+  "updated_at": "2026-12-23T21:06:06+10:00",
   "source_path": "SiaPLC-HMI-Mini/Standards/widgets",
   "source_program": "SiaPLC-HMI-Mini",
-  "source_version": "0.1.79",
+  "source_version": "0.1.93",
   "source_exists": true,
   "freshness": "snapshot",
-  "source_files": 224,
-  "source_fingerprint": "ef0daf0e072e0a34524ae941a75dde930ea09479a8a3b5fb30c1f240fc44c310",
-  "count": 112,
-  "image_ready_widgets": 112,
+  "source_files": 102,
+  "source_fingerprint": "4983281baeb681f43564c2971bbf8818ce17f4fe34b7eb36816b417882404468",
+  "count": 51,
+  "image_ready_widgets": 51,
   "image_missing_widgets": 0,
   "missing_images": [],
   "translations_ru_only": true,
   "image_policy": "только canonical Standards/widgets/.../preview.png; старые сайтовые preview не используются",
   "tree_source": "Standards/widget-taxonomy.json + совпадающие физические папки Standards/widgets/<категория>/<подраздел>/<widget>; пустые категории запрещены",
   "taxonomy_schema": "siaplc/hmi/widget-taxonomy/1",
-  "taxonomy_categories": 8,
+  "taxonomy_categories": 7,
   "with_examples": 10,
-  "without_examples": 102,
+  "without_examples": 41,
   "example_usage_rule": "examples_count = число опубликованных примеров, где blocks[].id содержит FBD-блок, в passport.json которого widget равен id этого HMI-виджета"
  },
  "kind": "widgets",
@@ -66,10 +66,10 @@
    "image_format": "png",
    "source_path": "Standards/widgets/Управление и ввод/Команды и аварийный останов/action_button/widget.json",
    "source_exists": true,
-   "source_sha256": "ec6c99d679d61da403b015c9d55fc3be3a0fa9efe7e5bf3b4f6a362bac93aadc",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
+   "source_sha256": "cce7ec61c48f11b74fb51732c174e48919f9a6332fcdf9fe9f9f3303d78478b6",
+   "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
+   "source_version": "0.1.93",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -137,10 +137,10 @@
    "image_format": "png",
    "source_path": "Standards/widgets/Индикация и сигнализация/Аварии и звук/alarm/widget.json",
    "source_exists": true,
-   "source_sha256": "0dc0e30719ea2ff20eeec0f4bb5572e58bc2b42822d7d11ab7a76bd278ac8942",
-   "source_mtime": "2026-12-20T00:02:14+10:00",
+   "source_sha256": "b66616c4f809d3c49b4121d07315ceabf07e38c7ef7e3c1310e400280c5aca00",
+   "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
+   "source_version": "0.1.93",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -189,98 +189,7 @@
    "source_sha256": "57ffed10116f4dd870a18ae75205be088a1b23d4178278f32fdaebc8fa9d583f",
    "source_mtime": "2026-12-20T09:39:55+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
-   "translation": {
-    "complete": false,
-    "fallback_to_ru": [
-     "en",
-     "zh"
-    ],
-    "available_languages": [
-     "ru"
-    ]
-   },
-   "examples_count": 0,
-   "example_slugs": [],
-   "example_source_blocks": []
-  },
-  {
-   "id": "bars",
-   "name": "Столбчатая диаграмма",
-   "purpose": "Сравнение величин столбиками: живой массив чисел или настроенные items.",
-   "how": "Столбики с подписями и значениями; live-массив берётся из bind/value/values, цвета и подписи — из labels/colors/items; без данных — «—».",
-   "hint": "Покажи диаграмму за смену: работа, простой, авария — или привяжи массив значений.",
-   "category": "Приборы и измерения",
-   "group": "Графики и анализ сигнала",
-   "folder": "bars",
-   "tree_path": [
-    "Приборы и измерения",
-    "Графики и анализ сигнала"
-   ],
-   "version": "1.1.0",
-   "display": [
-    "number",
-    "chart"
-   ],
-   "files": [
-    "widget.html",
-    "widget.js",
-    "widget.css"
-   ],
-   "demo": {
-    "type": "bars",
-    "title": "Смена",
-    "labels": [
-     "Работа",
-     "Простой",
-     "Авария"
-    ],
-    "colors": [
-     "#22c55e",
-     "#f59e0b",
-     "#ef4444"
-    ],
-    "unit": "",
-    "min": 0,
-    "max": null,
-    "decimals": 0,
-    "items": [
-     {
-      "color": "#22c55e",
-      "label": "Работа",
-      "value": 6
-     },
-     {
-      "color": "#f59e0b",
-      "label": "Простой",
-      "value": 2
-     },
-     {
-      "color": "#ef4444",
-      "label": "Авария",
-      "value": 1
-     }
-    ],
-    "tag": "bars"
-   },
-   "image": "images/widgets/bars.png?v=efa63295712c",
-   "image_status": "ready",
-   "image_reason": "",
-   "image_source": "Standards/widgets/Приборы и измерения/Графики и анализ сигнала/bars/preview.png",
-   "image_source_exists": true,
-   "image_sha256": "efa63295712c181ca8487a5bc4883cacbdd898ae35ff5453e5911cb82d8c5309",
-   "image_bytes": 35033,
-   "image_mtime": "2026-12-20T08:39:13+10:00",
-   "image_captured_at": "2026-12-20T08:39:13+10:00",
-   "image_width": 360,
-   "image_height": 200,
-   "image_format": "png",
-   "source_path": "Standards/widgets/Приборы и измерения/Графики и анализ сигнала/bars/widget.json",
-   "source_exists": true,
-   "source_sha256": "0c23cdef7d0b973789059cf428e65f25f08169e59bd7ff4927ca5e6e5c17d09d",
-   "source_mtime": "2026-12-20T00:03:49+10:00",
-   "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
+   "source_version": "0.1.93",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -329,881 +238,7 @@
    "source_sha256": "5ed6c7e1adefba70b99d7859ec7a406cf93ee83b031106ec10d20a7867580cb4",
    "source_mtime": "2026-12-20T09:39:55+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
-   "translation": {
-    "complete": false,
-    "fallback_to_ru": [
-     "en",
-     "zh"
-    ],
-    "available_languages": [
-     "ru"
-    ]
-   },
-   "examples_count": 0,
-   "example_slugs": [],
-   "example_source_blocks": []
-  },
-  {
-   "id": "button",
-   "name": "Кнопка",
-   "purpose": "Кнопка действия (ПУСК/СБРОС/…) или переход на экран.",
-   "how": "Клик отправляет action (по умолчанию pulse) с payload {key, value: 1}; key = targetKey или bind. Если заполнен target (или action = navigate) — отправляется action navigate с payload {key: 'page', page, value}. confirm = true требует второго клика в течение 4 с. В live значение bind подсвечивает кнопку активной, disabled блокирует нажатие.",
-   "hint": "Для команд пульта: action = pulse, targetKey — имя команды. Для перехода на экран заполните target.",
-   "category": "Управление и ввод",
-   "group": "Команды и аварийный останов",
-   "folder": "button",
-   "tree_path": [
-    "Управление и ввод",
-    "Команды и аварийный останов"
-   ],
-   "version": "1.1.0",
-   "display": [
-    "control"
-   ],
-   "files": [
-    "widget.html",
-    "widget.js",
-    "widget.css"
-   ],
-   "demo": {
-    "title": "▶ ПУСК",
-    "action": "pulse",
-    "targetKey": "",
-    "bind": "",
-    "target": "",
-    "kind": "primary",
-    "disabled": false,
-    "confirm": false,
-    "type": "button"
-   },
-   "image": "images/widgets/button.png?v=03e3aa30e840",
-   "image_status": "ready",
-   "image_reason": "",
-   "image_source": "Standards/widgets/Управление и ввод/Команды и аварийный останов/button/preview.png",
-   "image_source_exists": true,
-   "image_sha256": "03e3aa30e8407740a1e75619947aa24caf1dfde71febc773b95425f9897d35d9",
-   "image_bytes": 14104,
-   "image_mtime": "2026-12-20T08:39:13+10:00",
-   "image_captured_at": "2026-12-20T08:39:13+10:00",
-   "image_width": 360,
-   "image_height": 200,
-   "image_format": "png",
-   "source_path": "Standards/widgets/Управление и ввод/Команды и аварийный останов/button/widget.json",
-   "source_exists": true,
-   "source_sha256": "1a8638cbbebc0b5f5d22d585c4817d0beef13632d9c8be992bc92212daf5689c",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
-   "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
-   "translation": {
-    "complete": false,
-    "fallback_to_ru": [
-     "en",
-     "zh"
-    ],
-    "available_languages": [
-     "ru"
-    ]
-   },
-   "examples_count": 0,
-   "example_slugs": [],
-   "example_source_blocks": []
-  },
-  {
-   "id": "car_bigspd",
-   "name": "Крупная цифровая скорость",
-   "purpose": "Большая цифра скорости для щитка приборов HMI.",
-   "how": "Крупное число км/ч берётся из speed (или params.bind) в scene.values и обновляется только по реальному значению. До первых данных — нейтральный 0.",
-   "hint": "Покажи крупную цифровую скорость.",
-   "category": "Специализированные панели и эксперименты",
-   "group": "Автомобильная панель — Щиток приборов",
-   "folder": "car_bigspd",
-   "tree_path": [
-    "Специализированные панели и эксперименты",
-    "Автомобильная панель — Щиток приборов"
-   ],
-   "version": "1.1.0",
-   "display": [
-    "number"
-   ],
-   "files": [
-    "widget.html",
-    "widget.js",
-    "widget.css"
-   ],
-   "demo": {
-    "title": "",
-    "value": 0,
-    "bind": "speed",
-    "unit": "км/ч",
-    "decimals": 0
-   },
-   "image": "images/widgets/car_bigspd.png?v=8dcaaf578285",
-   "image_status": "ready",
-   "image_reason": "",
-   "image_source": "Standards/widgets/Специализированные панели и эксперименты/Автомобильная панель — Щиток приборов/car_bigspd/preview.png",
-   "image_source_exists": true,
-   "image_sha256": "8dcaaf5782852215e170f30d31587318522db941c9379912931f05d6d8e90492",
-   "image_bytes": 13188,
-   "image_mtime": "2026-12-20T08:39:13+10:00",
-   "image_captured_at": "2026-12-20T08:39:13+10:00",
-   "image_width": 360,
-   "image_height": 200,
-   "image_format": "png",
-   "source_path": "Standards/widgets/Специализированные панели и эксперименты/Автомобильная панель — Щиток приборов/car_bigspd/widget.json",
-   "source_exists": true,
-   "source_sha256": "3afcfd5e0408ba41807d327ae352762d540c9063d09eada28f8def0a80832846",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
-   "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
-   "translation": {
-    "complete": false,
-    "fallback_to_ru": [
-     "en",
-     "zh"
-    ],
-    "available_languages": [
-     "ru"
-    ]
-   },
-   "examples_count": 0,
-   "example_slugs": [],
-   "example_source_blocks": []
-  },
-  {
-   "id": "car_gear",
-   "name": "Передача P R N D",
-   "purpose": "Индикатор выбранной передачи P R N D.",
-   "how": "Подсвечивается одна буква по фактическому значению gear (или params.bind) из scene.values. Поддерживаются строки P/R/N/D и их словесные/числовые обозначения. До первых данных ни одна буква не активна.",
-   "hint": "Покажи индикатор передачи P R N D.",
-   "category": "Специализированные панели и эксперименты",
-   "group": "Автомобильная панель — Щиток приборов",
-   "folder": "car_gear",
-   "tree_path": [
-    "Специализированные панели и эксперименты",
-    "Автомобильная панель — Щиток приборов"
-   ],
-   "version": "1.1.0",
-   "display": [
-    "text"
-   ],
-   "files": [
-    "widget.html",
-    "widget.js",
-    "widget.css"
-   ],
-   "demo": {
-    "value": "",
-    "bind": "gear",
-    "labels": [
-     "P",
-     "R",
-     "N",
-     "D"
-    ]
-   },
-   "image": "images/widgets/car_gear.png?v=9c2eec2b8874",
-   "image_status": "ready",
-   "image_reason": "",
-   "image_source": "Standards/widgets/Специализированные панели и эксперименты/Автомобильная панель — Щиток приборов/car_gear/preview.png",
-   "image_source_exists": true,
-   "image_sha256": "9c2eec2b8874e9108b2a319f1c06096dc4b2d9531627640c7f84ea9c4130b13e",
-   "image_bytes": 9945,
-   "image_mtime": "2026-12-20T08:39:13+10:00",
-   "image_captured_at": "2026-12-20T08:39:13+10:00",
-   "image_width": 360,
-   "image_height": 200,
-   "image_format": "png",
-   "source_path": "Standards/widgets/Специализированные панели и эксперименты/Автомобильная панель — Щиток приборов/car_gear/widget.json",
-   "source_exists": true,
-   "source_sha256": "a5645a8ef45d82a6e049dab0ee1863bd9592d3a65e5d237c7366d2d55c353224",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
-   "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
-   "translation": {
-    "complete": false,
-    "fallback_to_ru": [
-     "en",
-     "zh"
-    ],
-    "available_languages": [
-     "ru"
-    ]
-   },
-   "examples_count": 0,
-   "example_slugs": [],
-   "example_source_blocks": []
-  },
-  {
-   "id": "car_media",
-   "name": "Медиацентр",
-   "purpose": "Медиацентр HMI: текущий трек, исполнитель, воспроизведение, громкость и кнопки управления.",
-   "how": "Трек (bind, по умолчанию track), исполнитель (artistBind), воспроизведение (playBind) и громкость (volumeBind) читаются из scene.values. Полоса уровня строится из фактической громкости и play; при паузе или отсутствии данных она не горит. Кнопки отправляют в родительскую панель sia-widget/action: play — set {key: playKey, value: 0|1}, предыдущий/следующий — pulse {key: prevKey|nextKey, value: 1}. Интерфейс не переключает состояние сам — ждёт подтверждённые scene.values.",
-   "hint": "Покажи медиацентр: трек, воспроизведение и громкость.",
-   "category": "Специализированные панели и эксперименты",
-   "group": "Автомобильная панель — Медиацентр",
-   "folder": "car_media",
-   "tree_path": [
-    "Специализированные панели и эксперименты",
-    "Автомобильная панель — Медиацентр"
-   ],
-   "version": "1.1.0",
-   "display": [
-    "text",
-    "control"
-   ],
-   "files": [
-    "widget.html",
-    "widget.js",
-    "widget.css"
-   ],
-   "demo": {
-    "title": "МЕДИАЦЕНТР",
-    "bind": "track",
-    "playBind": "play",
-    "volumeBind": "volume",
-    "artistBind": "artist",
-    "track": "—",
-    "artist": "",
-    "play": false,
-    "volume": 0,
-    "volumeMax": 100,
-    "volumeUnit": "%",
-    "volumeDigits": 0,
-    "bars": 12,
-    "prevKey": "mediaPrev",
-    "nextKey": "mediaNext",
-    "playKey": "play",
-    "disabled": false
-   },
-   "image": "images/widgets/car_media.png?v=a25c4428f6ee",
-   "image_status": "ready",
-   "image_reason": "",
-   "image_source": "Standards/widgets/Специализированные панели и эксперименты/Автомобильная панель — Медиацентр/car_media/preview.png",
-   "image_source_exists": true,
-   "image_sha256": "a25c4428f6ee23a68479d976acbd5a28403c7816f9286eb5ea4722452880d819",
-   "image_bytes": 28477,
-   "image_mtime": "2026-12-20T08:39:13+10:00",
-   "image_captured_at": "2026-12-20T08:39:13+10:00",
-   "image_width": 360,
-   "image_height": 200,
-   "image_format": "png",
-   "source_path": "Standards/widgets/Специализированные панели и эксперименты/Автомобильная панель — Медиацентр/car_media/widget.json",
-   "source_exists": true,
-   "source_sha256": "d13b6788ef86ac4189bd4c7715827ddf8fbf4d2088e0d9ba7231292b8c40dcec",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
-   "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
-   "translation": {
-    "complete": false,
-    "fallback_to_ru": [
-     "en",
-     "zh"
-    ],
-    "available_languages": [
-     "ru"
-    ]
-   },
-   "examples_count": 0,
-   "example_slugs": [],
-   "example_source_blocks": []
-  },
-  {
-   "id": "car_rpm",
-   "name": "Тахометр (стрелочный)",
-   "purpose": "Тахометр HMI со стрелкой, дугой, числом оборотов и красной зоной.",
-   "how": "Значение rpm (или ключ params.bind) в об/мин берётся из scene.values; стрелка, дуга и число обновляются по реальному значению. Деления подписаны в тысячах оборотов, красная зона начинается с redFrom. До первых данных — нейтральный 0.",
-   "hint": "Покажи тахометр со стрелкой и красной зоной.",
-   "category": "Специализированные панели и эксперименты",
-   "group": "Автомобильная панель — Щиток приборов",
-   "folder": "car_rpm",
-   "tree_path": [
-    "Специализированные панели и эксперименты",
-    "Автомобильная панель — Щиток приборов"
-   ],
-   "version": "1.1.0",
-   "display": [
-    "number",
-    "gauge"
-   ],
-   "files": [
-    "widget.html",
-    "widget.js",
-    "widget.css"
-   ],
-   "demo": {
-    "title": "ТАХОМЕТР",
-    "label": "ТАХОМЕТР · об/мин ×1000",
-    "value": 0,
-    "bind": "rpm",
-    "unit": "об/мин",
-    "min": 0,
-    "max": 8000,
-    "decimals": 0,
-    "major": 8,
-    "tickDivisor": 1000,
-    "redFrom": 6500,
-    "numbers": true
-   },
-   "image": "images/widgets/car_rpm.png?v=b12bf78ca7c4",
-   "image_status": "ready",
-   "image_reason": "",
-   "image_source": "Standards/widgets/Специализированные панели и эксперименты/Автомобильная панель — Щиток приборов/car_rpm/preview.png",
-   "image_source_exists": true,
-   "image_sha256": "b12bf78ca7c439ccef22f7883ed044039c892f74f82a2dbf82bc710246a044ba",
-   "image_bytes": 23804,
-   "image_mtime": "2026-12-20T08:39:13+10:00",
-   "image_captured_at": "2026-12-20T08:39:13+10:00",
-   "image_width": 360,
-   "image_height": 200,
-   "image_format": "png",
-   "source_path": "Standards/widgets/Специализированные панели и эксперименты/Автомобильная панель — Щиток приборов/car_rpm/widget.json",
-   "source_exists": true,
-   "source_sha256": "3b86fcaf25d19f31b21db7bf0344b4df838fdfc3c95f0078fc09f8a5161f6ce5",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
-   "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
-   "translation": {
-    "complete": false,
-    "fallback_to_ru": [
-     "en",
-     "zh"
-    ],
-    "available_languages": [
-     "ru"
-    ]
-   },
-   "examples_count": 0,
-   "example_slugs": [],
-   "example_source_blocks": []
-  },
-  {
-   "id": "car_sensor",
-   "name": "Датчик-полоса (топливо/охлажд./АКБ)",
-   "purpose": "Три автомобильных датчика-полосы в одной карточке: топливо, охлаждающая жидкость и АКБ.",
-   "how": "Значения fuel, coolant и battery (ключи можно переопределить в params.*Bind) читаются из scene.values. У каждого канала своя единица, диапазон, число знаков и нижние/верхние пороги warn/alarm; цвет полосы и сводка меняются только по фактическому значению. До первых данных — прочерки, пустые полосы и «НЕТ ДАННЫХ».",
-   "hint": "Покажи датчики топлива, охлаждения и АКБ.",
-   "category": "Специализированные панели и эксперименты",
-   "group": "Автомобильная панель — Щиток приборов",
-   "folder": "car_sensor",
-   "tree_path": [
-    "Специализированные панели и эксперименты",
-    "Автомобильная панель — Щиток приборов"
-   ],
-   "version": "1.1.0",
-   "display": [
-    "number"
-   ],
-   "files": [
-    "widget.html",
-    "widget.js",
-    "widget.css"
-   ],
-   "demo": {
-    "header": "ДАТЧИКИ АВТО",
-    "fuelTitle": "ТОПЛИВО",
-    "fuelBind": "fuel",
-    "fuelUnit": "%",
-    "fuelMin": 0,
-    "fuelMax": 100,
-    "fuelDecimals": 0,
-    "fuelWarnLow": 15,
-    "fuelAlarmLow": 8,
-    "fuelWarnHigh": null,
-    "fuelAlarmHigh": null,
-    "coolantTitle": "ОХЛАЖД.",
-    "coolantBind": "coolant",
-    "coolantUnit": "°C",
-    "coolantMin": 0,
-    "coolantMax": 120,
-    "coolantDecimals": 0,
-    "coolantWarnLow": null,
-    "coolantAlarmLow": null,
-    "coolantWarnHigh": 102,
-    "coolantAlarmHigh": 114,
-    "batteryTitle": "АКБ",
-    "batteryBind": "battery",
-    "batteryUnit": "В",
-    "batteryMin": 10,
-    "batteryMax": 16,
-    "batteryDecimals": 1,
-    "batteryWarnLow": 12,
-    "batteryAlarmLow": 11.5,
-    "batteryWarnHigh": null,
-    "batteryAlarmHigh": null
-   },
-   "image": "images/widgets/car_sensor.png?v=14c5dc17454a",
-   "image_status": "ready",
-   "image_reason": "",
-   "image_source": "Standards/widgets/Специализированные панели и эксперименты/Автомобильная панель — Щиток приборов/car_sensor/preview.png",
-   "image_source_exists": true,
-   "image_sha256": "14c5dc17454afcf64285577043b514bb6554a1e93b0a4346ed5ac3750bfecdf5",
-   "image_bytes": 24620,
-   "image_mtime": "2026-12-20T08:39:13+10:00",
-   "image_captured_at": "2026-12-20T08:39:13+10:00",
-   "image_width": 360,
-   "image_height": 200,
-   "image_format": "png",
-   "source_path": "Standards/widgets/Специализированные панели и эксперименты/Автомобильная панель — Щиток приборов/car_sensor/widget.json",
-   "source_exists": true,
-   "source_sha256": "18e5fdf720369f46329a507aae765e1f0adec2220878baec8057c30b9c811c5a",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
-   "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
-   "translation": {
-    "complete": false,
-    "fallback_to_ru": [
-     "en",
-     "zh"
-    ],
-    "available_languages": [
-     "ru"
-    ]
-   },
-   "examples_count": 0,
-   "example_slugs": [],
-   "example_source_blocks": []
-  },
-  {
-   "id": "car_shift",
-   "name": "Лампы переключения",
-   "purpose": "Полоса ламп переключения передач по оборотам и режиму движения.",
-   "how": "Число включённых ламп вычисляется детерминированно из rpm (или params.bind) в scene.values в диапазоне rpmStart…rpmEnd. Режим driveMode (или params.modeBind) из scene.values может погасить полосу, если входит в quietModes; остальные режимы разрешают индикацию. Последние redLamps ламп — красные.",
-   "hint": "Покажи лампы переключения по оборотам двигателя.",
-   "category": "Специализированные панели и эксперименты",
-   "group": "Автомобильная панель — Лампы и поворотники",
-   "folder": "car_shift",
-   "tree_path": [
-    "Специализированные панели и эксперименты",
-    "Автомобильная панель — Лампы и поворотники"
-   ],
-   "version": "1.1.0",
-   "display": [
-    "indicator"
-   ],
-   "files": [
-    "widget.html",
-    "widget.js",
-    "widget.css"
-   ],
-   "demo": {
-    "value": 0,
-    "bind": "rpm",
-    "mode": "",
-    "modeBind": "driveMode",
-    "lamps": 8,
-    "redLamps": 2,
-    "rpmStart": 2500,
-    "rpmEnd": 7000,
-    "rpmScale": 1,
-    "quietModes": "off,eco,comfort,normal,park,reverse,neutral,p,r,n"
-   },
-   "image": "images/widgets/car_shift.png?v=3b719272daad",
-   "image_status": "ready",
-   "image_reason": "",
-   "image_source": "Standards/widgets/Специализированные панели и эксперименты/Автомобильная панель — Лампы и поворотники/car_shift/preview.png",
-   "image_source_exists": true,
-   "image_sha256": "3b719272daadb96e57006bc1bb7b92ff354f047664579b3f9c74e05a11b22482",
-   "image_bytes": 9070,
-   "image_mtime": "2026-12-20T08:39:13+10:00",
-   "image_captured_at": "2026-12-20T08:39:13+10:00",
-   "image_width": 360,
-   "image_height": 200,
-   "image_format": "png",
-   "source_path": "Standards/widgets/Специализированные панели и эксперименты/Автомобильная панель — Лампы и поворотники/car_shift/widget.json",
-   "source_exists": true,
-   "source_sha256": "1dce7b500f27b34284cfc3d9cf6d6d9544cd9e94e7a66781e53acb5cccd49088",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
-   "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
-   "translation": {
-    "complete": false,
-    "fallback_to_ru": [
-     "en",
-     "zh"
-    ],
-    "available_languages": [
-     "ru"
-    ]
-   },
-   "examples_count": 0,
-   "example_slugs": [],
-   "example_source_blocks": []
-  },
-  {
-   "id": "car_signals",
-   "name": "Поворотники",
-   "purpose": "Левый и правый указатели поворота с честным миганием.",
-   "how": "Левая и правая стрелки управляются bool-сигналами leftSignal и rightSignal (или ключами params.leftBind/rightBind) из scene.values. Мигает только включённый сигнал; до первых данных обе стрелки погашены.",
-   "hint": "Покажи левый и правый указатели поворота.",
-   "category": "Специализированные панели и эксперименты",
-   "group": "Автомобильная панель — Лампы и поворотники",
-   "folder": "car_signals",
-   "tree_path": [
-    "Специализированные панели и эксперименты",
-    "Автомобильная панель — Лампы и поворотники"
-   ],
-   "version": "1.1.0",
-   "display": [
-    "indicator"
-   ],
-   "files": [
-    "widget.html",
-    "widget.js",
-    "widget.css"
-   ],
-   "demo": {
-    "leftSignal": false,
-    "rightSignal": false,
-    "leftBind": "leftSignal",
-    "rightBind": "rightSignal"
-   },
-   "image": "images/widgets/car_signals.png?v=5f0a4bb95a24",
-   "image_status": "ready",
-   "image_reason": "",
-   "image_source": "Standards/widgets/Специализированные панели и эксперименты/Автомобильная панель — Лампы и поворотники/car_signals/preview.png",
-   "image_source_exists": true,
-   "image_sha256": "5f0a4bb95a2461b576ce5ad8900d17af2e540b576d030f787861a776db5e4c88",
-   "image_bytes": 7198,
-   "image_mtime": "2026-12-20T08:39:13+10:00",
-   "image_captured_at": "2026-12-20T08:39:13+10:00",
-   "image_width": 360,
-   "image_height": 200,
-   "image_format": "png",
-   "source_path": "Standards/widgets/Специализированные панели и эксперименты/Автомобильная панель — Лампы и поворотники/car_signals/widget.json",
-   "source_exists": true,
-   "source_sha256": "29e3aedd6f8ff61794c108af92b795a40507b9cf86df6ae2b051cfe332bb7dc6",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
-   "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
-   "translation": {
-    "complete": false,
-    "fallback_to_ru": [
-     "en",
-     "zh"
-    ],
-    "available_languages": [
-     "ru"
-    ]
-   },
-   "examples_count": 0,
-   "example_slugs": [],
-   "example_source_blocks": []
-  },
-  {
-   "id": "car_speed",
-   "name": "Спидометр (стрелочный)",
-   "purpose": "Спидометр HMI со стрелкой, дугой и числом скорости.",
-   "how": "Значение speed (или ключ params.bind) берётся из scene.values: стрелка, дуга и число обновляются по реальному значению. До первых данных — нейтральный 0; случайной имитации нет.",
-   "hint": "Покажи спидометр со стрелкой и числом скорости.",
-   "category": "Специализированные панели и эксперименты",
-   "group": "Автомобильная панель — Щиток приборов",
-   "folder": "car_speed",
-   "tree_path": [
-    "Специализированные панели и эксперименты",
-    "Автомобильная панель — Щиток приборов"
-   ],
-   "version": "1.1.0",
-   "display": [
-    "number",
-    "gauge"
-   ],
-   "files": [
-    "widget.html",
-    "widget.js",
-    "widget.css"
-   ],
-   "demo": {
-    "title": "СПИДОМЕТР",
-    "label": "СПИДОМЕТР · км/ч",
-    "value": 0,
-    "bind": "speed",
-    "unit": "км/ч",
-    "min": 0,
-    "max": 220,
-    "decimals": 0,
-    "major": 11,
-    "tickDivisor": 1,
-    "redFrom": null,
-    "numbers": true
-   },
-   "image": "images/widgets/car_speed.png?v=c6bb34e4d105",
-   "image_status": "ready",
-   "image_reason": "",
-   "image_source": "Standards/widgets/Специализированные панели и эксперименты/Автомобильная панель — Щиток приборов/car_speed/preview.png",
-   "image_source_exists": true,
-   "image_sha256": "c6bb34e4d105fa9ea7824ec4972f3dbde25acba4642cca5f1a248ab59627a57b",
-   "image_bytes": 23758,
-   "image_mtime": "2026-12-20T08:39:13+10:00",
-   "image_captured_at": "2026-12-20T08:39:13+10:00",
-   "image_width": 360,
-   "image_height": 200,
-   "image_format": "png",
-   "source_path": "Standards/widgets/Специализированные панели и эксперименты/Автомобильная панель — Щиток приборов/car_speed/widget.json",
-   "source_exists": true,
-   "source_sha256": "359ea9e99e3c741342d377995aae271f93efa05667e8e6e4b7b03d0e973ba52e",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
-   "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
-   "translation": {
-    "complete": false,
-    "fallback_to_ru": [
-     "en",
-     "zh"
-    ],
-    "available_languages": [
-     "ru"
-    ]
-   },
-   "examples_count": 0,
-   "example_slugs": [],
-   "example_source_blocks": []
-  },
-  {
-   "id": "car_warns",
-   "name": "Контрольные лампы",
-   "purpose": "Набор контрольных ламп ABS / OIL / BAT / TEMP / DOOR / ESP.",
-   "how": "Каждая лампа независимо горит только при истинном bool-сигнале из scene.values: warnAbs, warnOil, warnBat, warnTemp, warnDoor, warnEsp (ключи можно переопределить в params.*Bind). До первых данных все лампы погашены.",
-   "hint": "Покажи контрольные лампы ABS/OIL/BAT/TEMP/DOOR/ESP.",
-   "category": "Специализированные панели и эксперименты",
-   "group": "Автомобильная панель — Лампы и поворотники",
-   "folder": "car_warns",
-   "tree_path": [
-    "Специализированные панели и эксперименты",
-    "Автомобильная панель — Лампы и поворотники"
-   ],
-   "version": "1.1.0",
-   "display": [
-    "indicator"
-   ],
-   "files": [
-    "widget.html",
-    "widget.js",
-    "widget.css"
-   ],
-   "demo": {
-    "labels": [
-     "ABS",
-     "OIL",
-     "BAT",
-     "TEMP",
-     "DOOR",
-     "ESP"
-    ],
-    "warnAbs": false,
-    "warnOil": false,
-    "warnBat": false,
-    "warnTemp": false,
-    "warnDoor": false,
-    "warnEsp": false,
-    "absBind": "warnAbs",
-    "oilBind": "warnOil",
-    "batBind": "warnBat",
-    "tempBind": "warnTemp",
-    "doorBind": "warnDoor",
-    "espBind": "warnEsp"
-   },
-   "image": "images/widgets/car_warns.png?v=a4f351d4fb73",
-   "image_status": "ready",
-   "image_reason": "",
-   "image_source": "Standards/widgets/Специализированные панели и эксперименты/Автомобильная панель — Лампы и поворотники/car_warns/preview.png",
-   "image_source_exists": true,
-   "image_sha256": "a4f351d4fb736ee606f744e404981531886fe029b32be75f31db67f5c8887860",
-   "image_bytes": 18666,
-   "image_mtime": "2026-12-20T08:39:13+10:00",
-   "image_captured_at": "2026-12-20T08:39:13+10:00",
-   "image_width": 360,
-   "image_height": 200,
-   "image_format": "png",
-   "source_path": "Standards/widgets/Специализированные панели и эксперименты/Автомобильная панель — Лампы и поворотники/car_warns/widget.json",
-   "source_exists": true,
-   "source_sha256": "5c039a46dfadadb698a4355ab8f419aac3bf5b84718c0dc748fd5f421e198b5b",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
-   "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
-   "translation": {
-    "complete": false,
-    "fallback_to_ru": [
-     "en",
-     "zh"
-    ],
-    "available_languages": [
-     "ru"
-    ]
-   },
-   "examples_count": 0,
-   "example_slugs": [],
-   "example_source_blocks": []
-  },
-  {
-   "id": "clock",
-   "name": "Цифровые часы",
-   "purpose": "Часы на панели оператора.",
-   "how": "В live показывают время из scene.values[bind] (по умолчанию time), затем deviceTime/time. В редакторе и автономном demo — локальные часы. В live без валидного времени — «—».",
-   "hint": "Поставь часы.",
-   "category": "Время, программы и этапы",
-   "group": "Часы",
-   "folder": "clock",
-   "tree_path": [
-    "Время, программы и этапы",
-    "Часы"
-   ],
-   "version": "1.1.0",
-   "display": [
-    "number",
-    "text"
-   ],
-   "files": [
-    "widget.html",
-    "widget.js",
-    "widget.css"
-   ],
-   "demo": {
-    "type": "clock",
-    "format": "HH:MM:SS",
-    "title": "Время",
-    "bind": "time",
-    "card": true,
-    "background": true
-   },
-   "image": "images/widgets/clock.png?v=60dcda04e295",
-   "image_status": "ready",
-   "image_reason": "",
-   "image_source": "Standards/widgets/Время, программы и этапы/Часы/clock/preview.png",
-   "image_source_exists": true,
-   "image_sha256": "60dcda04e295f3f1ab00027a43828a8d9cbd7f21d26de67a9a5d6dd9753f6fd9",
-   "image_bytes": 18076,
-   "image_mtime": "2026-12-20T08:39:13+10:00",
-   "image_captured_at": "2026-12-20T08:39:13+10:00",
-   "image_width": 360,
-   "image_height": 200,
-   "image_format": "png",
-   "source_path": "Standards/widgets/Время, программы и этапы/Часы/clock/widget.json",
-   "source_exists": true,
-   "source_sha256": "f24b52dbe4ba9e9ca894174dab61d7ed45c3a5d5cfc323e3afd90ed194cbf3e8",
-   "source_mtime": "2026-12-20T00:03:44+10:00",
-   "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
-   "translation": {
-    "complete": false,
-    "fallback_to_ru": [
-     "en",
-     "zh"
-    ],
-    "available_languages": [
-     "ru"
-    ]
-   },
-   "examples_count": 0,
-   "example_slugs": [],
-   "example_source_blocks": []
-  },
-  {
-   "id": "clock_settings",
-   "name": "Настройки часов",
-   "purpose": "Настройки часов на матрице MAX7219: яркость, секунды, точки, чередование времени и даты.",
-   "how": "Читает блок настроек из /api/state под ключом bind, отправляет settings.set и settings.reset.",
-   "hint": "Меняйте переключатели — часы на плате и предпросмотр обновляются сразу; настройки хранятся в памяти платы.",
-   "category": "Время, программы и этапы",
-   "group": "Часы",
-   "folder": "clock_settings",
-   "tree_path": [
-    "Время, программы и этапы",
-    "Часы"
-   ],
-   "version": "1.0.0",
-   "display": [
-    "form"
-   ],
-   "files": [
-    "widget.html",
-    "widget.js",
-    "widget.css"
-   ],
-   "demo": {
-    "title": "НАСТРОЙКИ ЧАСОВ",
-    "hint": "Переключатели сохраняются на плате сразу.",
-    "bind": "clock"
-   },
-   "image": "images/widgets/clock_settings.png?v=5a0b976610bd",
-   "image_status": "ready",
-   "image_reason": "",
-   "image_source": "Standards/widgets/Время, программы и этапы/Часы/clock_settings/preview.png",
-   "image_source_exists": true,
-   "image_sha256": "5a0b976610bd07bddab547a01675e98e8b6617c18228907cb1dd500961513368",
-   "image_bytes": 22500,
-   "image_mtime": "2026-12-20T08:39:13+10:00",
-   "image_captured_at": "2026-12-20T08:39:13+10:00",
-   "image_width": 360,
-   "image_height": 200,
-   "image_format": "png",
-   "source_path": "Standards/widgets/Время, программы и этапы/Часы/clock_settings/widget.json",
-   "source_exists": true,
-   "source_sha256": "50fdef8d5ba8c6cb0d013148826a26f99ec9c251c5a2c97716aa62e2c71eab3a",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
-   "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
-   "translation": {
-    "complete": false,
-    "fallback_to_ru": [
-     "en",
-     "zh"
-    ],
-    "available_languages": [
-     "ru"
-    ]
-   },
-   "examples_count": 0,
-   "example_slugs": [],
-   "example_source_blocks": []
-  },
-  {
-   "id": "divider",
-   "name": "Черта (разделитель)",
-   "purpose": "Горизонтальная черта-разделитель; толщина, цвет и ширина берутся из props.",
-   "how": "Рисуется сразу, live-значения не нужны. thickness — толщина в px (0…64), color — цвет линии, width — ширина (число → px, или CSS-величина «60%»/«120px»), align — left/center/right при ширине меньше 100%.",
-   "hint": "Отдели блоки чертой; при желании задай толщину, цвет и ширину.",
-   "category": "Оболочка, навигация и сеть",
-   "group": "Разметка и текст",
-   "folder": "divider",
-   "tree_path": [
-    "Оболочка, навигация и сеть",
-    "Разметка и текст"
-   ],
-   "version": "1.1.0",
-   "display": [
-    "layout"
-   ],
-   "files": [
-    "widget.html",
-    "widget.js",
-    "widget.css"
-   ],
-   "demo": {
-    "type": "divider",
-    "thickness": 2,
-    "color": "#2b3d61",
-    "width": "100%",
-    "align": "center"
-   },
-   "image": "images/widgets/divider.png?v=40c6250b3648",
-   "image_status": "ready",
-   "image_reason": "",
-   "image_source": "Standards/widgets/Оболочка, навигация и сеть/Разметка и текст/divider/preview.png",
-   "image_source_exists": true,
-   "image_sha256": "40c6250b36484b5a520899d0645f176256c54601fe78cbde587296b0c753902b",
-   "image_bytes": 872,
-   "image_mtime": "2026-12-20T08:39:13+10:00",
-   "image_captured_at": "2026-12-20T08:39:13+10:00",
-   "image_width": 360,
-   "image_height": 200,
-   "image_format": "png",
-   "source_path": "Standards/widgets/Оболочка, навигация и сеть/Разметка и текст/divider/widget.json",
-   "source_exists": true,
-   "source_sha256": "eb3cbbf2993cd9781bf88aa10d14dfe18ffd1edb744bf54756af66d5837c3461",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
-   "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
+   "source_version": "0.1.93",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -1267,10 +302,10 @@
    "image_format": "png",
    "source_path": "Standards/widgets/Управление и ввод/Команды и аварийный останов/estop/widget.json",
    "source_exists": true,
-   "source_sha256": "aaa5c13f53a8c834a01d8b4532f2e8af6fa03cec8075c9807c91077ea785fc97",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
+   "source_sha256": "c0fad7d271cb1af8783713bc10f5c9b3b28c23b592a29e3de996edb20b5e2275",
+   "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
+   "source_version": "0.1.93",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -1316,273 +351,10 @@
    "image_format": "png",
    "source_path": "Standards/widgets/Данные, журналы и настройки/Журналы и диагностика/firmware_version/widget.json",
    "source_exists": true,
-   "source_sha256": "21b73bc9ec1fe5ecef551ec6c84e5be14a9ba41079da32e87a6f85aa5c365918",
-   "source_mtime": "2026-12-22T14:40:27+10:00",
+   "source_sha256": "0b76a014c77caf3a154eb3929124706919a331b6e0c927ae3c47e386d19a2cbc",
+   "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
-   "translation": {
-    "complete": false,
-    "fallback_to_ru": [
-     "en",
-     "zh"
-    ],
-    "available_languages": [
-     "ru"
-    ]
-   },
-   "examples_count": 0,
-   "example_slugs": [],
-   "example_source_blocks": []
-  },
-  {
-   "id": "flow",
-   "name": "Расход",
-   "purpose": "Живое значение расхода с бегущей струёй при положительном расходе.",
-   "how": "Число из привязанного источника; анимация потока включается только при значении больше нуля; без данных — «—».",
-   "hint": "Покажи расход м³/ч и привяжи источник flow.",
-   "category": "Приборы и измерения",
-   "group": "Уровень и расход",
-   "folder": "flow",
-   "tree_path": [
-    "Приборы и измерения",
-    "Уровень и расход"
-   ],
-   "version": "1.1.0",
-   "display": [
-    "indicator",
-    "number",
-    "text"
-   ],
-   "files": [
-    "widget.html",
-    "widget.js",
-    "widget.css"
-   ],
-   "demo": {
-    "type": "flow",
-    "title": "Расход",
-    "value": 12.4,
-    "unit": "м³/ч",
-    "decimals": 1,
-    "tag": "flow"
-   },
-   "image": "images/widgets/flow.png?v=8954a5363d1e",
-   "image_status": "ready",
-   "image_reason": "",
-   "image_source": "Standards/widgets/Приборы и измерения/Уровень и расход/flow/preview.png",
-   "image_source_exists": true,
-   "image_sha256": "8954a5363d1ee410fc4654c29b21389aa32cea009baa733a556f5b82eb79600c",
-   "image_bytes": 32523,
-   "image_mtime": "2026-12-20T08:39:13+10:00",
-   "image_captured_at": "2026-12-20T08:39:13+10:00",
-   "image_width": 360,
-   "image_height": 200,
-   "image_format": "png",
-   "source_path": "Standards/widgets/Приборы и измерения/Уровень и расход/flow/widget.json",
-   "source_exists": true,
-   "source_sha256": "5a9ca92f58c6a0a91d4ee1749ebebb2d4de593723e32513e92040e9b1bcbf4c5",
-   "source_mtime": "2026-12-20T00:02:12+10:00",
-   "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
-   "translation": {
-    "complete": false,
-    "fallback_to_ru": [
-     "en",
-     "zh"
-    ],
-    "available_languages": [
-     "ru"
-    ]
-   },
-   "examples_count": 0,
-   "example_slugs": [],
-   "example_source_blocks": []
-  },
-  {
-   "id": "form",
-   "name": "Форма",
-   "purpose": "Универсальная форма редактирования: поля разных типов, значения из scene.settings/values и настраиваемое действие сохранения.",
-   "how": "Поля задаются name/label/type/value/min/max/step/options. В live значения читаются из scene по source (по умолчанию settings), submit.action отправляет type:action с payload {values, ...поля}; по умолчанию settings.save. Кнопка отмены только возвращает поля к последним данным.",
-   "hint": "Сделай форму редактирования с полями разных типов и кнопкой Сохранить.",
-   "category": "Данные, журналы и настройки",
-   "group": "Формы и настройки",
-   "folder": "form",
-   "tree_path": [
-    "Данные, журналы и настройки",
-    "Формы и настройки"
-   ],
-   "version": "1.1.0",
-   "display": [
-    "text",
-    "form"
-   ],
-   "files": [
-    "widget.html",
-    "widget.js",
-    "widget.css"
-   ],
-   "demo": {
-    "type": "form",
-    "title": "Форма",
-    "note": "демо",
-    "source": "settings",
-    "fields": [
-     {
-      "name": "filter.alpha",
-      "label": "Фильтр α",
-      "type": "number",
-      "value": "0.25",
-      "min": 0.01,
-      "max": 1,
-      "step": 0.01
-     },
-     {
-      "name": "hysteresis.lowerOffsetC",
-      "label": "Гистерезис: нижний, °C",
-      "type": "number",
-      "value": "1",
-      "half": true,
-      "min": 0,
-      "max": 50,
-      "step": 0.5
-     },
-     {
-      "name": "hysteresis.upperOffsetC",
-      "label": "Гистерезис: верхний, °C",
-      "type": "number",
-      "value": "1",
-      "half": true,
-      "min": 0,
-      "max": 50,
-      "step": 0.5
-     },
-     {
-      "name": "purge.targetC",
-      "label": "Продувка до, °C",
-      "type": "number",
-      "value": "100",
-      "half": true,
-      "min": 0,
-      "max": 140,
-      "step": 1
-     },
-     {
-      "name": "purge.holdSeconds",
-      "label": "Выдержка продувки, с",
-      "type": "number",
-      "value": "30",
-      "half": true,
-      "min": 0,
-      "max": 3600,
-      "step": 1
-     },
-     {
-      "name": "safety.maxTemperatureC",
-      "label": "Максимум температуры, °C",
-      "type": "number",
-      "value": "140",
-      "min": 0,
-      "max": 200,
-      "step": 1
-     }
-    ],
-    "submit": {
-     "label": "Сохранить",
-     "action": "settings.save",
-     "cancel": {
-      "label": "Отмена"
-     }
-    },
-    "card": true,
-    "background": true
-   },
-   "image": "images/widgets/form.png?v=73072d45276b",
-   "image_status": "ready",
-   "image_reason": "",
-   "image_source": "Standards/widgets/Данные, журналы и настройки/Формы и настройки/form/preview.png",
-   "image_source_exists": true,
-   "image_sha256": "73072d45276be86f9b7588c81b10beaf2625221751eec03ce6c678bbaaed3679",
-   "image_bytes": 13595,
-   "image_mtime": "2026-12-20T08:39:13+10:00",
-   "image_captured_at": "2026-12-20T08:39:13+10:00",
-   "image_width": 360,
-   "image_height": 200,
-   "image_format": "png",
-   "source_path": "Standards/widgets/Данные, журналы и настройки/Формы и настройки/form/widget.json",
-   "source_exists": true,
-   "source_sha256": "b8bec5aff2343bb38451487546e9b0f8c23a409859ae1a385797a570eb5cde82",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
-   "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
-   "translation": {
-    "complete": false,
-    "fallback_to_ru": [
-     "en",
-     "zh"
-    ],
-    "available_languages": [
-     "ru"
-    ]
-   },
-   "examples_count": 0,
-   "example_slugs": [],
-   "example_source_blocks": []
-  },
-  {
-   "id": "gauge",
-   "name": "Прибор (полоса)",
-   "purpose": "Линейный прибор со шкалой, живым числом и порогами.",
-   "how": "Число и полоса заполнения по значению в пределах min…max; warn/alarm меняют цвет; без данных — «—».",
-   "hint": "Поставь прибор со шкалой 0…100 и привяжи источник load.",
-   "category": "Приборы и измерения",
-   "group": "Шкалы, указатели и прогресс",
-   "folder": "gauge",
-   "tree_path": [
-    "Приборы и измерения",
-    "Шкалы, указатели и прогресс"
-   ],
-   "version": "1.1.0",
-   "display": [
-    "number",
-    "gauge"
-   ],
-   "files": [
-    "widget.html",
-    "widget.js",
-    "widget.css"
-   ],
-   "demo": {
-    "type": "gauge",
-    "title": "Загрузка",
-    "value": 47,
-    "unit": "%",
-    "min": 0,
-    "max": 100,
-    "warnHigh": null,
-    "alarmHigh": null,
-    "decimals": 0,
-    "surface": "card",
-    "accent": "auto",
-    "tag": "load"
-   },
-   "image": "images/widgets/gauge.png?v=4ce59a23d641",
-   "image_status": "ready",
-   "image_reason": "",
-   "image_source": "Standards/widgets/Приборы и измерения/Шкалы, указатели и прогресс/gauge/preview.png",
-   "image_source_exists": true,
-   "image_sha256": "4ce59a23d6416a0d3acbdea110c018c89d1b8280a10257dc443098f6ebe2546d",
-   "image_bytes": 25205,
-   "image_mtime": "2026-12-20T08:39:13+10:00",
-   "image_captured_at": "2026-12-20T08:39:13+10:00",
-   "image_width": 360,
-   "image_height": 200,
-   "image_format": "png",
-   "source_path": "Standards/widgets/Приборы и измерения/Шкалы, указатели и прогресс/gauge/widget.json",
-   "source_exists": true,
-   "source_sha256": "09fd1e29eee389e64455c1acdbbcdc2050821c4164b34a18d5a109cd27d1e56a",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
-   "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
+   "source_version": "0.1.93",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -1628,10 +400,10 @@
    "image_format": "png",
    "source_path": "Standards/widgets/Приборы и измерения/Шкалы, указатели и прогресс/gauge_bar/widget.json",
    "source_exists": true,
-   "source_sha256": "440d71398b1af2c3eaee0ee8145aecccc6f2ae7797b622cb0eb111b1845b438b",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
+   "source_sha256": "209d37d36653fb1a88d5efefe1c14437ddd41f4342972f550fe4ef5865f1329c",
+   "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
+   "source_version": "0.1.93",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -1673,1278 +445,6 @@
    "example_source_blocks": [
     "hmi.web_gauge"
    ]
-  },
-  {
-   "id": "gauge_needle",
-   "name": "Прибор стрелочный",
-   "purpose": "Круговой стрелочный прибор с живой шкалой и зонами warn/alarm.",
-   "how": "Стрелка ходит по дуге −90…+90°, цвет значения меняется на порогах warn/alarm; без данных — «—».",
-   "hint": "Сделай стрелочный прибор давления 0…10 бар и привяжи источник press.",
-   "category": "Приборы и измерения",
-   "group": "Шкалы, указатели и прогресс",
-   "folder": "gauge_needle",
-   "tree_path": [
-    "Приборы и измерения",
-    "Шкалы, указатели и прогресс"
-   ],
-   "version": "1.1.0",
-   "display": [
-    "number",
-    "gauge"
-   ],
-   "files": [
-    "widget.html",
-    "widget.js",
-    "widget.css"
-   ],
-   "demo": {
-    "type": "gauge",
-    "style": "needle",
-    "tag": "press",
-    "title": "Давление",
-    "value": 6,
-    "unit": "бар",
-    "min": 0,
-    "max": 10,
-    "warn": 7,
-    "alarm": 9,
-    "decimals": 1
-   },
-   "image": "images/widgets/gauge_needle.png?v=130d6a0fb8e7",
-   "image_status": "ready",
-   "image_reason": "",
-   "image_source": "Standards/widgets/Приборы и измерения/Шкалы, указатели и прогресс/gauge_needle/preview.png",
-   "image_source_exists": true,
-   "image_sha256": "130d6a0fb8e784cce8d6190cce52605264da0a6fe22157a02e7c7f2a732bcb31",
-   "image_bytes": 25133,
-   "image_mtime": "2026-12-20T08:39:13+10:00",
-   "image_captured_at": "2026-12-20T08:39:13+10:00",
-   "image_width": 360,
-   "image_height": 200,
-   "image_format": "png",
-   "source_path": "Standards/widgets/Приборы и измерения/Шкалы, указатели и прогресс/gauge_needle/widget.json",
-   "source_exists": true,
-   "source_sha256": "1e1429b70af01049f9a97ab0cfbbfe2d121a63773dcb283c271d97ef224bcc0b",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
-   "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
-   "translation": {
-    "complete": false,
-    "fallback_to_ru": [
-     "en",
-     "zh"
-    ],
-    "available_languages": [
-     "ru"
-    ]
-   },
-   "examples_count": 0,
-   "example_slugs": [],
-   "example_source_blocks": []
-  },
-  {
-   "id": "gen_buttons",
-   "name": "Кнопки команд",
-   "purpose": "Ряд командных кнопок: ПУСК, СТОП, СБРОС и любые свои команды.",
-   "how": "Строит кнопки из params.items (массив строк или объектов {label, action, key, value, kind}). Строки ПУСК/СТОП/СБРОС получают ключи start/stop/reset; клик отправляет action (по умолчанию pulse) с payload {key, value}. bind читает активную кнопку (индекс, ключ или подпись) для подсветки. confirm = true требует повторного клика.",
-   "hint": "Поставь кнопки ПУСК, СТОП, СБРОС или задай свои объекты {label, action, key, value}.",
-   "category": "Управление и ввод",
-   "group": "Команды и аварийный останов",
-   "folder": "gen_buttons",
-   "tree_path": [
-    "Управление и ввод",
-    "Команды и аварийный останов"
-   ],
-   "version": "1.1.0",
-   "display": [
-    "control"
-   ],
-   "files": [
-    "widget.html",
-    "widget.js",
-    "widget.css"
-   ],
-   "demo": {
-    "title": "Команды",
-    "items": [
-     "ПУСК",
-     "СТОП",
-     "СБРОС"
-    ],
-    "action": "pulse",
-    "bind": "",
-    "columns": 3,
-    "confirm": false,
-    "disabled": false,
-    "type": "buttons"
-   },
-   "image": "images/widgets/gen_buttons.png?v=0864f912565f",
-   "image_status": "ready",
-   "image_reason": "",
-   "image_source": "Standards/widgets/Управление и ввод/Команды и аварийный останов/gen_buttons/preview.png",
-   "image_source_exists": true,
-   "image_sha256": "0864f912565f8e1c6b1e2e85ee360da45a26c57ed2f4765e6076a1dd155cfe06",
-   "image_bytes": 13991,
-   "image_mtime": "2026-12-20T08:39:13+10:00",
-   "image_captured_at": "2026-12-20T08:39:13+10:00",
-   "image_width": 360,
-   "image_height": 200,
-   "image_format": "png",
-   "source_path": "Standards/widgets/Управление и ввод/Команды и аварийный останов/gen_buttons/widget.json",
-   "source_exists": true,
-   "source_sha256": "7c9472d47abb2410bb4c41ada2580093bd8afbe88d5a962f51d22c55770289c0",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
-   "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
-   "translation": {
-    "complete": false,
-    "fallback_to_ru": [
-     "en",
-     "zh"
-    ],
-    "available_languages": [
-     "ru"
-    ]
-   },
-   "examples_count": 0,
-   "example_slugs": [],
-   "example_source_blocks": []
-  },
-  {
-   "id": "gen_chart",
-   "name": "Столбики (чарт)",
-   "purpose": "Столбчатая диаграмма значений из живого массива.",
-   "how": "Столбики высотой по массиву чисел из bind/value/values; без входного массива — пустой график с «—».",
-   "hint": "Привяжи массив чисел и покажи чарт столбиками.",
-   "category": "Приборы и измерения",
-   "group": "Графики и анализ сигнала",
-   "folder": "gen_chart",
-   "tree_path": [
-    "Приборы и измерения",
-    "Графики и анализ сигнала"
-   ],
-   "version": "1.1.0",
-   "display": [
-    "number",
-    "chart"
-   ],
-   "files": [
-    "widget.html",
-    "widget.js",
-    "widget.css"
-   ],
-   "demo": {
-    "type": "gen_chart",
-    "title": "Нагрузка",
-    "bars": [
-     30,
-     55,
-     40,
-     70,
-     60,
-     45,
-     80,
-     50,
-     35,
-     65,
-     55,
-     75
-    ],
-    "unit": "",
-    "min": 0,
-    "max": null,
-    "decimals": 0
-   },
-   "image": "images/widgets/gen_chart.png?v=4dac45d17c5b",
-   "image_status": "ready",
-   "image_reason": "",
-   "image_source": "Standards/widgets/Приборы и измерения/Графики и анализ сигнала/gen_chart/preview.png",
-   "image_source_exists": true,
-   "image_sha256": "4dac45d17c5b1fd44b0398c2fc1fa885025d2f8e9621959f0e9a15a2f19a9e62",
-   "image_bytes": 20194,
-   "image_mtime": "2026-12-20T08:39:13+10:00",
-   "image_captured_at": "2026-12-20T08:39:13+10:00",
-   "image_width": 360,
-   "image_height": 200,
-   "image_format": "png",
-   "source_path": "Standards/widgets/Приборы и измерения/Графики и анализ сигнала/gen_chart/widget.json",
-   "source_exists": true,
-   "source_sha256": "11ab50544b24deaaf0269da6f5b1ca5835a53a03faaa33684c0a13bc2e7f5628",
-   "source_mtime": "2026-12-20T00:04:05+10:00",
-   "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
-   "translation": {
-    "complete": false,
-    "fallback_to_ru": [
-     "en",
-     "zh"
-    ],
-    "available_languages": [
-     "ru"
-    ]
-   },
-   "examples_count": 0,
-   "example_slugs": [],
-   "example_source_blocks": []
-  },
-  {
-   "id": "gen_core",
-   "name": "Энергоядро (реактор)",
-   "purpose": "Декоративное энергоядро: свечение и масштаб шара следуют живому значению, без случайных чисел.",
-   "how": "value берётся из bind → scene.values[bind] (по умолчанию power); в live при заданном bind отсутствие ключа даёт «—» (без подстановки демо-числа), при пустом bind или в edit-демо используется параметр value. В диапазоне min…max значение задаёт свечение и масштаб ядра; intensity (0…1) — яркость, speed — скорость вращения колец и пульсации, active=false — пауза и приглушение. title/unit/decimals — подпись и формат числа. Вращение и пульсация декоративны.",
-   "hint": "Покажи энергоядро: привяжи bind к мощности (power) или управляй параметрами value, intensity, speed, active.",
-   "category": "Специализированные панели и эксперименты",
-   "group": "Визуальные эффекты и гибриды",
-   "folder": "gen_core",
-   "tree_path": [
-    "Специализированные панели и эксперименты",
-    "Визуальные эффекты и гибриды"
-   ],
-   "version": "1.1.0",
-   "display": [
-    "number",
-    "chart"
-   ],
-   "files": [
-    "widget.html",
-    "widget.js",
-    "widget.css"
-   ],
-   "demo": {
-    "type": "gen_core",
-    "title": "Мощность",
-    "value": 60,
-    "min": 0,
-    "max": 100,
-    "unit": "%",
-    "decimals": 0,
-    "active": true,
-    "intensity": 0.6,
-    "speed": 1,
-    "bind": "power"
-   },
-   "image": "images/widgets/gen_core.png?v=eea8eef6dd8d",
-   "image_status": "ready",
-   "image_reason": "",
-   "image_source": "Standards/widgets/Специализированные панели и эксперименты/Визуальные эффекты и гибриды/gen_core/preview.png",
-   "image_source_exists": true,
-   "image_sha256": "eea8eef6dd8dcbb9c711dae857a850341d030f67cac139d31d7e11f8fb8222fa",
-   "image_bytes": 22306,
-   "image_mtime": "2026-12-20T08:39:13+10:00",
-   "image_captured_at": "2026-12-20T08:39:13+10:00",
-   "image_width": 360,
-   "image_height": 200,
-   "image_format": "png",
-   "source_path": "Standards/widgets/Специализированные панели и эксперименты/Визуальные эффекты и гибриды/gen_core/widget.json",
-   "source_exists": true,
-   "source_sha256": "6c1948aeb6646da5e1de05828fd7b65963fc952e4aa72c904ac66b7865693c30",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
-   "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
-   "translation": {
-    "complete": false,
-    "fallback_to_ru": [
-     "en",
-     "zh"
-    ],
-    "available_languages": [
-     "ru"
-    ]
-   },
-   "examples_count": 0,
-   "example_slugs": [],
-   "example_source_blocks": []
-  },
-  {
-   "id": "gen_daynight",
-   "name": "Переключатель День/Ночь (двойной)",
-   "purpose": "Двойной переключатель из двух положений (день/ночь).",
-   "how": "Два сегмента из params.items (по умолчанию ДЕНЬ/НОЧЬ). Активное положение читается из bind (0/1, bool, day/night или подпись). Клик отправляет action mode с payload {key, value: index (0 — день, 1 — ночь), index, label}.",
-   "hint": "Поставь двойной переключатель ДЕНЬ/НОЧЬ; bind — переменная режима (0/1).",
-   "category": "Управление и ввод",
-   "group": "Переключатели и режимы",
-   "folder": "gen_daynight",
-   "tree_path": [
-    "Управление и ввод",
-    "Переключатели и режимы"
-   ],
-   "version": "1.1.0",
-   "display": [
-    "control",
-    "text"
-   ],
-   "files": [
-    "widget.html",
-    "widget.js",
-    "widget.css"
-   ],
-   "demo": {
-    "type": "segments",
-    "title": "День / Ночь",
-    "items": [
-     "ДЕНЬ",
-     "НОЧЬ"
-    ],
-    "value": 0,
-    "bind": "dayNight",
-    "action": "mode",
-    "disabled": false
-   },
-   "image": "images/widgets/gen_daynight.png?v=c0a37d92544b",
-   "image_status": "ready",
-   "image_reason": "",
-   "image_source": "Standards/widgets/Управление и ввод/Переключатели и режимы/gen_daynight/preview.png",
-   "image_source_exists": true,
-   "image_sha256": "c0a37d92544b254d02aba83b847cfe78f9b53f13adbda3dfb21c9364d59eb37c",
-   "image_bytes": 13949,
-   "image_mtime": "2026-12-20T08:39:13+10:00",
-   "image_captured_at": "2026-12-20T08:39:13+10:00",
-   "image_width": 360,
-   "image_height": 200,
-   "image_format": "png",
-   "source_path": "Standards/widgets/Управление и ввод/Переключатели и режимы/gen_daynight/widget.json",
-   "source_exists": true,
-   "source_sha256": "0a39fb049250a370e10c02846aeb7443800267cdd3a956ea140fdc9e32e2ba27",
-   "source_mtime": "2026-12-20T00:04:20+10:00",
-   "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
-   "translation": {
-    "complete": false,
-    "fallback_to_ru": [
-     "en",
-     "zh"
-    ],
-    "available_languages": [
-     "ru"
-    ]
-   },
-   "examples_count": 0,
-   "example_slugs": [],
-   "example_source_blocks": []
-  },
-  {
-   "id": "gen_hud",
-   "name": "HUD (вектор)",
-   "purpose": "Декоративный HUD-прицел с вектором: отклонение точки следует живому значению, без случайного шума.",
-   "how": "value берётся из bind → scene.values[bind]; в live при заданном bind отсутствие ключа даёт «—» (без подстановки демо-числа), при пустом bind или в edit-демо используется параметр value. В диапазоне min…max значение задаёт отклонение точки от центра и число с unit/decimals; intensity (0…1) — яркость, speed — скорость вращения луча и точки, active=false — пауза. title — подпись. Вращение точки декоративно.",
-   "hint": "Покажи HUD-вектор: привяжи bind к живому значению или управляй параметрами value, intensity, speed, active.",
-   "category": "Специализированные панели и эксперименты",
-   "group": "Визуальные эффекты и гибриды",
-   "folder": "gen_hud",
-   "tree_path": [
-    "Специализированные панели и эксперименты",
-    "Визуальные эффекты и гибриды"
-   ],
-   "version": "1.1.0",
-   "display": [
-    "number",
-    "chart"
-   ],
-   "files": [
-    "widget.html",
-    "widget.js",
-    "widget.css"
-   ],
-   "demo": {
-    "type": "gen_hud",
-    "title": "Перегрузка",
-    "value": 1.8,
-    "min": 0,
-    "max": 5,
-    "unit": "G",
-    "decimals": 1,
-    "active": true,
-    "intensity": 0.7,
-    "speed": 1,
-    "bind": ""
-   },
-   "image": "images/widgets/gen_hud.png?v=73bf8aa9551d",
-   "image_status": "ready",
-   "image_reason": "",
-   "image_source": "Standards/widgets/Специализированные панели и эксперименты/Визуальные эффекты и гибриды/gen_hud/preview.png",
-   "image_source_exists": true,
-   "image_sha256": "73bf8aa9551d673af5ad92db1631a8dded700aa2ffd1b00be55c45860bbf5c20",
-   "image_bytes": 23178,
-   "image_mtime": "2026-12-20T08:39:13+10:00",
-   "image_captured_at": "2026-12-20T08:39:13+10:00",
-   "image_width": 360,
-   "image_height": 200,
-   "image_format": "png",
-   "source_path": "Standards/widgets/Специализированные панели и эксперименты/Визуальные эффекты и гибриды/gen_hud/widget.json",
-   "source_exists": true,
-   "source_sha256": "a522d36945f913c069893911b12fff50406edc60204a0adf225e9d4df0fa5fde",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
-   "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
-   "translation": {
-    "complete": false,
-    "fallback_to_ru": [
-     "en",
-     "zh"
-    ],
-    "available_languages": [
-     "ru"
-    ]
-   },
-   "examples_count": 0,
-   "example_slugs": [],
-   "example_source_blocks": []
-  },
-  {
-   "id": "gen_joystick",
-   "name": "Джойстик",
-   "purpose": "Виртуальный стик: точка на площадке задаёт координаты X и Y.",
-   "how": "Перетаскивание точки по площадке задаёт x/y в диапазоне −1…1. При отпускании отправляются два action setNumber: {key: bindX, value: x} и {key: bindY, value: y}. Живые значения читаются из scene.values[bindX] и scene.values[bindY] и двигают точку (когда не идёт перетаскивание). Двойной клик или Home — сброс в центр (0,0); стрелки сдвигают на 0.1.",
-   "hint": "Поставь джойстик: bindX/bindY — две числовые переменные осей (например joy_x, joy_y).",
-   "category": "Управление и ввод",
-   "group": "Уставки, регуляторы и числовой ввод",
-   "folder": "gen_joystick",
-   "tree_path": [
-    "Управление и ввод",
-    "Уставки, регуляторы и числовой ввод"
-   ],
-   "version": "1.1.0",
-   "display": [
-    "control"
-   ],
-   "files": [
-    "widget.html",
-    "widget.js",
-    "widget.css"
-   ],
-   "demo": {
-    "type": "joystick",
-    "title": "Стик",
-    "bindX": "joy_x",
-    "bindY": "joy_y",
-    "x": 0,
-    "y": 0,
-    "decimals": 2,
-    "action": "setNumber",
-    "disabled": false
-   },
-   "image": "images/widgets/gen_joystick.png?v=5b27e944939d",
-   "image_status": "ready",
-   "image_reason": "",
-   "image_source": "Standards/widgets/Управление и ввод/Уставки, регуляторы и числовой ввод/gen_joystick/preview.png",
-   "image_source_exists": true,
-   "image_sha256": "5b27e944939d97df1f53235a714c4816dd98f75bb71585ccd60a76c2c241b216",
-   "image_bytes": 10660,
-   "image_mtime": "2026-12-20T08:39:13+10:00",
-   "image_captured_at": "2026-12-20T08:39:13+10:00",
-   "image_width": 360,
-   "image_height": 200,
-   "image_format": "png",
-   "source_path": "Standards/widgets/Управление и ввод/Уставки, регуляторы и числовой ввод/gen_joystick/widget.json",
-   "source_exists": true,
-   "source_sha256": "27b66a7c70d21018269be2cc6098f89f4c3785ffda50bfdae80bc5ed21f36acb",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
-   "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
-   "translation": {
-    "complete": false,
-    "fallback_to_ru": [
-     "en",
-     "zh"
-    ],
-    "available_languages": [
-     "ru"
-    ]
-   },
-   "examples_count": 0,
-   "example_slugs": [],
-   "example_source_blocks": []
-  },
-  {
-   "id": "gen_knob",
-   "name": "Круглая ручка (регулятор)",
-   "purpose": "Круглая ручка-регулятор с дугой, указателем и числом.",
-   "how": "Читает значение из bind (fallback value) в пределах min…max с шагом step. Вращение: вертикальное перетаскивание, колесо мыши, стрелки/PageUp/PageDown/Home/End. Изменение отправляет action setNumber с payload {key: targetKey || bind, value}.",
-   "hint": "Поставь круглую ручку-регулятор: bind — переменная уставки (например setpoint).",
-   "category": "Управление и ввод",
-   "group": "Уставки, регуляторы и числовой ввод",
-   "folder": "gen_knob",
-   "tree_path": [
-    "Управление и ввод",
-    "Уставки, регуляторы и числовой ввод"
-   ],
-   "version": "1.1.0",
-   "display": [
-    "number",
-    "control"
-   ],
-   "files": [
-    "widget.html",
-    "widget.js",
-    "widget.css"
-   ],
-   "demo": {
-    "type": "knob",
-    "title": "Уставка",
-    "min": 0,
-    "max": 100,
-    "value": 22,
-    "bind": "setpoint",
-    "unit": "°C",
-    "action": "setNumber",
-    "disabled": false
-   },
-   "image": "images/widgets/gen_knob.png?v=d38c928f24cf",
-   "image_status": "ready",
-   "image_reason": "",
-   "image_source": "Standards/widgets/Управление и ввод/Уставки, регуляторы и числовой ввод/gen_knob/preview.png",
-   "image_source_exists": true,
-   "image_sha256": "d38c928f24cff8106e50fe0cdcb40349c6aaf5a94cf62efaaddd9293f4b761b0",
-   "image_bytes": 12683,
-   "image_mtime": "2026-12-20T08:39:13+10:00",
-   "image_captured_at": "2026-12-20T08:39:13+10:00",
-   "image_width": 360,
-   "image_height": 200,
-   "image_format": "png",
-   "source_path": "Standards/widgets/Управление и ввод/Уставки, регуляторы и числовой ввод/gen_knob/widget.json",
-   "source_exists": true,
-   "source_sha256": "c0b74f3646a375e01fca81537160bb95322563b7851ccb36c841f442dfe48880",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
-   "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
-   "translation": {
-    "complete": false,
-    "fallback_to_ru": [
-     "en",
-     "zh"
-    ],
-    "available_languages": [
-     "ru"
-    ]
-   },
-   "examples_count": 0,
-   "example_slugs": [],
-   "example_source_blocks": []
-  },
-  {
-   "id": "gen_ledrow",
-   "name": "Ряд светодиодов",
-   "purpose": "Линейка светодиодов: реальные биты из live-значения (регистр, маска, массив).",
-   "how": "props.bind → scene.values[bind]; число — битовая маска (bit0 — первый), массив bool — напрямую, строка «1010…» — биты. Без случайной анимации.",
-   "hint": "Покажи ряд светодиодов по битам регистра.",
-   "category": "Индикация и сигнализация",
-   "group": "Лампы и состояния",
-   "folder": "gen_ledrow",
-   "tree_path": [
-    "Индикация и сигнализация",
-    "Лампы и состояния"
-   ],
-   "version": "1.1.0",
-   "display": [
-    "indicator"
-   ],
-   "files": [
-    "widget.html",
-    "widget.js",
-    "widget.css"
-   ],
-   "demo": {
-    "title": "Индикация",
-    "bind": "",
-    "value": 0,
-    "count": 8,
-    "colorOn": "#7ee0a1",
-    "colorOff": "#22304f"
-   },
-   "image": "images/widgets/gen_ledrow.png?v=160163e9d9e3",
-   "image_status": "ready",
-   "image_reason": "",
-   "image_source": "Standards/widgets/Индикация и сигнализация/Лампы и состояния/gen_ledrow/preview.png",
-   "image_source_exists": true,
-   "image_sha256": "160163e9d9e34030c747d01f2376cced5afe8982ddfa170d5834679664342eec",
-   "image_bytes": 13453,
-   "image_mtime": "2026-12-20T08:39:13+10:00",
-   "image_captured_at": "2026-12-20T08:39:13+10:00",
-   "image_width": 360,
-   "image_height": 200,
-   "image_format": "png",
-   "source_path": "Standards/widgets/Индикация и сигнализация/Лампы и состояния/gen_ledrow/widget.json",
-   "source_exists": true,
-   "source_sha256": "01110124b812aa89739692a27a076377508bff99fc8b4419ba0d9449239a48ae",
-   "source_mtime": "2026-12-20T00:02:01+10:00",
-   "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
-   "translation": {
-    "complete": false,
-    "fallback_to_ru": [
-     "en",
-     "zh"
-    ],
-    "available_languages": [
-     "ru"
-    ]
-   },
-   "examples_count": 0,
-   "example_slugs": [],
-   "example_source_blocks": []
-  },
-  {
-   "id": "gen_matrix",
-   "name": "Матрица ячеек",
-   "purpose": "Матрица ячеек 8×8, показывающая реальное live-значение: массив битов или текст/число шрифтом 5×7.",
-   "how": "props.bind (или legacy props.tag) → scene.values[bind]. Массив bool → ячейки напрямую; число/строка → точечный текст (влезает — по центру, не влезает — детерминированная бегущая строка, scroll/speed). Случайных значений нет.",
-   "hint": "Покажи матрицу ячеек по значению из регистра.",
-   "category": "Индикация и сигнализация",
-   "group": "Табло и матрицы",
-   "folder": "gen_matrix",
-   "tree_path": [
-    "Индикация и сигнализация",
-    "Табло и матрицы"
-   ],
-   "version": "1.1.0",
-   "display": [
-    "number",
-    "chart",
-    "text"
-   ],
-   "files": [
-    "widget.html",
-    "widget.js",
-    "widget.css"
-   ],
-   "demo": {
-    "title": "Матрица",
-    "bind": "",
-    "value": "",
-    "cols": 8,
-    "rows": 8,
-    "colorOn": "#7ee0a1",
-    "colorOff": "#18233d",
-    "scroll": true,
-    "speed": 180
-   },
-   "image": "images/widgets/gen_matrix.png?v=d1492d7eb641",
-   "image_status": "ready",
-   "image_reason": "",
-   "image_source": "Standards/widgets/Индикация и сигнализация/Табло и матрицы/gen_matrix/preview.png",
-   "image_source_exists": true,
-   "image_sha256": "d1492d7eb64114a8c3344612dee71bf66ca680c19165c087dfd718a2eee56bdc",
-   "image_bytes": 22293,
-   "image_mtime": "2026-12-20T08:39:13+10:00",
-   "image_captured_at": "2026-12-20T08:39:13+10:00",
-   "image_width": 360,
-   "image_height": 200,
-   "image_format": "png",
-   "source_path": "Standards/widgets/Индикация и сигнализация/Табло и матрицы/gen_matrix/widget.json",
-   "source_exists": true,
-   "source_sha256": "fe01c1b1307b50a25b870ec6a9a2dcda11bc05f8cf95eeece76900ae9136408d",
-   "source_mtime": "2026-12-20T00:04:16+10:00",
-   "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
-   "translation": {
-    "complete": false,
-    "fallback_to_ru": [
-     "en",
-     "zh"
-    ],
-    "available_languages": [
-     "ru"
-    ]
-   },
-   "examples_count": 0,
-   "example_slugs": [],
-   "example_source_blocks": []
-  },
-  {
-   "id": "gen_radar",
-   "name": "Радар (сканер)",
-   "purpose": "Декоративный радар-сканер: число меток и число в подписи следуют живому значению, без случайного шума.",
-   "how": "value берётся из bind → scene.values[bind]; в live при заданном bind отсутствие ключа даёт «—» и ни одной метки (без подстановки демо-числа), при пустом bind или в edit-демо используется параметр value. В диапазоне min…max значение задаёт число видимых меток (0…6) и показываемое число с unit/decimals; intensity (0…1) — яркость луча, speed — скорость вращения луча и мигания меток, active=false — пауза и приглушение. title — подпись. Мигание меток декоративное.",
-   "hint": "Покажи радар-сканер: привяжи bind к живому значению или управляй параметрами value, intensity, speed, active.",
-   "category": "Специализированные панели и эксперименты",
-   "group": "Визуальные эффекты и гибриды",
-   "folder": "gen_radar",
-   "tree_path": [
-    "Специализированные панели и эксперименты",
-    "Визуальные эффекты и гибриды"
-   ],
-   "version": "1.1.0",
-   "display": [
-    "number",
-    "chart"
-   ],
-   "files": [
-    "widget.html",
-    "widget.js",
-    "widget.css"
-   ],
-   "demo": {
-    "type": "gen_radar",
-    "title": "Радар",
-    "value": 2,
-    "min": 0,
-    "max": 6,
-    "unit": "",
-    "decimals": 0,
-    "active": true,
-    "intensity": 0.7,
-    "speed": 1,
-    "bind": ""
-   },
-   "image": "images/widgets/gen_radar.png?v=c18327516e37",
-   "image_status": "ready",
-   "image_reason": "",
-   "image_source": "Standards/widgets/Специализированные панели и эксперименты/Визуальные эффекты и гибриды/gen_radar/preview.png",
-   "image_source_exists": true,
-   "image_sha256": "c18327516e379e6e4ca9d505d49954000ba3790e706a21f29615b4d496fa312f",
-   "image_bytes": 16839,
-   "image_mtime": "2026-12-20T08:39:13+10:00",
-   "image_captured_at": "2026-12-20T08:39:13+10:00",
-   "image_width": 360,
-   "image_height": 200,
-   "image_format": "png",
-   "source_path": "Standards/widgets/Специализированные панели и эксперименты/Визуальные эффекты и гибриды/gen_radar/widget.json",
-   "source_exists": true,
-   "source_sha256": "dd55f889f7457bd3c09f56dc9f5f674b9dde203815d9876e296aa41919328a17",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
-   "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
-   "translation": {
-    "complete": false,
-    "fallback_to_ru": [
-     "en",
-     "zh"
-    ],
-    "available_languages": [
-     "ru"
-    ]
-   },
-   "examples_count": 0,
-   "example_slugs": [],
-   "example_source_blocks": []
-  },
-  {
-   "id": "gen_scope",
-   "name": "Осциллограф",
-   "purpose": "Осциллограф по живому массиву отсчётов сигнала.",
-   "how": "Зелёная осциллограмма строится по массиву из bind/value/values; масштаб автоматический или min…max; без данных — пустой график с «—».",
-   "hint": "Привяжи массив отсчётов и покажи осциллограф.",
-   "category": "Приборы и измерения",
-   "group": "Графики и анализ сигнала",
-   "folder": "gen_scope",
-   "tree_path": [
-    "Приборы и измерения",
-    "Графики и анализ сигнала"
-   ],
-   "version": "1.1.0",
-   "display": [
-    "number",
-    "chart"
-   ],
-   "files": [
-    "widget.html",
-    "widget.js",
-    "widget.css"
-   ],
-   "demo": {
-    "type": "gen_scope",
-    "title": "Сигнал",
-    "min": null,
-    "max": null,
-    "values": [
-     0.14,
-     0.58,
-     0.77,
-     0.71,
-     0.61,
-     0.61,
-     0.6,
-     0.38,
-     -0.08,
-     -0.54,
-     -0.72,
-     -0.63,
-     -0.5,
-     -0.46,
-     -0.45,
-     -0.25,
-     0.16,
-     0.55,
-     0.67,
-     0.5,
-     0.26,
-     0.15,
-     0.09,
-     -0.12,
-     -0.51,
-     -0.86,
-     -0.93,
-     -0.69,
-     -0.38,
-     -0.2,
-     -0.1,
-     0.11,
-     0.49,
-     0.83,
-     0.88,
-     0.63,
-     0.29,
-     0.1,
-     0.03,
-     -0.12,
-     -0.41,
-     -0.67,
-     -0.66,
-     -0.34,
-     0.06,
-     0.28,
-     0.35,
-     0.45
-    ]
-   },
-   "image": "images/widgets/gen_scope.png?v=41b0d6b74ead",
-   "image_status": "ready",
-   "image_reason": "",
-   "image_source": "Standards/widgets/Приборы и измерения/Графики и анализ сигнала/gen_scope/preview.png",
-   "image_source_exists": true,
-   "image_sha256": "41b0d6b74ead81c230ccede63466b8ef32cb8543069f1ba93e91832eda01c7fe",
-   "image_bytes": 22961,
-   "image_mtime": "2026-12-20T08:39:13+10:00",
-   "image_captured_at": "2026-12-20T08:39:13+10:00",
-   "image_width": 360,
-   "image_height": 200,
-   "image_format": "png",
-   "source_path": "Standards/widgets/Приборы и измерения/Графики и анализ сигнала/gen_scope/widget.json",
-   "source_exists": true,
-   "source_sha256": "b96b6ae107f8311a1332f9b7afb92e177ac10a349f9a3002b8f8b70aa9d3755a",
-   "source_mtime": "2026-12-20T00:04:32+10:00",
-   "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
-   "translation": {
-    "complete": false,
-    "fallback_to_ru": [
-     "en",
-     "zh"
-    ],
-    "available_languages": [
-     "ru"
-    ]
-   },
-   "examples_count": 0,
-   "example_slugs": [],
-   "example_source_blocks": []
-  },
-  {
-   "id": "gen_seg7",
-   "name": "Цифровое табло 7-сег",
-   "purpose": "Число на настоящем семисегментном табло из live-значения (без генератора и случайных чисел).",
-   "how": "props.bind (или legacy props.tag) → scene.values[bind] → число с decimals знаками; digits — разрядов, pad — ведущие нули, unit — единица. Нет значения — прочерки.",
-   "hint": "Покажи цифровое табло 7-сег по числу из регистра.",
-   "category": "Индикация и сигнализация",
-   "group": "Табло и матрицы",
-   "folder": "gen_seg7",
-   "tree_path": [
-    "Индикация и сигнализация",
-    "Табло и матрицы"
-   ],
-   "version": "1.1.0",
-   "display": [
-    "number",
-    "seg7",
-    "text"
-   ],
-   "files": [
-    "widget.html",
-    "widget.js",
-    "widget.css"
-   ],
-   "demo": {
-    "title": "Счётчик",
-    "bind": "",
-    "value": "",
-    "digits": 4,
-    "unit": "",
-    "color": "#ff8b5a",
-    "decimals": 0,
-    "pad": true
-   },
-   "image": "images/widgets/gen_seg7.png?v=3ab5348589bf",
-   "image_status": "ready",
-   "image_reason": "",
-   "image_source": "Standards/widgets/Индикация и сигнализация/Табло и матрицы/gen_seg7/preview.png",
-   "image_source_exists": true,
-   "image_sha256": "3ab5348589bf66a0bc55801acf7f34b442b548e4d7183fa0fc0396f795569e2a",
-   "image_bytes": 13613,
-   "image_mtime": "2026-12-20T08:39:13+10:00",
-   "image_captured_at": "2026-12-20T08:39:13+10:00",
-   "image_width": 360,
-   "image_height": 200,
-   "image_format": "png",
-   "source_path": "Standards/widgets/Индикация и сигнализация/Табло и матрицы/gen_seg7/widget.json",
-   "source_exists": true,
-   "source_sha256": "1f23b41977cb07686ab569ebd7a219ed7b59c5121f00a97ade3002a7d9cdcf83",
-   "source_mtime": "2026-12-20T00:04:16+10:00",
-   "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
-   "translation": {
-    "complete": false,
-    "fallback_to_ru": [
-     "en",
-     "zh"
-    ],
-    "available_languages": [
-     "ru"
-    ]
-   },
-   "examples_count": 0,
-   "example_slugs": [],
-   "example_source_blocks": []
-  },
-  {
-   "id": "gen_segments",
-   "name": "Сегментный переключатель",
-   "purpose": "Переключатель режимов из сегментов (Авто/Ручной/Стоп и т.п.).",
-   "how": "Строит сегменты из params.items. Активный сегмент читается из bind (номер, подпись или bool); клик отправляет action mode с payload {key, value: index, index, label}. Клавиши ←/→ переключают сегменты.",
-   "hint": "Поставь переключатель режимов Авто/Ручной/Стоп; bind — имя переменной режима, action = mode.",
-   "category": "Управление и ввод",
-   "group": "Переключатели и режимы",
-   "folder": "gen_segments",
-   "tree_path": [
-    "Управление и ввод",
-    "Переключатели и режимы"
-   ],
-   "version": "1.1.0",
-   "display": [
-    "control"
-   ],
-   "files": [
-    "widget.html",
-    "widget.js",
-    "widget.css"
-   ],
-   "demo": {
-    "type": "segments",
-    "title": "Режим",
-    "items": [
-     "Авто",
-     "Ручной",
-     "Стоп"
-    ],
-    "value": 0,
-    "bind": "mode",
-    "action": "mode",
-    "disabled": false
-   },
-   "image": "images/widgets/gen_segments.png?v=503ad7e17fe1",
-   "image_status": "ready",
-   "image_reason": "",
-   "image_source": "Standards/widgets/Управление и ввод/Переключатели и режимы/gen_segments/preview.png",
-   "image_source_exists": true,
-   "image_sha256": "503ad7e17fe1f664dbac1c209968e62a667768f9dc9c691002e2d524df700b9e",
-   "image_bytes": 9203,
-   "image_mtime": "2026-12-20T08:39:13+10:00",
-   "image_captured_at": "2026-12-20T08:39:13+10:00",
-   "image_width": 360,
-   "image_height": 200,
-   "image_format": "png",
-   "source_path": "Standards/widgets/Управление и ввод/Переключатели и режимы/gen_segments/widget.json",
-   "source_exists": true,
-   "source_sha256": "8c6b52bc6c948c0f322918b8959b68954f7c74b5356a6ad1022e61062595dc27",
-   "source_mtime": "2026-12-20T00:04:09+10:00",
-   "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
-   "translation": {
-    "complete": false,
-    "fallback_to_ru": [
-     "en",
-     "zh"
-    ],
-    "available_languages": [
-     "ru"
-    ]
-   },
-   "examples_count": 0,
-   "example_slugs": [],
-   "example_source_blocks": []
-  },
-  {
-   "id": "gen_spectrum",
-   "name": "Спектр",
-   "purpose": "Спектр амплитуд из живого массива чисел.",
-   "how": "Столбики высотой по массиву из bind/value/values, масштаб max или максимум массива; без данных — пустой график с «—».",
-   "hint": "Привяжи массив амплитуд и покажи спектр сигнала.",
-   "category": "Приборы и измерения",
-   "group": "Графики и анализ сигнала",
-   "folder": "gen_spectrum",
-   "tree_path": [
-    "Приборы и измерения",
-    "Графики и анализ сигнала"
-   ],
-   "version": "1.1.0",
-   "display": [
-    "number",
-    "chart"
-   ],
-   "files": [
-    "widget.html",
-    "widget.js",
-    "widget.css"
-   ],
-   "demo": {
-    "type": "gen_spectrum",
-    "title": "Спектр",
-    "max": null,
-    "values": [
-     18,
-     32,
-     48,
-     66,
-     82,
-     94,
-     77,
-     60,
-     46,
-     38,
-     44,
-     58,
-     74,
-     88,
-     70,
-     54,
-     40,
-     30,
-     22,
-     16
-    ]
-   },
-   "image": "images/widgets/gen_spectrum.png?v=ccb7116201a9",
-   "image_status": "ready",
-   "image_reason": "",
-   "image_source": "Standards/widgets/Приборы и измерения/Графики и анализ сигнала/gen_spectrum/preview.png",
-   "image_source_exists": true,
-   "image_sha256": "ccb7116201a905f93a06a99f868552d7b7899fd29c71955d379df8de1f2f906b",
-   "image_bytes": 21222,
-   "image_mtime": "2026-12-20T08:39:13+10:00",
-   "image_captured_at": "2026-12-20T08:39:13+10:00",
-   "image_width": 360,
-   "image_height": 200,
-   "image_format": "png",
-   "source_path": "Standards/widgets/Приборы и измерения/Графики и анализ сигнала/gen_spectrum/widget.json",
-   "source_exists": true,
-   "source_sha256": "d4da4096be13547677c31b0a5a26802c46d2631e24a388cd95cc17f778c1c7de",
-   "source_mtime": "2026-12-20T00:04:16+10:00",
-   "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
-   "translation": {
-    "complete": false,
-    "fallback_to_ru": [
-     "en",
-     "zh"
-    ],
-    "available_languages": [
-     "ru"
-    ]
-   },
-   "examples_count": 0,
-   "example_slugs": [],
-   "example_source_blocks": []
-  },
-  {
-   "id": "gen_stepper",
-   "name": "Счётчик (±)",
-   "purpose": "Счётчик со шагом плюс/минус.",
-   "how": "Читает значение из bind (fallback value) в пределах min…max с шагом step. Кнопки −/+ (а также колесо мыши и стрелки) меняют значение и отправляют action setNumber с payload {key: targetKey || bind, value}. На границах диапазона кнопки блокируются.",
-   "hint": "Поставь счётчик с кнопками +/−: bind — переменная уставки, step — шаг.",
-   "category": "Управление и ввод",
-   "group": "Уставки, регуляторы и числовой ввод",
-   "folder": "gen_stepper",
-   "tree_path": [
-    "Управление и ввод",
-    "Уставки, регуляторы и числовой ввод"
-   ],
-   "version": "1.1.0",
-   "display": [
-    "number",
-    "control"
-   ],
-   "files": [
-    "widget.html",
-    "widget.js",
-    "widget.css"
-   ],
-   "demo": {
-    "type": "stepper",
-    "title": "Уставка",
-    "value": 22,
-    "min": 0,
-    "max": 100,
-    "step": 1,
-    "unit": "°C",
-    "bind": "setpoint",
-    "action": "setNumber",
-    "disabled": false
-   },
-   "image": "images/widgets/gen_stepper.png?v=53e0b5c484cd",
-   "image_status": "ready",
-   "image_reason": "",
-   "image_source": "Standards/widgets/Управление и ввод/Уставки, регуляторы и числовой ввод/gen_stepper/preview.png",
-   "image_source_exists": true,
-   "image_sha256": "53e0b5c484cd0a0db32c33bdae0b2edd5073132831e137482e0473e0351b2a11",
-   "image_bytes": 12000,
-   "image_mtime": "2026-12-20T08:39:13+10:00",
-   "image_captured_at": "2026-12-20T08:39:13+10:00",
-   "image_width": 360,
-   "image_height": 200,
-   "image_format": "png",
-   "source_path": "Standards/widgets/Управление и ввод/Уставки, регуляторы и числовой ввод/gen_stepper/widget.json",
-   "source_exists": true,
-   "source_sha256": "8ebb55530210c3f411fb9ba172be7a8c82ba8f9b249d4a7c42edfe160c7eeda1",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
-   "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
-   "translation": {
-    "complete": false,
-    "fallback_to_ru": [
-     "en",
-     "zh"
-    ],
-    "available_languages": [
-     "ru"
-    ]
-   },
-   "examples_count": 0,
-   "example_slugs": [],
-   "example_source_blocks": []
-  },
-  {
-   "id": "gen_terminal",
-   "name": "Терминал (лог)",
-   "purpose": "Терминал событий с построчным журналом из scene.log.",
-   "how": "Читает scene.log (новые события первыми), берёт последние limit записей и выводит их в хронологическом порядке — новые снизу. Строки и события scene.log/scene.values не генерируются случайно.",
-   "hint": "Покажи терминал последних событий.",
-   "category": "Данные, журналы и настройки",
-   "group": "Журналы и диагностика",
-   "folder": "gen_terminal",
-   "tree_path": [
-    "Данные, журналы и настройки",
-    "Журналы и диагностика"
-   ],
-   "version": "1.1.0",
-   "display": [
-    "text"
-   ],
-   "files": [
-    "widget.html",
-    "widget.js",
-    "widget.css"
-   ],
-   "demo": {
-    "type": "gen_terminal",
-    "title": "Терминал",
-    "limit": 200,
-    "card": true,
-    "background": true,
-    "lines": [
-     "[OK] запуск системы",
-     "[OK] опрос датчиков"
-    ]
-   },
-   "image": "images/widgets/gen_terminal.png?v=adb6208bf553",
-   "image_status": "ready",
-   "image_reason": "",
-   "image_source": "Standards/widgets/Данные, журналы и настройки/Журналы и диагностика/gen_terminal/preview.png",
-   "image_source_exists": true,
-   "image_sha256": "adb6208bf553a39b94d163a945d6794a5f3c3584bcebfb55f32840b41c438793",
-   "image_bytes": 14094,
-   "image_mtime": "2026-12-20T08:39:13+10:00",
-   "image_captured_at": "2026-12-20T08:39:13+10:00",
-   "image_width": 360,
-   "image_height": 200,
-   "image_format": "png",
-   "source_path": "Standards/widgets/Данные, журналы и настройки/Журналы и диагностика/gen_terminal/widget.json",
-   "source_exists": true,
-   "source_sha256": "db078903d421e6989aa1ec160900500ecf7a7e9881dd3beb435f50dc7de35765",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
-   "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
-   "translation": {
-    "complete": false,
-    "fallback_to_ru": [
-     "en",
-     "zh"
-    ],
-    "available_languages": [
-     "ru"
-    ]
-   },
-   "examples_count": 0,
-   "example_slugs": [],
-   "example_source_blocks": []
-  },
-  {
-   "id": "gen_thermostat",
-   "name": "Термостат",
-   "purpose": "Круглый термостат: текущая температура на дуге и заданная уставка.",
-   "how": "Текущее значение читает из bind (или cur), уставку — из setBind (или set). Дуга показывает текущую температуру от min до max, янтарная метка — заданную. Уставку меняют перетаскиванием по кольцу, кнопками −/+, колесом и стрелками; изменение отправляет action setNumber с payload {key: targetKey || setBind, value}.",
-   "hint": "Поставь термостат: bind = temperature, setBind = setpoint, min/max/step — диапазон уставки.",
-   "category": "Управление и ввод",
-   "group": "Уставки, регуляторы и числовой ввод",
-   "folder": "gen_thermostat",
-   "tree_path": [
-    "Управление и ввод",
-    "Уставки, регуляторы и числовой ввод"
-   ],
-   "version": "1.1.0",
-   "display": [
-    "number",
-    "control"
-   ],
-   "files": [
-    "widget.html",
-    "widget.js",
-    "widget.css"
-   ],
-   "demo": {
-    "type": "thermostat",
-    "title": "Термостат",
-    "bind": "temperature",
-    "setBind": "setpoint",
-    "cur": 24.5,
-    "set": 22,
-    "min": 0,
-    "max": 100,
-    "step": 1,
-    "decimals": 1,
-    "unit": "°C",
-    "action": "setNumber",
-    "disabled": false
-   },
-   "image": "images/widgets/gen_thermostat.png?v=5f05e0988104",
-   "image_status": "ready",
-   "image_reason": "",
-   "image_source": "Standards/widgets/Управление и ввод/Уставки, регуляторы и числовой ввод/gen_thermostat/preview.png",
-   "image_source_exists": true,
-   "image_sha256": "5f05e0988104ea658b3a2e067e521d87db594119f068388b1799aaef4d2be5e5",
-   "image_bytes": 13252,
-   "image_mtime": "2026-12-20T08:39:13+10:00",
-   "image_captured_at": "2026-12-20T08:39:13+10:00",
-   "image_width": 360,
-   "image_height": 200,
-   "image_format": "png",
-   "source_path": "Standards/widgets/Управление и ввод/Уставки, регуляторы и числовой ввод/gen_thermostat/widget.json",
-   "source_exists": true,
-   "source_sha256": "e00758a453dc1a01ce4d1e520b7fbbcad14b3975e83affdd733a42d8542842ae",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
-   "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
-   "translation": {
-    "complete": false,
-    "fallback_to_ru": [
-     "en",
-     "zh"
-    ],
-    "available_languages": [
-     "ru"
-    ]
-   },
-   "examples_count": 0,
-   "example_slugs": [],
-   "example_source_blocks": []
   },
   {
    "id": "heater",
@@ -2990,10 +490,10 @@
    "image_format": "png",
    "source_path": "Standards/widgets/Оборудование, стенды и мнемосхемы/Исполнительные механизмы/heater/widget.json",
    "source_exists": true,
-   "source_sha256": "b23037ca64a81c343bc8f0ca6f814b40f78b88f55a43367c6c8115707f836bc1",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
+   "source_sha256": "ca837a66822537330fbe12434ff536c2110570a4a1f540273d0e01adc605f228",
+   "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
+   "source_version": "0.1.93",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -3050,7 +550,7 @@
    "source_sha256": "e96fb21f2fd2fcba04230a561397fb3051df30942f2ebdcf8e10fc6ebed9e30d",
    "source_mtime": "2026-12-20T09:39:55+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
+   "source_version": "0.1.93",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -3108,201 +608,7 @@
    "source_sha256": "5390f371c04a6036bb3e515f65538ebaa78336156e0a302e28333ce904004e8b",
    "source_mtime": "2026-12-20T09:39:55+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
-   "translation": {
-    "complete": false,
-    "fallback_to_ru": [
-     "en",
-     "zh"
-    ],
-    "available_languages": [
-     "ru"
-    ]
-   },
-   "examples_count": 0,
-   "example_slugs": [],
-   "example_source_blocks": []
-  },
-  {
-   "id": "hmi_log",
-   "name": "Журнал (события)",
-   "purpose": "Журнал событий: время, уровень и сообщение.",
-   "how": "Читает scene.log (новые события первыми) и показывает первые limit записей. В редакторе показывает demo, в live — только реальные события.",
-   "hint": "Покажи последние события автоклава с временем и уровнем.",
-   "category": "Данные, журналы и настройки",
-   "group": "Журналы и диагностика",
-   "folder": "hmi_log",
-   "tree_path": [
-    "Данные, журналы и настройки",
-    "Журналы и диагностика"
-   ],
-   "version": "1.1.0",
-   "display": [
-    "text"
-   ],
-   "files": [
-    "widget.html",
-    "widget.js",
-    "widget.css"
-   ],
-   "demo": {
-    "type": "hmi_log",
-    "title": "Журнал",
-    "note": "последние 6",
-    "limit": 6,
-    "card": true,
-    "background": true,
-    "entries": [
-     {
-      "time": "18:39:53",
-      "level": "info",
-      "text": "Данные программы берутся из project.ir.json"
-     },
-     {
-      "time": "18:39:53",
-      "level": "info",
-      "text": "Демо-сервер запущен · Автоклав · ESP32-S3-DevKitC-1 N16R8"
-     }
-    ]
-   },
-   "image": "images/widgets/hmi_log.png?v=ff16932dc772",
-   "image_status": "ready",
-   "image_reason": "",
-   "image_source": "Standards/widgets/Данные, журналы и настройки/Журналы и диагностика/hmi_log/preview.png",
-   "image_source_exists": true,
-   "image_sha256": "ff16932dc7727d9c106fcf3dd9fa261bde5adb5e1192b971ce90523707687143",
-   "image_bytes": 17698,
-   "image_mtime": "2026-12-20T08:39:14+10:00",
-   "image_captured_at": "2026-12-20T08:39:14+10:00",
-   "image_width": 360,
-   "image_height": 200,
-   "image_format": "png",
-   "source_path": "Standards/widgets/Данные, журналы и настройки/Журналы и диагностика/hmi_log/widget.json",
-   "source_exists": true,
-   "source_sha256": "e8046cbc47532ce97aa8b1069502e3ad47cdd0719c4b36c60836f5d8a7059098",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
-   "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
-   "translation": {
-    "complete": false,
-    "fallback_to_ru": [
-     "en",
-     "zh"
-    ],
-    "available_languages": [
-     "ru"
-    ]
-   },
-   "examples_count": 0,
-   "example_slugs": [],
-   "example_source_blocks": []
-  },
-  {
-   "id": "hmi_params",
-   "name": "Параметры (таблица)",
-   "purpose": "Таблица параметров процесса: значение, норма и статус.",
-   "how": "Строит строки из scene.params, scene.ui.status.table.rows или scene.values (плюс tone/status-теги). Явно заданные rows с tag также связываются со scene.values. В live демо-строки не показываются.",
-   "hint": "Покажи параметры автоклава: температура, цель, этап, нагрев, реле, датчик, WiFi, защита.",
-   "category": "Данные, журналы и настройки",
-   "group": "Таблицы и списки",
-   "folder": "hmi_params",
-   "tree_path": [
-    "Данные, журналы и настройки",
-    "Таблицы и списки"
-   ],
-   "version": "1.1.0",
-   "display": [
-    "text",
-    "indicator"
-   ],
-   "files": [
-    "widget.html",
-    "widget.js",
-    "widget.css"
-   ],
-   "demo": {
-    "type": "hmi_params",
-    "title": "Параметры",
-    "source": "IR · live",
-    "card": true,
-    "background": true,
-    "rows": [
-     {
-      "label": "Температура",
-      "value": "22,0 °C",
-      "norm": "по уставке",
-      "status": "норма",
-      "tone": "ok"
-     },
-     {
-      "label": "Цель программы",
-      "value": "121 °C",
-      "norm": "по программе",
-      "status": "—",
-      "tone": "muted"
-     },
-     {
-      "label": "Этап",
-      "value": "Ожидание",
-      "norm": "IDLE → DONE",
-      "status": "ожидание",
-      "tone": "muted"
-     },
-     {
-      "label": "Нагрев",
-      "value": "выключен",
-      "norm": "по гистерезису",
-      "status": "выключен",
-      "tone": "muted"
-     },
-     {
-      "label": "Реле",
-      "value": "выкл",
-      "norm": "импульсный выход",
-      "status": "выкл",
-      "tone": "muted"
-     },
-     {
-      "label": "Датчик NTC",
-      "value": "NTC исправен",
-      "norm": "исправен",
-      "status": "исправен",
-      "tone": "ok"
-     },
-     {
-      "label": "WiFi",
-      "value": "STA · DHCP",
-      "norm": "STA или AP",
-      "status": "STA",
-      "tone": "ok"
-     },
-     {
-      "label": "Защита",
-      "value": "норма",
-      "norm": "≤ 140 °C",
-      "status": "норма",
-      "tone": "ok"
-     }
-    ]
-   },
-   "image": "images/widgets/hmi_params.png?v=d762e022f775",
-   "image_status": "ready",
-   "image_reason": "",
-   "image_source": "Standards/widgets/Данные, журналы и настройки/Таблицы и списки/hmi_params/preview.png",
-   "image_source_exists": true,
-   "image_sha256": "d762e022f775edbb7ccd73cdf04e4c522bf058b378504e4862ea3aa8eaae40ec",
-   "image_bytes": 24006,
-   "image_mtime": "2026-12-20T08:39:14+10:00",
-   "image_captured_at": "2026-12-20T08:39:14+10:00",
-   "image_width": 360,
-   "image_height": 200,
-   "image_format": "png",
-   "source_path": "Standards/widgets/Данные, журналы и настройки/Таблицы и списки/hmi_params/widget.json",
-   "source_exists": true,
-   "source_sha256": "94ad2cbb530a844f03089dbf8beaa90082479c24f654595e635c48fd24b63457",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
-   "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
+   "source_version": "0.1.93",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -3471,7 +777,7 @@
    "source_sha256": "fcb51b3368f30bf8389568a6cf19ee21539c49dbf1adf43437e4490e58c0fedc",
    "source_mtime": "2026-12-20T09:39:55+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
+   "source_version": "0.1.93",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -3536,104 +842,10 @@
    "image_format": "png",
    "source_path": "Standards/widgets/Данные, журналы и настройки/Таблицы и списки/hmi_table/widget.json",
    "source_exists": true,
-   "source_sha256": "04a845ae2e88627af88414ddd4254ce86ab364780737f7e357622ae1bd6dbbe0",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
+   "source_sha256": "ddc9981973d24a3123c0c649903ec73924ca4fe0e9cf381aeea37a2767725041",
+   "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
-   "translation": {
-    "complete": false,
-    "fallback_to_ru": [
-     "en",
-     "zh"
-    ],
-    "available_languages": [
-     "ru"
-    ]
-   },
-   "examples_count": 0,
-   "example_slugs": [],
-   "example_source_blocks": []
-  },
-  {
-   "id": "hmi_wifi",
-   "name": "WiFi (состояние)",
-   "purpose": "Только чтение состояния сети: режим, SSID, IP, сигнал и резерв AP.",
-   "how": "Читает scene.values (wifiStatus/wifiText/ip/rssi/staConnected/apActive) и имя сети из scene.settings. Пароли не читает. В live не показывает демо-данные до первого пакета.",
-   "hint": "Покажи состояние WiFi: режим, сеть, IP, сигнал, резерв AP.",
-   "category": "Оболочка, навигация и сеть",
-   "group": "Веб-оболочка и сеть",
-   "folder": "hmi_wifi",
-   "tree_path": [
-    "Оболочка, навигация и сеть",
-    "Веб-оболочка и сеть"
-   ],
-   "version": "1.1.0",
-   "display": [
-    "text",
-    "indicator"
-   ],
-   "files": [
-    "widget.html",
-    "widget.js",
-    "widget.css"
-   ],
-   "demo": {
-    "type": "hmi_wifi",
-    "title": "WiFi",
-    "note": "демо",
-    "card": true,
-    "background": true,
-    "rows": [
-     {
-      "id": "mode",
-      "label": "Режим",
-      "value": "STA",
-      "tone": "ok"
-     },
-     {
-      "id": "ssid",
-      "label": "Сеть",
-      "value": "—",
-      "tone": "muted"
-     },
-     {
-      "id": "ip",
-      "label": "Адрес",
-      "value": "DHCP",
-      "tone": "muted"
-     },
-     {
-      "id": "rssi",
-      "label": "Сигнал",
-      "value": "—",
-      "tone": "muted"
-     },
-     {
-      "id": "fallback",
-      "label": "Резерв AP",
-      "value": "—",
-      "tone": "muted"
-     }
-    ]
-   },
-   "image": "images/widgets/hmi_wifi.png?v=8ea18dd6dafa",
-   "image_status": "ready",
-   "image_reason": "",
-   "image_source": "Standards/widgets/Оболочка, навигация и сеть/Веб-оболочка и сеть/hmi_wifi/preview.png",
-   "image_source_exists": true,
-   "image_sha256": "8ea18dd6dafad6f82ef41e0af2e0d8dae71b0979a29151f23e22ba72a58eb932",
-   "image_bytes": 21882,
-   "image_mtime": "2026-12-20T08:39:14+10:00",
-   "image_captured_at": "2026-12-20T08:39:14+10:00",
-   "image_width": 360,
-   "image_height": 200,
-   "image_format": "png",
-   "source_path": "Standards/widgets/Оболочка, навигация и сеть/Веб-оболочка и сеть/hmi_wifi/widget.json",
-   "source_exists": true,
-   "source_sha256": "bc69f4cef20089ba79aed8adb9d5ec3057058a8840f2021bb990f4e588778605",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
-   "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
+   "source_version": "0.1.93",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -3682,7 +894,7 @@
    "source_sha256": "0bfeab121fe4568da576d9b446265912d9ab4c742e62ed73d963f2e1c0e482eb",
    "source_mtime": "2026-12-20T09:39:55+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
+   "source_version": "0.1.93",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -3728,10 +940,10 @@
    "image_format": "png",
    "source_path": "Standards/widgets/Приборы и измерения/Значения и цифровые табло/info_value/widget.json",
    "source_exists": true,
-   "source_sha256": "14662073a7ff05bcb9e78b60546fedeb64800d4ec66eeafb343e50d2406a0e57",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
+   "source_sha256": "f46256a91e6f605ef3a059c1aa3be605cd774388a21047a978b4a25e69b83c0a",
+   "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
+   "source_version": "0.1.93",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -3770,72 +982,6 @@
    ]
   },
   {
-   "id": "input",
-   "name": "Поле ввода",
-   "purpose": "Поле для ввода текста/числа: строка ввода с подписью.",
-   "how": "Читает живое значение из bind (targetKey || bind || name) и показывает его в поле, пока оператор не редактирует. Enter или уход из поля отправляет action set (params.action) с payload {key, value}; для inputType = number значение уходит числом. Escape возвращает текущее значение.",
-   "hint": "Поставь поле ввода: bind — имя переменной, inputType — text/number/password.",
-   "category": "Управление и ввод",
-   "group": "Уставки, регуляторы и числовой ввод",
-   "folder": "input",
-   "tree_path": [
-    "Управление и ввод",
-    "Уставки, регуляторы и числовой ввод"
-   ],
-   "version": "1.1.0",
-   "display": [
-    "control",
-    "text"
-   ],
-   "files": [
-    "widget.html",
-    "widget.js",
-    "widget.css"
-   ],
-   "demo": {
-    "name": "name",
-    "title": "Имя",
-    "bind": "name",
-    "value": "",
-    "placeholder": "",
-    "inputType": "text",
-    "action": "set",
-    "disabled": false,
-    "type": "input"
-   },
-   "image": "images/widgets/input.png?v=b833a7e9cefd",
-   "image_status": "ready",
-   "image_reason": "",
-   "image_source": "Standards/widgets/Управление и ввод/Уставки, регуляторы и числовой ввод/input/preview.png",
-   "image_source_exists": true,
-   "image_sha256": "b833a7e9cefd2250f2dbb029d40a3418dd796c7801d9be46ad229bd3c1dbfb20",
-   "image_bytes": 8092,
-   "image_mtime": "2026-12-20T08:39:14+10:00",
-   "image_captured_at": "2026-12-20T08:39:14+10:00",
-   "image_width": 360,
-   "image_height": 200,
-   "image_format": "png",
-   "source_path": "Standards/widgets/Управление и ввод/Уставки, регуляторы и числовой ввод/input/widget.json",
-   "source_exists": true,
-   "source_sha256": "c32731eb19be6998386cb7f55b6936217462284997d916c668748d6ca482ba37",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
-   "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
-   "translation": {
-    "complete": false,
-    "fallback_to_ru": [
-     "en",
-     "zh"
-    ],
-    "available_languages": [
-     "ru"
-    ]
-   },
-   "examples_count": 0,
-   "example_slugs": [],
-   "example_source_blocks": []
-  },
-  {
    "id": "json_view",
    "name": "JSON проекта",
    "purpose": "Живые JSON проекта: список файлов из LittleFS/Demo-FS, путь, размер и текст выбранного файла. Данные только по HTTP, вшитых копий нет.",
@@ -3869,192 +1015,7 @@
    "source_sha256": "2ec6322acc3e2051b3ac4103db8160ade63480d2aa9ed87bef65fdef5ff18fd5",
    "source_mtime": "2026-12-20T09:39:55+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
-   "translation": {
-    "complete": false,
-    "fallback_to_ru": [
-     "en",
-     "zh"
-    ],
-    "available_languages": [
-     "ru"
-    ]
-   },
-   "examples_count": 0,
-   "example_slugs": [],
-   "example_source_blocks": []
-  },
-  {
-   "id": "lamp",
-   "name": "Лампа",
-   "purpose": "Одна лампа-индикатор: бит из live-значения или статическое значение.",
-   "how": "props.bind (или legacy props.tag) → значение из scene.values; bool/число/строка → ВКЛ/ВЫКЛ; нет значения — «—».",
-   "hint": "Покажи лампочку насоса по биту pump.",
-   "category": "Индикация и сигнализация",
-   "group": "Лампы и состояния",
-   "folder": "lamp",
-   "tree_path": [
-    "Индикация и сигнализация",
-    "Лампы и состояния"
-   ],
-   "version": "1.1.0",
-   "display": [
-    "indicator"
-   ],
-   "files": [
-    "widget.html",
-    "widget.js",
-    "widget.css"
-   ],
-   "demo": {
-    "title": "Лампа",
-    "bind": "",
-    "value": false,
-    "colorOn": "#34d399",
-    "colorOff": "#334155"
-   },
-   "image": "images/widgets/lamp.png?v=6d2006abe4c7",
-   "image_status": "ready",
-   "image_reason": "",
-   "image_source": "Standards/widgets/Индикация и сигнализация/Лампы и состояния/lamp/preview.png",
-   "image_source_exists": true,
-   "image_sha256": "6d2006abe4c7eefdad72c635f4c1285c4232f13cbec3ff99dd806c7ba1fbf010",
-   "image_bytes": 13750,
-   "image_mtime": "2026-12-20T08:39:14+10:00",
-   "image_captured_at": "2026-12-20T08:39:14+10:00",
-   "image_width": 360,
-   "image_height": 200,
-   "image_format": "png",
-   "source_path": "Standards/widgets/Индикация и сигнализация/Лампы и состояния/lamp/widget.json",
-   "source_exists": true,
-   "source_sha256": "c2825ccee659707a62faa0d27b605634cd2f351db45f26cf5243bf9faa18d5bf",
-   "source_mtime": "2026-12-20T00:01:27+10:00",
-   "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
-   "translation": {
-    "complete": false,
-    "fallback_to_ru": [
-     "en",
-     "zh"
-    ],
-    "available_languages": [
-     "ru"
-    ]
-   },
-   "examples_count": 0,
-   "example_slugs": [],
-   "example_source_blocks": []
-  },
-  {
-   "id": "lamps",
-   "name": "Лампы (набор)",
-   "purpose": "Набор ламп: показывает несколько битов из одного live-значения (массив, битовая строка или числовая маска).",
-   "how": "props.bind → scene.values[bind]; массив bool → лампы; строка «1010…» → биты; число → битовая маска (bit0 — первая лампа). Нет значения — «—».",
-   "hint": "Покажи набор ламп по битам регистра.",
-   "category": "Индикация и сигнализация",
-   "group": "Лампы и состояния",
-   "folder": "lamps",
-   "tree_path": [
-    "Индикация и сигнализация",
-    "Лампы и состояния"
-   ],
-   "version": "1.1.0",
-   "display": [
-    "indicator"
-   ],
-   "files": [
-    "widget.html",
-    "widget.js",
-    "widget.css"
-   ],
-   "demo": {
-    "title": "Лампы",
-    "bind": "",
-    "value": 0,
-    "count": 4,
-    "labels": "",
-    "colorOn": "#34d399",
-    "colorOff": "#334155"
-   },
-   "image": "images/widgets/lamps.png?v=81da61f6ba49",
-   "image_status": "ready",
-   "image_reason": "",
-   "image_source": "Standards/widgets/Индикация и сигнализация/Лампы и состояния/lamps/preview.png",
-   "image_source_exists": true,
-   "image_sha256": "81da61f6ba49d651355337e505531300f5fdc3c5291f23d19c43fb004ea79c13",
-   "image_bytes": 20136,
-   "image_mtime": "2026-12-20T08:39:14+10:00",
-   "image_captured_at": "2026-12-20T08:39:14+10:00",
-   "image_width": 360,
-   "image_height": 200,
-   "image_format": "png",
-   "source_path": "Standards/widgets/Индикация и сигнализация/Лампы и состояния/lamps/widget.json",
-   "source_exists": true,
-   "source_sha256": "a4f6d8b154adee27121e3a58e9e73f33ced6c83157af5356f6cd5a9a81b2e8d4",
-   "source_mtime": "2026-12-20T00:01:41+10:00",
-   "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
-   "translation": {
-    "complete": false,
-    "fallback_to_ru": [
-     "en",
-     "zh"
-    ],
-    "available_languages": [
-     "ru"
-    ]
-   },
-   "examples_count": 0,
-   "example_slugs": [],
-   "example_source_blocks": []
-  },
-  {
-   "id": "lamps_row",
-   "name": "Ряд ламп (светофор)",
-   "purpose": "Ряд ламп светофора: красный/жёлтый/зелёный по реальным битам live-значения.",
-   "how": "props.bind → scene.values[bind]; массив bool, строка «101» или число-маска (bit0 — красный, bit1 — жёлтый, bit2 — зелёный). Нет значения — все выключены.",
-   "hint": "Покажи ряд ламп светофора.",
-   "category": "Индикация и сигнализация",
-   "group": "Лампы и состояния",
-   "folder": "lamps_row",
-   "tree_path": [
-    "Индикация и сигнализация",
-    "Лампы и состояния"
-   ],
-   "version": "1.1.0",
-   "display": [
-    "indicator"
-   ],
-   "files": [
-    "widget.html",
-    "widget.js",
-    "widget.css"
-   ],
-   "demo": {
-    "title": "Светофор",
-    "bind": "",
-    "value": 0,
-    "labels": "",
-    "colors": "#ef4444,#eab308,#22c55e"
-   },
-   "image": "images/widgets/lamps_row.png?v=e5a0c79fe12a",
-   "image_status": "ready",
-   "image_reason": "",
-   "image_source": "Standards/widgets/Индикация и сигнализация/Лампы и состояния/lamps_row/preview.png",
-   "image_source_exists": true,
-   "image_sha256": "e5a0c79fe12a06172b04a8b98c2bfe8814e8fd4860008fcf638cf6828f9d3be9",
-   "image_bytes": 24710,
-   "image_mtime": "2026-12-20T08:39:14+10:00",
-   "image_captured_at": "2026-12-20T08:39:14+10:00",
-   "image_width": 360,
-   "image_height": 200,
-   "image_format": "png",
-   "source_path": "Standards/widgets/Индикация и сигнализация/Лампы и состояния/lamps_row/widget.json",
-   "source_exists": true,
-   "source_sha256": "3f90fda2eaac818be246698a3f5dd0b784ee455206a9897d6a4ecd063bb6aedd",
-   "source_mtime": "2026-12-20T00:01:52+10:00",
-   "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
+   "source_version": "0.1.93",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -4114,172 +1075,10 @@
    "image_format": "png",
    "source_path": "Standards/widgets/Индикация и сигнализация/Табло и матрицы/lcd16/widget.json",
    "source_exists": true,
-   "source_sha256": "fd66fa7d4c083c706d53841f9dee57f90b310948a6a56e9e39baeac7f193343d",
-   "source_mtime": "2026-12-20T00:03:36+10:00",
+   "source_sha256": "2ed75967f31508bbad42464bda4bcca5f3dc141f23e2adbd369838b15b4182ab",
+   "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
-   "translation": {
-    "complete": false,
-    "fallback_to_ru": [
-     "en",
-     "zh"
-    ],
-    "available_languages": [
-     "ru"
-    ]
-   },
-   "examples_count": 0,
-   "example_slugs": [],
-   "example_source_blocks": []
-  },
-  {
-   "id": "level",
-   "name": "Датчик уровня",
-   "purpose": "Вертикальный бак с заполнением по живому уровню.",
-   "how": "Заполнение движется по min…max, рядом фактическое число; без данных — «—».",
-   "hint": "Покажи датчик уровня бака 0…100 % и привяжи источник level.",
-   "category": "Приборы и измерения",
-   "group": "Уровень и расход",
-   "folder": "level",
-   "tree_path": [
-    "Приборы и измерения",
-    "Уровень и расход"
-   ],
-   "version": "1.1.0",
-   "display": [
-    "number"
-   ],
-   "files": [
-    "widget.html",
-    "widget.js",
-    "widget.css"
-   ],
-   "demo": {
-    "type": "level",
-    "title": "Бак",
-    "value": 62,
-    "unit": "%",
-    "min": 0,
-    "max": 100,
-    "decimals": 0,
-    "tag": "level"
-   },
-   "image": "images/widgets/level.png?v=0342ab77c241",
-   "image_status": "ready",
-   "image_reason": "",
-   "image_source": "Standards/widgets/Приборы и измерения/Уровень и расход/level/preview.png",
-   "image_source_exists": true,
-   "image_sha256": "0342ab77c2415154a32cef193a9e366a9dcdf65868ae4dd9e9efb39f8b3b12e5",
-   "image_bytes": 18322,
-   "image_mtime": "2026-12-20T08:39:14+10:00",
-   "image_captured_at": "2026-12-20T08:39:14+10:00",
-   "image_width": 360,
-   "image_height": 200,
-   "image_format": "png",
-   "source_path": "Standards/widgets/Приборы и измерения/Уровень и расход/level/widget.json",
-   "source_exists": true,
-   "source_sha256": "58483d6ae350dd07ec8f6b629e647513d1e80dc5c87ee99ad7695c918331a35f",
-   "source_mtime": "2026-12-20T00:02:20+10:00",
-   "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
-   "translation": {
-    "complete": false,
-    "fallback_to_ru": [
-     "en",
-     "zh"
-    ],
-    "available_languages": [
-     "ru"
-    ]
-   },
-   "examples_count": 0,
-   "example_slugs": [],
-   "example_source_blocks": []
-  },
-  {
-   "id": "list",
-   "name": "Список",
-   "purpose": "Универсальный список из массива: колонки, действия над строками и выбор строки.",
-   "how": "Берёт массив из scene по source (presets, queue, log, values.<key>) или props.items. Колонки задаются key/label; rowAction по умолчанию selectPreset, дополнительные actions/rowActions отправляют type:action с action и payload. В live старые демо-строки не показываются.",
-   "hint": "Покажи список программ или очередь из массива scene.",
-   "category": "Данные, журналы и настройки",
-   "group": "Таблицы и списки",
-   "folder": "list",
-   "tree_path": [
-    "Данные, журналы и настройки",
-    "Таблицы и списки"
-   ],
-   "version": "1.1.0",
-   "display": [
-    "text",
-    "list"
-   ],
-   "files": [
-    "widget.html",
-    "widget.js",
-    "widget.css"
-   ],
-   "demo": {
-    "type": "list",
-    "title": "Программы",
-    "source": "presets",
-    "columns": [
-     {
-      "key": "name",
-      "label": "Название"
-     },
-     {
-      "key": "temperatureText",
-      "label": "Температура"
-     },
-     {
-      "key": "durationText",
-      "label": "Время"
-     },
-     {
-      "key": "active",
-      "label": "Выбрана"
-     }
-    ],
-    "actions": [],
-    "rowActions": [],
-    "rowAction": "selectPreset",
-    "limit": 0,
-    "card": true,
-    "background": true,
-    "rows": [
-     {
-      "name": "Стандартная",
-      "temperatureText": "121 °C",
-      "durationText": "20 мин",
-      "active": true
-     },
-     {
-      "name": "Щадящая",
-      "temperatureText": "105 °C",
-      "durationText": "30 мин",
-      "active": false
-     }
-    ]
-   },
-   "image": "images/widgets/list.png?v=ee347e292241",
-   "image_status": "ready",
-   "image_reason": "",
-   "image_source": "Standards/widgets/Данные, журналы и настройки/Таблицы и списки/list/preview.png",
-   "image_source_exists": true,
-   "image_sha256": "ee347e292241a70bb4903e08d821f029a6bff63a80fb96a79f24ab069d531302",
-   "image_bytes": 13011,
-   "image_mtime": "2026-12-20T08:39:14+10:00",
-   "image_captured_at": "2026-12-20T08:39:14+10:00",
-   "image_width": 360,
-   "image_height": 200,
-   "image_format": "png",
-   "source_path": "Standards/widgets/Данные, журналы и настройки/Таблицы и списки/list/widget.json",
-   "source_exists": true,
-   "source_sha256": "93a149370b41875a8f66680cf17c1c04a3eb7722e5d5233acce2e43afe893e01",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
-   "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
+   "source_version": "0.1.93",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -4332,10 +1131,10 @@
    "image_format": "png",
    "source_path": "Standards/widgets/Индикация и сигнализация/Табло и матрицы/matrix_64x8/widget.json",
    "source_exists": true,
-   "source_sha256": "050345ee7d431b6f8903252c4b03aedb1bfe59a488f4b35437de7b211cdb6583",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
+   "source_sha256": "7a64719c8d4a34304d3fe5482dcdad5641f44446aa7b3166432df6d0aa7f8115",
+   "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
+   "source_version": "0.1.93",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -4394,71 +1193,7 @@
    "source_sha256": "fb27fbef55dd1455baa7ec462e8cf18d871c39ff99a461c961d739d72bddf02f",
    "source_mtime": "2026-12-20T09:39:55+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
-   "translation": {
-    "complete": false,
-    "fallback_to_ru": [
-     "en",
-     "zh"
-    ],
-    "available_languages": [
-     "ru"
-    ]
-   },
-   "examples_count": 0,
-   "example_slugs": [],
-   "example_source_blocks": []
-  },
-  {
-   "id": "menu_tabs",
-   "name": "Меню",
-   "purpose": "Меню экранов с квадратиком, который переезжает на выбранный пункт.",
-   "how": "Пункты через | в виде pageId:Подпись (или просто подписи). Клик отправляет action navigate с payload {key:'page', page: pageId, value, index, item}; для старых русских подписей добавляется pageId-подсказка. current (индекс, id или подпись) и bind (значение страницы из live) задают активный пункт; квадратик скользит под ним.",
-   "hint": "Покажи меню: status:Состояние|programs:Программы|settings:Настройки|wifi:WiFi|events:Журнал.",
-   "category": "Оболочка, навигация и сеть",
-   "group": "Навигация и меню",
-   "folder": "menu_tabs",
-   "tree_path": [
-    "Оболочка, навигация и сеть",
-    "Навигация и меню"
-   ],
-   "version": "1.1.0",
-   "display": [
-    "control",
-    "text"
-   ],
-   "files": [
-    "widget.html",
-    "widget.js",
-    "widget.css"
-   ],
-   "demo": {
-    "type": "menu_tabs",
-    "items": "status:Состояние|programs:Программы|settings:Настройки|wifi:WiFi|events:Журнал",
-    "current": "0",
-    "compact": false,
-    "card": false,
-    "background": true,
-    "bind": "view"
-   },
-   "image": "images/widgets/menu_tabs.png?v=168687b4e221",
-   "image_status": "ready",
-   "image_reason": "",
-   "image_source": "Standards/widgets/Оболочка, навигация и сеть/Навигация и меню/menu_tabs/preview.png",
-   "image_source_exists": true,
-   "image_sha256": "168687b4e221bfa44f50b1879768583c999386a381bc0a6870309962bff9aeba",
-   "image_bytes": 10647,
-   "image_mtime": "2026-12-20T08:39:14+10:00",
-   "image_captured_at": "2026-12-20T08:39:14+10:00",
-   "image_width": 360,
-   "image_height": 200,
-   "image_format": "png",
-   "source_path": "Standards/widgets/Оболочка, навигация и сеть/Навигация и меню/menu_tabs/widget.json",
-   "source_exists": true,
-   "source_sha256": "3431aff4667d303644d39c91c64f0b741c968c5cea2e3a286cdb895694c1cea9",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
-   "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
+   "source_version": "0.1.93",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -4520,10 +1255,10 @@
    "image_format": "png",
    "source_path": "Standards/widgets/Управление и ввод/Переключатели и режимы/mode_selector/widget.json",
    "source_exists": true,
-   "source_sha256": "791ab28cc04e5f3119ef6ae9ec5e800a4a6c5d17c8d52fddc062e3b03eb0fd64",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
+   "source_sha256": "f4723aa78649dd180151edd09c31b97f965b339e6eeb647cebbf7ace0f0d4149",
+   "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
+   "source_version": "0.1.93",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -4602,10 +1337,10 @@
    "image_format": "png",
    "source_path": "Standards/widgets/Оборудование, стенды и мнемосхемы/Исполнительные механизмы/motor/widget.json",
    "source_exists": true,
-   "source_sha256": "e696e8be217e9d9e2e1989002c8dcf89d75b69a82380314b72898176ccf02416",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
+   "source_sha256": "044eb317279ed0343f38722f1fe20639863684f45d79a733d2b3a6ffa3597387",
+   "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
+   "source_version": "0.1.93",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -4651,10 +1386,10 @@
    "image_format": "png",
    "source_path": "Standards/widgets/Управление и ввод/Команды и аварийный останов/nav_button/widget.json",
    "source_exists": true,
-   "source_sha256": "bc3220ab9df87078e7f4b634aa46fb10f32c2f909152543f43e2877ee18a2a4c",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
+   "source_sha256": "9c354c4146ae4f6e07af35217b70fe4f80f21cba7d5ce1992f07d47b0db2321b",
+   "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
+   "source_version": "0.1.93",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -4713,10 +1448,10 @@
    "image_format": "png",
    "source_path": "Standards/widgets/Управление и ввод/Уставки, регуляторы и числовой ввод/number_field/widget.json",
    "source_exists": true,
-   "source_sha256": "90393c405d8674753a4434e569f5e2fb31e2f0ec10b8a704a51b75dfc87b62c0",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
+   "source_sha256": "922076a77c86a5d975c57adb4c60c58e6a2aead4232698ea67d115f4c68262a8",
+   "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
+   "source_version": "0.1.93",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -4788,75 +1523,10 @@
    "image_format": "png",
    "source_path": "Standards/widgets/Приборы и измерения/Шкалы, указатели и прогресс/peak_meter/widget.json",
    "source_exists": true,
-   "source_sha256": "f7e9f0b8a45242ab5e1e504bb64ffcc6d224bec1e63abb4e2fe84479cfdb8771",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
+   "source_sha256": "fa58f5799280806c62e9f69f066dedf24ace1fb5488b80a250382149dcdacf34",
+   "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
-   "translation": {
-    "complete": false,
-    "fallback_to_ru": [
-     "en",
-     "zh"
-    ],
-    "available_languages": [
-     "ru"
-    ]
-   },
-   "examples_count": 0,
-   "example_slugs": [],
-   "example_source_blocks": []
-  },
-  {
-   "id": "pressure",
-   "name": "Датчик давления (манометр)",
-   "purpose": "Стрелочный манометр с живым значением и шкалой 0…10 бар.",
-   "how": "Стрелка поворачивается по min…max, рядом число и единица; без данных — «—».",
-   "hint": "Покажи датчик давления 0…10 бар и привяжи источник press.",
-   "category": "Приборы и измерения",
-   "group": "Давление и вакуум",
-   "folder": "pressure",
-   "tree_path": [
-    "Приборы и измерения",
-    "Давление и вакуум"
-   ],
-   "version": "1.1.0",
-   "display": [
-    "number",
-    "gauge"
-   ],
-   "files": [
-    "widget.html",
-    "widget.js",
-    "widget.css"
-   ],
-   "demo": {
-    "type": "pressure",
-    "title": "Давление",
-    "value": 6,
-    "unit": "бар",
-    "min": 0,
-    "max": 10,
-    "decimals": 1,
-    "tag": "press"
-   },
-   "image": "images/widgets/pressure.png?v=3032dcbf4cc7",
-   "image_status": "ready",
-   "image_reason": "",
-   "image_source": "Standards/widgets/Приборы и измерения/Давление и вакуум/pressure/preview.png",
-   "image_source_exists": true,
-   "image_sha256": "3032dcbf4cc70db53363a957f56c380c5651922bc210b007376c23ce32a77851",
-   "image_bytes": 35081,
-   "image_mtime": "2026-12-20T08:39:14+10:00",
-   "image_captured_at": "2026-12-20T08:39:14+10:00",
-   "image_width": 360,
-   "image_height": 200,
-   "image_format": "png",
-   "source_path": "Standards/widgets/Приборы и измерения/Давление и вакуум/pressure/widget.json",
-   "source_exists": true,
-   "source_sha256": "ba960857b4e95bd2ee1cdcc72f85cf470fd5992bb8ae0c53bace6f46e81697a3",
-   "source_mtime": "2026-12-20T00:02:28+10:00",
-   "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
+   "source_version": "0.1.93",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -4902,10 +1572,10 @@
    "image_format": "png",
    "source_path": "Standards/widgets/Приборы и измерения/Давление и вакуум/pressure_arc/widget.json",
    "source_exists": true,
-   "source_sha256": "9a16ad94a6db60b50e59bd562e4f8c438ebee6cccc4f89416d0427615ca67d5b",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
+   "source_sha256": "7fec847816d9435ab795713cdbe0b290d7a58002a13775bfe374b9572b2a026c",
+   "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
+   "source_version": "0.1.93",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -4951,80 +1621,10 @@
    "image_format": "png",
    "source_path": "Standards/widgets/Приборы и измерения/Давление и вакуум/pressure_dial/widget.json",
    "source_exists": true,
-   "source_sha256": "9b79feb0799217d4cd80641dfabe290cddec5ed9429e76a0fc64b6bacc0fa12c",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
+   "source_sha256": "9f73b14e8bb98b774e5c7a002e226b6832db9dde8801d39c691aa4c8e826db43",
+   "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
-   "translation": {
-    "complete": false,
-    "fallback_to_ru": [
-     "en",
-     "zh"
-    ],
-    "available_languages": [
-     "ru"
-    ]
-   },
-   "examples_count": 0,
-   "example_slugs": [],
-   "example_source_blocks": []
-  },
-  {
-   "id": "pressure_dual",
-   "name": "Манометр (вакуум двойная шкала)",
-   "purpose": "Вакуумметр-манометр с двойной шкалой (бар и МПа) по живому значению.",
-   "how": "Внешняя шкала −1…9 бар, внутренняя −0,1…0,9 МПа; синяя зона вакуума, красная зона аварии; значение пересчитывается в МПа как bar / 10.",
-   "hint": "Покажи вакуумметр с двойной шкалой бар/МПа и привяжи источник press.",
-   "category": "Приборы и измерения",
-   "group": "Давление и вакуум",
-   "folder": "pressure_dual",
-   "tree_path": [
-    "Приборы и измерения",
-    "Давление и вакуум"
-   ],
-   "version": "1.1.0",
-   "display": [
-    "number",
-    "gauge"
-   ],
-   "files": [
-    "widget.html",
-    "widget.js",
-    "widget.css"
-   ],
-   "demo": {
-    "type": "pressure_dual",
-    "title": "ВАКУУМ / ДАВЛЕНИЕ",
-    "model": "VG-250",
-    "value": 3.9,
-    "unit": "бар",
-    "unit2": "МПа",
-    "min": -1,
-    "max": 9,
-    "warnHigh": 7.5,
-    "decimals": 1,
-    "face": "SIA · VG-250",
-    "label": "−1 … 9 бар · внутренняя шкала МПа",
-    "tag": "press"
-   },
-   "image": "images/widgets/pressure_dual.png?v=b3d417ce6d8a",
-   "image_status": "ready",
-   "image_reason": "",
-   "image_source": "Standards/widgets/Приборы и измерения/Давление и вакуум/pressure_dual/preview.png",
-   "image_source_exists": true,
-   "image_sha256": "b3d417ce6d8a4ab989163f4c104505ec1cfef3b3711629bc308aa540c55ea2df",
-   "image_bytes": 28698,
-   "image_mtime": "2026-12-20T08:39:14+10:00",
-   "image_captured_at": "2026-12-20T08:39:14+10:00",
-   "image_width": 360,
-   "image_height": 200,
-   "image_format": "png",
-   "source_path": "Standards/widgets/Приборы и измерения/Давление и вакуум/pressure_dual/widget.json",
-   "source_exists": true,
-   "source_sha256": "22c1f8ac81879c3d17367c93d0ac574620c938b39722b809de27be084e9b843e",
-   "source_mtime": "2026-12-20T00:03:23+10:00",
-   "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
+   "source_version": "0.1.93",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -5070,10 +1670,10 @@
    "image_format": "png",
    "source_path": "Standards/widgets/Приборы и измерения/Давление и вакуум/pressure_led/widget.json",
    "source_exists": true,
-   "source_sha256": "b4ea7f5ce95cb79b021e1a22202ab63434a805c6dddd70ac2763ae71c01cc3f3",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
+   "source_sha256": "af6a7d7809c144bcb277da7d2a4871b20990667e8629126d4e73e71fecba76cf",
+   "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
+   "source_version": "0.1.93",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -5119,216 +1719,10 @@
    "image_format": "png",
    "source_path": "Standards/widgets/Приборы и измерения/Давление и вакуум/pressure_vacuum/widget.json",
    "source_exists": true,
-   "source_sha256": "04e6156c6ce1feb1be0fc231cabc7037d31f550327f17bcf3df09c8e5490f4e5",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
+   "source_sha256": "417245e7c79d996cf61aaf1c2961fb0d34befd5765f4789e3ccd55994a20f669",
+   "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
-   "translation": {
-    "complete": false,
-    "fallback_to_ru": [
-     "en",
-     "zh"
-    ],
-    "available_languages": [
-     "ru"
-    ]
-   },
-   "examples_count": 0,
-   "example_slugs": [],
-   "example_source_blocks": []
-  },
-  {
-   "id": "program_list",
-   "name": "Программы (пресеты)",
-   "purpose": "Список программ или очереди: номер, название, температура, время; активная подсвечена.",
-   "how": "В live читает scene.presets (или scene.queue, параметр source) и активную программу по bind/activePreset. Клик отправляет действие selectPreset с id (или настроенное setNumber/pulse с key).",
-   "hint": "Покажи список программ автоклава с активной P3.",
-   "category": "Время, программы и этапы",
-   "group": "Программы и рецепты",
-   "folder": "program_list",
-   "tree_path": [
-    "Время, программы и этапы",
-    "Программы и рецепты"
-   ],
-   "version": "1.1.0",
-   "display": [
-    "text",
-    "control"
-   ],
-   "files": [
-    "widget.html",
-    "widget.js",
-    "widget.css"
-   ],
-   "demo": {
-    "type": "program_list",
-    "title": "Программы",
-    "note": "10 программ",
-    "active": "p3",
-    "source": "auto",
-    "bind": "activePreset",
-    "action": "selectPreset",
-    "targetKey": "programNo",
-    "card": true,
-    "background": true,
-    "items": [
-     {
-      "id": "p1",
-      "no": 1,
-      "name": "Стандарт 121/20",
-      "temperature": "121 °C",
-      "duration": "20 мин"
-     },
-     {
-      "id": "p2",
-      "no": 2,
-      "name": "Стандарт 121/30",
-      "temperature": "121 °C",
-      "duration": "30 мин"
-     },
-     {
-      "id": "p3",
-      "no": 3,
-      "name": "Стандарт 121/40",
-      "temperature": "121 °C",
-      "duration": "40 мин"
-     },
-     {
-      "id": "p4",
-      "no": 4,
-      "name": "Быстрый 134/4",
-      "temperature": "134 °C",
-      "duration": "4 мин"
-     },
-     {
-      "id": "p5",
-      "no": 5,
-      "name": "Быстрый 134/18",
-      "temperature": "134 °C",
-      "duration": "18 мин"
-     },
-     {
-      "id": "p6",
-      "no": 6,
-      "name": "Щадящий 115/30",
-      "temperature": "115 °C",
-      "duration": "30 мин"
-     },
-     {
-      "id": "p7",
-      "no": 7,
-      "name": "Щадящий 110/60",
-      "temperature": "110 °C",
-      "duration": "60 мин"
-     },
-     {
-      "id": "p8",
-      "no": 8,
-      "name": "Низкий 105/60",
-      "temperature": "105 °C",
-      "duration": "60 мин"
-     },
-     {
-      "id": "p9",
-      "no": 9,
-      "name": "Низкий 100/30",
-      "temperature": "100 °C",
-      "duration": "30 мин"
-     },
-     {
-      "id": "p10",
-      "no": 10,
-      "name": "Долгий 121/60",
-      "temperature": "121 °C",
-      "duration": "60 мин"
-     }
-    ]
-   },
-   "image": "images/widgets/program_list.png?v=979ea7f39f1e",
-   "image_status": "ready",
-   "image_reason": "",
-   "image_source": "Standards/widgets/Время, программы и этапы/Программы и рецепты/program_list/preview.png",
-   "image_source_exists": true,
-   "image_sha256": "979ea7f39f1e1667d11d44943ab537be44cd3085da73c60762db2d918157f4aa",
-   "image_bytes": 29033,
-   "image_mtime": "2026-12-20T08:39:14+10:00",
-   "image_captured_at": "2026-12-20T08:39:14+10:00",
-   "image_width": 360,
-   "image_height": 200,
-   "image_format": "png",
-   "source_path": "Standards/widgets/Время, программы и этапы/Программы и рецепты/program_list/widget.json",
-   "source_exists": true,
-   "source_sha256": "98902747a164a67293f7e50969792447449c1db725cabd9ecfdab64722619dbb",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
-   "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
-   "translation": {
-    "complete": false,
-    "fallback_to_ru": [
-     "en",
-     "zh"
-    ],
-    "available_languages": [
-     "ru"
-    ]
-   },
-   "examples_count": 0,
-   "example_slugs": [],
-   "example_source_blocks": []
-  },
-  {
-   "id": "program_progress",
-   "name": "Программа (прогресс)",
-   "purpose": "Название программы, процент выполнения и полоса прогресса.",
-   "how": "Читает programLabel и progress из scene.values; процент берётся по bind (по умолчанию progress), с резервом value/percent. Полосу можно отключить. В live без значения показывает «—».",
-   "hint": "Покажи программу P3 и прогресс 0% с полосой.",
-   "category": "Время, программы и этапы",
-   "group": "Программы и рецепты",
-   "folder": "program_progress",
-   "tree_path": [
-    "Время, программы и этапы",
-    "Программы и рецепты"
-   ],
-   "version": "1.1.0",
-   "display": [
-    "text",
-    "number",
-    "chart"
-   ],
-   "files": [
-    "widget.html",
-    "widget.js",
-    "widget.css"
-   ],
-   "demo": {
-    "type": "program_progress",
-    "label": "P3 · Стандарт 121/40",
-    "value": 0,
-    "decimals": 0,
-    "showBar": true,
-    "card": true,
-    "background": true,
-    "bind": "progress",
-    "labelBind": "programLabel"
-   },
-   "image": "images/widgets/program_progress.png?v=b12bb47512ca",
-   "image_status": "ready",
-   "image_reason": "",
-   "image_source": "Standards/widgets/Время, программы и этапы/Программы и рецепты/program_progress/preview.png",
-   "image_source_exists": true,
-   "image_sha256": "b12bb47512cac0e29d6679260a358bc96963dddf34ef380a8fae0339394d00be",
-   "image_bytes": 10737,
-   "image_mtime": "2026-12-20T08:39:14+10:00",
-   "image_captured_at": "2026-12-20T08:39:14+10:00",
-   "image_width": 360,
-   "image_height": 200,
-   "image_format": "png",
-   "source_path": "Standards/widgets/Время, программы и этапы/Программы и рецепты/program_progress/widget.json",
-   "source_exists": true,
-   "source_sha256": "c211e87f34cb77e72b311cf577af23030f760e377fc517ec0ae2962a98f8bf5a",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
-   "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
+   "source_version": "0.1.93",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -5377,77 +1771,7 @@
    "source_sha256": "8f2185d97e04b249128e900fb2432642282a4c9d112ee210e77af49b034c345f",
    "source_mtime": "2026-12-22T12:43:02+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
-   "translation": {
-    "complete": false,
-    "fallback_to_ru": [
-     "en",
-     "zh"
-    ],
-    "available_languages": [
-     "ru"
-    ]
-   },
-   "examples_count": 0,
-   "example_slugs": [],
-   "example_source_blocks": []
-  },
-  {
-   "id": "progress",
-   "name": "Прогресс-бар",
-   "purpose": "Линейный индикатор загрузки/прогресса.",
-   "how": "В live читает число по bind (по умолчанию progress), с резервом value/percent; шкала строится по min…max. hint берётся из scene.values.hint. В редакторе — demo, в live без значения — «—».",
-   "hint": "Поставь прогресс-бар загрузки.",
-   "category": "Приборы и измерения",
-   "group": "Шкалы, указатели и прогресс",
-   "folder": "progress",
-   "tree_path": [
-    "Приборы и измерения",
-    "Шкалы, указатели и прогресс"
-   ],
-   "version": "1.1.0",
-   "display": [
-    "number",
-    "progress"
-   ],
-   "files": [
-    "widget.html",
-    "widget.js",
-    "widget.css"
-   ],
-   "demo": {
-    "type": "progress",
-    "title": "Программа",
-    "value": 47,
-    "unit": "%",
-    "min": 0,
-    "max": 100,
-    "decimals": 0,
-    "warnHigh": null,
-    "alarmHigh": null,
-    "surface": "card",
-    "accent": "auto",
-    "hint": "ожидание",
-    "bind": "progress"
-   },
-   "image": "images/widgets/progress.png?v=67dd31bc957f",
-   "image_status": "ready",
-   "image_reason": "",
-   "image_source": "Standards/widgets/Приборы и измерения/Шкалы, указатели и прогресс/progress/preview.png",
-   "image_source_exists": true,
-   "image_sha256": "67dd31bc957fc4d0c7a40a63ff2c6adb0795564448d5a062c9b70e8e4950806c",
-   "image_bytes": 21905,
-   "image_mtime": "2026-12-20T08:39:14+10:00",
-   "image_captured_at": "2026-12-20T08:39:14+10:00",
-   "image_width": 360,
-   "image_height": 200,
-   "image_format": "png",
-   "source_path": "Standards/widgets/Приборы и измерения/Шкалы, указатели и прогресс/progress/widget.json",
-   "source_exists": true,
-   "source_sha256": "3f6bda36240b29c783cb04df813ab16100a49108e463827fde8ce7e65b93859f",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
-   "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
+   "source_version": "0.1.93",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -5493,10 +1817,10 @@
    "image_format": "png",
    "source_path": "Standards/widgets/Приборы и измерения/Шкалы, указатели и прогресс/progress_bar/widget.json",
    "source_exists": true,
-   "source_sha256": "ff62e8bbc87cf77a769cabbe58dea0a5b75dc6a10efd85f3ffe5ddfefc8e3f48",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
+   "source_sha256": "6a450e0e9bdac7f1729388a482a30bd9e83aeb53d9f6695f30f695ef86c191f1",
+   "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
+   "source_version": "0.1.93",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -5560,82 +1884,10 @@
    "image_format": "png",
    "source_path": "Standards/widgets/Оборудование, стенды и мнемосхемы/Исполнительные механизмы/pump/widget.json",
    "source_exists": true,
-   "source_sha256": "5ae5900aa46a10dbc8d2efe302ec0dd063bb412e43b726142192b63de75b0da2",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
+   "source_sha256": "76b55df1c9ee1510e1361abd9d7f904e8ebb40ee9cfecf690747d9a6a7f67325",
+   "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
-   "translation": {
-    "complete": false,
-    "fallback_to_ru": [
-     "en",
-     "zh"
-    ],
-    "available_languages": [
-     "ru"
-    ]
-   },
-   "examples_count": 0,
-   "example_slugs": [],
-   "example_source_blocks": []
-  },
-  {
-   "id": "row",
-   "name": "Ряд",
-   "purpose": "HMI-контейнер: несколько дочерних элементов (подписи, значения, статусы, кнопки) в одном блоке рядом.",
-   "how": "Берёт props.items (или props.rows) — массив описаний {type, label/title, value, bind, unit, tone, action, targetKey, kind, decimals…}. Дочерние типы: text, text_card, value/info_value, status/status_lamp, button/action_button, divider; вложенные row/group и массивы — рекурсивно. Значение по bind берётся из scene.values[bind]; без него в live — тире. Кнопки шлют родителю {source:'sia-widget', type:'action', action, payload:{key}}. Дети рисуются нативно внутри iframe ряда, это не отдельные iframe.",
-   "hint": "Поставь рядом температуру (value, bind temperature), статус (status, bind pump) и кнопку Старт (button, action start).",
-   "category": "Оболочка, навигация и сеть",
-   "group": "Разметка и текст",
-   "folder": "row",
-   "tree_path": [
-    "Оболочка, навигация и сеть",
-    "Разметка и текст"
-   ],
-   "version": "1.1.0",
-   "display": [
-    "layout"
-   ],
-   "files": [
-    "widget.html",
-    "widget.js",
-    "widget.css"
-   ],
-   "demo": {
-    "type": "row",
-    "items": [
-     {
-      "type": "button",
-      "title": "A1",
-      "action": "a1"
-     },
-     {
-      "type": "button",
-      "title": "A2",
-      "action": "a2"
-     }
-    ],
-    "gap": 10,
-    "wrap": true,
-    "justify": "start"
-   },
-   "image": "images/widgets/row.png?v=7fd4d4b7c873",
-   "image_status": "ready",
-   "image_reason": "",
-   "image_source": "Standards/widgets/Оболочка, навигация и сеть/Разметка и текст/row/preview.png",
-   "image_source_exists": true,
-   "image_sha256": "7fd4d4b7c873b887c1de4050a10dada0225384fafb502d82762c09d1255d9de7",
-   "image_bytes": 4163,
-   "image_mtime": "2026-12-20T08:39:14+10:00",
-   "image_captured_at": "2026-12-20T08:39:14+10:00",
-   "image_width": 360,
-   "image_height": 200,
-   "image_format": "png",
-   "source_path": "Standards/widgets/Оболочка, навигация и сеть/Разметка и текст/row/widget.json",
-   "source_exists": true,
-   "source_sha256": "1b527be48c4e703b2dab66e60f7abfecba541943987ebd424d423ce4d49ee110",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
-   "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
+   "source_version": "0.1.93",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -5702,77 +1954,7 @@
    "source_sha256": "fb3c81e2391e71cef25e26e02e0f0e2e72b5e5dbe2b13029787032bd3109ca3c",
    "source_mtime": "2026-12-20T00:04:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
-   "translation": {
-    "complete": false,
-    "fallback_to_ru": [
-     "en",
-     "zh"
-    ],
-    "available_languages": [
-     "ru"
-    ]
-   },
-   "examples_count": 0,
-   "example_slugs": [],
-   "example_source_blocks": []
-  },
-  {
-   "id": "segclock_full",
-   "name": "7 сег Часы (полные)",
-   "purpose": "Полноценные 7-сегментные часы: HH:MM + секунды, 12/24 ч, AM/PM, дата, темы и статистика.",
-   "how": "В live время берётся из scene.values[bind] (по умолчанию time), затем deviceTime/time; дата и статистика — из scene.values (date/weekday/unix/timezone/utcOffset). В редакторе и demo — локальные часы. В live отсутствующие поля показываются как «—».",
-   "hint": "Покажи полные 7-сегментные часы с датой и темами.",
-   "category": "Время, программы и этапы",
-   "group": "Часы",
-   "folder": "segclock_full",
-   "tree_path": [
-    "Время, программы и этапы",
-    "Часы"
-   ],
-   "version": "1.1.0",
-   "display": [
-    "number",
-    "seg7",
-    "text"
-   ],
-   "files": [
-    "widget.html",
-    "widget.js",
-    "widget.css"
-   ],
-   "demo": {
-    "type": "segclock_full",
-    "title": "Часы 7-сег (полные)",
-    "format": "24h",
-    "seconds": true,
-    "seconds_small": false,
-    "blink": true,
-    "theme": "amber",
-    "show_date": true,
-    "show_stats": true,
-    "bind": "time",
-    "card": true,
-    "background": true
-   },
-   "image": "images/widgets/segclock_full.png?v=0c57ceb8d59f",
-   "image_status": "ready",
-   "image_reason": "",
-   "image_source": "Standards/widgets/Время, программы и этапы/Часы/segclock_full/preview.png",
-   "image_source_exists": true,
-   "image_sha256": "0c57ceb8d59ff6dffb7252157b8a0eb6e63758977a1e37ae9c4dbca86f4f1aba",
-   "image_bytes": 15379,
-   "image_mtime": "2026-12-20T08:39:14+10:00",
-   "image_captured_at": "2026-12-20T08:39:14+10:00",
-   "image_width": 360,
-   "image_height": 200,
-   "image_format": "png",
-   "source_path": "Standards/widgets/Время, программы и этапы/Часы/segclock_full/widget.json",
-   "source_exists": true,
-   "source_sha256": "e8742d0b00e4f563934e6bcecda2b5ffc9a2032260ff26f822105a823919dbac",
-   "source_mtime": "2026-12-20T00:04:42+10:00",
-   "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
+   "source_version": "0.1.93",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -5818,74 +2000,10 @@
    "image_format": "png",
    "source_path": "Standards/widgets/Время, программы и этапы/Часы/segclock_small/widget.json",
    "source_exists": true,
-   "source_sha256": "05a800e4d27f18472476866f71c1e3f1523db29338a1bc4cb983dac9c74d8b74",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
+   "source_sha256": "39511a01d6036cf25c1095eca262109515bdbefb31ba2aba63ff64c58de01a31",
+   "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
-   "translation": {
-    "complete": false,
-    "fallback_to_ru": [
-     "en",
-     "zh"
-    ],
-    "available_languages": [
-     "ru"
-    ]
-   },
-   "examples_count": 0,
-   "example_slugs": [],
-   "example_source_blocks": []
-  },
-  {
-   "id": "segdigits",
-   "name": "7 сег Счётчик шт",
-   "purpose": "Число на семисегментном табло фиксированной длины из live-значения (счётчик, метры, шт).",
-   "how": "props.bind (или legacy props.tag) → scene.values[bind] → число; digits — разрядов, недостающие старшие — пустые; unit — единица. Нет значения — прочерки.",
-   "hint": "Покажи семисегментный счётчик на 4 разряда, единица — шт.",
-   "category": "Индикация и сигнализация",
-   "group": "Табло и матрицы",
-   "folder": "segdigits",
-   "tree_path": [
-    "Индикация и сигнализация",
-    "Табло и матрицы"
-   ],
-   "version": "1.1.0",
-   "display": [
-    "number",
-    "seg7"
-   ],
-   "files": [
-    "widget.html",
-    "widget.js",
-    "widget.css"
-   ],
-   "demo": {
-    "title": "Счётчик",
-    "bind": "",
-    "value": "",
-    "digits": 4,
-    "unit": "шт",
-    "color": "#ffd166",
-    "decimals": 0
-   },
-   "image": "images/widgets/segdigits.png?v=239d55a84568",
-   "image_status": "ready",
-   "image_reason": "",
-   "image_source": "Standards/widgets/Индикация и сигнализация/Табло и матрицы/segdigits/preview.png",
-   "image_source_exists": true,
-   "image_sha256": "239d55a845686ab0f02bf40a49d2f0f49cd92c1cd2296079f43045c59ed22343",
-   "image_bytes": 13608,
-   "image_mtime": "2026-12-20T08:39:14+10:00",
-   "image_captured_at": "2026-12-20T08:39:14+10:00",
-   "image_width": 360,
-   "image_height": 200,
-   "image_format": "png",
-   "source_path": "Standards/widgets/Индикация и сигнализация/Табло и матрицы/segdigits/widget.json",
-   "source_exists": true,
-   "source_sha256": "e65b764ef511faaeec69ccb8321923f19ee1d34e5bcc020275f017ab94cc3594",
-   "source_mtime": "2026-12-20T00:03:22+10:00",
-   "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
+   "source_version": "0.1.93",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -5953,7 +2071,7 @@
    "source_sha256": "da8e9494d5d8edaa6d4ce98e203c9d9fa2eda9e00a467f11c34f06fcac081882",
    "source_mtime": "2026-12-20T09:39:55+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
+   "source_version": "0.1.93",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -5999,10 +2117,10 @@
    "image_format": "png",
    "source_path": "Standards/widgets/Оболочка, навигация и сеть/Навигация и меню/settings_menu/widget.json",
    "source_exists": true,
-   "source_sha256": "617bf747e914ce9aaab812e4656cca93e3ea265f2bd663dd390b5697b7c54cdd",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
+   "source_sha256": "4f37cbd707f3a2e866f8e65db3ab4e26dfee4c7c8c8e052636be12db93818273",
+   "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
+   "source_version": "0.1.93",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -6060,10 +2178,10 @@
    "image_format": "png",
    "source_path": "Standards/widgets/Индикация и сигнализация/Аварии и звук/siren/widget.json",
    "source_exists": true,
-   "source_sha256": "12b7364e19ffb5ebe290cdab4a2d0ad132fba0afde02a41859f0adeb1f001732",
-   "source_mtime": "2026-12-20T00:02:24+10:00",
+   "source_sha256": "2549c8de0ef5b72070bbfa1a472161f64aa7f4f0b524c847222af277ee0f9b02",
+   "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
+   "source_version": "0.1.93",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -6127,7 +2245,7 @@
    "source_sha256": "25a856a8f1ea58a9b20cc2d96ab199e40a750639197af8ae7774a8086f542984",
    "source_mtime": "2026-12-20T09:39:55+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
+   "source_version": "0.1.93",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -6186,10 +2304,10 @@
    "image_format": "png",
    "source_path": "Standards/widgets/Управление и ввод/Уставки, регуляторы и числовой ввод/slider_control/widget.json",
    "source_exists": true,
-   "source_sha256": "901ded9ee86a6229a7d53110b17744510096b8227020dfb8d9ab4b2ccb0d89c5",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
+   "source_sha256": "80f6e32e387d10ee252ac309ff73f21f904fd376eff9a6d06465de0ee4f57291",
+   "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
+   "source_version": "0.1.93",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -6215,133 +2333,6 @@
    "example_source_blocks": [
     "hmi.web_slider"
    ]
-  },
-  {
-   "id": "stage_timeline",
-   "name": "Этапы процесса",
-   "purpose": "Полоса этапов: пройдено, текущий этап, впереди.",
-   "how": "Список этапов через |, активный — из scene.values по bind (по умолчанию stage: idle/purge/heat/sterilize/cool/done/fault), по ids, имени или номеру. В live без значения активный этап не подсвечивается.",
-   "hint": "Покажи этапы: ожидание, продувка, нагрев, стерилизация, готово.",
-   "category": "Время, программы и этапы",
-   "group": "Этапы и шаги",
-   "folder": "stage_timeline",
-   "tree_path": [
-    "Время, программы и этапы",
-    "Этапы и шаги"
-   ],
-   "version": "1.1.0",
-   "display": [
-    "text",
-    "indicator",
-    "chart"
-   ],
-   "files": [
-    "widget.html",
-    "widget.js",
-    "widget.css"
-   ],
-   "demo": {
-    "type": "stage_timeline",
-    "stages": "Ожидание|Продувка|Нагрев|Стерилизация|Готово",
-    "ids": "",
-    "current": "0",
-    "fault": false,
-    "wrap": false,
-    "card": true,
-    "background": true,
-    "bind": "stage"
-   },
-   "image": "images/widgets/stage_timeline.png?v=3123a12dea35",
-   "image_status": "ready",
-   "image_reason": "",
-   "image_source": "Standards/widgets/Время, программы и этапы/Этапы и шаги/stage_timeline/preview.png",
-   "image_source_exists": true,
-   "image_sha256": "3123a12dea35555b055fbece962a1908a936b2ececa1a67bc9da66d2ab4de390",
-   "image_bytes": 12424,
-   "image_mtime": "2026-12-20T08:39:14+10:00",
-   "image_captured_at": "2026-12-20T08:39:14+10:00",
-   "image_width": 360,
-   "image_height": 200,
-   "image_format": "png",
-   "source_path": "Standards/widgets/Время, программы и этапы/Этапы и шаги/stage_timeline/widget.json",
-   "source_exists": true,
-   "source_sha256": "6b074821b85555e364be0cc113abf71ebc71f78f28d4b2e1b76e0a129e5869a1",
-   "source_mtime": "2026-12-20T00:02:45+10:00",
-   "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
-   "translation": {
-    "complete": false,
-    "fallback_to_ru": [
-     "en",
-     "zh"
-    ],
-    "available_languages": [
-     "ru"
-    ]
-   },
-   "examples_count": 0,
-   "example_slugs": [],
-   "example_source_blocks": []
-  },
-  {
-   "id": "status",
-   "name": "Состояние (статус)",
-   "purpose": "Плашка состояния процесса: текст из live-значения и цвет по смыслу.",
-   "how": "props.bind (или legacy props.tag) → scene.values[bind] → текст. «авария/ошибка/стоп» — красный, «ожидание/нагрев/пауза» — жёлтый, иначе зелёный; пусто/нет значения — «—».",
-   "hint": "Покажи плашку состояния по строке статуса.",
-   "category": "Индикация и сигнализация",
-   "group": "Лампы и состояния",
-   "folder": "status",
-   "tree_path": [
-    "Индикация и сигнализация",
-    "Лампы и состояния"
-   ],
-   "version": "1.1.0",
-   "display": [
-    "text"
-   ],
-   "files": [
-    "widget.html",
-    "widget.js",
-    "widget.css"
-   ],
-   "demo": {
-    "title": "Состояние",
-    "bind": "",
-    "value": "",
-    "tone": "auto"
-   },
-   "image": "images/widgets/status.png?v=c477aeffb0df",
-   "image_status": "ready",
-   "image_reason": "",
-   "image_source": "Standards/widgets/Индикация и сигнализация/Лампы и состояния/status/preview.png",
-   "image_source_exists": true,
-   "image_sha256": "c477aeffb0df3ad5867a8851c04599c062c377091a1e22fa4a35bf79fe33fda8",
-   "image_bytes": 18405,
-   "image_mtime": "2026-12-20T08:39:14+10:00",
-   "image_captured_at": "2026-12-20T08:39:14+10:00",
-   "image_width": 360,
-   "image_height": 200,
-   "image_format": "png",
-   "source_path": "Standards/widgets/Индикация и сигнализация/Лампы и состояния/status/widget.json",
-   "source_exists": true,
-   "source_sha256": "8a245d1d26593215be4f44ff80fe4d92b900d8ddb97731efc1e48fda3d50b85e",
-   "source_mtime": "2026-12-20T00:02:35+10:00",
-   "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
-   "translation": {
-    "complete": false,
-    "fallback_to_ru": [
-     "en",
-     "zh"
-    ],
-    "available_languages": [
-     "ru"
-    ]
-   },
-   "examples_count": 0,
-   "example_slugs": [],
-   "example_source_blocks": []
   },
   {
    "id": "status_lamp",
@@ -6380,10 +2371,10 @@
    "image_format": "png",
    "source_path": "Standards/widgets/Индикация и сигнализация/Лампы и состояния/status_lamp/widget.json",
    "source_exists": true,
-   "source_sha256": "3598c4ed264550217b10fa8ae5c699469478c8e10be267b2d5cb3419775ac062",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
+   "source_sha256": "8ecb64687365ccc053646b29d0b870c6881ca5abb046619fce8db3f59cf5eb92",
+   "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
+   "source_version": "0.1.93",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -6479,10 +2470,10 @@
    "image_format": "png",
    "source_path": "Standards/widgets/Индикация и сигнализация/Лампы и состояния/status_line/widget.json",
    "source_exists": true,
-   "source_sha256": "9992638c9fafa79fb11034e958f2f1c3a804e49ee4ebd7fa4a01c16b5b0c6fd0",
-   "source_mtime": "2026-12-20T00:08:18+10:00",
+   "source_sha256": "b248f5e54be45b64e38aea7e7f880069ee970a337de255da145ad4d6808be7a0",
+   "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
+   "source_version": "0.1.93",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -6528,158 +2519,10 @@
    "image_format": "png",
    "source_path": "Standards/widgets/Время, программы и этапы/Этапы и шаги/step_timeline/widget.json",
    "source_exists": true,
-   "source_sha256": "e76a5461b5e09e8a038cceebbec0e4b220913630530f4969f5731ed8339919cd",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
+   "source_sha256": "908ba4991aed9e7c6757f92f8603c1579b072187ae30faa4f1871c03df7771ea",
+   "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
-   "translation": {
-    "complete": false,
-    "fallback_to_ru": [
-     "en",
-     "zh"
-    ],
-    "available_languages": [
-     "ru"
-    ]
-   },
-   "examples_count": 0,
-   "example_slugs": [],
-   "example_source_blocks": []
-  },
-  {
-   "id": "steps",
-   "name": "Шаги программы",
-   "purpose": "Таблица шагов процесса или очереди с текущим шагом.",
-   "how": "В live читает scene.queue, scene.steps или шаги активного пресета (source=auto). Текущий шаг — по bind (по умолчанию stage) либо currentStep/stepIndex. При заданном action клик отправляет setNumber/pulse с key и value.",
-   "hint": "Покажи шаги программы.",
-   "category": "Время, программы и этапы",
-   "group": "Этапы и шаги",
-   "folder": "steps",
-   "tree_path": [
-    "Время, программы и этапы",
-    "Этапы и шаги"
-   ],
-   "version": "1.1.0",
-   "display": [
-    "text"
-   ],
-   "files": [
-    "widget.html",
-    "widget.js",
-    "widget.css"
-   ],
-   "demo": {
-    "type": "steps",
-    "tag": "step",
-    "title": "Шаги программы",
-    "current": 2,
-    "bind": "stage",
-    "source": "auto",
-    "action": "",
-    "targetKey": "stepNo",
-    "card": true,
-    "background": true,
-    "rows": [
-     {
-      "desc": "Нажмите «ПУСК»",
-      "name": "Ожидание"
-     },
-     {
-      "desc": "До температуры",
-      "name": "Нагрев"
-     },
-     {
-      "desc": "Держим температуру",
-      "name": "Выдержка"
-     },
-     {
-      "desc": "Остывание",
-      "name": "Завершение"
-     }
-    ]
-   },
-   "image": "images/widgets/steps.png?v=3c829622b0e8",
-   "image_status": "ready",
-   "image_reason": "",
-   "image_source": "Standards/widgets/Время, программы и этапы/Этапы и шаги/steps/preview.png",
-   "image_source_exists": true,
-   "image_sha256": "3c829622b0e88f414999effa32ff0a5806f2a0c526be57aa45a19ed48011cb35",
-   "image_bytes": 20955,
-   "image_mtime": "2026-12-20T08:39:14+10:00",
-   "image_captured_at": "2026-12-20T08:39:14+10:00",
-   "image_width": 360,
-   "image_height": 200,
-   "image_format": "png",
-   "source_path": "Standards/widgets/Время, программы и этапы/Этапы и шаги/steps/widget.json",
-   "source_exists": true,
-   "source_sha256": "437e8e3af6d6e37b0deaea723ff7962ac9ea84a56b73f3922b898f297b8d7b02",
-   "source_mtime": "2026-12-20T00:03:23+10:00",
-   "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
-   "translation": {
-    "complete": false,
-    "fallback_to_ru": [
-     "en",
-     "zh"
-    ],
-    "available_languages": [
-     "ru"
-    ]
-   },
-   "examples_count": 0,
-   "example_slugs": [],
-   "example_source_blocks": []
-  },
-  {
-   "id": "switch",
-   "name": "Переключатель",
-   "purpose": "Выключатель ВКЛ/ВЫКЛ по булеву ключу.",
-   "how": "Читает значение ключа targetKey || bind || tag и показывает ВКЛ/ВЫКЛ. Клик отправляет action toggle (по умолчанию) с payload {key, value: 0|1}; live.js превращает toggle в set с вычисленным value. action = set отправляет вычисленное значение как есть. В редакторе показывает value из параметров.",
-   "hint": "Поставь переключатель насоса: bind — имя булевой переменной (например heater).",
-   "category": "Управление и ввод",
-   "group": "Переключатели и режимы",
-   "folder": "switch",
-   "tree_path": [
-    "Управление и ввод",
-    "Переключатели и режимы"
-   ],
-   "version": "1.1.0",
-   "display": [
-    "control"
-   ],
-   "files": [
-    "widget.html",
-    "widget.js",
-    "widget.css"
-   ],
-   "demo": {
-    "tag": "heater",
-    "title": "Нагреватель",
-    "bind": "heater",
-    "value": false,
-    "action": "toggle",
-    "textOn": "ВКЛ",
-    "textOff": "ВЫКЛ",
-    "type": "switch"
-   },
-   "image": "images/widgets/switch.png?v=90213eb9c590",
-   "image_status": "ready",
-   "image_reason": "",
-   "image_source": "Standards/widgets/Управление и ввод/Переключатели и режимы/switch/preview.png",
-   "image_source_exists": true,
-   "image_sha256": "90213eb9c59035ded9a42f9b0da1809354ee9dcab1798bdc1757f6c07aa5629b",
-   "image_bytes": 14953,
-   "image_mtime": "2026-12-20T08:39:14+10:00",
-   "image_captured_at": "2026-12-20T08:39:14+10:00",
-   "image_width": 360,
-   "image_height": 200,
-   "image_format": "png",
-   "source_path": "Standards/widgets/Управление и ввод/Переключатели и режимы/switch/widget.json",
-   "source_exists": true,
-   "source_sha256": "3ad62dc79efc123738f188c8ba53cbe785af519412c00e1a3eae268a3da72abb",
-   "source_mtime": "2026-12-20T00:04:31+10:00",
-   "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
+   "source_version": "0.1.93",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -6725,144 +2568,10 @@
    "image_format": "png",
    "source_path": "Standards/widgets/Оболочка, навигация и сеть/Навигация и меню/tab_menu/widget.json",
    "source_exists": true,
-   "source_sha256": "ecfa6f445139c0ac56d7a0eb87377a1cb4fff5c9c7893981a3dfd83df9341975",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
+   "source_sha256": "f86b61ddb126af1fde411b0eddac5314860c7e50ec8932d46e029a88d445bc79",
+   "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
-   "translation": {
-    "complete": false,
-    "fallback_to_ru": [
-     "en",
-     "zh"
-    ],
-    "available_languages": [
-     "ru"
-    ]
-   },
-   "examples_count": 0,
-   "example_slugs": [],
-   "example_source_blocks": []
-  },
-  {
-   "id": "target_value",
-   "name": "Цель (значение)",
-   "purpose": "Компактная плашка уставки: подпись, число и единица; пороги предупреждения и аварии.",
-   "how": "Читает живое значение из bind (targetKey || bind), показывает его с decimals и unit, подсвечивает по warnHigh/alarmHigh. accent = auto берёт цвет из порогов, иначе — CSS-цвет. editable = true: клик открывает ввод, Enter/blur отправляет action setNumber с payload {key, value} в пределах min…max. card/surface/background управляют оформлением.",
-   "hint": "Покажи цель компактной плашкой: bind — имя переменной (например setpoint), warnHigh/alarmHigh — пороги.",
-   "category": "Управление и ввод",
-   "group": "Уставки, регуляторы и числовой ввод",
-   "folder": "target_value",
-   "tree_path": [
-    "Управление и ввод",
-    "Уставки, регуляторы и числовой ввод"
-   ],
-   "version": "1.1.0",
-   "display": [
-    "number",
-    "text"
-   ],
-   "files": [
-    "widget.html",
-    "widget.js",
-    "widget.css"
-   ],
-   "demo": {
-    "type": "target_value",
-    "label": "Цель",
-    "value": 22,
-    "unit": "°C",
-    "decimals": 0,
-    "card": true,
-    "background": true,
-    "warnHigh": null,
-    "alarmHigh": null,
-    "bind": "setpoint",
-    "editable": false
-   },
-   "image": "images/widgets/target_value.png?v=14fbb0281e13",
-   "image_status": "ready",
-   "image_reason": "",
-   "image_source": "Standards/widgets/Управление и ввод/Уставки, регуляторы и числовой ввод/target_value/preview.png",
-   "image_source_exists": true,
-   "image_sha256": "14fbb0281e1395f1704292ee0c1e5aeeddd2bb6c7cd8395ae098600dccea3ece",
-   "image_bytes": 9467,
-   "image_mtime": "2026-12-20T08:39:14+10:00",
-   "image_captured_at": "2026-12-20T08:39:14+10:00",
-   "image_width": 360,
-   "image_height": 200,
-   "image_format": "png",
-   "source_path": "Standards/widgets/Управление и ввод/Уставки, регуляторы и числовой ввод/target_value/widget.json",
-   "source_exists": true,
-   "source_sha256": "4e0e29d1e54d4967c471c4caf9d469285c64f487f8fe70266c77f95d4d6b13ef",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
-   "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
-   "translation": {
-    "complete": false,
-    "fallback_to_ru": [
-     "en",
-     "zh"
-    ],
-    "available_languages": [
-     "ru"
-    ]
-   },
-   "examples_count": 0,
-   "example_slugs": [],
-   "example_source_blocks": []
-  },
-  {
-   "id": "temperature",
-   "name": "Датчик температуры (термометр)",
-   "purpose": "Термометр с заполнением по живому значению температуры.",
-   "how": "Столбик ртути движется по min…max; число, °C и пороги warnHigh/alarmHigh.",
-   "hint": "Покажи температуру 0…140 °C и привяжи источник temp.",
-   "category": "Приборы и измерения",
-   "group": "Температура",
-   "folder": "temperature",
-   "tree_path": [
-    "Приборы и измерения",
-    "Температура"
-   ],
-   "version": "1.1.0",
-   "display": [
-    "number"
-   ],
-   "files": [
-    "widget.html",
-    "widget.js",
-    "widget.css"
-   ],
-   "demo": {
-    "type": "temperature",
-    "title": "Температура",
-    "value": 24.6,
-    "unit": "°C",
-    "min": 0,
-    "max": 140,
-    "decimals": 1,
-    "warnHigh": 125,
-    "alarmHigh": 140,
-    "tag": "temp"
-   },
-   "image": "images/widgets/temperature.png?v=26ead82333c3",
-   "image_status": "ready",
-   "image_reason": "",
-   "image_source": "Standards/widgets/Приборы и измерения/Температура/temperature/preview.png",
-   "image_source_exists": true,
-   "image_sha256": "26ead82333c36f57ddc13ff47505931ded36f641dce0ceece77c5b906482a893",
-   "image_bytes": 34239,
-   "image_mtime": "2026-12-20T08:39:14+10:00",
-   "image_captured_at": "2026-12-20T08:39:14+10:00",
-   "image_width": 360,
-   "image_height": 200,
-   "image_format": "png",
-   "source_path": "Standards/widgets/Приборы и измерения/Температура/temperature/widget.json",
-   "source_exists": true,
-   "source_sha256": "48d393e0f1255446e76c7b5b70b1fc2360b197e235ef6984325278f6c045eac9",
-   "source_mtime": "2026-12-20T00:02:04+10:00",
-   "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
+   "source_version": "0.1.93",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -6921,10 +2630,10 @@
    "image_format": "png",
    "source_path": "Standards/widgets/Приборы и измерения/Температура/temperature_big/widget.json",
    "source_exists": true,
-   "source_sha256": "b487c1466b0fc39e2ccb72a6f93c6baba9259e8fa61642e9536abd741cb48eb3",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
+   "source_sha256": "ef709f9261d97e5d3dd98512a653c96fd3d361863d297f146da0efae8819492c",
+   "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
+   "source_version": "0.1.93",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -6984,9 +2693,9 @@
    "source_path": "Standards/widgets/Оболочка, навигация и сеть/Разметка и текст/text/widget.json",
    "source_exists": true,
    "source_sha256": "8877e2382f7ffcb7ff7935e00f10bf6b058d33641c1810d104665894921ed59e",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
+   "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
+   "source_version": "0.1.93",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -7047,9 +2756,9 @@
    "source_path": "Standards/widgets/Оболочка, навигация и сеть/Разметка и текст/text_card/widget.json",
    "source_exists": true,
    "source_sha256": "8654d210b40fdbddd91551634f8f4a1d8203fa87f4ba70bf08c6c67072e278b2",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
+   "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
+   "source_version": "0.1.93",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -7095,10 +2804,10 @@
    "image_format": "png",
    "source_path": "Standards/widgets/Приборы и измерения/Температура/thermometer/widget.json",
    "source_exists": true,
-   "source_sha256": "7d3111aa85e5aed3eb31cb709f14ad6f2cbefeb75d44ac7b2f62d6d6cfee013b",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
+   "source_sha256": "dd3eebf61f1671c283100c181111dc31e0d265917c02d67422cb7049da22b87b",
+   "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
+   "source_version": "0.1.93",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -7114,22 +2823,21 @@
    "example_source_blocks": []
   },
   {
-   "id": "trend",
-   "name": "График (тренд)",
-   "purpose": "График изменения живой величины по массиву точек.",
-   "how": "Ломаная по массиву из bind/value/values в масштабе min…max или автоматическом; без данных — пустой график с «—».",
-   "hint": "Покажи график тренда температуры и привяжи массив отсчётов temp.",
-   "category": "Приборы и измерения",
-   "group": "Графики и анализ сигнала",
-   "folder": "trend",
+   "id": "toggle-universal",
+   "name": "Тумблер Universal",
+   "purpose": "Плитка из нескольких независимых булевых тумблеров с подписью справа от каждого.",
+   "how": "Каждый пункт items[] — отдельный булев ключ существующего блока hmi.web_switch схемы FBD. В live режиме состояние читается из scene.values или scene.liveValues по key каждого пункта; клик отправляет action=set с payload {key, value: 0|1}. Режим редактирования показывает value пункта и не отправляет команды. Количество пунктов — items.length; количество по горизонтали задаёт columns с автоматическим уменьшением на узкой плите.",
+   "hint": "Добавь на панель плитку тумблеров и выбери ключи существующих Веб-переключателей схемы.",
+   "category": "Управление и ввод",
+   "group": "Переключатели и режимы",
+   "folder": "toggle-universal",
    "tree_path": [
-    "Приборы и измерения",
-    "Графики и анализ сигнала"
+    "Управление и ввод",
+    "Переключатели и режимы"
    ],
-   "version": "1.1.0",
+   "version": "1.0.0",
    "display": [
-    "number",
-    "chart"
+    "control"
    ],
    "files": [
     "widget.html",
@@ -7137,58 +2845,58 @@
     "widget.css"
    ],
    "demo": {
-    "type": "trend",
-    "title": "Тренд температуры",
-    "unit": "°C",
-    "min": 0,
-    "max": 100,
-    "decimals": 1,
-    "values": [
-     24.6,
-     28.3,
-     31.8,
-     36.5,
-     42.1,
-     48.6,
-     55.4,
-     61.8,
-     66.2,
-     69.5,
-     72.4,
-     75.1,
-     77.3,
-     76.8,
-     74.2,
-     70.5,
-     66.3,
-     61.9,
-     57.6,
-     53.2,
-     49.8,
-     46.4,
-     43.1,
-     39.8
+    "title": "Тумблеры",
+    "columns": 2,
+    "items": [
+     {
+      "id": "toggle-1",
+      "key": "switch_1",
+      "label": "Тумблер 1",
+      "value": false
+     },
+     {
+      "id": "toggle-2",
+      "key": "switch_2",
+      "label": "Тумблер 2",
+      "value": false
+     },
+     {
+      "id": "toggle-3",
+      "key": "switch_3",
+      "label": "Тумблер 3",
+      "value": false
+     },
+     {
+      "id": "toggle-4",
+      "key": "switch_4",
+      "label": "Тумблер 4",
+      "value": false
+     }
     ],
-    "tag": "temp"
+    "colorOn": "#34D399",
+    "colorOff": "auto",
+    "background": true,
+    "themeMode": "auto",
+    "disabled": false
    },
-   "image": "images/widgets/trend.png?v=bc4abe1cb5ed",
+   "image": "images/widgets/toggle-universal.png?v=8e9394fd6c10",
    "image_status": "ready",
    "image_reason": "",
-   "image_source": "Standards/widgets/Приборы и измерения/Графики и анализ сигнала/trend/preview.png",
+   "image_source": "Standards/widgets/Управление и ввод/Переключатели и режимы/toggle-universal/preview.png",
    "image_source_exists": true,
-   "image_sha256": "bc4abe1cb5ed260ebf7f9c5a5d113e57971b369681763fa33daef31e8a41a42c",
-   "image_bytes": 22123,
-   "image_mtime": "2026-12-20T08:39:15+10:00",
-   "image_captured_at": "2026-12-20T08:39:15+10:00",
+   "image_sha256": "8e9394fd6c1076f8ee5788d7436734a970a5c62f55d56a032fdb51550763fe47",
+   "image_bytes": 5959,
+   "image_mtime": "2026-12-23T14:12:24+10:00",
+   "image_captured_at": "2026-12-23T14:12:24+10:00",
    "image_width": 360,
    "image_height": 200,
    "image_format": "png",
-   "source_path": "Standards/widgets/Приборы и измерения/Графики и анализ сигнала/trend/widget.json",
+   "source_path": "Standards/widgets/Управление и ввод/Переключатели и режимы/toggle-universal/widget.json",
    "source_exists": true,
-   "source_sha256": "e9a8728e627bcc09fc6eb2dde62022c8e6f460b9f02971a5846f364737d1923f",
-   "source_mtime": "2026-12-20T00:04:49+10:00",
+   "source_sha256": "40d9406d13098cd44027e59b16440e317424ec3643befd8265cfd9e06e8b6c53",
+   "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
+   "source_version": "0.1.93",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -7246,72 +2954,10 @@
    "image_format": "png",
    "source_path": "Standards/widgets/Приборы и измерения/Графики и анализ сигнала/trend_chart/widget.json",
    "source_exists": true,
-   "source_sha256": "9351f7b507889313819fea956ad42ecf39374a356a9225eea8bbebc09ac4f994",
-   "source_mtime": "2026-12-22T22:12:37+10:00",
+   "source_sha256": "6e07da84cd8d43c788930b33f963b23da39e00e865d3bd252b917cd1cd2f365f",
+   "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
-   "translation": {
-    "complete": false,
-    "fallback_to_ru": [
-     "en",
-     "zh"
-    ],
-    "available_languages": [
-     "ru"
-    ]
-   },
-   "examples_count": 0,
-   "example_slugs": [],
-   "example_source_blocks": []
-  },
-  {
-   "id": "value",
-   "name": "Значение",
-   "purpose": "Крупное живое значение с подписью: число или текст из привязанного источника.",
-   "how": "Число форматируется по decimals; текст выводится как есть; без данных показывается «—».",
-   "hint": "Покажи значение с подписью и выбери источник данных.",
-   "category": "Приборы и измерения",
-   "group": "Значения и цифровые табло",
-   "folder": "value",
-   "tree_path": [
-    "Приборы и измерения",
-    "Значения и цифровые табло"
-   ],
-   "version": "1.1.0",
-   "display": [
-    "number",
-    "text"
-   ],
-   "files": [
-    "widget.html",
-    "widget.js",
-    "widget.css"
-   ],
-   "demo": {
-    "type": "value",
-    "title": "Влажность",
-    "value": 55,
-    "unit": "%",
-    "decimals": 0
-   },
-   "image": "images/widgets/value.png?v=39866a9390ba",
-   "image_status": "ready",
-   "image_reason": "",
-   "image_source": "Standards/widgets/Приборы и измерения/Значения и цифровые табло/value/preview.png",
-   "image_source_exists": true,
-   "image_sha256": "39866a9390ba2c8164ce604d9b8f63f326f04fa8a8834ca835a2e9593bb22a3a",
-   "image_bytes": 28935,
-   "image_mtime": "2026-12-20T08:39:15+10:00",
-   "image_captured_at": "2026-12-20T08:39:15+10:00",
-   "image_width": 360,
-   "image_height": 200,
-   "image_format": "png",
-   "source_path": "Standards/widgets/Приборы и измерения/Значения и цифровые табло/value/widget.json",
-   "source_exists": true,
-   "source_sha256": "7ceb8f5566f912cda20dbdf9d3ff2d4daa96ae6368246d6ca62f7a4bf1d50970",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
-   "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
+   "source_version": "0.1.93",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -7365,10 +3011,10 @@
    "image_format": "png",
    "source_path": "Standards/widgets/Приборы и измерения/Шкалы, указатели и прогресс/value_meter/widget.json",
    "source_exists": true,
-   "source_sha256": "7d78df7a37ea1a6da638ba5deb969ef2fad5e49c0fe334ed43269400abbb0815",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
+   "source_sha256": "5d410b6bbeb39bc33174f49a41b6f65ac5839d2f0388c6c39a2afa374d2e9d30",
+   "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
+   "source_version": "0.1.93",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -7429,10 +3075,10 @@
    "image_format": "png",
    "source_path": "Standards/widgets/Оборудование, стенды и мнемосхемы/Исполнительные механизмы/valve/widget.json",
    "source_exists": true,
-   "source_sha256": "424bb669bb4a920cf495e46276482cda3e1fc27e3186e5a65028d9b5c55d4281",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
+   "source_sha256": "8c613d6d5e5c7288021736439c667284c5782a3e92de04b31ce99a63f116a452",
+   "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
+   "source_version": "0.1.93",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -7490,7 +3136,7 @@
    "source_sha256": "ac1888b1af7c549907dc6e45d070594dd6362c3f27295c8b08d45289c2f9ace4",
    "source_mtime": "2026-12-20T09:39:55+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
+   "source_version": "0.1.93",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -7566,61 +3212,6 @@
    ]
   },
   {
-   "id": "widget.logic.and",
-   "name": "И (AND) — гибрид",
-   "purpose": "Логический блок «И» как интерактивный виджет: два входа и лампа результата.",
-   "how": "",
-   "hint": "",
-   "category": "Специализированные панели и эксперименты",
-   "group": "Визуальные эффекты и гибриды",
-   "folder": "widget.logic.and",
-   "tree_path": [
-    "Специализированные панели и эксперименты",
-    "Визуальные эффекты и гибриды"
-   ],
-   "version": "1.1.0",
-   "display": [],
-   "files": [],
-   "demo": {
-    "type": "widget.logic.and",
-    "title": "И",
-    "variant": "text",
-    "in1": false,
-    "in2": false
-   },
-   "image": "images/widgets/widget.logic.and.png?v=d2056fe204ae",
-   "image_status": "ready",
-   "image_reason": "",
-   "image_source": "Standards/widgets/Специализированные панели и эксперименты/Визуальные эффекты и гибриды/widget.logic.and/preview.png",
-   "image_source_exists": true,
-   "image_sha256": "d2056fe204aec71fca6c8abc5abd5716e82d6c26f2f9757aa491127a5fb600cc",
-   "image_bytes": 14285,
-   "image_mtime": "2026-12-20T08:39:15+10:00",
-   "image_captured_at": "2026-12-20T08:39:15+10:00",
-   "image_width": 360,
-   "image_height": 200,
-   "image_format": "png",
-   "source_path": "Standards/widgets/Специализированные панели и эксперименты/Визуальные эффекты и гибриды/widget.logic.and/widget.json",
-   "source_exists": true,
-   "source_sha256": "0b71105b5a78ff0a1a3198f16701c8725a9a06eaa99c2ae4651b0722e627a02b",
-   "source_mtime": "2026-12-20T09:39:55+10:00",
-   "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
-   "translation": {
-    "complete": false,
-    "fallback_to_ru": [
-     "en",
-     "zh"
-    ],
-    "available_languages": [
-     "ru"
-    ]
-   },
-   "examples_count": 0,
-   "example_slugs": [],
-   "example_source_blocks": []
-  },
-  {
    "id": "wifi_setup",
    "name": "Настройка Wi-Fi",
    "purpose": "Ввод SSID и пароля домашней сети прямо с телефона. Пароль сохраняется в NVS платы, в прошивке его нет.",
@@ -7662,7 +3253,7 @@
    "source_sha256": "43dab57aa56c0bea054da333dd6f4fb8f610a93d6d7c3e7e8692ecdb469dcc27",
    "source_mtime": "2026-12-20T09:39:55+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.79",
+   "source_version": "0.1.93",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -7687,32 +3278,28 @@
  "tree": [
   {
    "name": "Оболочка, навигация и сеть",
-   "count": 10,
+   "count": 6,
    "groups": [
     {
      "name": "Веб-оболочка и сеть",
-     "count": 3,
+     "count": 2,
      "widget_ids": [
-      "hmi_wifi",
       "web_header",
       "wifi_setup"
      ]
     },
     {
      "name": "Навигация и меню",
-     "count": 3,
+     "count": 2,
      "widget_ids": [
-      "menu_tabs",
       "settings_menu",
       "tab_menu"
      ]
     },
     {
      "name": "Разметка и текст",
-     "count": 4,
+     "count": 2,
      "widget_ids": [
-      "divider",
-      "row",
       "text",
       "text_card"
      ]
@@ -7721,110 +3308,80 @@
   },
   {
    "name": "Управление и ввод",
-   "count": 19,
+   "count": 9,
    "groups": [
     {
      "name": "Команды и аварийный останов",
-     "count": 5,
+     "count": 3,
      "widget_ids": [
       "action_button",
-      "button",
       "estop",
-      "gen_buttons",
       "nav_button"
      ]
     },
     {
      "name": "Переключатели и режимы",
-     "count": 4,
+     "count": 2,
      "widget_ids": [
-      "gen_daynight",
-      "gen_segments",
       "mode_selector",
-      "switch"
+      "toggle-universal"
      ]
     },
     {
      "name": "Уставки, регуляторы и числовой ввод",
-     "count": 10,
+     "count": 4,
      "widget_ids": [
-      "gen_joystick",
-      "gen_knob",
-      "gen_stepper",
-      "gen_thermostat",
-      "input",
       "number_field",
       "select",
       "slider",
-      "slider_control",
-      "target_value"
+      "slider_control"
      ]
     }
    ]
   },
   {
    "name": "Приборы и измерения",
-   "count": 26,
+   "count": 12,
    "groups": [
     {
      "name": "Температура",
-     "count": 3,
+     "count": 2,
      "widget_ids": [
-      "temperature",
       "temperature_big",
       "thermometer"
      ]
     },
     {
      "name": "Давление и вакуум",
-     "count": 6,
+     "count": 4,
      "widget_ids": [
-      "pressure",
       "pressure_arc",
       "pressure_dial",
-      "pressure_dual",
       "pressure_led",
       "pressure_vacuum"
      ]
     },
     {
-     "name": "Уровень и расход",
-     "count": 2,
-     "widget_ids": [
-      "flow",
-      "level"
-     ]
-    },
-    {
      "name": "Шкалы, указатели и прогресс",
-     "count": 7,
+     "count": 4,
      "widget_ids": [
-      "gauge",
       "gauge_bar",
-      "gauge_needle",
       "peak_meter",
-      "progress",
       "progress_bar",
       "value_meter"
      ]
     },
     {
      "name": "Значения и цифровые табло",
-     "count": 2,
+     "count": 1,
      "widget_ids": [
-      "info_value",
-      "value"
+      "info_value"
      ]
     },
     {
      "name": "Графики и анализ сигнала",
-     "count": 6,
+     "count": 1,
      "widget_ids": [
-      "bars",
-      "gen_chart",
-      "gen_scope",
-      "gen_spectrum",
-      "trend",
       "trend_chart"
      ]
     }
@@ -7832,7 +3389,7 @@
   },
   {
    "name": "Индикация и сигнализация",
-   "count": 14,
+   "count": 6,
    "groups": [
     {
      "name": "Аварии и звук",
@@ -7844,60 +3401,45 @@
     },
     {
      "name": "Лампы и состояния",
-     "count": 7,
+     "count": 2,
      "widget_ids": [
-      "gen_ledrow",
-      "lamp",
-      "lamps",
-      "lamps_row",
-      "status",
       "status_lamp",
       "status_line"
      ]
     },
     {
      "name": "Табло и матрицы",
-     "count": 5,
+     "count": 2,
      "widget_ids": [
-      "gen_matrix",
-      "gen_seg7",
       "lcd16",
-      "matrix_64x8",
-      "segdigits"
+      "matrix_64x8"
      ]
     }
    ]
   },
   {
    "name": "Время, программы и этапы",
-   "count": 11,
+   "count": 4,
    "groups": [
     {
      "name": "Программы и рецепты",
-     "count": 3,
+     "count": 1,
      "widget_ids": [
-      "program_list",
-      "program_progress",
       "programs_board"
      ]
     },
     {
      "name": "Этапы и шаги",
-     "count": 3,
+     "count": 1,
      "widget_ids": [
-      "stage_timeline",
-      "step_timeline",
-      "steps"
+      "step_timeline"
      ]
     },
     {
      "name": "Часы",
-     "count": 5,
+     "count": 2,
      "widget_ids": [
-      "clock",
-      "clock_settings",
       "segclock",
-      "segclock_full",
       "segclock_small"
      ]
     }
@@ -7905,33 +3447,28 @@
   },
   {
    "name": "Данные, журналы и настройки",
-   "count": 11,
+   "count": 6,
    "groups": [
     {
      "name": "Журналы и диагностика",
-     "count": 4,
+     "count": 2,
      "widget_ids": [
       "firmware_version",
-      "gen_terminal",
-      "hmi_log",
       "json_view"
      ]
     },
     {
      "name": "Таблицы и списки",
-     "count": 4,
+     "count": 2,
      "widget_ids": [
       "hmi_list",
-      "hmi_params",
-      "hmi_table",
-      "list"
+      "hmi_table"
      ]
     },
     {
      "name": "Формы и настройки",
-     "count": 3,
+     "count": 2,
      "widget_ids": [
-      "form",
       "hmi_form",
       "hmi_settings"
      ]
@@ -7966,49 +3503,6 @@
       "autoclave_settings",
       "bench_panel",
       "matrix_probe_settings"
-     ]
-    }
-   ]
-  },
-  {
-   "name": "Специализированные панели и эксперименты",
-   "count": 13,
-   "groups": [
-    {
-     "name": "Автомобильная панель — Щиток приборов",
-     "count": 5,
-     "widget_ids": [
-      "car_bigspd",
-      "car_gear",
-      "car_rpm",
-      "car_sensor",
-      "car_speed"
-     ]
-    },
-    {
-     "name": "Автомобильная панель — Лампы и поворотники",
-     "count": 3,
-     "widget_ids": [
-      "car_shift",
-      "car_signals",
-      "car_warns"
-     ]
-    },
-    {
-     "name": "Автомобильная панель — Медиацентр",
-     "count": 1,
-     "widget_ids": [
-      "car_media"
-     ]
-    },
-    {
-     "name": "Визуальные эффекты и гибриды",
-     "count": 4,
-     "widget_ids": [
-      "gen_core",
-      "gen_hud",
-      "gen_radar",
-      "widget.logic.and"
      ]
     }
    ]

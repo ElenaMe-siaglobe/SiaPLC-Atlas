@@ -4,7 +4,7 @@
   "items": [
     {
       "slug": "user-elena-intercom",
-    "user": "SiaPlc-ElenaMe",
+      "user": "SiaPlc-ElenaMe",
       "project": "Проект Домофон",
       "title": {
         "ru": "Домофон с RFID и веб-панелью",
@@ -49,40 +49,40 @@
     },
     {
       "slug": "user-elena-max7219-clock",
-    "user": "SiaPlc-ElenaMe",
-      "project": "Демо MAX7219",
+      "user": "SiaPlc-ElenaMe",
+      "project": "Демо MAX7219 на обычных FBD",
       "title": {
-        "ru": "MAX7219: часы на матрице 64×8",
-        "en": "MAX7219: clock on a 64×8 matrix",
-        "zh": "MAX7219：64×8 点阵时钟"
+        "ru": "MAX7219 на обычных FBD: часы и стандартные тумблеры",
+        "en": "MAX7219 on plain FBD: clock and standard toggles",
+        "zh": "普通 FBD 上的 MAX7219：时钟与标准开关"
       },
       "summary": {
-        "ru": "Рабочий пример часов ElenaMe: точное время по NTP, разбор часов и минут, цифры для матрицы MAX7219 64×8 и веб-панель с яркостью и состоянием сети.",
-        "en": "A working ElenaMe clock example: NTP time, hour and minute extraction, digits for a MAX7219 64×8 matrix and a web panel with brightness and network status.",
-        "zh": "ElenaMe 的可运行时钟示例：NTP 时间、时和分的拆分、MAX7219 64×8 点阵数字，以及带亮度和网络状态的网页面板。"
+        "ru": "Эталонный пример часов ElenaMe на стандартных FBD-кубиках: NTP, разбор времени, матрица MAX7219 64×8, яркость и шесть настроек показа собраны в один виджет toggle-universal.",
+        "en": "The reference ElenaMe clock on standard FBD blocks: NTP, time extraction, a MAX7219 64×8 matrix, brightness and six display settings grouped in one toggle-universal widget.",
+        "zh": "ElenaMe 的标准 FBD 时钟示例：NTP、时间拆分、MAX7219 64×8 点阵、亮度，以及集中在一个 toggle-universal 控件中的六个显示设置。"
       },
       "learn": {
         "ru": [
           "Получить точное время по NTP и разобрать epoch на часы, минуты и секунды.",
-          "Сформировать строку для матрицы MAX7219 64×8 через logic.clock_face.",
-          "Управлять яркостью и заголовком из панели HMI.",
-          "Наблюдать Wi-Fi, NTP и встроенный RGB-светодиод в одном проекте."
+          "Собрать строку для матрицы MAX7219 64×8 через logic.clock_face_io с отдельными входами настроек.",
+          "Связать шесть hmi.web_switch с одним toggle-universal на вкладке «Настройки часов».",
+          "Наблюдать Wi-Fi, NTP и встроенный RGB-светодиод в одном эталонном проекте."
         ],
         "en": [
           "Read exact NTP time and split epoch into hours, minutes and seconds.",
-          "Build a string for the MAX7219 64×8 matrix with logic.clock_face.",
-          "Control brightness and the title from the HMI panel.",
-          "Observe Wi-Fi, NTP and the built-in RGB LED in one project."
+          "Build a string for the MAX7219 64×8 matrix with logic.clock_face_io and separate setting inputs.",
+          "Bind six hmi.web_switch blocks to one toggle-universal on the “Настройки часов” tab.",
+          "Observe Wi-Fi, NTP and the built-in RGB LED in one reference project."
         ],
         "zh": [
           "通过 NTP 获取准确时间并把 epoch 拆分为时、分、秒。",
-          "用 logic.clock_face 生成 MAX7219 64×8 点阵字符串。",
-          "在 HMI 面板中控制亮度和标题。",
-          "在同一项目中观察 Wi-Fi、NTP 和板载 RGB LED。"
+          "用 logic.clock_face_io 和独立设置输入生成 MAX7219 64×8 点阵字符串。",
+          "在“Настройки часов”页把六个 hmi.web_switch 绑定到一个 toggle-universal。",
+          "在同一标准项目中观察 Wi-Fi、NTP 和板载 RGB LED。"
         ]
       },
       "difficulty": "project",
-      "screenshot": "Скриншоты/Демо-MAX7219-20261221-010741.png",
+      "screenshot": "Скриншоты/Демо-MAX7219-на-обычных-FBD-20261223-185217.png",
       "verification": {
         "kind": "compile_only",
         "result": "success",
@@ -94,7 +94,7 @@
     },
     {
       "slug": "user-elena-can-example",
-    "user": "SiaPlc-Сергей Коробейников",
+      "user": "SiaPlc-Сергей Коробейников",
       "project": "CAN Пример — передатчик и приёмник",
       "title": {
         "ru": "CAN: передатчик и приёмник ID 256",
@@ -139,7 +139,7 @@
     },
     {
       "slug": "user-sergey-korobeinikov-ws2812-clock",
-    "user": "SiaPlc-Сергей Коробейников",
+      "user": "SiaPlc-Сергей Коробейников",
       "project": "А - Сергей Коробейников — Часы с прокруткой цифр WS2812",
       "title": {
         "ru": "Часы с прокруткой цифр на WS2812B 48×8",
@@ -184,7 +184,7 @@
     },
     {
       "slug": "user-sergey-korobeinikov-fbd-clock",
-    "user": "SiaPlc-Сергей Коробейников",
+      "user": "SiaPlc-Сергей Коробейников",
       "project": "Б - Сергей Коробейников — Часы из обычных FBD-блоков",
       "title": {
         "ru": "Часы из обычных FBD-блоков — учебный разрез",
@@ -229,7 +229,7 @@
     },
     {
       "slug": "user-sergey-plc-anatomy",
-    "user": "SiaPlc-Sergey",
+      "user": "SiaPlc-Sergey",
       "project": "PLC-Hardware-Anatomy-Demo",
       "title": {
         "ru": "Анатомия ПЛК: клеммы, опторазвязка и каскады",
@@ -274,7 +274,7 @@
     },
     {
       "slug": "user-leon-bakery-panel",
-    "user": "SiaPlc-Leon",
+      "user": "SiaPlc-Leon",
       "project": "Хлебозавод · линия 2 · температура и давление",
       "title": {
         "ru": "Хлебозавод · линия 2: панель-витрина HMI",

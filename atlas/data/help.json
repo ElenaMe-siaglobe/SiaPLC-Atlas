@@ -11,24 +11,24 @@
    "en": "Two programs, one project: from the first diagram to the operator panel and firmware",
    "zh": "两个程序，一个项目：从第一张功能块图到操作面板和固件"
   },
-  "built_at": "2026-12-23T00:05:22+10:00",
-  "updated_at": "2026-12-20T10:41:43+10:00",
+  "built_at": "2026-12-23T21:10:05+10:00",
+  "updated_at": "2026-12-23T20:45:52+10:00",
   "source_path": "content/help.json",
   "source_program": "SiaPLC-Atlas",
-  "source_version": "0.1.57",
+  "source_version": "0.1.62",
   "source_exists": true,
   "freshness": "snapshot",
-  "source_files": 1,
-  "source_fingerprint": "fa1ee9c25f72e83003b8aff3331a0f0db4e1a7daa09da68147f5f56695f266cc",
+  "source_files": 17,
+  "source_fingerprint": "985712e4c5defaebfee1d20a067b242fdddb6c3ec25ce07c0ada19caa6b481ed",
   "count": 9,
-  "chapters": 50,
-  "version": "2026.12.20-1",
-  "manual_version": "2026.12.20-1",
-  "manual_updated": "20.12.2026",
+  "chapters": 57,
+  "version": "2026.12.23-2",
+  "manual_version": "2026.12.23-2",
+  "manual_updated": "23.12.2026",
   "source_programs": [
    {
     "program": "SiaPLC-FBD-Mini",
-    "version": "0.5.419",
+    "version": "0.5.466",
     "role": {
      "ru": "рабочее место инженера",
      "en": "engineer workstation",
@@ -37,7 +37,7 @@
    },
    {
     "program": "SiaPLC-HMI-Mini",
-    "version": "0.1.79",
+    "version": "0.1.93",
     "role": {
      "ru": "экран оператора",
      "en": "operator screen",
@@ -490,6 +490,232 @@
     ]
    },
    "figures": [],
+   "parent": "canvas",
+   "depth": 1
+  },
+  {
+   "id": "canvas-overlap",
+   "title": {
+    "ru": "Контроль наложения блоков",
+    "en": "Block overlap control",
+    "zh": "功能块重叠检查"
+   },
+   "text": {
+    "ru": [
+     "Если карточки блоков налегают друг на друга, пересечение подсвечивается красной штриховкой. В нижней панели статуса появляется предупреждение «Есть наложения блоков».",
+     "Раздвиньте карточки — подсветка и предупреждение исчезнут. Контроль работает на холсте и не меняет саму схему."
+    ],
+    "en": [
+     "When block cards overlap, the intersection is highlighted with red hatching. The bottom status bar shows the warning “Blocks overlap”.",
+     "Move the cards apart and the highlight and warning disappear. The check works on the canvas and does not change the diagram."
+    ],
+    "zh": [
+     "当功能块卡片重叠时，交叉区域会以红色斜线高亮，底部状态栏显示“Есть наложения блоков”警告。",
+     "将卡片分开后高亮和警告消失。检查只在画布上进行，不改变图纸本身。"
+    ]
+   },
+   "figures": [
+    {
+     "image": "images/help/feature-overlap.png",
+     "caption": {
+      "ru": "Красная штриховая зона пересечения и предупреждение в нижней панели статуса",
+      "en": "Red hatched overlap zone and the warning in the bottom status bar",
+      "zh": "红色斜线交叉区和底部状态栏中的警告"
+     }
+    },
+    {
+     "image": "images/help/motion-overlap.webp",
+     "caption": {
+      "ru": "Анимация: блок наезжает на соседний — появляется красная штриховая зона и предупреждение; после раздвижения исчезают",
+      "en": "Animation: a block overlaps its neighbour — red hatching and warning appear, then disappear when moved apart",
+      "zh": "动画：功能块重叠时出现红色斜线区和警告，分开后消失"
+     }
+    }
+   ],
+   "parent": "canvas",
+   "depth": 1
+  },
+  {
+   "id": "canvas-terminals",
+   "title": {
+    "ru": "Визуальные клеммы на проводах",
+    "en": "Visual terminals on wires",
+    "zh": "导线上的可视化端子"
+   },
+   "text": {
+    "ru": [
+     "Длинный провод можно оформить парой именованных клемм: «Клемма 1 >» у выхода и «> Клемма 1» у входа. Имя задаётся в свойствах провода в поле «Клеммы».",
+     "Это только оформление холста: провод остаётся тем же ребром from→to, логика схемы и сгенерированный C++ не меняются. Пара клемм помогает убрать паутину линий и сделать схему читаемой."
+    ],
+    "en": [
+     "A long wire can be shown as a pair of named terminals: “Клемма 1 >” at the output and “> Клемма 1” at the input. Set the name in the wire properties in the “Клеммы” field.",
+     "This is canvas presentation only: the wire remains the same from→to edge, so the logic and generated C++ do not change. The pair helps remove a web of lines and makes the diagram readable."
+    ],
+    "zh": [
+     "长导线可以显示为一对命名端子：输出端的“Клемма 1 >”和输入端的“> Клемма 1”。名称在导线属性的“Клеммы”字段中设置。",
+     "这只是画布显示：导线仍是同一条 from→to 边，逻辑和生成的 C++ 代码不变。成对端子有助于减少线条交错，使图更清晰。"
+    ]
+   },
+   "figures": [
+    {
+     "image": "images/help/feature-terminals.png",
+     "caption": {
+      "ru": "Пара клемм «Клемма 1» заменяет длинный провод между блоками",
+      "en": "A “Клемма 1” terminal pair replaces a long wire between blocks",
+      "zh": "一对“Клемма 1”端子代替功能块之间的长导线"
+     }
+    },
+    {
+     "image": "images/help/motion-terminal-split.webp",
+     "caption": {
+      "ru": "Анимация: клик по проводу → «Разделить на клеммы» → парные плашки у портов и перетаскивание",
+      "en": "Animation: click wire → Разделить на клеммы → paired tags at ports and dragging",
+      "zh": "动画：点击导线 → “Разделить на клеммы” → 成对端子及拖动"
+     }
+    }
+   ],
+   "parent": "canvas",
+   "depth": 1
+  },
+  {
+   "id": "canvas-labels",
+   "title": {
+    "ru": "Переключатель подписей типов Да/Нет | bool",
+    "en": "Contact type label switch Да/Нет | bool",
+    "zh": "触点类型标注开关 Да/Нет | bool"
+   },
+   "text": {
+    "ru": [
+     "Переключатель в тулбаре меняет подписи типов контактов на карточках: понятные слова «Да/Нет», «Целое», «Дробное», «Строка» или стандартные коды bool, int, real, string.",
+     "Это только отображение: типы в паспортах, проверка совместимости и генерация C++ не зависят от выбранного режима."
+    ],
+    "en": [
+     "The toolbar switch changes contact type labels on cards: plain words “Да/Нет”, “Целое”, “Дробное”, “Строка” or standard codes bool, int, real, string.",
+     "This is display only: passport types, compatibility checks and C++ generation do not depend on the selected mode."
+    ],
+    "zh": [
+     "工具栏开关切换卡片上的触点类型标注：通俗词语“Да/Нет”“Целое”“Дробное”“Строка”，或标准代码 bool、int、real、string。",
+     "这只影响显示：护照中的类型、兼容性检查和 C++ 代码生成都不依赖所选模式。"
+    ]
+   },
+   "figures": [
+    {
+     "image": "images/help/feature-type-labels.png",
+     "caption": {
+      "ru": "Режим «Да/Нет | bool»: простые подписи типов на карточках",
+      "en": "“Да/Нет | bool” mode: plain type labels on the cards",
+      "zh": "“Да/Нет | bool”模式：卡片上的通俗类型标注"
+     }
+    },
+    {
+     "image": "images/help/motion-type-labels.webp",
+     "caption": {
+      "ru": "Анимация: переключатель Да/Нет | bool меняет подписи Строка / Да/Нет ↔ string / bool",
+      "en": "Animation: the Да/Нет | bool switch changes labels Строка / Да/Нет ↔ string / bool",
+      "zh": "动画：Да/Нет | bool 开关切换触点标注"
+     }
+    }
+   ],
+   "parent": "canvas",
+   "depth": 1
+  },
+  {
+   "id": "canvas-node",
+   "title": {
+    "ru": "Узел: развёрнуто и свёрнуто",
+    "en": "Node: expanded and collapsed",
+    "zh": "节点：展开与折叠"
+   },
+   "text": {
+    "ru": [
+     "Несколько связанных блоков можно объединить в узел. В развёрнутом виде вокруг участников видна рамка с кнопкой «свернуть», а в свёрнутом — одна компактная карточка «Узел 1» с внешними контактами.",
+     "Выходные контакты свёрнутого узла стоят справа от текстовой подписи у правого края карточки. Провода выходят строго наружу: вправо от выходов и влево от входов, не перечёркивая текст внутри карточки."
+    ],
+    "en": [
+     "Several related blocks can be grouped into a node. Expanded, a frame with a “collapse” button surrounds the members; collapsed, it becomes one compact “Узел 1” card with external pins.",
+     "Output pins of the collapsed node sit to the right of the text label at the card edge. Wires leave strictly outward: right from outputs and left from inputs, without crossing the text inside the card."
+    ],
+    "zh": [
+     "多个相关功能块可以组成一个节点。展开时，成员周围显示带“折叠”按钮的边框；折叠后成为一张紧凑的“Узел 1”卡片，保留外部引脚。",
+     "折叠节点的输出引脚位于卡片右缘的文本标签右侧。导线严格向外引出：输出向右、输入向左，不穿过卡片内部文字。"
+    ]
+   },
+   "figures": [
+    {
+     "image": "images/help/feature-node-expanded.png",
+     "caption": {
+      "ru": "Развёрнутый узел: два блока в рамке перед сворачиванием",
+      "en": "Expanded node: two blocks in a frame before collapsing",
+      "zh": "展开的节点：折叠前边框内的两个功能块"
+     }
+    },
+    {
+     "image": "images/help/feature-node-collapsed.png",
+     "caption": {
+      "ru": "Свёрнутый «Узел 1»: выходные контакты справа от подписи, провода выходят наружу",
+      "en": "Collapsed “Узел 1”: output pins right of the label, wires leave outward",
+      "zh": "折叠的“Узел 1”：输出引脚在标签右侧，导线向外引出"
+     }
+    },
+    {
+     "image": "images/help/motion-node.webp",
+     "caption": {
+      "ru": "Анимация: выделение двух блоков → «Свернуть в блок» → компактный узел с чистыми выходами справа",
+      "en": "Animation: select two blocks → Свернуть в блок → compact node with clean outputs on the right",
+      "zh": "动画：选择两个功能块 → “Свернуть в блок” → 右侧输出清晰的紧凑节点"
+     }
+    }
+   ],
+   "parent": "canvas",
+   "depth": 1
+  },
+  {
+   "id": "canvas-pages",
+   "title": {
+    "ru": "Многостраничные схемы и автоматические клеммы",
+    "en": "Multi-page diagrams and automatic terminals",
+    "zh": "多页图纸与自动端子"
+   },
+   "text": {
+    "ru": [
+     "Схема может состоять из нескольких листов. Кнопка активной страницы на второй панели тулбара показывает её имя; нажатие открывает список страниц для перехода и создания новых.",
+     "Если провод соединяет блоки с разных листов, он автоматически показывается парными клеммами на каждом листе. Имя клеммы можно задать в свойствах провода или оставить автоматическим."
+    ],
+    "en": [
+     "A diagram can have several sheets. The active page button on the second toolbar shows its name; clicking it opens the page list for navigation and creating pages.",
+     "When a wire connects blocks on different sheets, it is automatically shown as paired terminals on each sheet. The terminal name can be set in the wire properties or left automatic."
+    ],
+    "zh": [
+     "图纸可以由多个页面组成。第二行工具栏的活动页按钮显示页面名称；点击可打开页面列表进行切换和新建。",
+     "当导线连接不同页面的功能块时，会在每个页面上自动显示成对端子。端子名称可在导线属性中设置，也可保持自动。"
+    ]
+   },
+   "figures": [
+    {
+     "image": "images/help/feature-pages-1.png",
+     "caption": {
+      "ru": "Лист «Часы»: автоматическая клемма у входного блока",
+      "en": "Sheet “Часы”: automatic terminal at the input block",
+      "zh": "页面“Часы”：输入功能块处的自动端子"
+     }
+    },
+    {
+     "image": "images/help/feature-pages-2.png",
+     "caption": {
+      "ru": "Лист «Настройки»: парная клемма у выхода того же провода",
+      "en": "Sheet “Настройки”: paired terminal at the output of the same wire",
+      "zh": "页面“Настройки”：同一导线输出端的配对端子"
+     }
+    },
+    {
+     "image": "images/help/motion-pages-terminals.webp",
+     "caption": {
+      "ru": "Анимация: переключение листов Приём ↔ Передача и переход сигнала через парные клеммы",
+      "en": "Animation: switching sheets Приём ↔ Передача and signal transfer through paired terminals",
+      "zh": "动画：切换 Приём ↔ Передача 页面，信号通过成对端子传递"
+     }
+    }
+   ],
    "parent": "canvas",
    "depth": 1
   },
@@ -1020,6 +1246,56 @@
    "depth": 1
   },
   {
+   "id": "bench-sim-live",
+   "title": {
+    "ru": "Живая симуляция: значения прямо на проводах",
+    "en": "Live simulation: values directly on wires",
+    "zh": "实时仿真：导线上的数值"
+   },
+   "text": {
+    "ru": [
+     "Включите симуляцию — и на холсте появятся бегущие живые значения: они показываются прямо на проводах и контактах, рядом со стендом и телеметрией блоков.",
+     "Общая схема стенда и крупный фрагмент с числами помогают проверить сценарий до выхода на плату и увидеть, где именно проходит сигнал."
+    ],
+    "en": [
+     "Turn on simulation and live values appear on the canvas: they are shown directly on wires and contacts, next to the bench and block telemetry.",
+     "The overall bench diagram and a close-up with numbers help verify the scenario before flashing the board and see exactly where the signal travels."
+    ],
+    "zh": [
+     "打开仿真后，画布上会出现实时数值：它们直接显示在导线和触点上，与实验台和功能块遥测信息并列。",
+     "实验台整体图和带数值的局部特写有助于在烧录前验证场景，并准确看到信号经过的位置。"
+    ]
+   },
+   "figures": [
+    {
+     "image": "images/help/feature-simulation-stand.png",
+     "caption": {
+      "ru": "Общий вид схемы стенда «Термостат New»",
+      "en": "Overall view of the “Термостат New” bench diagram",
+      "zh": "“Термостат New”实验台图纸总览"
+     }
+    },
+    {
+     "image": "images/help/feature-simulation-wires.png",
+     "caption": {
+      "ru": "Крупный фрагмент: живые значения на проводах и контактах",
+      "en": "Close-up: live values on wires and contacts",
+      "zh": "局部特写：导线和触点上的实时数值"
+     }
+    },
+    {
+     "image": "images/help/motion-simulation.webp",
+     "caption": {
+      "ru": "Анимация: живая симуляция — значения с платы меняются прямо на проводах и пинах",
+      "en": "Animation: live simulation — board values change right on wires and pins",
+      "zh": "动画：实时仿真——板卡数值直接在导线和引脚上变化"
+     }
+    }
+   ],
+   "parent": "bench",
+   "depth": 1
+  },
+  {
    "id": "build",
    "title": {
     "ru": "Сборка и прошивка контроллера",
@@ -1208,6 +1484,40 @@
     ]
    },
    "figures": [],
+   "parent": "build",
+   "depth": 1
+  },
+  {
+   "id": "build-pio",
+   "title": {
+    "ru": "PlatformIO: установка и проверка в один клик",
+    "en": "PlatformIO: setup and check in one click",
+    "zh": "PlatformIO：一键安装与检查"
+   },
+   "text": {
+    "ru": [
+     "Кнопка PlatformIO открывает мастер: выберите диск и путь, при необходимости установите комплект PlatformIO с прогрессом и паузой или проверьте уже установленный комплект.",
+     "Окно оформлено по стандарту оболочки: контрастная внешняя рамка и тень не дают ему сливаться со светлым фоном холста в теме LUMA-1."
+    ],
+    "en": [
+     "The PlatformIO button opens the wizard: choose a disk and path, install PlatformIO with progress and pause when needed, or verify an existing kit.",
+     "The window follows the shell standard: a contrast outer frame and shadow prevent it from blending into the light canvas background in the LUMA-1 theme."
+    ],
+    "zh": [
+     "PlatformIO 按钮打开向导：选择磁盘和路径，根据需要带进度和暂停安装 PlatformIO，或检查已有套件。",
+     "窗口遵循外壳标准：对比色外框和阴影使其在 LUMA-1 浅色画布背景上清晰可见。"
+    ]
+   },
+   "figures": [
+    {
+     "image": "images/help/feature-platformio.png",
+     "caption": {
+      "ru": "Окно PlatformIO в LUMA-1: контрастная рамка и понятный мастер установки",
+      "en": "PlatformIO window in LUMA-1: contrast frame and a clear setup wizard",
+      "zh": "LUMA-1 中的 PlatformIO 窗口：对比色边框与清晰的安装向导"
+     }
+    }
+   ],
    "parent": "build",
    "depth": 1
   },

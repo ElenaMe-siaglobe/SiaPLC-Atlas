@@ -11,7 +11,7 @@
    "en": "Single navigation across the atlas.",
    "zh": "图集统一导航。"
   },
-  "built_at": "2026-12-23T00:05:22+10:00",
+  "built_at": "2026-12-23T21:10:05+10:00",
   "freshness": "snapshot"
  },
  "kind": "sections",
@@ -34,7 +34,7 @@
   {
    "id": "standards",
    "path": "/standards",
-   "count": 1032,
+   "count": 672,
    "title": {
     "ru": "Стандарты",
     "en": "Standards",
@@ -49,7 +49,7 @@
   {
    "id": "libraries",
    "path": "/libraries",
-   "count": 176,
+   "count": 177,
    "title": {
     "ru": "Библиотеки",
     "en": "Libraries",
@@ -64,7 +64,7 @@
   {
    "id": "blocks",
    "path": "/blocks",
-   "count": 187,
+   "count": 188,
    "title": {
     "ru": "Блоки",
     "en": "Blocks",
@@ -94,7 +94,7 @@
   {
    "id": "widgets",
    "path": "/widgets",
-   "count": 112,
+   "count": 51,
    "title": {
     "ru": "Виджеты",
     "en": "Widgets",

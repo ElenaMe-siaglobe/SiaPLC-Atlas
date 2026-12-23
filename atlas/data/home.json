@@ -11,15 +11,15 @@
    "en": "SiaPLC-Atlas: FBD passports, HMI widgets, examples and manual.",
    "zh": "SiaPLC-Atlas：FBD 护照、HMI 组件、示例和手册。"
   },
-  "built_at": "2026-12-23T00:05:22+10:00",
+  "built_at": "2026-12-23T21:10:05+10:00",
   "updated_at": "",
   "source_path": "showcase/program.ru.json",
   "source_program": "SiaPLC-Atlas",
-  "source_version": "0.1.57",
+  "source_version": "0.1.62",
   "source_exists": true,
   "freshness": "snapshot",
-  "blocks_total": 197,
-  "blocks_functional": 187,
+  "blocks_total": 198,
+  "blocks_functional": 188,
   "blocks_visual": 10
  },
  "kind": "home",
@@ -79,7 +79,7 @@
     "en": "Cards from live FBD passports: ports, parameters, template and usage examples.",
     "zh": "来自实时 FBD 护照的卡片：端口、参数、模板与应用示例。"
    },
-   "count": 187
+   "count": 188
   },
   {
    "section": "visual",
@@ -107,7 +107,7 @@
     "en": "Live HMI catalogue. Without a canonical preview the card shows an explicit placeholder.",
     "zh": "实时 HMI 目录。没有标准预览时，卡片会明确显示占位图。"
    },
-   "count": 112
+   "count": 51
   },
   {
    "section": "examples",
@@ -149,7 +149,7 @@
     "en": "Code templates from Codegen/Templates and external PlatformIO libraries.",
     "zh": "来自 Codegen/Templates 的代码模板与外部 PlatformIO 库。"
    },
-   "count": 176
+   "count": 177
   },
   {
    "section": "standards",
@@ -163,7 +163,7 @@
     "en": "Contents of the live FBD and HMI standard catalogues.",
     "zh": "实时 FBD 与 HMI 标准目录的组成。"
    },
-   "count": 1032
+   "count": 672
   }
  ],
  "route": {
@@ -234,7 +234,7 @@
  "showcase": {
   "schema": "sia.showcase/1",
   "source_program": "SiaPLC-Atlas",
-  "source_version": "0.1.57",
+  "source_version": "0.1.62",
   "source_path": "showcase",
   "source_exists": true,
   "source_files": 3,

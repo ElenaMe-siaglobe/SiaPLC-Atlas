@@ -11,14 +11,14 @@
    "en": "Curated works by SiaPLC-FBD-Mini users. Scheme and screenshot come from the user's folder; the verification scope is stated explicitly.",
    "zh": "精选的 SiaPLC-FBD-Mini 用户作品。电路图和截图取自用户文件夹，并明确说明验证范围。"
   },
-  "built_at": "2026-12-23T00:05:22+10:00",
-  "updated_at": "2026-12-22T09:44:30+10:00",
+  "built_at": "2026-12-23T21:10:05+10:00",
+  "updated_at": "2026-12-23T18:52:17+10:00",
   "source_path": "SiaPLC-FBD-Mini/Projects",
   "source_program": "SiaPLC-FBD-Mini",
-  "source_version": "0.5.419",
+  "source_version": "0.5.466",
   "source_exists": true,
   "source_files": 26,
-  "source_fingerprint": "c77a340ba710f6eef581fb66b9e44b555dd1dba6d171708e478e11580fa94d78",
+  "source_fingerprint": "4e439182f41b1ae2d830904e37fb80379d3270118ed99d533300ae59aebed91c",
   "freshness": "snapshot",
   "count": 7,
   "authors": [
@@ -126,7 +126,7 @@
      "name": {
       "ru": "Веб-переключатель",
       "en": "Web switch",
-      "zh": "网页开关"
+      "zh": "Web 开关"
      },
      "known": true,
      "passport_exists": true,
@@ -137,7 +137,7 @@
      "name": {
       "ru": "Веб-ввод числа",
       "en": "Web number input",
-      "zh": "网页数字输入"
+      "zh": "Web 数字输入"
      },
      "known": true,
      "passport_exists": true,
@@ -148,7 +148,7 @@
      "name": {
       "ru": "Веб-кнопка",
       "en": "Web button",
-      "zh": "网页按钮"
+      "zh": "Web 按钮"
      },
      "known": true,
      "passport_exists": true,
@@ -158,8 +158,8 @@
      "id": "logic.mux_float",
      "name": {
       "ru": "Мультиплексор float",
-      "en": "Мультиплексор float",
-      "zh": "Мультиплексор float"
+      "en": "Float multiplexer",
+      "zh": "浮点多路复用"
      },
      "known": true,
      "passport_exists": true,
@@ -169,8 +169,8 @@
      "id": "logic.mux_bool",
      "name": {
       "ru": "Мультиплексор bool",
-      "en": "Мультиплексор bool",
-      "zh": "Мультиплексор bool"
+      "en": "Boolean multiplexer",
+      "zh": "布尔多路复用"
      },
      "known": true,
      "passport_exists": true,
@@ -180,8 +180,8 @@
      "id": "logic.keybase",
      "name": {
       "ru": "Сравнение с базой ключей",
-      "en": "Сравнение с базой ключей",
-      "zh": "Сравнение с базой ключей"
+      "en": "Comparison with key database",
+      "zh": "与关键数据库的比较"
      },
      "known": true,
      "passport_exists": true,
@@ -191,8 +191,8 @@
      "id": "logic.event_log",
      "name": {
       "ru": "Журнал событий",
-      "en": "Журнал событий",
-      "zh": "Журнал событий"
+      "en": "Event Log",
+      "zh": "事件日志"
      },
      "known": true,
      "passport_exists": true,
@@ -202,8 +202,8 @@
      "id": "logic.tp",
      "name": {
       "ru": "Формирователь импульса TP",
-      "en": "Формирователь импульса TP",
-      "zh": "Формирователь импульса TP"
+      "en": "TP pulse timer",
+      "zh": "脉冲定时器 TP"
      },
      "known": true,
      "passport_exists": true,
@@ -213,8 +213,8 @@
      "id": "logic.or",
      "name": {
       "ru": "ИЛИ",
-      "en": "ИЛИ",
-      "zh": "ИЛИ"
+      "en": "OR",
+      "zh": "或"
      },
      "known": true,
      "passport_exists": true,
@@ -224,8 +224,8 @@
      "id": "logic.relay",
      "name": {
       "ru": "Управление реле",
-      "en": "Управление реле",
-      "zh": "Управление реле"
+      "en": "Relay control",
+      "zh": "继电器控制"
      },
      "known": true,
      "passport_exists": true,
@@ -247,7 +247,7 @@
      "name": {
       "ru": "Веб-сервер",
       "en": "Web server",
-      "zh": "网页服务器"
+      "zh": "Web 服务器"
      },
      "known": true,
      "passport_exists": true,
@@ -257,8 +257,8 @@
      "id": "hmi.web_header",
      "name": {
       "ru": "Веб-шапка",
-      "en": "Веб-шапка",
-      "zh": "Веб-шапка"
+      "en": "Web header",
+      "zh": "网页标题"
      },
      "known": true,
      "passport_exists": true,
@@ -269,7 +269,7 @@
      "name": {
       "ru": "Веб-индикатор",
       "en": "Web indicator",
-      "zh": "网页指示灯"
+      "zh": "Web 指示灯"
      },
      "known": true,
      "passport_exists": true,
@@ -280,7 +280,7 @@
      "name": {
       "ru": "Веб-табло",
       "en": "Web display",
-      "zh": "网页显示屏"
+      "zh": "Web 显示"
      },
      "known": true,
      "passport_exists": true,
@@ -301,8 +301,8 @@
      "id": "logic.call",
      "name": {
       "ru": "Вызов квартиры",
-      "en": "Вызов квартиры",
-      "zh": "Вызов квартиры"
+      "en": "Apartment call",
+      "zh": "公寓电话"
      },
      "known": true,
      "passport_exists": true,
@@ -312,8 +312,8 @@
      "id": "logic.sim_line",
      "name": {
       "ru": "Стендовая линия",
-      "en": "Стендовая линия",
-      "zh": "Стендовая линия"
+      "en": "Stand line",
+      "zh": "站线"
      },
      "known": true,
      "passport_exists": true,
@@ -323,8 +323,8 @@
      "id": "logic.line",
      "name": {
       "ru": "Линия квартиры",
-      "en": "Линия квартиры",
-      "zh": "Линия квартиры"
+      "en": "Apartment line",
+      "zh": "公寓线"
      },
      "known": true,
      "passport_exists": true,
@@ -334,8 +334,8 @@
      "id": "logic.decode",
      "name": {
       "ru": "Коммутация линий",
-      "en": "Коммутация линий",
-      "zh": "Коммутация линий"
+      "en": "Line switching",
+      "zh": "线路切换"
      },
      "known": true,
      "passport_exists": true,
@@ -345,8 +345,8 @@
      "id": "io.adc",
      "name": {
       "ru": "Аналоговый вход ADC",
-      "en": "Аналоговый вход ADC",
-      "zh": "Аналоговый вход ADC"
+      "en": "Analog ADC input",
+      "zh": "模拟量输入 ADC"
      },
      "known": true,
      "passport_exists": true,
@@ -356,8 +356,8 @@
      "id": "logic.delay_bool",
      "name": {
       "ru": "Задержка на такт",
-      "en": "Задержка на такт",
-      "zh": "Задержка на такт"
+      "en": "One-cycle delay",
+      "zh": "单周期延时"
      },
      "known": true,
      "passport_exists": true,
@@ -382,7 +382,7 @@
    },
    "source_mtime": "2026-12-21T01:07:40+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.419",
+   "source_version": "0.5.466",
    "has_settings": true,
    "has_panel": true,
    "verification": {
@@ -401,33 +401,33 @@
    "slug": "user-elena-max7219-clock",
    "contentVersion": "1.0.0",
    "title": {
-    "ru": "MAX7219: часы на матрице 64×8",
-    "en": "MAX7219: clock on a 64×8 matrix",
-    "zh": "MAX7219：64×8 点阵时钟"
+    "ru": "MAX7219 на обычных FBD: часы и стандартные тумблеры",
+    "en": "MAX7219 on plain FBD: clock and standard toggles",
+    "zh": "普通 FBD 上的 MAX7219：时钟与标准开关"
    },
    "summary": {
-    "ru": "Рабочий пример часов ElenaMe: точное время по NTP, разбор часов и минут, цифры для матрицы MAX7219 64×8 и веб-панель с яркостью и состоянием сети.",
-    "en": "A working ElenaMe clock example: NTP time, hour and minute extraction, digits for a MAX7219 64×8 matrix and a web panel with brightness and network status.",
-    "zh": "ElenaMe 的可运行时钟示例：NTP 时间、时和分的拆分、MAX7219 64×8 点阵数字，以及带亮度和网络状态的网页面板。"
+    "ru": "Эталонный пример часов ElenaMe на стандартных FBD-кубиках: NTP, разбор времени, матрица MAX7219 64×8, яркость и шесть настроек показа собраны в один виджет toggle-universal.",
+    "en": "The reference ElenaMe clock on standard FBD blocks: NTP, time extraction, a MAX7219 64×8 matrix, brightness and six display settings grouped in one toggle-universal widget.",
+    "zh": "ElenaMe 的标准 FBD 时钟示例：NTP、时间拆分、MAX7219 64×8 点阵、亮度，以及集中在一个 toggle-universal 控件中的六个显示设置。"
    },
    "learn": {
     "ru": [
      "Получить точное время по NTP и разобрать epoch на часы, минуты и секунды.",
-     "Сформировать строку для матрицы MAX7219 64×8 через logic.clock_face.",
-     "Управлять яркостью и заголовком из панели HMI.",
-     "Наблюдать Wi-Fi, NTP и встроенный RGB-светодиод в одном проекте."
+     "Собрать строку для матрицы MAX7219 64×8 через logic.clock_face_io с отдельными входами настроек.",
+     "Связать шесть hmi.web_switch с одним toggle-universal на вкладке «Настройки часов».",
+     "Наблюдать Wi-Fi, NTP и встроенный RGB-светодиод в одном эталонном проекте."
     ],
     "en": [
      "Read exact NTP time and split epoch into hours, minutes and seconds.",
-     "Build a string for the MAX7219 64×8 matrix with logic.clock_face.",
-     "Control brightness and the title from the HMI panel.",
-     "Observe Wi-Fi, NTP and the built-in RGB LED in one project."
+     "Build a string for the MAX7219 64×8 matrix with logic.clock_face_io and separate setting inputs.",
+     "Bind six hmi.web_switch blocks to one toggle-universal on the “Настройки часов” tab.",
+     "Observe Wi-Fi, NTP and the built-in RGB LED in one reference project."
     ],
     "zh": [
      "通过 NTP 获取准确时间并把 epoch 拆分为时、分、秒。",
-     "用 logic.clock_face 生成 MAX7219 64×8 点阵字符串。",
-     "在 HMI 面板中控制亮度和标题。",
-     "在同一项目中观察 Wi-Fi、NTP 和板载 RGB LED。"
+     "用 logic.clock_face_io 和独立设置输入生成 MAX7219 64×8 点阵字符串。",
+     "在“Настройки часов”页把六个 hmi.web_switch 绑定到一个 toggle-universal。",
+     "在同一标准项目中观察 Wi-Fi、NTP 和板载 RGB LED。"
     ]
    },
    "difficulty": "project",
@@ -435,27 +435,30 @@
     "net.wifi",
     "status.rgb_led",
     "net.ntp",
-    "logic.clock_face",
+    "logic.clock_face_io",
     "web.server",
     "display.max7219_matrix_probe",
     "hmi.web_header",
     "hmi.web_display",
     "hmi.web_indicator",
-    "time.split"
+    "time.split",
+    "hmi.web_switch",
+    "hmi.web_slider",
+    "ui.note"
    ],
    "publication": "user",
    "author": "SiaPlc-ElenaMe",
-   "project": "Демо MAX7219",
-   "blocks_count": 10,
+   "project": "Демо MAX7219 на обычных FBD",
+   "blocks_count": 13,
    "screenshot": {
     "exists": true,
-    "url": "images/user-examples/user-elena-max7219-clock/media/scheme.png?v=155302b10493",
-    "source_path": "Projects/SiaPlc-ElenaMe/Демо MAX7219/Скриншоты/Демо-MAX7219-20261221-010741.png",
-    "sha256": "155302b1049330e0da4ae936cbc766825e558591770897733120433b145501aa",
-    "bytes": 899593,
-    "width": 1920,
-    "height": 1140,
-    "mtime": "2026-12-21T01:07:42+10:00"
+    "url": "images/user-examples/user-elena-max7219-clock/media/scheme.png?v=388b48790013",
+    "source_path": "Projects/SiaPlc-ElenaMe/Демо MAX7219 на обычных FBD/Скриншоты/Демо-MAX7219-на-обычных-FBD-20261223-185217.png",
+    "sha256": "388b487900133e50e9cd3d4e4085867dcbaaaa9f639b0b93249effec0e0ee628",
+    "bytes": 1238551,
+    "width": 1938,
+    "height": 1158,
+    "mtime": "2026-12-23T18:52:17+10:00"
    },
    "blocks": [
     {
@@ -473,8 +476,8 @@
      "id": "status.rgb_led",
      "name": {
       "ru": "Встроенный RGB-светодиод",
-      "en": "Встроенный RGB-светодиод",
-      "zh": "Встроенный RGB-светодиод"
+      "en": "Built-in RGB LED",
+      "zh": "板载 RGB 灯"
      },
      "known": true,
      "passport_exists": true,
@@ -492,11 +495,11 @@
      "visual_only": false
     },
     {
-     "id": "logic.clock_face",
+     "id": "logic.clock_face_io",
      "name": {
-      "ru": "Цифры часов",
-      "en": "Цифры часов",
-      "zh": "Цифры часов"
+      "ru": "Цифры часов · настройки входами",
+      "en": "Clock digits · settings via inputs",
+      "zh": "时钟数字 · 输入设置"
      },
      "known": true,
      "passport_exists": true,
@@ -507,7 +510,7 @@
      "name": {
       "ru": "Веб-сервер",
       "en": "Web server",
-      "zh": "网页服务器"
+      "zh": "Web 服务器"
      },
      "known": true,
      "passport_exists": true,
@@ -517,8 +520,8 @@
      "id": "display.max7219_matrix_probe",
      "name": {
       "ru": "MAX7219 · Диагностика матрицы 64×8",
-      "en": "MAX7219 · Диагностика матрицы 64×8",
-      "zh": "MAX7219 · Диагностика матрицы 64×8"
+      "en": "MAX7219 64x8 matrix diagnostics",
+      "zh": "MAX7219 64x8 矩阵诊断"
      },
      "known": true,
      "passport_exists": true,
@@ -528,8 +531,8 @@
      "id": "hmi.web_header",
      "name": {
       "ru": "Веб-шапка",
-      "en": "Веб-шапка",
-      "zh": "Веб-шапка"
+      "en": "Web header",
+      "zh": "网页标题"
      },
      "known": true,
      "passport_exists": true,
@@ -540,7 +543,7 @@
      "name": {
       "ru": "Веб-табло",
       "en": "Web display",
-      "zh": "网页显示屏"
+      "zh": "Web 显示"
      },
      "known": true,
      "passport_exists": true,
@@ -551,7 +554,7 @@
      "name": {
       "ru": "Веб-индикатор",
       "en": "Web indicator",
-      "zh": "网页指示灯"
+      "zh": "Web 指示灯"
      },
      "known": true,
      "passport_exists": true,
@@ -567,27 +570,60 @@
      "known": true,
      "passport_exists": true,
      "visual_only": false
+    },
+    {
+     "id": "hmi.web_switch",
+     "name": {
+      "ru": "Веб-переключатель",
+      "en": "Web switch",
+      "zh": "Web 开关"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "hmi.web_slider",
+     "name": {
+      "ru": "Веб-слайдер",
+      "en": "Web slider",
+      "zh": "Web 滑块"
+     },
+     "known": true,
+     "passport_exists": true,
+     "visual_only": false
+    },
+    {
+     "id": "ui.note",
+     "name": {
+      "ru": "Заметка на схеме",
+      "en": "Scheme note",
+      "zh": "电路图注释"
+     },
+     "known": false,
+     "passport_exists": false,
+     "visual_only": true
     }
    ],
    "unresolved_blocks": [],
    "blocks_source": "project/scheme.json blocks[].passport",
-   "source_path": "Projects/SiaPlc-ElenaMe/Демо MAX7219/scheme.json",
+   "source_path": "Projects/SiaPlc-ElenaMe/Демо MAX7219 на обычных FBD/scheme.json",
    "source_exists": true,
    "source_files": [
-    "Projects/SiaPlc-ElenaMe/Демо MAX7219/scheme.json",
-    "Projects/SiaPlc-ElenaMe/Демо MAX7219/settings.json",
-    "Projects/SiaPlc-ElenaMe/Демо MAX7219/panel.json",
-    "Projects/SiaPlc-ElenaMe/Демо MAX7219/Скриншоты/Демо-MAX7219-20261221-010741.png"
+    "Projects/SiaPlc-ElenaMe/Демо MAX7219 на обычных FBD/scheme.json",
+    "Projects/SiaPlc-ElenaMe/Демо MAX7219 на обычных FBD/settings.json",
+    "Projects/SiaPlc-ElenaMe/Демо MAX7219 на обычных FBD/panel.json",
+    "Projects/SiaPlc-ElenaMe/Демо MAX7219 на обычных FBD/Скриншоты/Демо-MAX7219-на-обычных-FBD-20261223-185217.png"
    ],
    "source_sha256": {
-    "Projects/SiaPlc-ElenaMe/Демо MAX7219/scheme.json": "588272df68cf76aa639faff2c2aa2b107d674c746018cfd0b28b1c3b01c4c5be",
-    "Projects/SiaPlc-ElenaMe/Демо MAX7219/settings.json": "1be2be1cc625143546ee9ce428c8a176e31e771fe4b6e9702f3d6e81df74b212",
-    "Projects/SiaPlc-ElenaMe/Демо MAX7219/panel.json": "fd72df4cd261723a225e67f5bb2fe3ccaed06d0aabcc21da12fe9e8bb38b9d99",
-    "Projects/SiaPlc-ElenaMe/Демо MAX7219/Скриншоты/Демо-MAX7219-20261221-010741.png": "155302b1049330e0da4ae936cbc766825e558591770897733120433b145501aa"
+    "Projects/SiaPlc-ElenaMe/Демо MAX7219 на обычных FBD/scheme.json": "39ff2115de13caba6635bec40b400834e7e741c623cd02864e97b955e5039e47",
+    "Projects/SiaPlc-ElenaMe/Демо MAX7219 на обычных FBD/settings.json": "d763beb1dc3273eb89fae20ec69a1298a4211ef6304732fc05624fdcfa3e29e7",
+    "Projects/SiaPlc-ElenaMe/Демо MAX7219 на обычных FBD/panel.json": "79dc98c6343f3df7103fad07a2dbf84bb6d115a04260d63464aaee6892cba502",
+    "Projects/SiaPlc-ElenaMe/Демо MAX7219 на обычных FBD/Скриншоты/Демо-MAX7219-на-обычных-FBD-20261223-185217.png": "388b487900133e50e9cd3d4e4085867dcbaaaa9f639b0b93249effec0e0ee628"
    },
-   "source_mtime": "2026-12-22T09:44:30+10:00",
+   "source_mtime": "2026-12-23T18:52:17+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.419",
+   "source_version": "0.5.466",
    "has_settings": true,
    "has_panel": true,
    "verification": {
@@ -674,8 +710,8 @@
      "id": "logic.blink",
      "name": {
       "ru": "Блинк (мигалка)",
-      "en": "Блинк (мигалка)",
-      "zh": "Блинк (мигалка)"
+      "en": "Blink",
+      "zh": "闪烁"
      },
      "known": true,
      "passport_exists": true,
@@ -685,8 +721,8 @@
      "id": "logic.constant",
      "name": {
       "ru": "Уставка (число)",
-      "en": "Уставка (число)",
-      "zh": "Уставка (число)"
+      "en": "Setpoint (number)",
+      "zh": "设定值（数字）"
      },
      "known": true,
      "passport_exists": true,
@@ -718,8 +754,8 @@
      "id": "logic.number_to_string",
      "name": {
       "ru": "Число → строка",
-      "en": "Число → строка",
-      "zh": "Число → строка"
+      "en": "Number → string",
+      "zh": "数字 → 字符串"
      },
      "known": true,
      "passport_exists": true,
@@ -742,7 +778,7 @@
    },
    "source_mtime": "2026-12-22T01:42:35+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.419",
+   "source_version": "0.5.466",
    "has_settings": true,
    "has_panel": false,
    "verification": {
@@ -833,7 +869,7 @@
      "name": {
       "ru": "Веб-слайдер",
       "en": "Web slider",
-      "zh": "网页滑块"
+      "zh": "Web 滑块"
      },
      "known": true,
      "passport_exists": true,
@@ -866,7 +902,7 @@
      "name": {
       "ru": "Веб-сервер",
       "en": "Web server",
-      "zh": "网页服务器"
+      "zh": "Web 服务器"
      },
      "known": true,
      "passport_exists": true,
@@ -876,8 +912,8 @@
      "id": "hmi.web_header",
      "name": {
       "ru": "Веб-шапка",
-      "en": "Веб-шапка",
-      "zh": "Веб-шапка"
+      "en": "Web header",
+      "zh": "网页标题"
      },
      "known": true,
      "passport_exists": true,
@@ -887,8 +923,8 @@
      "id": "display.ws2812b-clock-matrix",
      "name": {
       "ru": "Часы с прокруткой цифр · WS2812B 48×8",
-      "en": "Часы с прокруткой цифр · WS2812B 48×8",
-      "zh": "Часы с прокруткой цифр · WS2812B 48×8"
+      "en": "Scrolling clock WS2812B 48×8",
+      "zh": "滚动时钟 WS2812B 48×8"
      },
      "known": true,
      "passport_exists": true,
@@ -899,7 +935,7 @@
      "name": {
       "ru": "Веб-табло",
       "en": "Web display",
-      "zh": "网页显示屏"
+      "zh": "Web 显示"
      },
      "known": true,
      "passport_exists": true,
@@ -910,7 +946,7 @@
      "name": {
       "ru": "Веб-индикатор",
       "en": "Web indicator",
-      "zh": "网页指示灯"
+      "zh": "Web 指示灯"
      },
      "known": true,
      "passport_exists": true,
@@ -935,7 +971,7 @@
    },
    "source_mtime": "2026-12-21T01:07:45+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.419",
+   "source_version": "0.5.466",
    "has_settings": true,
    "has_panel": true,
    "verification": {
@@ -1029,8 +1065,8 @@
      "id": "logic.blink",
      "name": {
       "ru": "Блинк (мигалка)",
-      "en": "Блинк (мигалка)",
-      "zh": "Блинк (мигалка)"
+      "en": "Blink",
+      "zh": "闪烁"
      },
      "known": true,
      "passport_exists": true,
@@ -1040,8 +1076,8 @@
      "id": "logic.ctu",
      "name": {
       "ru": "Счётчик вверх CTU",
-      "en": "Счётчик вверх CTU",
-      "zh": "Счётчик вверх CTU"
+      "en": "CTU up counter",
+      "zh": "加计数器 CTU"
      },
      "known": true,
      "passport_exists": true,
@@ -1051,8 +1087,8 @@
      "id": "logic.mod",
      "name": {
       "ru": "Остаток от деления modulo",
-      "en": "Остаток от деления modulo",
-      "zh": "Остаток от деления modulo"
+      "en": "Modulo",
+      "zh": "取模"
      },
      "known": true,
      "passport_exists": true,
@@ -1062,8 +1098,8 @@
      "id": "logic.div",
      "name": {
       "ru": "Деление DIV",
-      "en": "Деление DIV",
-      "zh": "Деление DIV"
+      "en": "DIV divide",
+      "zh": "除法 DIV"
      },
      "known": true,
      "passport_exists": true,
@@ -1073,8 +1109,8 @@
      "id": "logic.constant",
      "name": {
       "ru": "Уставка (число)",
-      "en": "Уставка (число)",
-      "zh": "Уставка (число)"
+      "en": "Setpoint (number)",
+      "zh": "设定值（数字）"
      },
      "known": true,
      "passport_exists": true,
@@ -1084,8 +1120,8 @@
      "id": "logic.change_number",
      "name": {
       "ru": "Детектор изменения числа",
-      "en": "Детектор изменения числа",
-      "zh": "Детектор изменения числа"
+      "en": "Number-change detector",
+      "zh": "数值变化检测"
      },
      "known": true,
      "passport_exists": true,
@@ -1095,8 +1131,8 @@
      "id": "logic.add",
      "name": {
       "ru": "Сложение ADD",
-      "en": "Сложение ADD",
-      "zh": "Сложение ADD"
+      "en": "ADD",
+      "zh": "加法 ADD"
      },
      "known": true,
      "passport_exists": true,
@@ -1106,8 +1142,8 @@
      "id": "logic.change_bool",
      "name": {
       "ru": "Детектор изменения бита",
-      "en": "Детектор изменения бита",
-      "zh": "Детектор изменения бита"
+      "en": "Bit-change detector",
+      "zh": "位变化检测"
      },
      "known": true,
      "passport_exists": true,
@@ -1117,8 +1153,8 @@
      "id": "logic.sr",
      "name": {
       "ru": "SR-триггер (установка приоритет)",
-      "en": "SR-триггер (установка приоритет)",
-      "zh": "SR-триггер (установка приоритет)"
+      "en": "SR flip-flop (set priority)",
+      "zh": "SR 触发器（置位优先）"
      },
      "known": true,
      "passport_exists": true,
@@ -1128,8 +1164,8 @@
      "id": "logic.delay_bool",
      "name": {
       "ru": "Задержка на такт",
-      "en": "Задержка на такт",
-      "zh": "Задержка на такт"
+      "en": "One-cycle delay",
+      "zh": "单周期延时"
      },
      "known": true,
      "passport_exists": true,
@@ -1139,8 +1175,8 @@
      "id": "logic.and",
      "name": {
       "ru": "И",
-      "en": "И",
-      "zh": "И"
+      "en": "AND",
+      "zh": "与"
      },
      "known": true,
      "passport_exists": true,
@@ -1150,8 +1186,8 @@
      "id": "logic.sub",
      "name": {
       "ru": "Вычитание SUB",
-      "en": "Вычитание SUB",
-      "zh": "Вычитание SUB"
+      "en": "SUB subtract",
+      "zh": "减法 SUB"
      },
      "known": true,
      "passport_exists": true,
@@ -1174,7 +1210,7 @@
    },
    "source_mtime": "2026-12-21T01:07:47+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.419",
+   "source_version": "0.5.466",
    "has_settings": true,
    "has_panel": false,
    "verification": {
@@ -1257,8 +1293,8 @@
      "id": "sensor.ntc",
      "name": {
       "ru": "NTC-термистор",
-      "en": "NTC-термистор",
-      "zh": "NTC-термистор"
+      "en": "NTC thermistor",
+      "zh": "NTC 热敏电阻"
      },
      "known": true,
      "passport_exists": true,
@@ -1268,8 +1304,8 @@
      "id": "input.button",
      "name": {
       "ru": "Кнопка",
-      "en": "Кнопка",
-      "zh": "Кнопка"
+      "en": "Button",
+      "zh": "按钮"
      },
      "known": true,
      "passport_exists": true,
@@ -1279,8 +1315,8 @@
      "id": "io.digital_input",
      "name": {
       "ru": "Дискретный вход",
-      "en": "Дискретный вход",
-      "zh": "Дискретный вход"
+      "en": "Digital input",
+      "zh": "数字量输入"
      },
      "known": true,
      "passport_exists": true,
@@ -1290,8 +1326,8 @@
      "id": "ui.terminal",
      "name": {
       "ru": "Клеммная колодка",
-      "en": "Клеммная колодка",
-      "zh": "Клеммная колодка"
+      "en": "Terminal block",
+      "zh": "接线端子"
      },
      "known": true,
      "passport_exists": true,
@@ -1301,8 +1337,8 @@
      "id": "ui.analog_front",
      "name": {
       "ru": "Нормирующий каскад AI",
-      "en": "Нормирующий каскад AI",
-      "zh": "Нормирующий каскад AI"
+      "en": "AI scaling stage",
+      "zh": "模拟量调理级"
      },
      "known": true,
      "passport_exists": true,
@@ -1312,8 +1348,8 @@
      "id": "ui.optocoupler",
      "name": {
       "ru": "Опторазвязка DI",
-      "en": "Опторазвязка DI",
-      "zh": "Опторазвязка DI"
+      "en": "DI optocoupler",
+      "zh": "DI 光耦隔离"
      },
      "known": true,
      "passport_exists": true,
@@ -1323,8 +1359,8 @@
      "id": "ui.transistor_out",
      "name": {
       "ru": "Транзисторный выход (ШИМ)",
-      "en": "Транзисторный выход (ШИМ)",
-      "zh": "Транзисторный выход (ШИМ)"
+      "en": "Transistor output (PWM)",
+      "zh": "晶体管输出（PWM）"
      },
      "known": true,
      "passport_exists": true,
@@ -1334,8 +1370,8 @@
      "id": "actuator.ssr",
      "name": {
       "ru": "Твердотельное реле SSR 25 А",
-      "en": "Твердотельное реле SSR 25 А",
-      "zh": "Твердотельное реле SSR 25 А"
+      "en": "Solid-state relay SSR 25 A",
+      "zh": "固态继电器 SSR 25 A"
      },
      "known": true,
      "passport_exists": true,
@@ -1345,8 +1381,8 @@
      "id": "load.heater",
      "name": {
       "ru": "Нагреватель",
-      "en": "Нагреватель",
-      "zh": "Нагреватель"
+      "en": "Heater",
+      "zh": "加热器"
      },
      "known": true,
      "passport_exists": true,
@@ -1356,8 +1392,8 @@
      "id": "ui.relay_out",
      "name": {
       "ru": "Релейный выход (сухой контакт)",
-      "en": "Релейный выход (сухой контакт)",
-      "zh": "Релейный выход (сухой контакт)"
+      "en": "Relay output (dry contact)",
+      "zh": "继电器输出（干接点）"
      },
      "known": true,
      "passport_exists": true,
@@ -1367,8 +1403,8 @@
      "id": "load.fan",
      "name": {
       "ru": "Вентилятор охлаждения",
-      "en": "Вентилятор охлаждения",
-      "zh": "Вентилятор охлаждения"
+      "en": "Cooling fan",
+      "zh": "散热风扇"
      },
      "known": true,
      "passport_exists": true,
@@ -1378,8 +1414,8 @@
      "id": "ui.rs485",
      "name": {
       "ru": "Интерфейс RS-485 (Modbus RTU)",
-      "en": "Интерфейс RS-485 (Modbus RTU)",
-      "zh": "Интерфейс RS-485 (Modbus RTU)"
+      "en": "RS-485 interface (Modbus RTU)",
+      "zh": "RS-485 接口（Modbus RTU）"
      },
      "known": true,
      "passport_exists": true,
@@ -1415,7 +1451,7 @@
    },
    "source_mtime": "2026-12-21T01:07:49+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.419",
+   "source_version": "0.5.466",
    "has_settings": true,
    "has_panel": true,
    "verification": {
@@ -1504,7 +1540,7 @@
      "name": {
       "ru": "Веб-сервер",
       "en": "Web server",
-      "zh": "网页服务器"
+      "zh": "Web 服务器"
      },
      "known": true,
      "passport_exists": true,
@@ -1515,7 +1551,7 @@
      "name": {
       "ru": "Веб-кнопка",
       "en": "Web button",
-      "zh": "网页按钮"
+      "zh": "Web 按钮"
      },
      "known": true,
      "passport_exists": true,
@@ -1525,8 +1561,8 @@
      "id": "logic.ctu",
      "name": {
       "ru": "Счётчик вверх CTU",
-      "en": "Счётчик вверх CTU",
-      "zh": "Счётчик вверх CTU"
+      "en": "CTU up counter",
+      "zh": "加计数器 CTU"
      },
      "known": true,
      "passport_exists": true,
@@ -1537,7 +1573,7 @@
      "name": {
       "ru": "Веб-табло",
       "en": "Web display",
-      "zh": "网页显示屏"
+      "zh": "Web 显示"
      },
      "known": true,
      "passport_exists": true,
@@ -1548,7 +1584,7 @@
      "name": {
       "ru": "Веб-индикатор",
       "en": "Web indicator",
-      "zh": "网页指示灯"
+      "zh": "Web 指示灯"
      },
      "known": true,
      "passport_exists": true,
@@ -1558,8 +1594,8 @@
      "id": "hmi.web_header",
      "name": {
       "ru": "Веб-шапка",
-      "en": "Веб-шапка",
-      "zh": "Веб-шапка"
+      "en": "Web header",
+      "zh": "网页标题"
      },
      "known": true,
      "passport_exists": true,
@@ -1584,7 +1620,7 @@
    },
    "source_mtime": "2026-12-21T01:07:50+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.419",
+   "source_version": "0.5.466",
    "has_settings": true,
    "has_panel": true,
    "verification": {

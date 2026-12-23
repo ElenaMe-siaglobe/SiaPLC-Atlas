@@ -841,7 +841,7 @@ def build_help():
             raw = str(figure.get("image") or "").replace("\\", "/")
             name = os.path.basename(raw)
             src = os.path.join(HELP_IMAGES, name)
-            if not name or not name.lower().endswith((".png", ".jpg", ".jpeg", ".gif")) or not os.path.isfile(src):
+            if not name or not name.lower().endswith((".png", ".jpg", ".jpeg", ".gif", ".webp")) or not os.path.isfile(src):
                 continue
             shutil.copyfile(src, os.path.join(target_dir, name))
             copied.append((src, PROJECT))
