@@ -199,7 +199,23 @@ public partial class MainWindow : ChromeWindow
         try
         {
             using var doc = JsonDocument.Parse(json);
-            if (!doc.RootElement.TryGetProperty("type", out var type) || type.GetString() != "atlas-language") return;
+            if (!doc.RootElement.TryGetProperty("type", out var type)) return;
+            if (type.GetString() == "atlas-theme")
+            {
+                if (doc.RootElement.TryGetProperty("theme", out var themeNode))
+                {
+                    string? themeId = themeNode.GetString();
+                    if (themeId is not null && ThemeManager.Has(themeId) && !string.Equals(ThemeManager.Current.Id, themeId, StringComparison.OrdinalIgnoreCase))
+                    {
+                        // Общий выбор из web-переключателя: сохранить в config.json и
+                        // применить к нативному окну. OnThemeChanged перезагрузит страницу
+                        // уже с правильным серверным :root-цветом.
+                        Dispatcher.UIThread.Post(() => ThemeManager.Apply(themeId, persist: true));
+                    }
+                }
+                return;
+            }
+            if (type.GetString() != "atlas-language") return;
             if (!doc.RootElement.TryGetProperty("lang", out var langNode)) return;
             string? code = langNode.GetString();
             if (code is not ("ru" or "en" or "zh") || code == Loc.Language) return;

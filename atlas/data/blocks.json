@@ -11,7 +11,7 @@
    "en": "Functional blocks from the live SiaPLC-FBD-Mini passports: purpose, ports, parameters and code generation. Poster-only visual elements are in a separate section.",
    "zh": "来自实时 SiaPLC-FBD-Mini 护照的工作模块：用途、端口、参数和代码生成。仅用于海报的视觉元素单独列出。"
   },
-  "built_at": "2026-12-23T21:10:05+10:00",
+  "built_at": "2026-12-24T06:43:09+10:00",
   "updated_at": "2026-12-23T07:22:51+10:00",
   "source_path": "SiaPLC-FBD-Mini/Standards/Passports",
   "source_program": "SiaPLC-FBD-Mini",

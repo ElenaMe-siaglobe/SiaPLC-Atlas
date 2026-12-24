@@ -1,6 +1,6 @@
 {
  "schema": "siaplc/atlas/diagnostics/1",
- "built_at": "2026-12-23T21:10:05+10:00",
+ "built_at": "2026-12-24T06:43:09+10:00",
  "sources": {
   "SiaPLC-FBD-Mini": {
    "version": "0.5.466",

@@ -27,8 +27,9 @@ IMAGES = os.path.join(ATLAS, "images")
 SHOWCASE = os.path.join(PROJECT, "showcase")
 
 PROJECTS = os.path.dirname(os.path.dirname(PROJECT))
-FBD = os.path.join(PROJECTS, "RELEASE", "SiaPLC-FBD-Mini")
-HMI = os.path.join(PROJECTS, "RELEASE", "SiaPLC-HMI-Mini")
+CORE = os.path.join(PROJECTS, "core")
+FBD = os.path.join(CORE, "SiaPLC-FBD-Mini")
+HMI = os.path.join(CORE, "SiaPLC-HMI-Mini")
 PASSPORTS = os.path.join(FBD, "Standards", "Passports")
 I18N_DIR = os.path.join(FBD, "Standards", "i18n")
 TEMPLATES = os.path.join(FBD, "Codegen", "Templates")
@@ -147,7 +148,7 @@ def meta(file_id, title, desc, source_path, *, program="", version="", files=(),
         parts = source_path.replace("\\", "/").split("/")
         if program in ("SiaPLC-FBD-Mini", "SiaPLC-HMI-Mini"):
             rest = parts[1:] if parts and parts[0] == program else parts
-            actual = os.path.join(PROJECTS, "RELEASE", program, *rest)
+            actual = os.path.join(CORE, program, *rest)
         elif program == "SiaPLC-Atlas":
             actual = os.path.join(PROJECT, *parts)
     doc = {

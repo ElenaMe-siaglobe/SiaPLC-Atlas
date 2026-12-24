@@ -11,7 +11,7 @@
    "en": "Code templates from the live Codegen/Templates and external PlatformIO libraries.",
    "zh": "来自实时 Codegen/Templates 的代码模板和外部 PlatformIO 库。"
   },
-  "built_at": "2026-12-23T21:10:05+10:00",
+  "built_at": "2026-12-24T06:43:09+10:00",
   "updated_at": "2026-12-23T07:22:51+10:00",
   "source_path": "SiaPLC-FBD-Mini/Codegen/Templates + SiaPLC-FBD-Mini/libs",
   "source_program": "SiaPLC-FBD-Mini",

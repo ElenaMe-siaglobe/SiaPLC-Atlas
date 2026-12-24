@@ -6,6 +6,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SiaPLC-Atlas — живой справочник по FBD и HMI</title>
 <meta name="description" content="Атлас SiaPLC: 186 рабочих FBD-блоков и 10 визуальных, 110 HMI-виджетов с настоящими превью, 176 примеров схем, руководство RU/EN/ZH. Четыре темы, три языка, локально и онлайн.">
+<!-- Тема выбирается ДО первой отрисовки. Без этого каждый переход по меню показывал
+     кадр темы по умолчанию, а затем page.js внизу документа перекрашивал страницу. -->
+<script id="atlas-theme-boot">
+(function () {
+  var selected = "{{THEME_ID}}";
+  window.__ATLAS_THEME = selected;
+  try {
+    var valid = {{THEME_IDS_JSON}};
+    var lastServer = localStorage.getItem("atlas-theme-server");
+    var saved = localStorage.getItem("atlas-theme-web");
+    if (lastServer !== selected) {
+      if (saved) localStorage.removeItem("atlas-theme-web");
+      saved = "";
+      localStorage.setItem("atlas-theme-server", selected);
+    }
+    if (saved && valid.indexOf(saved) >= 0) selected = saved;
+  } catch (e) {}
+  if (selected) {
+    document.documentElement.setAttribute("data-atlas-theme", selected);
+    document.documentElement.style.colorScheme = (selected === "qubit-11" || selected === "vectra-9") ? "dark" : "light";
+  }
+})();
+</script>
 <!-- Как у сайтов без OG-картинки: мессенджер берёт заголовок/описание и маленькую растровую иконку. -->
 <link rel="icon" type="image/png" href="https://siaplc.ru/assets/favicon-clear.png">
 <link rel="apple-touch-icon" href="https://siaplc.ru/assets/favicon-clear.png">

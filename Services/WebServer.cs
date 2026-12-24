@@ -615,6 +615,10 @@ public static class WebServer
             .OrderBy(t => t.Order)
             .Select(t => "<option value=\"" + System.Net.WebUtility.HtmlEncode(t.Id) + "\">" +
                          System.Net.WebUtility.HtmlEncode(t.DisplayName) + "</option>"));
+        // Раннему выбору темы в <head> нужен тот же список допустимых id, что и у page.js.
+        var themeIdsJson = "[" + string.Join(",", ThemeManager.Themes
+            .OrderBy(t => t.Order)
+            .Select(t => "\"" + t.Id.Replace("\\", "\\\\").Replace("\"", "\\\"") + "\"")) + "]";
         var lang = Loc.Language is "en" or "zh" ? Loc.Language : "ru";
         // Мобильные браузеры и промежуточные кэши иногда держат JS дольше
         // no-store. Явная версия по mtime гарантирует загрузку исправления,
@@ -632,6 +636,7 @@ public static class WebServer
             .Replace("{{LANG}}", lang)
             .Replace("{{THEME_ID}}", ThemeManager.Current.Id)
             .Replace("{{THEME_OPTIONS}}", themeOptions)
+            .Replace("{{THEME_IDS_JSON}}", themeIdsJson)
             .Replace("{{THEME_CSS}}", themeCss)
             .Replace("{{PAGE_JS_V}}", pageJsVer)
             .Replace("{{PAGE_CSS_V}}", pageCssVer)

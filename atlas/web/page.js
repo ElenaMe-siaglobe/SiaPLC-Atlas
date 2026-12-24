@@ -77,6 +77,15 @@
       try { localStorage.setItem("atlas-theme-web", themeId); } catch (e) {}
     }
   }
+  function syncThemeToApp(themeId) {
+    // В нативном Atlas тема должна стать общей до следующего открытия окна.
+    // На публичном сайте/обычном браузере сообщения нет — работает localStorage.
+    try {
+      if (window.chrome && window.chrome.webview && window.chrome.webview.postMessage) {
+        window.chrome.webview.postMessage({ type: "atlas-theme", theme: themeId });
+      }
+    } catch (e) {}
+  }
   if (themeBox) {
     var initialTheme = serverTheme;
     try {
@@ -91,7 +100,13 @@
       if (savedTheme && themeIds.indexOf(savedTheme) >= 0) initialTheme = savedTheme;
     } catch (e) {}
     applyAtlasTheme(initialTheme, false);
-    themeBox.addEventListener("change", function () { applyAtlasTheme(themeBox.value, true); });
+    // Миграция старых сохранённых предпочтений (например LUMA-1 при serverTheme=qubit-11):
+    // сообщаем теме ядру, чтобы она сохранилась и нативное окно стартовало уже в ней.
+    if (initialTheme && initialTheme !== serverTheme) syncThemeToApp(initialTheme);
+    themeBox.addEventListener("change", function () {
+      applyAtlasTheme(themeBox.value, true);
+      syncThemeToApp(themeBox.value);
+    });
   }
 
   function chapterFromPath() {

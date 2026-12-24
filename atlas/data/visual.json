@@ -11,7 +11,7 @@
    "en": "These are not functional FBD blocks. They are decorative elements for a hardware poster or illustrative scheme: they perform no logic, control no hardware and generate no code. On the canvas they only pass a signal through for visual clarity.",
    "zh": "这些不是可工作的 FBD 模块，而是用于设备海报或示意图的装饰元素：不执行逻辑、不控制硬件、不生成代码；在画布上仅用于直观展示信号通过。"
   },
-  "built_at": "2026-12-23T21:10:05+10:00",
+  "built_at": "2026-12-24T06:43:09+10:00",
   "updated_at": "2026-12-23T07:22:51+10:00",
   "source_path": "SiaPLC-FBD-Mini/Standards/Passports",
   "source_program": "SiaPLC-FBD-Mini",
