@@ -130,6 +130,16 @@ python tools\i18n-passports.py --quiet
 
 Служебные GET только с этого ПК: `/api/version`, `/api/state`, `/api/atlas.json`, `/api/freshness`, `/api/diagnostics`. POST `/api/settings` (с токеном) открывает настройки. Для LAN — только чтение страниц и медиа.
 
+Витринный кадр главного окна — только локальный
+`GET /api/showcase-shot?out=<файл.png|webp>&format=png|webp&privacy=1&quality=78`.
+Он снимает самой программой (PrintWindow строго по клиентскому контуру DWM, без системной тени и
+подложек) всю нативную оболочку и страницу WebView2. `privacy=1` временно заменяет LAN-адрес в
+подвале на «адрес скрыт». Кадр всегда показывает фактическую текущую тему окна (ответ содержит её id):
+для остальных тем Atlas запускается с темой в `config.json`, чтобы и нативная оболочка, и веб-CSS
+были согласованы с первого кадра. Полный PNG и preview-WebP 720×420 (LUMA-1 около q78,
+≤32 КБ) — один и тот же кадр; перед витриной каждый смотрится глазами на прямые внешние углы,
+отсутствие обрезки и приватность IP/SSID/путей.
+
 ## Интерфейс и выпуск
 
 Настольная оболочка — **стандартный стек HMI/FBD**: `ChromeWindow` + `ChromeOptions` (шапка, шестерёнка настроек, кнопки окна), `ThemeManager`, `UiSettingsStore`, `SettingsWindow` и `WebView2Panel` подключены общим linked compile из `RELEASE\SiaPLC-FBD-Mini` — так же, как в `SiaPLC-HMI-Mini`. Имя, версия и режим — из сборки; `config.json` хранит только рабочие настройки (`port`, `lan`, `atlas_dir`, `print_dir`, `theme`, `language`). `ui.json` читает общий `UiSettingsStore` (шрифт, масштаб, старт в трей, максимизация). Архивные киты не используются.

@@ -72,6 +72,8 @@ public partial class App : Application
                 ShowWindow,
                 () => _window?.OpenSettings(AppInfo.Name),
                 Program.Services.GetRequiredService<ILogger>());
+            WebServer.ShowcaseShot = query => _window?.ShowcaseShot(query)
+                ?? "{\"ok\":false,\"error\":\"окно ещё не создано\"}";
             vm.ServerStatus = started;
             _window.RefreshNetworkStatus();
 

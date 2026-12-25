@@ -20,9 +20,9 @@
     <SelfContained>false</SelfContained>
     <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
     <AvaloniaNameGeneratorIsEnabled>true</AvaloniaNameGeneratorIsEnabled>
-    <Version>0.1.66</Version>
-    <FileVersion>0.1.66</FileVersion>
-    <AssemblyVersion>0.1.66</AssemblyVersion>
+    <Version>0.1.72</Version>
+    <FileVersion>0.1.72</FileVersion>
+    <AssemblyVersion>0.1.72</AssemblyVersion>
   </PropertyGroup>
 
   <ItemGroup>
@@ -54,6 +54,9 @@
 <Compile Include="..\SiaPLC-FBD-Mini\Views\SettingsWindow.cs" Link="Linked\SettingsWindow.cs" />
     <Compile Include="..\SiaPLC-FBD-Mini\Services\UpdateCheck.cs" Link="Linked\UpdateCheck.cs" />
     <Compile Include="..\SiaPLC-FBD-Mini\Services\WindowPlacement.cs" Link="Linked\WindowPlacement.cs" />
+    <!-- Витринный кадр самой программы: клиентский контур, приватность, PNG/WebP. -->
+    <Compile Include="..\SiaPLC-FBD-Mini\Services\WindowShot.cs" Link="Linked\WindowShot.cs" />
+    <Compile Include="..\SiaPLC-FBD-Mini\Services\ShowcaseExport.cs" Link="Linked\ShowcaseExport.cs" />
     <Compile Include="..\SiaPLC-FBD-Mini\Controls\WebView2Panel.cs" Link="Linked\WebView2Panel.cs" />
   </ItemGroup>
 

@@ -25,6 +25,8 @@ public static class WebServer
     private static ILogger? _log;
     private static MainViewModel? _vm;
     private static Action? _show;
+    /// <summary>Витринный кадр главного окна из самой Atlas: query → JSON ответа.</summary>
+    public static Func<string, string>? ShowcaseShot { get; set; }
     private static Action? _showSettings;
     private static string _token = "";
     private static string _state = "остановлен";
@@ -360,6 +362,18 @@ public static class WebServer
                     theme = ThemeManager.Current.Id,
                     language = Loc.Language
                 });
+            return;
+        }
+
+        if (path == "/api/showcase-shot")
+        {
+            var handler = ShowcaseShot;
+            if (handler is null)
+            {
+                Json(ctx, 503, new { ok = false, error = "окно ещё не готово" });
+                return;
+            }
+            Text(ctx, 200, "application/json; charset=utf-8", handler(ctx.Request.Url?.Query ?? ""));
             return;
         }
 

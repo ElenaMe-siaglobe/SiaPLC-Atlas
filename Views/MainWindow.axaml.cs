@@ -22,10 +22,96 @@ public partial class MainWindow : ChromeWindow
     private readonly DispatcherTimer _networkTimer;
     private string _pageLanguage = "";
 
+    private static string ShotArg(string query, string name)
+    {
+        foreach (var pair in query.TrimStart('?').Split('&', StringSplitOptions.RemoveEmptyEntries))
+        {
+            var at = pair.IndexOf('=');
+            var key = at < 0 ? pair : pair[..at];
+            if (!key.Equals(name, StringComparison.OrdinalIgnoreCase)) continue;
+            return at < 0 ? "" : Uri.UnescapeDataString(pair[(at + 1)..].Replace('+', ' '));
+        }
+        return "";
+    }
+
+    /// <summary>
+    /// GET /api/showcase-shot?out=...png|webp&amp;format=png|webp&amp;theme=luma-1&amp;privacy=1
+    /// Полный кадр Atlas: нативное окно и WebView2 через PrintWindow строго по клиентскому контуру.
+    /// Privacy скрывает LAN-адрес в подвале. После кадра тема и подписи возвращаются.
+    /// </summary>
+    public string ShowcaseShot(string query)
+    {
+        var output = ShotArg(query, "out");
+        if (string.IsNullOrWhiteSpace(output))
+            return JsonSerializer.Serialize(new { ok = false, error = "не задан out" });
+        output = Path.GetFullPath(output);
+        var format = ShotArg(query, "format").TrimStart('.').ToLowerInvariant();
+        if (format.Length == 0) format = Path.GetExtension(output).TrimStart('.').ToLowerInvariant();
+        if (format is not ("png" or "webp"))
+            return JsonSerializer.Serialize(new { ok = false, error = "формат только png или webp" });
+        var quality = int.TryParse(ShotArg(query, "quality"), out var q) ? Math.Clamp(q, 1, 100) : 100;
+        var privacy = ShotArg(query, "privacy") != "0";
+        var shotTheme = ThemeManager.Current.Id;
+        string? saved = null;
+        var error = "";
+        var oldLabel = ""; var oldUrl = ""; var oldStatus = "";
+        try
+        {
+            if (privacy)
+            {
+                Dispatcher.UIThread.InvokeAsync(() =>
+                {
+                    oldLabel = LanLabel.Text ?? ""; oldUrl = LanUrlText.Text ?? ""; oldStatus = LanStatusText.Text ?? "";
+                    LanLabel.Text = "Сеть";
+                    LanUrlText.Text = "адрес скрыт";
+                    LanStatusText.Text = "";
+                }).GetAwaiter().GetResult();
+                Thread.Sleep(180);
+            }
+            Directory.CreateDirectory(Path.GetDirectoryName(output) ?? ".");
+            var hwnd = TryGetPlatformHandle()?.Handle ?? IntPtr.Zero;
+            if (format == "png")
+            {
+                saved = Dispatcher.UIThread.InvokeAsync(() => WindowShot.Capture(hwnd, output)).GetAwaiter().GetResult();
+            }
+            else
+            {
+                var temp = Path.Combine(Path.GetTempPath(), "sia-atlas-showcase-" + Guid.NewGuid().ToString("N") + ".png");
+                try
+                {
+                    var png = Dispatcher.UIThread.InvokeAsync(() => WindowShot.Capture(hwnd, temp)).GetAwaiter().GetResult();
+                    if (png is not null) saved = ShowcaseExport.TryWebp(png, output, quality, out error) ? output : null;
+                    else error = "PrintWindow вернул пустой кадр";
+                }
+                finally { try { if (File.Exists(temp)) File.Delete(temp); } catch { } }
+            }
+            if (saved is null && error.Length == 0) error = "PrintWindow вернул пустой кадр";
+        }
+        catch (Exception ex) { error = ex.Message; }
+        finally
+        {
+            try
+            {
+                if (privacy)
+                    Dispatcher.UIThread.InvokeAsync(() => { LanLabel.Text = oldLabel; LanUrlText.Text = oldUrl; LanStatusText.Text = oldStatus; }).GetAwaiter().GetResult();
+            }
+            catch (Exception ex) { FileLogger.Write("showcase: восстановление вида — " + ex.Message); }
+        }
+        var size = saved is null ? (0, 0) : ShowcaseExport.RasterSize(saved);
+        return JsonSerializer.Serialize(new
+        {
+            ok = saved is not null, path = saved ?? "", format, theme = shotTheme, privacy,
+            width = size.Item1, height = size.Item2, error
+        });
+    }
+
     public MainWindow(MainViewModel vm)
     {
         _vm = vm;
         InitializeComponent();
+        // directive_main_form_no_rounding: главная форма — строго прямоугольная,
+        // с акцентной рамкой; скругления остаются только у внутренних карточек.
+        SquareWindowFrame = true;
         _pageLanguage = Loc.Language;
         ChromeOptions.Title = AppInfo.Name;
         ChromeOptions.PanelHeight = 46;
