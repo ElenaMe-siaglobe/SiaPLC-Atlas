@@ -37,7 +37,7 @@
     "input.button",
     "logic.clock_display",
     "logic.ctu",
-    "logic.event_log",
+    "user.event_log",
     "logic.number_to_string",
     "logic.r_trig",
     "logic.relay",

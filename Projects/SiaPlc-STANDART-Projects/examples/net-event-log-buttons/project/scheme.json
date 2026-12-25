@@ -12,7 +12,7 @@
         "collapsed": false,
         "fontSize": 14,
         "height": 60,
-        "text": "hmi.web_button (ключ callBtn) при нажатии на 250 мс выставляет value=true и код event=2 («открыто кнопкой»). logic.event_log получает код на вход event и записывает событие по фронту в кольцо ёмкостью 20 записей в NVS. Выход count — число записей — идёт на вход value веб-табло eventCount. Когда в схеме есть event_log, веб-сервер отдаёт журнал странице под ключом log. На панели panel.json: шапка, кнопка callBtn и табло eventCount.",
+        "text": "hmi.web_button (ключ callBtn) при нажатии на 250 мс выставляет value=true и код event=2 («открыто кнопкой»). user.event_log получает код на вход event и записывает событие по фронту в кольцо ёмкостью 20 записей в NVS. Выход count — число записей — идёт на вход value веб-табло eventCount. Когда в схеме есть event_log, веб-сервер отдаёт журнал странице под ключом log. На панели panel.json: шапка, кнопка callBtn и табло eventCount.",
         "textHidden": false,
         "title": "Журнал событий · веб-кнопка",
         "width": 1200
@@ -54,7 +54,7 @@
     },
     {
       "id": "log",
-      "passport": "logic.event_log",
+      "passport": "user.event_log",
       "x": 474,
       "y": 368,
       "view": "text",

@@ -11,11 +11,11 @@
    "en": "Two programs, one project: from the first diagram to the operator panel and firmware",
    "zh": "两个程序，一个项目：从第一张功能块图到操作面板和固件"
   },
-  "built_at": "2026-12-24T06:43:09+10:00",
+  "built_at": "2026-12-25T07:44:39+10:00",
   "updated_at": "2026-12-23T20:45:52+10:00",
   "source_path": "content/help.json",
   "source_program": "SiaPLC-Atlas",
-  "source_version": "0.1.63",
+  "source_version": "0.1.65",
   "source_exists": true,
   "freshness": "snapshot",
   "source_files": 17,
@@ -28,7 +28,7 @@
   "source_programs": [
    {
     "program": "SiaPLC-FBD-Mini",
-    "version": "0.5.466",
+    "version": "0.5.486",
     "role": {
      "ru": "рабочее место инженера",
      "en": "engineer workstation",
@@ -37,7 +37,7 @@
    },
    {
     "program": "SiaPLC-HMI-Mini",
-    "version": "0.1.93",
+    "version": "0.1.97",
     "role": {
      "ru": "экран оператора",
      "en": "operator screen",

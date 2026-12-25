@@ -127,7 +127,7 @@
     },
     {
       "id": "journal",
-      "passport": "logic.event_log",
+      "passport": "user.event_log",
       "x": 624,
       "y": 875,
       "view": "text",

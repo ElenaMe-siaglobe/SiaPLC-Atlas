@@ -2,23 +2,23 @@
  "format": "siaplc/atlas/3",
  "license": "MIT License · Copyright (c) 2026 Elena Me · SiaPLC-AiStudio (SiaGlobe, SiaPLC) · Source: https://siaplc.ru",
  "version": "3.1.0",
- "built_at": "2026-12-24T06:43:09+10:00",
- "updated": "2026-12-24T06:43:09+10:00",
+ "built_at": "2026-12-25T07:44:39+10:00",
+ "updated": "2026-12-25T07:44:39+10:00",
  "freshness": "snapshot",
  "counts": {
   "blocks": 188,
   "visual": 10,
   "blocks_total": 198,
   "help": 9,
-  "widgets": 51,
+  "widgets": 52,
   "libraries": 177,
-  "standards": 672,
+  "standards": 678,
   "examples": 176,
   "user-examples": 7
  },
  "sources": {
   "SiaPLC-FBD-Mini": {
-   "version": "0.5.466",
+   "version": "0.5.486",
    "version_source": "SiaPLC-FBD-Mini.csproj",
    "root": "RELEASE/SiaPLC-FBD-Mini",
    "passports": 198,
@@ -27,10 +27,10 @@
    "templates": 163
   },
   "SiaPLC-HMI-Mini": {
-   "version": "0.1.93",
+   "version": "0.1.97",
    "version_source": "SiaPLC-HMI-Mini.csproj",
    "root": "RELEASE/SiaPLC-HMI-Mini",
-   "widgets": 51
+   "widgets": 52
   }
  },
  "images": {
@@ -38,8 +38,8 @@
   "blocks_total": 198,
   "blocks_functional_ready": 188,
   "blocks_visual_ready": 10,
-  "widgets_ready": 51,
-  "widgets_total": 51,
+  "widgets_ready": 52,
+  "widgets_total": 52,
   "missing_blocks": [],
   "missing_widgets": [],
   "missing_images": [],
@@ -56,63 +56,63 @@
  "files": [
   {
    "path": "data/blocks.json",
-   "bytes": 2728018,
-   "sha256": "d1682cfdb10757b865853fc1a4457e299095b90a14a015cc55ddcf4d7bab3a7b"
+   "bytes": 2731385,
+   "sha256": "eadf7ed7a32e5bc3eccb558245c46f1a86d6775c30a0996c56a7e35765065c1e"
   },
   {
    "path": "data/diagnostics.json",
-   "bytes": 1456,
-   "sha256": "4e8c4f8a6b7e598f2e3c7739fc04cb3ca930e82de6672eb061453d0bc38ed185"
+   "bytes": 1597,
+   "sha256": "ab57f9e48959e825a3a28586aaf648661d0481456fce5ae577235c8896617b84"
   },
   {
    "path": "data/examples.json",
-   "bytes": 1011465,
-   "sha256": "5a01ca5cbfd3ffa1c5fd253be852450fe65175365a1753c0767c92c0dc4b9df2"
+   "bytes": 1011451,
+   "sha256": "a309b9a016a1a6c778f1eb3ba0a9bb22b910ec8125f7d18f77aeeac49de1d899"
   },
   {
    "path": "data/help.json",
    "bytes": 240508,
-   "sha256": "9ee4a1da2db8e6207becb7adf1b8dfa0c61608a1ec4c55227eedf1f3e40d36d2"
+   "sha256": "40f56a9765468cc3b486f1cbc2c9ca06d187f69367895731da6947e288924df2"
   },
   {
    "path": "data/home.json",
    "bytes": 16982,
-   "sha256": "febe6caf72c68ce9e2fc890ceb9d0914893fb63a88d99c8c3aba6d2cb84c2f0a"
+   "sha256": "237a4d2a8656ac5a61f0d43d86d893e8f55662052e4c0156f7e8e74b5729d041"
   },
   {
    "path": "data/libraries.json",
-   "bytes": 66971,
-   "sha256": "905fcb72ceb10d40e97da2102e9296ba38106dcd86f537daa7bf9c58bb3743c1"
+   "bytes": 66959,
+   "sha256": "9cb8c6748f1e645a3bd35be4f29e565cb1b05f6a794d21c0fc5de07fae34af10"
   },
   {
    "path": "data/sections.json",
    "bytes": 4260,
-   "sha256": "4a9b8cbbf7f57523278101718fd4777221eb798b28fe70e4d62c8fc6472a1c96"
+   "sha256": "5e2afb39d48cad5c9fbd41270fc9aa203a4e9c57fe4d1fea9971460b5242f196"
   },
   {
    "path": "data/standards.json",
    "bytes": 2844,
-   "sha256": "6006ce48a0046dcf5619cb0d838ea2848cd6b0a0e8c4d273b7f61eda7ca03f29"
+   "sha256": "021fd6f797f37cfa7d664d81a68059a7d342bbc60ac4fd3f4ac51d77a028b076"
   },
   {
    "path": "data/user-examples.json",
-   "bytes": 60240,
-   "sha256": "1db0db50d173eb26285433640e9e9991ea1921b819da194139ad8de3f81fadf4"
+   "bytes": 60228,
+   "sha256": "7fcb8c5f7b3d2dd04b70ad6d6fbe35ff27d92a09dbd8633fbf939d7f33e99edc"
   },
   {
    "path": "data/visual.json",
-   "bytes": 44402,
-   "sha256": "8a5939608afc7effdc5ce1cdeac09663a1d53ea4d0c4d1bf656033689e86f08b"
+   "bytes": 44582,
+   "sha256": "a4ecd68c539c3820167d34b76bc781efcc8b07403f5e599883b5309fd327b895"
   },
   {
    "path": "data/widgets.json",
-   "bytes": 125602,
-   "sha256": "2efb80d8062ae9896dce6c7f4d5dfca742b37bdf5a92c303653c0f63ba8adf58"
+   "bytes": 127462,
+   "sha256": "9fae0ee6b827b6fc8efd1b74cc808db18ef99ff72d7fcc2cedd825b932b5b3a6"
   },
   {
    "path": "exports/examples-text.json",
-   "bytes": 661146,
-   "sha256": "9dff6f9f0747d191a081cca34bf967dd7629a11bbb95cf13ce3dfaa8d3cb7a4e"
+   "bytes": 661132,
+   "sha256": "e565a10df471a15c0756bf573ff5aefde0f5dbe6d91bef351532746b348e8f77"
   },
   {
    "path": "images/blocks/actuators/actuator.relay.png",
@@ -170,11 +170,6 @@
    "sha256": "46530e377c017aeac66e0db220cf0b3737c5fcc4b83e838b8c381eba187f20e1"
   },
   {
-   "path": "images/blocks/actuators/logic.decode.png",
-   "bytes": 38288,
-   "sha256": "9bec66d80c6957316dd85e3ca9c850367fe6b988ea9f83305e10109b68099ad4"
-  },
-  {
    "path": "images/blocks/actuators/logic.relay.png",
    "bytes": 28885,
    "sha256": "1ef30873d042a3be541519ec2814bf47d3e37e36427da1ed36b4e0a7d190db71"
@@ -213,11 +208,6 @@
    "path": "images/blocks/data/logic.array_values.png",
    "bytes": 34378,
    "sha256": "3f3da8d0f8fef6cc6d9e84ccefd1effc7f10fecbb47d806679d5dd69cf7bfc16"
-  },
-  {
-   "path": "images/blocks/data/logic.event_log.png",
-   "bytes": 67637,
-   "sha256": "ac601deefd0df3eb7878928243f4e52f9c86e3faf6e40b09b3183a0a60b3a8d7"
   },
   {
    "path": "images/blocks/data/logic.number_to_string.png",
@@ -495,24 +485,9 @@
    "sha256": "dd14e23b50a6e1710f3fce67fb44dabc57987ac60631b044ec45aaeb4cbf0d3d"
   },
   {
-   "path": "images/blocks/logic/hmi.web_control.png",
-   "bytes": 40571,
-   "sha256": "0640a28efa92c651594a2d4b24256868fd9283ba576a4564b34a3e09a7283027"
-  },
-  {
-   "path": "images/blocks/logic/hmi.web_header.png",
-   "bytes": 46010,
-   "sha256": "44b15a889e360d1a974f3b4911aab2abe2a99d1cfc92ec7639ee73fce8e5b5af"
-  },
-  {
    "path": "images/blocks/logic/logic.and.png",
    "bytes": 28935,
    "sha256": "b9210e5fccad77b57ef0492c6bf6b177e9d72fc072ec89a8001b0461104ca2dc"
-  },
-  {
-   "path": "images/blocks/logic/logic.call.png",
-   "bytes": 56812,
-   "sha256": "7973214364c50d88d8a1eee113c9d9bbac0845a741062404943e5effb1a01d67"
   },
   {
    "path": "images/blocks/logic/logic.demux.png",
@@ -540,19 +515,9 @@
    "sha256": "6e2448451cf52c3c548025de3ae3a8116edab0fdf6a065376c11eb9056c4f8bf"
   },
   {
-   "path": "images/blocks/logic/logic.keybase.png",
-   "bytes": 49944,
-   "sha256": "f3c0ea47e6ca0ee0b56388bbc30c90d3b72be7713536ff590314c5d59f30d905"
-  },
-  {
    "path": "images/blocks/logic/logic.le.png",
    "bytes": 31132,
    "sha256": "15fe8d11cba341e5bfb3f974b89bca932e786cda8d010f6592c10ef88243c221"
-  },
-  {
-   "path": "images/blocks/logic/logic.line.png",
-   "bytes": 53012,
-   "sha256": "3cc91fc2aaebb862acc494303167869b01d43891cb0061f17c90a95674f4cddb"
   },
   {
    "path": "images/blocks/logic/logic.lt.png",
@@ -608,11 +573,6 @@
    "path": "images/blocks/logic/logic.select.png",
    "bytes": 38218,
    "sha256": "0616a5953b418484924766066b3371b8f7c1123ef80e2f6856dfc69b40620c3a"
-  },
-  {
-   "path": "images/blocks/logic/logic.sim_line.png",
-   "bytes": 39911,
-   "sha256": "532509a5efd18811d2d3d1a6ea7f0a3f4436c2a041f1f64d84b2e878c42f8558"
   },
   {
    "path": "images/blocks/logic/logic.switch_case.png",
@@ -1060,9 +1020,44 @@
    "sha256": "32fb6fe6050894b8682d16d8d7baf4d404471df4f2af3b6e4ffbdbc2ab154e4f"
   },
   {
+   "path": "images/blocks/user/user.call.png",
+   "bytes": 56812,
+   "sha256": "7973214364c50d88d8a1eee113c9d9bbac0845a741062404943e5effb1a01d67"
+  },
+  {
+   "path": "images/blocks/user/user.decode.png",
+   "bytes": 38288,
+   "sha256": "9bec66d80c6957316dd85e3ca9c850367fe6b988ea9f83305e10109b68099ad4"
+  },
+  {
+   "path": "images/blocks/user/user.event_log.png",
+   "bytes": 67637,
+   "sha256": "ac601deefd0df3eb7878928243f4e52f9c86e3faf6e40b09b3183a0a60b3a8d7"
+  },
+  {
+   "path": "images/blocks/user/user.keybase.png",
+   "bytes": 49944,
+   "sha256": "f3c0ea47e6ca0ee0b56388bbc30c90d3b72be7713536ff590314c5d59f30d905"
+  },
+  {
+   "path": "images/blocks/user/user.line.png",
+   "bytes": 53012,
+   "sha256": "3cc91fc2aaebb862acc494303167869b01d43891cb0061f17c90a95674f4cddb"
+  },
+  {
+   "path": "images/blocks/user/user.sim_line.png",
+   "bytes": 39911,
+   "sha256": "532509a5efd18811d2d3d1a6ea7f0a3f4436c2a041f1f64d84b2e878c42f8558"
+  },
+  {
    "path": "images/blocks/web/hmi.web_button.png",
    "bytes": 41427,
    "sha256": "b637ef92845c1e9cb54744c8356bafa158182fdf699e14ab0ae1e93680bd7d7e"
+  },
+  {
+   "path": "images/blocks/web/hmi.web_control.png",
+   "bytes": 40571,
+   "sha256": "0640a28efa92c651594a2d4b24256868fd9283ba576a4564b34a3e09a7283027"
   },
   {
    "path": "images/blocks/web/hmi.web_display.png",
@@ -1073,6 +1068,11 @@
    "path": "images/blocks/web/hmi.web_gauge.png",
    "bytes": 37168,
    "sha256": "a8f645b806601bcef94e0b540806be1130251b453060acadd307f53b5c2f3100"
+  },
+  {
+   "path": "images/blocks/web/hmi.web_header.png",
+   "bytes": 46010,
+   "sha256": "44b15a889e360d1a974f3b4911aab2abe2a99d1cfc92ec7639ee73fce8e5b5af"
   },
   {
    "path": "images/blocks/web/hmi.web_indicator.png",
@@ -2320,6 +2320,11 @@
    "sha256": "401ada5eaf8a5775f673e4960206daf7ffe00ed6c7d569ca5f15c68b432c9eda"
   },
   {
+   "path": "images/widgets/theme_switch.png",
+   "bytes": 5259,
+   "sha256": "dc56fed606f50402287f47bd3c3ed59481614c3320cbdad57b90002ed859f399"
+  },
+  {
    "path": "images/widgets/thermometer.png",
    "bytes": 18257,
    "sha256": "baccc66bcb969a4aef3e35ca7f299e935ab14b9d89c3449db9fd4071bdd2c0fd"
@@ -2361,14 +2366,14 @@
   },
   {
    "path": "web/page.html",
-   "bytes": 3547,
-   "sha256": "81c31079f976175c9790b7eb3af6b253e232ecbabe14def69204e0de7a0ae4fc"
+   "bytes": 4618,
+   "sha256": "6cd90b825873b103dde1e446c2fd0b54ea31c08bfa99ec7ca9d76fd74a0c3a86"
   },
   {
    "path": "web/page.js",
-   "bytes": 86973,
-   "sha256": "4e5892482ce3f8d85346dd1386ef810c3190ba0c770dc13ffb13635481b3c75e"
+   "bytes": 87913,
+   "sha256": "89c248194f31eec007e7152044dabf70f83798304ecad8340ba3aa8da3e2f96b"
   }
  ],
- "bytes_total": 121682486
+ "bytes_total": 121695252
 }

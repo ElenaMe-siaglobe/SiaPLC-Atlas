@@ -11,17 +11,17 @@
    "en": "Live SiaPLC-HMI-Mini widget catalogue. Only canonical preview.png files from the widget folders are shown.",
    "zh": "实时 SiaPLC-HMI-Mini 组件目录。仅显示组件文件夹中的标准 preview.png。"
   },
-  "built_at": "2026-12-24T06:43:09+10:00",
-  "updated_at": "2026-12-23T21:06:06+10:00",
+  "built_at": "2026-12-25T07:44:39+10:00",
+  "updated_at": "2026-12-24T23:37:48+10:00",
   "source_path": "SiaPLC-HMI-Mini/Standards/widgets",
   "source_program": "SiaPLC-HMI-Mini",
-  "source_version": "0.1.93",
+  "source_version": "0.1.97",
   "source_exists": true,
   "freshness": "snapshot",
-  "source_files": 102,
-  "source_fingerprint": "4983281baeb681f43564c2971bbf8818ce17f4fe34b7eb36816b417882404468",
-  "count": 51,
-  "image_ready_widgets": 51,
+  "source_files": 104,
+  "source_fingerprint": "3cc4904fd0525bd8c3d84249c6f2a8539b84fa73e6c151c052771a78845dbd88",
+  "count": 52,
+  "image_ready_widgets": 52,
   "image_missing_widgets": 0,
   "missing_images": [],
   "translations_ru_only": true,
@@ -30,7 +30,7 @@
   "taxonomy_schema": "siaplc/hmi/widget-taxonomy/1",
   "taxonomy_categories": 7,
   "with_examples": 10,
-  "without_examples": 41,
+  "without_examples": 42,
   "example_usage_rule": "examples_count = число опубликованных примеров, где blocks[].id содержит FBD-блок, в passport.json которого widget равен id этого HMI-виджета"
  },
  "kind": "widgets",
@@ -69,7 +69,7 @@
    "source_sha256": "cce7ec61c48f11b74fb51732c174e48919f9a6332fcdf9fe9f9f3303d78478b6",
    "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.93",
+   "source_version": "0.1.97",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -140,7 +140,7 @@
    "source_sha256": "b66616c4f809d3c49b4121d07315ceabf07e38c7ef7e3c1310e400280c5aca00",
    "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.93",
+   "source_version": "0.1.97",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -189,7 +189,7 @@
    "source_sha256": "57ffed10116f4dd870a18ae75205be088a1b23d4178278f32fdaebc8fa9d583f",
    "source_mtime": "2026-12-20T09:39:55+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.93",
+   "source_version": "0.1.97",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -238,7 +238,7 @@
    "source_sha256": "5ed6c7e1adefba70b99d7859ec7a406cf93ee83b031106ec10d20a7867580cb4",
    "source_mtime": "2026-12-20T09:39:55+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.93",
+   "source_version": "0.1.97",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -305,7 +305,7 @@
    "source_sha256": "c0fad7d271cb1af8783713bc10f5c9b3b28c23b592a29e3de996edb20b5e2275",
    "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.93",
+   "source_version": "0.1.97",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -354,7 +354,7 @@
    "source_sha256": "0b76a014c77caf3a154eb3929124706919a331b6e0c927ae3c47e386d19a2cbc",
    "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.93",
+   "source_version": "0.1.97",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -403,7 +403,7 @@
    "source_sha256": "209d37d36653fb1a88d5efefe1c14437ddd41f4342972f550fe4ef5865f1329c",
    "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.93",
+   "source_version": "0.1.97",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -493,7 +493,7 @@
    "source_sha256": "ca837a66822537330fbe12434ff536c2110570a4a1f540273d0e01adc605f228",
    "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.93",
+   "source_version": "0.1.97",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -550,7 +550,7 @@
    "source_sha256": "e96fb21f2fd2fcba04230a561397fb3051df30942f2ebdcf8e10fc6ebed9e30d",
    "source_mtime": "2026-12-20T09:39:55+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.93",
+   "source_version": "0.1.97",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -608,7 +608,7 @@
    "source_sha256": "5390f371c04a6036bb3e515f65538ebaa78336156e0a302e28333ce904004e8b",
    "source_mtime": "2026-12-20T09:39:55+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.93",
+   "source_version": "0.1.97",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -777,7 +777,7 @@
    "source_sha256": "fcb51b3368f30bf8389568a6cf19ee21539c49dbf1adf43437e4490e58c0fedc",
    "source_mtime": "2026-12-20T09:39:55+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.93",
+   "source_version": "0.1.97",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -845,7 +845,7 @@
    "source_sha256": "ddc9981973d24a3123c0c649903ec73924ca4fe0e9cf381aeea37a2767725041",
    "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.93",
+   "source_version": "0.1.97",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -894,7 +894,7 @@
    "source_sha256": "0bfeab121fe4568da576d9b446265912d9ab4c742e62ed73d963f2e1c0e482eb",
    "source_mtime": "2026-12-20T09:39:55+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.93",
+   "source_version": "0.1.97",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -943,7 +943,7 @@
    "source_sha256": "f46256a91e6f605ef3a059c1aa3be605cd774388a21047a978b4a25e69b83c0a",
    "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.93",
+   "source_version": "0.1.97",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -1015,7 +1015,7 @@
    "source_sha256": "2ec6322acc3e2051b3ac4103db8160ade63480d2aa9ed87bef65fdef5ff18fd5",
    "source_mtime": "2026-12-20T09:39:55+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.93",
+   "source_version": "0.1.97",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -1078,7 +1078,7 @@
    "source_sha256": "2ed75967f31508bbad42464bda4bcca5f3dc141f23e2adbd369838b15b4182ab",
    "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.93",
+   "source_version": "0.1.97",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -1134,7 +1134,7 @@
    "source_sha256": "7a64719c8d4a34304d3fe5482dcdad5641f44446aa7b3166432df6d0aa7f8115",
    "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.93",
+   "source_version": "0.1.97",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -1193,7 +1193,7 @@
    "source_sha256": "fb27fbef55dd1455baa7ec462e8cf18d871c39ff99a461c961d739d72bddf02f",
    "source_mtime": "2026-12-20T09:39:55+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.93",
+   "source_version": "0.1.97",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -1258,7 +1258,7 @@
    "source_sha256": "f4723aa78649dd180151edd09c31b97f965b339e6eeb647cebbf7ace0f0d4149",
    "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.93",
+   "source_version": "0.1.97",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -1340,7 +1340,7 @@
    "source_sha256": "044eb317279ed0343f38722f1fe20639863684f45d79a733d2b3a6ffa3597387",
    "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.93",
+   "source_version": "0.1.97",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -1389,7 +1389,7 @@
    "source_sha256": "9c354c4146ae4f6e07af35217b70fe4f80f21cba7d5ce1992f07d47b0db2321b",
    "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.93",
+   "source_version": "0.1.97",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -1451,7 +1451,7 @@
    "source_sha256": "922076a77c86a5d975c57adb4c60c58e6a2aead4232698ea67d115f4c68262a8",
    "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.93",
+   "source_version": "0.1.97",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -1526,7 +1526,7 @@
    "source_sha256": "fa58f5799280806c62e9f69f066dedf24ace1fb5488b80a250382149dcdacf34",
    "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.93",
+   "source_version": "0.1.97",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -1575,7 +1575,7 @@
    "source_sha256": "7fec847816d9435ab795713cdbe0b290d7a58002a13775bfe374b9572b2a026c",
    "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.93",
+   "source_version": "0.1.97",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -1624,7 +1624,7 @@
    "source_sha256": "9f73b14e8bb98b774e5c7a002e226b6832db9dde8801d39c691aa4c8e826db43",
    "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.93",
+   "source_version": "0.1.97",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -1673,7 +1673,7 @@
    "source_sha256": "af6a7d7809c144bcb277da7d2a4871b20990667e8629126d4e73e71fecba76cf",
    "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.93",
+   "source_version": "0.1.97",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -1722,7 +1722,7 @@
    "source_sha256": "417245e7c79d996cf61aaf1c2961fb0d34befd5765f4789e3ccd55994a20f669",
    "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.93",
+   "source_version": "0.1.97",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -1771,7 +1771,7 @@
    "source_sha256": "8f2185d97e04b249128e900fb2432642282a4c9d112ee210e77af49b034c345f",
    "source_mtime": "2026-12-22T12:43:02+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.93",
+   "source_version": "0.1.97",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -1820,7 +1820,7 @@
    "source_sha256": "6a450e0e9bdac7f1729388a482a30bd9e83aeb53d9f6695f30f695ef86c191f1",
    "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.93",
+   "source_version": "0.1.97",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -1887,7 +1887,7 @@
    "source_sha256": "76b55df1c9ee1510e1361abd9d7f904e8ebb40ee9cfecf690747d9a6a7f67325",
    "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.93",
+   "source_version": "0.1.97",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -1954,7 +1954,7 @@
    "source_sha256": "fb3c81e2391e71cef25e26e02e0f0e2e72b5e5dbe2b13029787032bd3109ca3c",
    "source_mtime": "2026-12-20T00:04:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.93",
+   "source_version": "0.1.97",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -2003,7 +2003,7 @@
    "source_sha256": "39511a01d6036cf25c1095eca262109515bdbefb31ba2aba63ff64c58de01a31",
    "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.93",
+   "source_version": "0.1.97",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -2071,7 +2071,7 @@
    "source_sha256": "da8e9494d5d8edaa6d4ce98e203c9d9fa2eda9e00a467f11c34f06fcac081882",
    "source_mtime": "2026-12-20T09:39:55+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.93",
+   "source_version": "0.1.97",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -2120,7 +2120,7 @@
    "source_sha256": "4f37cbd707f3a2e866f8e65db3ab4e26dfee4c7c8c8e052636be12db93818273",
    "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.93",
+   "source_version": "0.1.97",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -2181,7 +2181,7 @@
    "source_sha256": "2549c8de0ef5b72070bbfa1a472161f64aa7f4f0b524c847222af277ee0f9b02",
    "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.93",
+   "source_version": "0.1.97",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -2245,7 +2245,7 @@
    "source_sha256": "25a856a8f1ea58a9b20cc2d96ab199e40a750639197af8ae7774a8086f542984",
    "source_mtime": "2026-12-20T09:39:55+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.93",
+   "source_version": "0.1.97",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -2307,7 +2307,7 @@
    "source_sha256": "80f6e32e387d10ee252ac309ff73f21f904fd376eff9a6d06465de0ee4f57291",
    "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.93",
+   "source_version": "0.1.97",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -2374,7 +2374,7 @@
    "source_sha256": "8ecb64687365ccc053646b29d0b870c6881ca5abb046619fce8db3f59cf5eb92",
    "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.93",
+   "source_version": "0.1.97",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -2473,7 +2473,7 @@
    "source_sha256": "b248f5e54be45b64e38aea7e7f880069ee970a337de255da145ad4d6808be7a0",
    "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.93",
+   "source_version": "0.1.97",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -2522,7 +2522,7 @@
    "source_sha256": "908ba4991aed9e7c6757f92f8603c1579b072187ae30faa4f1871c03df7771ea",
    "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.93",
+   "source_version": "0.1.97",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -2571,7 +2571,7 @@
    "source_sha256": "f86b61ddb126af1fde411b0eddac5314860c7e50ec8932d46e029a88d445bc79",
    "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.93",
+   "source_version": "0.1.97",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -2633,7 +2633,7 @@
    "source_sha256": "ef709f9261d97e5d3dd98512a653c96fd3d361863d297f146da0efae8819492c",
    "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.93",
+   "source_version": "0.1.97",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -2695,7 +2695,7 @@
    "source_sha256": "8877e2382f7ffcb7ff7935e00f10bf6b058d33641c1810d104665894921ed59e",
    "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.93",
+   "source_version": "0.1.97",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -2758,7 +2758,56 @@
    "source_sha256": "8654d210b40fdbddd91551634f8f4a1d8203fa87f4ba70bf08c6c67072e278b2",
    "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.93",
+   "source_version": "0.1.97",
+   "translation": {
+    "complete": false,
+    "fallback_to_ru": [
+     "en",
+     "zh"
+    ],
+    "available_languages": [
+     "ru"
+    ]
+   },
+   "examples_count": 0,
+   "example_slugs": [],
+   "example_source_blocks": []
+  },
+  {
+   "id": "theme_switch",
+   "name": "Тема оформления",
+   "purpose": "Оператор выбирает тему пульта: LUMA-1, VECTRA-9, KIBER-7 или QUBIT-11. Выбор хранится на устройстве и не меняет panel.json.",
+   "how": "",
+   "hint": "",
+   "category": "Оболочка, навигация и сеть",
+   "group": "Веб-оболочка и сеть",
+   "folder": "theme_switch",
+   "tree_path": [
+    "Оболочка, навигация и сеть",
+    "Веб-оболочка и сеть"
+   ],
+   "version": "1.0.0",
+   "display": [],
+   "files": [],
+   "demo": {},
+   "image": "images/widgets/theme_switch.png?v=dc56fed606f5",
+   "image_status": "ready",
+   "image_reason": "",
+   "image_source": "Standards/widgets/Оболочка, навигация и сеть/Веб-оболочка и сеть/theme_switch/preview.png",
+   "image_source_exists": true,
+   "image_sha256": "dc56fed606f50402287f47bd3c3ed59481614c3320cbdad57b90002ed859f399",
+   "image_bytes": 5259,
+   "image_mtime": "2026-12-24T23:37:48+10:00",
+   "image_captured_at": "2026-12-24T23:37:48+10:00",
+   "image_width": 480,
+   "image_height": 220,
+   "image_format": "png",
+   "source_path": "Standards/widgets/Оболочка, навигация и сеть/Веб-оболочка и сеть/theme_switch/widget.json",
+   "source_exists": true,
+   "source_sha256": "8bf9a90e15825676545d4cc2150b44fd8188692efe26f971ad9e748caafef9dd",
+   "source_mtime": "2026-12-24T23:37:43+10:00",
+   "source_program": "SiaPLC-HMI-Mini",
+   "source_version": "0.1.97",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -2807,7 +2856,7 @@
    "source_sha256": "dd3eebf61f1671c283100c181111dc31e0d265917c02d67422cb7049da22b87b",
    "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.93",
+   "source_version": "0.1.97",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -2896,7 +2945,7 @@
    "source_sha256": "40d9406d13098cd44027e59b16440e317424ec3643befd8265cfd9e06e8b6c53",
    "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.93",
+   "source_version": "0.1.97",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -2957,7 +3006,7 @@
    "source_sha256": "6e07da84cd8d43c788930b33f963b23da39e00e865d3bd252b917cd1cd2f365f",
    "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.93",
+   "source_version": "0.1.97",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -3014,7 +3063,7 @@
    "source_sha256": "5d410b6bbeb39bc33174f49a41b6f65ac5839d2f0388c6c39a2afa374d2e9d30",
    "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.93",
+   "source_version": "0.1.97",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -3078,7 +3127,7 @@
    "source_sha256": "8c613d6d5e5c7288021736439c667284c5782a3e92de04b31ce99a63f116a452",
    "source_mtime": "2026-12-23T21:06:06+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.93",
+   "source_version": "0.1.97",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -3136,7 +3185,7 @@
    "source_sha256": "ac1888b1af7c549907dc6e45d070594dd6362c3f27295c8b08d45289c2f9ace4",
    "source_mtime": "2026-12-20T09:39:55+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.93",
+   "source_version": "0.1.97",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -3253,7 +3302,7 @@
    "source_sha256": "43dab57aa56c0bea054da333dd6f4fb8f610a93d6d7c3e7e8692ecdb469dcc27",
    "source_mtime": "2026-12-20T09:39:55+10:00",
    "source_program": "SiaPLC-HMI-Mini",
-   "source_version": "0.1.93",
+   "source_version": "0.1.97",
    "translation": {
     "complete": false,
     "fallback_to_ru": [
@@ -3278,12 +3327,13 @@
  "tree": [
   {
    "name": "Оболочка, навигация и сеть",
-   "count": 6,
+   "count": 7,
    "groups": [
     {
      "name": "Веб-оболочка и сеть",
-     "count": 2,
+     "count": 3,
      "widget_ids": [
+      "theme_switch",
       "web_header",
       "wifi_setup"
      ]

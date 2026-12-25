@@ -47,7 +47,7 @@
     "load.alarm",
     "logic.ctu",
     "logic.clock_display",
-    "logic.event_log",
+    "user.event_log",
     "logic.number_to_string",
     "display.tm1637",
     "display.oled_ssd1306"

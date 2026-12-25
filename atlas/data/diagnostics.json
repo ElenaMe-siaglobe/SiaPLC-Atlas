@@ -1,9 +1,9 @@
 {
  "schema": "siaplc/atlas/diagnostics/1",
- "built_at": "2026-12-24T06:43:09+10:00",
+ "built_at": "2026-12-25T07:44:39+10:00",
  "sources": {
   "SiaPLC-FBD-Mini": {
-   "version": "0.5.466",
+   "version": "0.5.486",
    "version_source": "SiaPLC-FBD-Mini.csproj",
    "root": "RELEASE/SiaPLC-FBD-Mini",
    "passports": 198,
@@ -12,10 +12,10 @@
    "templates": 163
   },
   "SiaPLC-HMI-Mini": {
-   "version": "0.1.93",
+   "version": "0.1.97",
    "version_source": "SiaPLC-HMI-Mini.csproj",
    "root": "RELEASE/SiaPLC-HMI-Mini",
-   "widgets": 51
+   "widgets": 52
   }
  },
  "counts": {
@@ -23,9 +23,9 @@
   "visual": 10,
   "blocks_total": 198,
   "help": 9,
-  "widgets": 51,
+  "widgets": 52,
   "libraries": 177,
-  "standards": 672,
+  "standards": 678,
   "examples": 176,
   "user-examples": 7
  },
@@ -42,8 +42,8 @@
   "blocks_total": 198,
   "blocks_functional_ready": 188,
   "blocks_visual_ready": 10,
-  "widgets_ready": 51,
-  "widgets_total": 51,
+  "widgets_ready": 52,
+  "widgets_total": 52,
   "missing_blocks": [],
   "missing_widgets": [],
   "missing_images": [],
@@ -59,6 +59,7 @@
  },
  "errors": [],
  "warnings": [
+  "HMI: preview.png theme_switch имеет размер 480x220 (канон требует 360x200; файл не подменяется)",
   "одинаковый PNG у разных id: logic.clock_face, logic.clock_face_io"
  ]
 }

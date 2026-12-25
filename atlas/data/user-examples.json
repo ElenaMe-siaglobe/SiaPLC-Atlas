@@ -11,14 +11,14 @@
    "en": "Curated works by SiaPLC-FBD-Mini users. Scheme and screenshot come from the user's folder; the verification scope is stated explicitly.",
    "zh": "精选的 SiaPLC-FBD-Mini 用户作品。电路图和截图取自用户文件夹，并明确说明验证范围。"
   },
-  "built_at": "2026-12-24T06:43:09+10:00",
-  "updated_at": "2026-12-23T18:52:17+10:00",
+  "built_at": "2026-12-25T07:44:39+10:00",
+  "updated_at": "2026-12-25T07:15:27+10:00",
   "source_path": "SiaPLC-FBD-Mini/Projects",
   "source_program": "SiaPLC-FBD-Mini",
-  "source_version": "0.5.466",
+  "source_version": "0.5.486",
   "source_exists": true,
   "source_files": 26,
-  "source_fingerprint": "4e439182f41b1ae2d830904e37fb80379d3270118ed99d533300ae59aebed91c",
+  "source_fingerprint": "73ab9b7a3358bfc14a15e23ab1d618e108109bd4608c5dc844cff0d10e56f329",
   "freshness": "snapshot",
   "count": 7,
   "authors": [
@@ -77,8 +77,8 @@
     "hmi.web_button",
     "logic.mux_float",
     "logic.mux_bool",
-    "logic.keybase",
-    "logic.event_log",
+    "user.keybase",
+    "user.event_log",
     "logic.tp",
     "logic.or",
     "logic.relay",
@@ -88,10 +88,10 @@
     "hmi.web_indicator",
     "hmi.web_display",
     "net.ntp",
-    "logic.call",
-    "logic.sim_line",
-    "logic.line",
-    "logic.decode",
+    "user.call",
+    "user.sim_line",
+    "user.line",
+    "user.decode",
     "io.adc",
     "logic.delay_bool"
    ],
@@ -177,7 +177,7 @@
      "visual_only": false
     },
     {
-     "id": "logic.keybase",
+     "id": "user.keybase",
      "name": {
       "ru": "Сравнение с базой ключей",
       "en": "Comparison with key database",
@@ -188,7 +188,7 @@
      "visual_only": false
     },
     {
-     "id": "logic.event_log",
+     "id": "user.event_log",
      "name": {
       "ru": "Журнал событий",
       "en": "Event Log",
@@ -298,7 +298,7 @@
      "visual_only": false
     },
     {
-     "id": "logic.call",
+     "id": "user.call",
      "name": {
       "ru": "Вызов квартиры",
       "en": "Apartment call",
@@ -309,7 +309,7 @@
      "visual_only": false
     },
     {
-     "id": "logic.sim_line",
+     "id": "user.sim_line",
      "name": {
       "ru": "Стендовая линия",
       "en": "Stand line",
@@ -320,7 +320,7 @@
      "visual_only": false
     },
     {
-     "id": "logic.line",
+     "id": "user.line",
      "name": {
       "ru": "Линия квартиры",
       "en": "Apartment line",
@@ -331,7 +331,7 @@
      "visual_only": false
     },
     {
-     "id": "logic.decode",
+     "id": "user.decode",
      "name": {
       "ru": "Коммутация линий",
       "en": "Line switching",
@@ -375,14 +375,14 @@
     "Projects/SiaPlc-ElenaMe/Проект Домофон/Скриншоты/Проект-Домофон-20261221-010740.png"
    ],
    "source_sha256": {
-    "Projects/SiaPlc-ElenaMe/Проект Домофон/scheme.json": "f97fc778626368445352d98cd564b4bcc72b17f0680c3b773d1bab6082837441",
+    "Projects/SiaPlc-ElenaMe/Проект Домофон/scheme.json": "4308df31b8b819da8c2a071b94f4bb6981a520c194e711f6d02331a5b1759477",
     "Projects/SiaPlc-ElenaMe/Проект Домофон/settings.json": "625210691ba7c35a4f88835269892be115af1f30a6b3aa2a0dedc4243ad88c6b",
     "Projects/SiaPlc-ElenaMe/Проект Домофон/panel.json": "85e7f3bee1fbee4b202b0c3a5ed283bf86dd0e3f9b9304861013cedf50030384",
     "Projects/SiaPlc-ElenaMe/Проект Домофон/Скриншоты/Проект-Домофон-20261221-010740.png": "7834b2992558af31ca58c0a92460f8e5c2858463c4802af4e39d491b0414b59f"
    },
-   "source_mtime": "2026-12-21T01:07:40+10:00",
+   "source_mtime": "2026-12-25T07:15:27+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.466",
+   "source_version": "0.5.486",
    "has_settings": true,
    "has_panel": true,
    "verification": {
@@ -618,12 +618,12 @@
    "source_sha256": {
     "Projects/SiaPlc-ElenaMe/Демо MAX7219 на обычных FBD/scheme.json": "39ff2115de13caba6635bec40b400834e7e741c623cd02864e97b955e5039e47",
     "Projects/SiaPlc-ElenaMe/Демо MAX7219 на обычных FBD/settings.json": "d763beb1dc3273eb89fae20ec69a1298a4211ef6304732fc05624fdcfa3e29e7",
-    "Projects/SiaPlc-ElenaMe/Демо MAX7219 на обычных FBD/panel.json": "79dc98c6343f3df7103fad07a2dbf84bb6d115a04260d63464aaee6892cba502",
+    "Projects/SiaPlc-ElenaMe/Демо MAX7219 на обычных FBD/panel.json": "e968c9e7b89edea57a27fa58342244304cb678752cdba33a5bb29734b93b7c06",
     "Projects/SiaPlc-ElenaMe/Демо MAX7219 на обычных FBD/Скриншоты/Демо-MAX7219-на-обычных-FBD-20261223-185217.png": "388b487900133e50e9cd3d4e4085867dcbaaaa9f639b0b93249effec0e0ee628"
    },
-   "source_mtime": "2026-12-23T18:52:17+10:00",
+   "source_mtime": "2026-12-25T00:11:02+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.466",
+   "source_version": "0.5.486",
    "has_settings": true,
    "has_panel": true,
    "verification": {
@@ -778,7 +778,7 @@
    },
    "source_mtime": "2026-12-22T01:42:35+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.466",
+   "source_version": "0.5.486",
    "has_settings": true,
    "has_panel": false,
    "verification": {
@@ -971,7 +971,7 @@
    },
    "source_mtime": "2026-12-21T01:07:45+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.466",
+   "source_version": "0.5.486",
    "has_settings": true,
    "has_panel": true,
    "verification": {
@@ -1210,7 +1210,7 @@
    },
    "source_mtime": "2026-12-21T01:07:47+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.466",
+   "source_version": "0.5.486",
    "has_settings": true,
    "has_panel": false,
    "verification": {
@@ -1444,14 +1444,14 @@
     "Projects/SiaPlc-Sergey/PLC-Hardware-Anatomy-Demo/Скриншоты/PLC-Hardware-Anatomy-Demo-20261221-010748.png"
    ],
    "source_sha256": {
-    "Projects/SiaPlc-Sergey/PLC-Hardware-Anatomy-Demo/scheme.json": "9385f536bcb9ce98934b8f6a5f748cf012f182e5aedd0df3a630747dc534d92b",
+    "Projects/SiaPlc-Sergey/PLC-Hardware-Anatomy-Demo/scheme.json": "2ac1dec20ef109068159e297489da9c935101bd8ec0074c6d35a84f7e15bd191",
     "Projects/SiaPlc-Sergey/PLC-Hardware-Anatomy-Demo/settings.json": "8d1298017cd50e254ba2dd68b7c9de050f34ae33c711222acb39e193f265cb95",
     "Projects/SiaPlc-Sergey/PLC-Hardware-Anatomy-Demo/panel.json": "203d811d75501e70edba572262941c8766f4f3daae016d934ceab132ab358d3b",
     "Projects/SiaPlc-Sergey/PLC-Hardware-Anatomy-Demo/Скриншоты/PLC-Hardware-Anatomy-Demo-20261221-010748.png": "8f626545a5c2a13d96a263a9c55f00205ca457337375bf6f801e509aba11cba5"
    },
-   "source_mtime": "2026-12-21T01:07:49+10:00",
+   "source_mtime": "2026-12-25T06:19:31+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.466",
+   "source_version": "0.5.486",
    "has_settings": true,
    "has_panel": true,
    "verification": {
@@ -1620,7 +1620,7 @@
    },
    "source_mtime": "2026-12-21T01:07:50+10:00",
    "source_program": "SiaPLC-FBD-Mini",
-   "source_version": "0.5.466",
+   "source_version": "0.5.486",
    "has_settings": true,
    "has_panel": true,
    "verification": {

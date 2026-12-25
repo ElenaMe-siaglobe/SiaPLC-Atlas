@@ -9,9 +9,9 @@
     "zh": "事件日志：网页按钮按下与记录计数"
   },
   "summary": {
-    "ru": "Веб-кнопка при нажатии выставляет код события 2; logic.event_log записывает его по фронту в кольцо на 20 записей, а счётчик count выводится на веб-табло. Веб-сервер отдаёт журнал странице под ключом log.",
-    "en": "A web button sets event code 2 on press; logic.event_log records it on the rising edge in a 20-entry ring, and count is shown on a web display. The web server exposes the log to the page under the key log.",
-    "zh": "网页按钮按下时给出事件码 2；logic.event_log 在上升沿将其写入 20 条环形日志，count 显示在网页显示牌；Web 服务器以键 log 向页面提供日志。"
+    "ru": "Веб-кнопка при нажатии выставляет код события 2; user.event_log записывает его по фронту в кольцо на 20 записей, а счётчик count выводится на веб-табло. Веб-сервер отдаёт журнал странице под ключом log.",
+    "en": "A web button sets event code 2 on press; user.event_log records it on the rising edge in a 20-entry ring, and count is shown on a web display. The web server exposes the log to the page under the key log.",
+    "zh": "网页按钮按下时给出事件码 2；user.event_log 在上升沿将其写入 20 条环形日志，count 显示在网页显示牌；Web 服务器以键 log 向页面提供日志。"
   },
   "learn": {
     "ru": [
@@ -38,7 +38,7 @@
     "web.server",
     "hmi.web_header",
     "hmi.web_button",
-    "logic.event_log",
+    "user.event_log",
     "hmi.web_display"
   ],
   "publication": "published",

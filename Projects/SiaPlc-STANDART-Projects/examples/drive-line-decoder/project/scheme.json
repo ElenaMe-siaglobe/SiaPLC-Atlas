@@ -12,7 +12,7 @@
         "collapsed": false,
         "fontSize": 14,
         "height": 158,
-        "text": "Два энкодера задают линии дешифратора: первый (A 4, B 5, кнопка 6) — tens, второй (A 7, B 8, кнопка 9) — units. logic.decode собирает из них 10-битную маску (tensBits 4, unitsBits 6; DATA 10, CLOCK 11, LATCH 12) и выдаёт её на 74HC595 (DATA 13, CLOCK 14, LATCH 15). Кнопка первого энкодера — enable; веб-индикатор показывает, что вывод разрешён. Проверьте распиновку и отсутствие конфликтов GPIO.",
+        "text": "Два энкодера задают линии дешифратора: первый (A 4, B 5, кнопка 6) — tens, второй (A 7, B 8, кнопка 9) — units. user.decode собирает из них 10-битную маску (tensBits 4, unitsBits 6; DATA 10, CLOCK 11, LATCH 12) и выдаёт её на 74HC595 (DATA 13, CLOCK 14, LATCH 15). Кнопка первого энкодера — enable; веб-индикатор показывает, что вывод разрешён. Проверьте распиновку и отсутствие конфликтов GPIO.",
         "textHidden": false,
         "title": "Практика · Дешифратор линий",
         "width": 910
@@ -48,7 +48,7 @@
     },
     {
       "id": "decode",
-      "passport": "logic.decode",
+      "passport": "user.decode",
       "x": 330,
       "y": 0,
       "view": "text",

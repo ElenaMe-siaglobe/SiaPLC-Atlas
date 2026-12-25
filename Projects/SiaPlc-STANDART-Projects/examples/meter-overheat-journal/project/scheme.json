@@ -106,7 +106,7 @@
     },
     {
       "id": "journal",
-      "passport": "logic.event_log",
+      "passport": "user.event_log",
       "x": 1384,
       "y": 0,
       "view": "text",
